@@ -1,0 +1,31 @@
+{
+  "seed": 43,
+  "loss": "answer-only teacher-forced cross-entropy including EOS",
+  "source_labels": 200,
+  "extra_validation_labels": 0,
+  "lrs": [
+    5e-06,
+    2e-05,
+    0.0001
+  ],
+  "arm_steps": [
+    100,
+    100,
+    90
+  ],
+  "total_gradient_steps": 290,
+  "short_control_steps": 20,
+  "short_control_lr": 5e-06,
+  "batch_size": 16,
+  "microbatch": 1,
+  "initial_adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/initial",
+  "selection": "source mean accuracy, strict improvement; earlier candidate wins ties",
+  "target_used_for_selection": false,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0,
+  "weight_decay": 0,
+  "gradient_clip": 1,
+  "learning_rate_schedule": "constant",
+  "prompt": "S0 + U0, identical during training and inference"
+}

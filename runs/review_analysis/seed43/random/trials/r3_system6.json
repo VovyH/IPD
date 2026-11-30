@@ -1,0 +1,85 @@
+{
+  "name": "r3_system6",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r3_system6",
+  "selection": {
+    "mean": 0.675,
+    "tasks": {
+      "beauty": 0.7,
+      "game": 0.6,
+      "baby": 0.8,
+      "office": 0.6
+    }
+  },
+  "delta_l2": 0.0878060850562533,
+  "teacher_max_delta": 0.0,
+  "seconds": 54.42174816131592,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.00797072167188162,
+      "grad_norm": 0.7436796426773071,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.010169100827624789,
+      "grad_norm": 0.8706572651863098,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.006728758624376496,
+      "grad_norm": 0.5487585067749023,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.0071504287188872695,
+      "grad_norm": 0.7132686972618103,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.01769602643980761,
+      "grad_norm": 1.4485597610473633,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.011696212546667084,
+      "grad_norm": 0.5781239867210388,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.005547080150790862,
+      "grad_norm": 0.20327940583229065,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.012384831221424975,
+      "grad_norm": 0.9724648594856262,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.010030999244918348,
+      "grad_norm": 0.9203702211380005,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.01674936933159188,
+      "grad_norm": 0.8653236627578735,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant trained to predict customer ratings on a scale of 1 to 5 based on the text of customer reviews. Your task is to analyze the sentiment, identify key aspects such as product functionality, comfort, reliability, ease of use, and overall satisfaction, and determine the most likely rating that a customer would give based on their feedback. Consider both positive and negative sentiments, and how specific comments about the product or service might influence the rating. Provide a clear, concise prediction at the end of your response, enclosed within <answer> and </answer> tags.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

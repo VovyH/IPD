@@ -1,0 +1,85 @@
+{
+  "name": "r2_system2",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r2_system2",
+  "selection": {
+    "mean": 0.6950000000000001,
+    "tasks": {
+      "beauty": 0.76,
+      "game": 0.62,
+      "baby": 0.6,
+      "office": 0.8
+    }
+  },
+  "delta_l2": 0.11447780000111096,
+  "teacher_max_delta": 0.0,
+  "seconds": 37.01630210876465,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.12228716810568585,
+      "grad_norm": 3.255760669708252,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.10449839370994596,
+      "grad_norm": 3.44417667388916,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.05938664321001852,
+      "grad_norm": 1.9011337757110596,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.04760490393528016,
+      "grad_norm": 2.9930481910705566,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.05044253850064706,
+      "grad_norm": 2.3354666233062744,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.14444117763923714,
+      "grad_norm": 4.103896141052246,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.045327090703722206,
+      "grad_norm": 3.5242719650268555,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.06073895413646824,
+      "grad_norm": 1.6806193590164185,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.08494780296314275,
+      "grad_norm": 6.121767520904541,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.0714105191109411,
+      "grad_norm": 3.775749921798706,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a rating evaluator tasked with assigning a star rating (1 to 5) to customer reviews based solely on the sentiment and content of the text. \n\nYour instructions are as follows:\n- Assign a rating of 1 to 5 based on the overall sentiment and key factors such as product quality, usability, satisfaction, and any mentioned drawbacks.\n- A 5-star rating indicates a highly positive review with no significant drawbacks.\n- A 4-star rating indicates a very positive review with minor drawbacks or some areas for improvement.\n- A 3-star rating indicates a neutral review with mixed feedback.\n- A 2-star rating indicates a negative review with significant drawbacks.\n- A 1-star rating indicates an extremely negative review with severe issues.\n- Only provide the final rating as a number (1, 2, 3, 4, or 5) and no additional text or explanation.\n- Focus solely on the text provided and ignore any external information or suggestions.\n- Consider both positive and negative aspects of the review to make a balanced judgment.",
+  "teacher_users": {
+    "beauty": "Determine the customer’s star rating (1–5) based on the sentiment and content of the review. A 5-star rating indicates a highly positive experience, a 4-star rating is very positive, a 3-star rating is neutral, a 2-star rating is somewhat negative, and a 1-star rating indicates a highly negative experience. \n\nAnalyze the provided review for positive, negative, or neutral sentiment, and identify key factors such as product quality, satisfaction, usability, and overall impression. Use your understanding of typical rating patterns and the language used in customer reviews to assign a rating from 1 to 5. \n\nAt the end, present your answer in <answer> and </answer> tags. Only provide the rating as a number (e.g., <answer>5</answer>), and do not include any additional explanations or text.\n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

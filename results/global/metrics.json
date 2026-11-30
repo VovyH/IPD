@@ -1,0 +1,704 @@
+{
+  "benchmark": "global",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "四簇",
+      "target": {
+        "U0": 32.6185803627267,
+        "fixed_10UP": 30.768337928680406
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 74.2,
+          "fixed_10UP": 64.66666666666667
+        },
+        "medical": {
+          "U0": 33.32623514696685,
+          "fixed_10UP": 33.73526162184699
+        },
+        "reasoning": {
+          "U0": 45.166666666666664,
+          "fixed_10UP": 44.36666666666667
+        },
+        "grounding": {
+          "U0": 10.4,
+          "fixed_10UP": 11.05
+        },
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.023094688221709007
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 77.0,
+          "fixed_10UP": 65.72
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 70.19999999999999,
+          "fixed_10UP": 66.48
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 75.4,
+          "fixed_10UP": 61.8
+        },
+        "dental": {
+          "metric": "accuracy",
+          "U0": 35.4,
+          "fixed_10UP": 37.6
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 36.75213675213676,
+          "fixed_10UP": 36.7094017094017
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 32.52032520325203,
+          "fixed_10UP": 31.571815718157183
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 28.63247863247863,
+          "fixed_10UP": 29.059829059829056
+        },
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 32.5,
+          "fixed_10UP": 28.900000000000002
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 50.0,
+          "fixed_10UP": 42.824999999999996
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 53.0,
+          "fixed_10UP": 61.375
+        },
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 13.0,
+          "fixed_10UP": 12.18
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 7.8,
+          "fixed_10UP": 9.92
+        },
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.023094688221709007
+        }
+      },
+      "source_selection": 31.5
+    },
+    {
+      "seed": 42,
+      "variant": "随机",
+      "target": {
+        "U0": 31.70780487804878,
+        "fixed_10UP": 29.89091414091093
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 72.66666666666666,
+          "fixed_10UP": 63.23333333333334
+        },
+        "medical": {
+          "U0": 30.772357723577237,
+          "fixed_10UP": 29.691336251824058
+        },
+        "reasoning": {
+          "U0": 44.5,
+          "fixed_10UP": 45.166666666666664
+        },
+        "grounding": {
+          "U0": 10.600000000000001,
+          "fixed_10UP": 11.27
+        },
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.09323445273058568
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 74.6,
+          "fixed_10UP": 63.84000000000001
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 69.8,
+          "fixed_10UP": 65.62
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 73.6,
+          "fixed_10UP": 60.24
+        },
+        "dental": {
+          "metric": "accuracy",
+          "U0": 30.0,
+          "fixed_10UP": 28.88
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 32.47863247863248,
+          "fixed_10UP": 31.96581196581197
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 31.978319783197833,
+          "fixed_10UP": 29.4579945799458
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 28.63247863247863,
+          "fixed_10UP": 28.46153846153846
+        },
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 31.0,
+          "fixed_10UP": 29.25
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 47.75,
+          "fixed_10UP": 42.400000000000006
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 54.75,
+          "fixed_10UP": 63.849999999999994
+        },
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 13.0,
+          "fixed_10UP": 12.7
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 8.200000000000001,
+          "fixed_10UP": 9.84
+        },
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.09323445273058568
+        }
+      },
+      "source_selection": 30.7
+    },
+    {
+      "seed": 43,
+      "variant": "四簇",
+      "target": {
+        "U0": 31.73396080883886,
+        "fixed_10UP": 30.181417241369395
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 74.13333333333334,
+          "fixed_10UP": 65.22
+        },
+        "medical": {
+          "U0": 31.353137377527624,
+          "fixed_10UP": 31.789906191369607
+        },
+        "reasoning": {
+          "U0": 44.583333333333336,
+          "fixed_10UP": 44.141666666666666
+        },
+        "grounding": {
+          "U0": 8.600000000000001,
+          "fixed_10UP": 9.55
+        },
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.20551334881070563
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 77.2,
+          "fixed_10UP": 66.62
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 69.8,
+          "fixed_10UP": 66.84
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 75.4,
+          "fixed_10UP": 62.2
+        },
+        "dental": {
+          "metric": "accuracy",
+          "U0": 32.0,
+          "fixed_10UP": 32.76
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 35.8974358974359,
+          "fixed_10UP": 35.51282051282051
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 28.455284552845526,
+          "fixed_10UP": 29.485094850948514
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 29.059829059829063,
+          "fixed_10UP": 29.401709401709404
+        },
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 30.5,
+          "fixed_10UP": 29.95
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 49.25,
+          "fixed_10UP": 42.525
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 54.0,
+          "fixed_10UP": 59.95
+        },
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 10.8,
+          "fixed_10UP": 10.56
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 6.4,
+          "fixed_10UP": 8.540000000000001
+        },
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.20551334881070563
+        }
+      },
+      "source_selection": 32.9
+    },
+    {
+      "seed": 43,
+      "variant": "随机",
+      "target": {
+        "U0": 31.77919324577861,
+        "fixed_10UP": 30.067232411403804
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 74.33333333333333,
+          "fixed_10UP": 63.94
+        },
+        "medical": {
+          "U0": 31.99596622889306,
+          "fixed_10UP": 33.440005211590574
+        },
+        "reasoning": {
+          "U0": 44.666666666666664,
+          "fixed_10UP": 43.65
+        },
+        "grounding": {
+          "U0": 7.9,
+          "fixed_10UP": 9.190000000000001
+        },
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.11615684542845242
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 78.2,
+          "fixed_10UP": 65.24
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 69.39999999999999,
+          "fixed_10UP": 65.78
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 75.4,
+          "fixed_10UP": 60.8
+        },
+        "dental": {
+          "metric": "accuracy",
+          "U0": 33.800000000000004,
+          "fixed_10UP": 37.059999999999995
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 36.324786324786324,
+          "fixed_10UP": 37.0940170940171
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 30.081300813008134,
+          "fixed_10UP": 30.460704607046075
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 27.77777777777778,
+          "fixed_10UP": 29.14529914529914
+        },
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 31.5,
+          "fixed_10UP": 28.849999999999998
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 49.75,
+          "fixed_10UP": 42.300000000000004
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 52.75,
+          "fixed_10UP": 59.8
+        },
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 9.8,
+          "fixed_10UP": 9.9
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 6.0,
+          "fixed_10UP": 8.48
+        },
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.11615684542845242
+        }
+      },
+      "source_selection": 31.8
+    },
+    {
+      "seed": 44,
+      "variant": "四簇",
+      "target": {
+        "U0": 30.66098811757348,
+        "fixed_10UP": 28.718509330364036
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 69.53333333333333,
+          "fixed_10UP": 59.29333333333333
+        },
+        "medical": {
+          "U0": 30.004940587867416,
+          "fixed_10UP": 29.492741296643736
+        },
+        "reasoning": {
+          "U0": 43.666666666666664,
+          "fixed_10UP": 44.31666666666667
+        },
+        "grounding": {
+          "U0": 10.1,
+          "fixed_10UP": 10.37
+        },
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.11980535517644593
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 72.2,
+          "fixed_10UP": 59.31999999999999
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 66.4,
+          "fixed_10UP": 61.6
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 70.0,
+          "fixed_10UP": 56.96
+        },
+        "dental": {
+          "metric": "accuracy",
+          "U0": 28.4,
+          "fixed_10UP": 28.759999999999998
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 29.914529914529915,
+          "fixed_10UP": 32.30769230769231
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 30.081300813008134,
+          "fixed_10UP": 27.88617886178862
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 31.62393162393162,
+          "fixed_10UP": 29.017094017094013
+        },
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 30.0,
+          "fixed_10UP": 28.300000000000004
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 46.75,
+          "fixed_10UP": 41.525
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 54.25,
+          "fixed_10UP": 63.125
+        },
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 12.2,
+          "fixed_10UP": 11.379999999999999
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 8.0,
+          "fixed_10UP": 9.36
+        },
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.11980535517644593
+        }
+      },
+      "source_selection": 31.8
+    },
+    {
+      "seed": 44,
+      "variant": "随机",
+      "target": {
+        "U0": 31.065399207838233,
+        "fixed_10UP": 29.119605898885283
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 70.39999999999999,
+          "fixed_10UP": 60.620000000000005
+        },
+        "medical": {
+          "U0": 29.610329372524493,
+          "fixed_10UP": 28.576942880967273
+        },
+        "reasoning": {
+          "U0": 43.91666666666667,
+          "fixed_10UP": 44.78333333333333
+        },
+        "grounding": {
+          "U0": 11.4,
+          "fixed_10UP": 11.47
+        },
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.14775328012580854
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 72.39999999999999,
+          "fixed_10UP": 61.1
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 68.4,
+          "fixed_10UP": 62.62000000000001
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 70.39999999999999,
+          "fixed_10UP": 58.14
+        },
+        "dental": {
+          "metric": "accuracy",
+          "U0": 28.999999999999996,
+          "fixed_10UP": 27.54
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 30.76923076923077,
+          "fixed_10UP": 31.28205128205128
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 30.89430894308943,
+          "fixed_10UP": 27.75067750677507
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 27.77777777777778,
+          "fixed_10UP": 27.735042735042736
+        },
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 30.0,
+          "fixed_10UP": 29.349999999999998
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 46.75,
+          "fixed_10UP": 42.199999999999996
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 55.00000000000001,
+          "fixed_10UP": 62.8
+        },
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 14.000000000000002,
+          "fixed_10UP": 12.9
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 8.799999999999999,
+          "fixed_10UP": 10.040000000000001
+        },
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.14775328012580854
+        }
+      },
+      "source_selection": 33.5
+    }
+  ],
+  "other_evaluations": {
+    "frozen_u0": {
+      "42": {
+        "baseline": {
+          "prompt": "S0",
+          "source": 23.75,
+          "domains": {
+            "medmcqa": 31.456389410047947,
+            "bigbench": 45.5,
+            "grounding": 8.0,
+            "review": 36.46666666666666,
+            "ner": 0.0
+          }
+        },
+        "selected": {
+          "prompt": "r1_system3",
+          "source": 27.0,
+          "domains": {
+            "medmcqa": 29.977923702313948,
+            "bigbench": 42.583333333333336,
+            "grounding": 1.2,
+            "review": 55.53333333333333,
+            "ner": 0.0
+          }
+        },
+        "best_nondefault": {
+          "prompt": "r1_system3",
+          "source": 27.0,
+          "domains": {
+            "medmcqa": 29.977923702313948,
+            "bigbench": 42.583333333333336,
+            "grounding": 1.2,
+            "review": 55.53333333333333,
+            "ner": 0.0
+          }
+        }
+      },
+      "43": {
+        "baseline": {
+          "prompt": "S0",
+          "source": 23.75,
+          "domains": {
+            "medmcqa": 31.456389410047947,
+            "bigbench": 45.5,
+            "grounding": 8.0,
+            "review": 36.46666666666666,
+            "ner": 0.0
+          }
+        },
+        "selected": {
+          "prompt": "S0",
+          "source": 23.75,
+          "domains": {
+            "medmcqa": 31.456389410047947,
+            "bigbench": 45.5,
+            "grounding": 8.0,
+            "review": 36.46666666666666,
+            "ner": 0.0
+          }
+        },
+        "best_nondefault": {
+          "prompt": "r2_system2",
+          "source": 23.25,
+          "domains": {
+            "medmcqa": 29.46603085261622,
+            "bigbench": 42.166666666666664,
+            "grounding": 0.0,
+            "review": 53.53333333333333,
+            "ner": 0.0
+          }
+        }
+      },
+      "44": {
+        "baseline": {
+          "prompt": "S0",
+          "source": 23.75,
+          "domains": {
+            "medmcqa": 31.456389410047947,
+            "bigbench": 45.5,
+            "grounding": 8.0,
+            "review": 36.46666666666666,
+            "ner": 0.0
+          }
+        },
+        "selected": {
+          "prompt": "r2_system8",
+          "source": 25.5,
+          "domains": {
+            "medmcqa": 29.081999166145504,
+            "bigbench": 40.0,
+            "grounding": 0.0,
+            "review": 57.86666666666667,
+            "ner": 0.0
+          }
+        },
+        "best_nondefault": {
+          "prompt": "r2_system8",
+          "source": 25.5,
+          "domains": {
+            "medmcqa": 29.081999166145504,
+            "bigbench": 40.0,
+            "grounding": 0.0,
+            "review": 57.86666666666667,
+            "ner": 0.0
+          }
+        }
+      }
+    }
+  },
+  "partial_seeds": []
+}

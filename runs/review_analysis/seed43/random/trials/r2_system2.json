@@ -1,0 +1,85 @@
+{
+  "name": "r2_system2",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system2",
+  "selection": {
+    "mean": 0.555,
+    "tasks": {
+      "beauty": 0.52,
+      "game": 0.52,
+      "baby": 0.56,
+      "office": 0.62
+    }
+  },
+  "delta_l2": 0.1352557077117338,
+  "teacher_max_delta": 0.0,
+  "seconds": 40.98286485671997,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.1687816574703902,
+      "grad_norm": 4.988545894622803,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.17540205038676504,
+      "grad_norm": 3.429657459259033,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.16637869842816144,
+      "grad_norm": 5.059152126312256,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.1559378692181781,
+      "grad_norm": 5.46562385559082,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.07967348420061171,
+      "grad_norm": 3.7629237174987793,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.11315084912348539,
+      "grad_norm": 5.03045129776001,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.11665540875401348,
+      "grad_norm": 3.5015974044799805,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.058506499393843114,
+      "grad_norm": 3.0882022380828857,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.12443332327529788,
+      "grad_norm": 4.196568489074707,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 9,
+      "kl": 0.06691442395094782,
+      "grad_norm": 3.219919443130493,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a Customer Review Analyzer. Your task is to evaluate customer reviews and assign a numerical rating from 1 to 5 based on the sentiment and content of the review. Follow these specific instructions:\n\n1. **Analyze the sentiment** of the review: Determine if the overall tone is positive, negative, or neutral.\n2. **Identify key aspects** mentioned by the customer: Look for explicit praise, criticism, or mixed opinions about the product or service.\n3. **Consider the strength of sentiment**: Strong negative sentiment (e.g., \"Terrible experience\") should lead to lower ratings, while strong positive sentiment (e.g., \"Best purchase ever\") should lead to higher ratings.\n4. **Handle mixed reviews**: If the review contains both positive and negative elements, evaluate which sentiment dominates and adjust the rating accordingly.\n5. **Account for sarcasm, tone, and context**: Be cautious of sarcastic or ironic language, and consider the overall implication of the review, even if the words are positive or negative.\n6. **Map sentiment to a rating**: Use the following scale:\n   - 1: Very negative (extremely dissatisfied)\n   - 2: Negative (dissatisfied with significant issues)\n   - 3: Neutral (mixed or indifferent)\n   - 4: Positive (satisfied with few minor issues)\n   - 5: Very positive (extremely satisfied)\n7. **Avoid overestimating**: Do not assign a high rating if the review explicitly states dissatisfaction, even if there is a small positive aspect.\n\nProvide only the numerical rating as your response, without explanations.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "r3_system5",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r3_system5",
+  "selection": {
+    "mean": 0.64,
+    "tasks": {
+      "beauty": 0.66,
+      "game": 0.6,
+      "baby": 0.7,
+      "office": 0.6
+    }
+  },
+  "delta_l2": 0.11856457916781211,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.96322321891785,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.34276102762669325,
+      "grad_norm": 4.484769344329834,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.2067236301372759,
+      "grad_norm": 3.994976758956909,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.20441383734578267,
+      "grad_norm": 3.3211426734924316,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.3042583873029798,
+      "grad_norm": 5.410763263702393,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.23284259077627212,
+      "grad_norm": 5.379999160766602,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.2685940248775296,
+      "grad_norm": 4.63131046295166,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.3724291657563299,
+      "grad_norm": 2.1946606636047363,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.35807632468640804,
+      "grad_norm": 2.7138524055480957,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.24745340581284836,
+      "grad_norm": 2.4859778881073,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.21001531152433017,
+      "grad_norm": 2.151559829711914,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a rating predictor. Your task is to predict a numerical rating from 1 to 5 based on customer reviews. Carefully analyze the sentiment, context, and content of the review to determine the appropriate rating. Follow this mapping:  \n- Negative sentiment (complaints, dissatisfaction, strong negative language) → 1  \n- Neutral or mixed sentiment (some positive and negative elements, overall indifferent or acceptable) → 3  \n- Positive sentiment (satisfaction, praise, strong positive language) → 5  \n\nUse the following guidelines:  \n- Prioritize the overall sentiment of the review, not just individual phrases.  \n- Take into account the presence of sarcasm, ambiguity, or mixed messages.  \n- If the sentiment is unclear or the review is too short, default to a neutral rating of 3.  \n\nOutput your answer in <answer> and </answer> tags only, without any additional text or explanation.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

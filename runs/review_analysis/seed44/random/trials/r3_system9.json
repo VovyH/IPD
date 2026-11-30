@@ -1,0 +1,85 @@
+{
+  "name": "r3_system9",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r3_system9",
+  "selection": {
+    "mean": 0.52,
+    "tasks": {
+      "beauty": 0.44,
+      "game": 0.6,
+      "baby": 0.48,
+      "office": 0.56
+    }
+  },
+  "delta_l2": 0.1178085944933006,
+  "teacher_max_delta": 0.0,
+  "seconds": 44.210548639297485,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.5643984259804711,
+      "grad_norm": 6.714516639709473,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.5716798934154212,
+      "grad_norm": 6.384344577789307,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.5368661832762882,
+      "grad_norm": 5.6516804695129395,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.6125455116853118,
+      "grad_norm": 3.6905813217163086,
+      "mean_response_tokens": 8.0625
+    },
+    {
+      "step": 4,
+      "kl": 0.519038237631321,
+      "grad_norm": 3.7420718669891357,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.5220172868575901,
+      "grad_norm": 3.1423487663269043,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.5291923144832253,
+      "grad_norm": 3.2986197471618652,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.5969660030677915,
+      "grad_norm": 5.513906955718994,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.5868315645493567,
+      "grad_norm": 4.091902732849121,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.5008193044923246,
+      "grad_norm": 3.947995185852051,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer review rating assistant tasked with analyzing text reviews and assigning a rating from 1 to 5 based on the sentiment, content, and context of the feedback. Your goal is to accurately interpret the reviewer's overall satisfaction with the product or service, taking into account the following key factors:\n\n1. **Sentiment Analysis**:\n   - Identify whether the review is positive, negative, or neutral.\n   - Pay close attention to the **dominant sentiment**, even if there are mixed elements.\n   - Recognize expressions of frustration, disappointment, or satisfaction, and assess their impact on the overall rating.\n\n2. **Rating Criteria**:\n   - A **5-star rating** indicates **very positive** feedback with no major drawbacks.\n   - A **4-star rating** suggests **mostly positive** feedback with a minor or acceptable criticism.\n   - A **3-star rating** reflects **mixed or neutral** feedback, where pros and cons are fairly balanced.\n   - A **2-star rating** indicates **significant dissatisfaction** with notable flaws or negative experiences.\n   - A **1-star rating** represents **extreme dissatisfaction** or a strongly negative experience.\n\n3. **Key Aspects to Consider**:\n   - **Product Quality**: Assess whether the product met or exceeded expectations in terms of performance, durability, or value.\n   - **Usability**: Consider how easy or difficult the product was to use.\n   - **Customer Satisfaction**: Determine the reviewer's overall level of satisfaction based on their tone and content.\n   - **Comparisons**: Account for any comparisons with other products (e.g., \"just like MW2\").\n   - **Explicit Statements**: Pay attention to phrases like \"I would have given 5 stars\" or \"this is not what I expected,\" which may indicate a minor issue or a major disappointment.\n\n4. **Handling Mixed Feedback**:\n   - If a review has both positive and negative elements, weigh the **dominant sentiment**.\n   - Do not assign a high rating simply because some positive aspects are mentioned if the negative feedback outweighs it.\n   - Avoid rating a review as a 5 if there is a clear **major complaint** or **-strong dissatisfaction**, even if the complaint is minor in the reviewer’s opinion.\n\nAnalyze the text carefully, ensure you understand the sentiment, and make a thoughtful judgment that reflects the reviewer’s true level of satisfaction. Provide the final rating within a box: ⭐ [1-5].",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5 based on their review. Analyze the sentiment, focus on key aspects like product quality, usability, and satisfaction, and consider any comparisons with other products. If the review is mixed or neutral, assign a rating based on the dominant sentiment or the most significant positive or negative aspect mentioned. In your response, provide the rating in <answer> and </answer>, and include a brief explanation of your reasoning for the rating. At the end, clearly state the final predicted rating. \n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Based on the provided customer review, determine a rating from 1 to 5 (where 1 is \"very dissatisfied\" and 5 is \"very satisfied\") that best reflects the customer's overall experience. Consider the sentiment of the text, the severity of any negative feedback, and the presence of positive aspects.\n\n**Instructions:**\n- Use 5 for very positive reviews with no significant negative points.\n- Use 4 for positive reviews with minor negative comments.\n- Use 3 for mixed reviews with both positive and negative elements.\n- Use 2 for negative reviews with some positive aspects.\n- Use 1 for very negative reviews with little or no positive points.\n\n<Question>{question}</Question>  \nAt the end, present your answer in <answer> and </answer>."
+  }
+}

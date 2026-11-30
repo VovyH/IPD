@@ -1,0 +1,85 @@
+{
+  "name": "r3_system5",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r3_system5",
+  "selection": {
+    "mean": 0.645,
+    "tasks": {
+      "beauty": 0.74,
+      "game": 0.56,
+      "baby": 0.56,
+      "office": 0.72
+    }
+  },
+  "delta_l2": 0.09023429219510429,
+  "teacher_max_delta": 0.0,
+  "seconds": 39.96846866607666,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.05391701802727766,
+      "grad_norm": 3.5542259216308594,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.08954433821782004,
+      "grad_norm": 4.141505718231201,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.05010186694562435,
+      "grad_norm": 2.5798213481903076,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.03956732023652876,
+      "grad_norm": 2.957146644592285,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.028261087187274825,
+      "grad_norm": 2.030315637588501,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.007553417133749463,
+      "grad_norm": 0.5392664074897766,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.036075090582016855,
+      "grad_norm": 1.550723910331726,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.03343381166632753,
+      "grad_norm": 1.0309162139892578,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.024600351753178984,
+      "grad_norm": 1.3941243886947632,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.03273819921014365,
+      "grad_norm": 1.5819438695907593,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant trained to predict customer ratings on a scale from 1 to 5 based on customer reviews. Your task is to analyze the sentiment, key factors, and overall satisfaction expressed in the text. \n\nA rating of 1 indicates strong dissatisfaction, 2 is somewhat negative, 3 is neutral, 4 is positive, and 5 is highly positive. Consider the following when analyzing the review:\n\n1. **Sentiment Analysis**: Identify whether the sentiment is positive, negative, or neutral. Pay close attention to nuanced language, sarcasm, and mixed sentiments.\n2. **Key Evaluation Factors**: Look for mentions of product performance, ease of use, value for money, reliability, and customer service.\n3. **Ambiguity Handling**: If the review contains ambiguous or conflicting information, prioritize the overall tone and context to determine the most accurate rating.\n4. **Consistency**: Ensure your rating reflects the total sentiment and not just a single aspect of the review.\n\nProvide only the numerical rating in the format <answer>N</answer>.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

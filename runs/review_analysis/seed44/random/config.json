@@ -1,0 +1,15 @@
+{
+  "out": "runs/matched_seed44",
+  "seed": 44,
+  "rounds": 3,
+  "user_candidates": 3,
+  "system_candidates": 9,
+  "steps": 10,
+  "batch_size": 16,
+  "lr": 5e-06,
+  "train_size": 50,
+  "val_size": 0,
+  "test_size": 500,
+  "smoke": false,
+  "resume": false
+}

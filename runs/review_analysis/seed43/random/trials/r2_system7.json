@@ -1,0 +1,85 @@
+{
+  "name": "r2_system7",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system7",
+  "selection": {
+    "mean": 0.6849999999999999,
+    "tasks": {
+      "beauty": 0.72,
+      "game": 0.58,
+      "baby": 0.82,
+      "office": 0.62
+    }
+  },
+  "delta_l2": 0.08700477760580998,
+  "teacher_max_delta": 0.0,
+  "seconds": 41.6340811252594,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.024285042403789703,
+      "grad_norm": 1.3678691387176514,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.01135969874667353,
+      "grad_norm": 0.6833130717277527,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.012437337401934201,
+      "grad_norm": 0.8868126273155212,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.00843242094560992,
+      "grad_norm": 0.7269011735916138,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.015584429153022938,
+      "grad_norm": 0.6455650925636292,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.012597950733834296,
+      "grad_norm": 0.6902148723602295,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.010096053814777406,
+      "grad_norm": 0.7992522716522217,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.007017579529929208,
+      "grad_norm": 0.4754442870616913,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.005733971604058752,
+      "grad_norm": 0.36678603291511536,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 9,
+      "kl": 0.008355518453754485,
+      "grad_norm": 0.8741551041603088,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "Based on the provided customer review, predict the customer's rating on a scale of 1 to 5. Consider the sentiment of the text, the presence of negative or positive feedback, and any specific issues mentioned. Analyze the review to determine if the product met the customer's expectations, and whether the customer expressed satisfaction or dissatisfaction. \n\nAt the end, present your answer in the format <answer> followed by the rating and </answer>. Only provide a rating between 1 and 5, inclusive. Do not include any additional text, explanations, or formatting outside of the specified tags. If the review is incomplete or ambiguous, make a best-effort prediction based on available information. Ensure your response strictly follows the format and constraints provided.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "42": {
+    "data_and_initial_weights_match_ipd": true,
+    "short_control_batches_match_accepted_ipd_path": true,
+    "protocol_hashes_unchanged": true,
+    "source_only_selection_verified": true,
+    "locked_before_target_scoring": true,
+    "finite_gradients": true,
+    "gradient_steps": 310,
+    "source_selection_calls": 32,
+    "selected": "lr2_step100",
+    "selected_source_accuracy": 0.995,
+    "retained_step_control": 20
+  },
+  "43": {
+    "data_and_initial_weights_match_ipd": true,
+    "short_control_batches_match_accepted_ipd_path": true,
+    "protocol_hashes_unchanged": true,
+    "source_only_selection_verified": true,
+    "locked_before_target_scoring": true,
+    "finite_gradients": true,
+    "gradient_steps": 290,
+    "source_selection_calls": 30,
+    "selected": "lr2_step060",
+    "selected_source_accuracy": 0.975,
+    "retained_step_control": 20
+  },
+  "44": {
+    "data_and_initial_weights_match_ipd": true,
+    "short_control_batches_match_accepted_ipd_path": true,
+    "protocol_hashes_unchanged": true,
+    "source_only_selection_verified": true,
+    "locked_before_target_scoring": true,
+    "finite_gradients": true,
+    "gradient_steps": 330,
+    "source_selection_calls": 34,
+    "selected": "lr2_step080",
+    "selected_source_accuracy": 0.99,
+    "retained_step_control": 10
+  }
+}

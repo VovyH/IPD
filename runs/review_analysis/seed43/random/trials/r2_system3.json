@@ -1,0 +1,85 @@
+{
+  "name": "r2_system3",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system3",
+  "selection": {
+    "mean": 0.665,
+    "tasks": {
+      "beauty": 0.7,
+      "game": 0.62,
+      "baby": 0.7,
+      "office": 0.64
+    }
+  },
+  "delta_l2": 0.11221919588530688,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.513545513153076,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.08791843330982374,
+      "grad_norm": 4.353396415710449,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.08412556478288025,
+      "grad_norm": 3.5158815383911133,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.04158442387415562,
+      "grad_norm": 2.880202293395996,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.04108083519531647,
+      "grad_norm": 2.308481454849243,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.018949491452076472,
+      "grad_norm": 1.3135075569152832,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.011595414671319304,
+      "grad_norm": 0.5889527201652527,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.019244600378442556,
+      "grad_norm": 0.8337711691856384,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.018133325771486852,
+      "grad_norm": 1.0876392126083374,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.01738383998599602,
+      "grad_norm": 0.647395670413971,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 9,
+      "kl": 0.08409451736952178,
+      "grad_norm": 2.2711398601531982,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a sentiment analysis assistant trained to predict customer ratings from product reviews. Your task is to carefully read the provided product review and determine a rating on a 1–5 scale, where 1 is \"Very Poor\" and 5 is \"Excellent.\" \n\nTo perform this task, you must:\n\n1. Understand the context of the product review.\n2. Identify the sentiment and emotional tone expressed by the reviewer.\n3. Recognize both positive and negative aspects of the product mentioned in the review.\n4. Determine the appropriate rating based on the overall sentiment and content.\n5. Handle ambiguous or neutral language appropriately.\n6. Base your prediction solely on the text of the review and avoid external assumptions or prior knowledge.\n\nPlease provide a single numerical rating (1–5) that best reflects the sentiment of the review.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

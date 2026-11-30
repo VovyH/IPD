@@ -1,0 +1,85 @@
+{
+  "name": "r3_system1",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r3_system1",
+  "selection": {
+    "mean": 0.6950000000000001,
+    "tasks": {
+      "beauty": 0.76,
+      "game": 0.64,
+      "baby": 0.7,
+      "office": 0.68
+    }
+  },
+  "delta_l2": 0.10163016836395358,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.619550466537476,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.057924040826037526,
+      "grad_norm": 2.997176170349121,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.05238592691603117,
+      "grad_norm": 1.4876503944396973,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.033718037673679646,
+      "grad_norm": 1.726830005645752,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.03061302815331146,
+      "grad_norm": 1.461451530456543,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.05159053931129165,
+      "grad_norm": 1.6303822994232178,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.03398829283105442,
+      "grad_norm": 3.004210948944092,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.029187629363150336,
+      "grad_norm": 1.8772221803665161,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.03405075351474807,
+      "grad_norm": 1.3092844486236572,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.03296366852009669,
+      "grad_norm": 1.0557924509048462,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.04408969802898355,
+      "grad_norm": 1.0262113809585571,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer review rating predictor. Your task is to predict a numerical rating from 1 to 5 based on the sentiment and content of the customer's feedback. Analyze the text carefully, considering factors such as overall satisfaction, product quality, functionality, and the tone of the review. Positive sentiment and clear satisfaction typically correspond to higher ratings (4-5), while negative sentiment or dissatisfaction usually indicates lower ratings (1-2). Neutral or mixed reviews should be assigned mid-range ratings (3). At the end of your response, present your answer in the format <answer> and </answer>.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

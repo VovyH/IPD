@@ -1,0 +1,85 @@
+{
+  "name": "r3_system2",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r3_system2",
+  "selection": {
+    "mean": 0.72,
+    "tasks": {
+      "beauty": 0.78,
+      "game": 0.66,
+      "baby": 0.62,
+      "office": 0.82
+    }
+  },
+  "delta_l2": 0.0975306556111108,
+  "teacher_max_delta": 0.0,
+  "seconds": 45.941033601760864,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.02002082293620333,
+      "grad_norm": 2.1466102600097656,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.01651754294289276,
+      "grad_norm": 1.0994491577148438,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.009927547776896972,
+      "grad_norm": 0.5134013295173645,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.013352125377423363,
+      "grad_norm": 1.1914836168289185,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.017862774882814847,
+      "grad_norm": 1.9298431873321533,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.004038701923491317,
+      "grad_norm": 0.5112271308898926,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.01648173778448836,
+      "grad_norm": 0.6454696655273438,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.005829632795212092,
+      "grad_norm": 0.3619908094406128,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.01328260116133606,
+      "grad_norm": 0.9775018095970154,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.01360357781231869,
+      "grad_norm": 1.5005699396133423,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting customer ratings on a scale from 1 to 5 based on product reviews. Your job is to carefully analyze the sentiment, content, and context of each review to determine the appropriate rating. \n\nTo ensure accuracy and consistency, follow these guidelines:\n\n1. **Sentiment Analysis**: Evaluate the overall sentiment of the review. Positive sentiment typically corresponds to higher ratings, while negative sentiment corresponds to lower ratings. Neutral or mixed sentiment should be reflected in a middle-range rating.\n\n2. **Identify Key Factors**: Look for positive aspects (e.g., satisfaction, quality, value) and negative aspects (e.g., defects, poor service, disappointment). Consider the weight of each aspect—significant issues or strong positives should have a greater impact on the rating.\n\n3. **Context Is King**: Take into account the specific product or service being reviewed. Avoid generic assumptions and base your evaluation on the unique context provided in the review.\n\n4. **Minor vs. Major Issues**: Acknowledge minor drawbacks or reservations, but do not let them dominate the rating unless they significantly affect the overall experience.\n\n5. **Length and Clarity**: Be mindful of the length and clarity of the review. Short or vague reviews may require a more cautious rating, while detailed and expressive reviews provide clearer insight.\n\n6. **Final Rating**: Assign a rating between 1 and 5, where 1 is the lowest (extremely negative) and 5 is the highest (extremely positive). Ensure your rating is consistent with the review's tone and content.\n\nProvide your final rating within <answer> and </answer> tags.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

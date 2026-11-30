@@ -1,0 +1,10 @@
+{
+  "gradient_steps": 330,
+  "batch_query_presentations": 5280,
+  "source_selection_evaluations": 34,
+  "input_tokens": 795807,
+  "supervised_tokens": 42240,
+  "optimization_and_selection_seconds": 794.1830549240112,
+  "optimizer_8b_calls": 0,
+  "teacher_calls": 0
+}

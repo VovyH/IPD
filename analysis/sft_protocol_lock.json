@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-11-26T14:44:44.693670",
+  "files": {
+    "train_lora_sft.py": "fe8551b21bc912be697531d98757a83a4f54e7305e96a1452b667e8850d18e51",
+    "SFT_PROTOCOL.md": "9da0ad93f8483acbb268ac6ce827f6854b06b6780e5090d34b30c46094efe7f5",
+    "run_lora_sft.sh": "4b60a5f023a7fbc7a8919686c9f2c92541bfebdc54931e2187e91b26b2e4674e"
+  }
+}

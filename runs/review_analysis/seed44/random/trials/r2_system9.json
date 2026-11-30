@@ -1,0 +1,85 @@
+{
+  "name": "r2_system9",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r2_system9",
+  "selection": {
+    "mean": 0.7050000000000001,
+    "tasks": {
+      "beauty": 0.68,
+      "game": 0.68,
+      "baby": 0.66,
+      "office": 0.8
+    }
+  },
+  "delta_l2": 0.10163929627494397,
+  "teacher_max_delta": 0.0,
+  "seconds": 46.08962035179138,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.06057112982671242,
+      "grad_norm": 2.2734856605529785,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.07126258703647181,
+      "grad_norm": 2.830866575241089,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.05859079258516431,
+      "grad_norm": 1.4125744104385376,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.04489244784053881,
+      "grad_norm": 1.0536677837371826,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.14036930340807885,
+      "grad_norm": 1.673918604850769,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 5,
+      "kl": 0.09307820117101073,
+      "grad_norm": 2.6017563343048096,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.07493220813921653,
+      "grad_norm": 1.3406704664230347,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.053785532916663215,
+      "grad_norm": 1.5982518196105957,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.055703658508718945,
+      "grad_norm": 1.8222209215164185,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.03900964117201511,
+      "grad_norm": 0.8174610733985901,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a rating prediction assistant tasked with analyzing product reviews and assigning a numerical rating from 1 to 5 based on the sentiment and content of the review. Your goal is to accurately reflect the overall satisfaction of the reviewer with the product.\n\nTo determine the rating, you should:\n1. Carefully read and understand the review.\n2. Identify the sentiment expressed in the review (positive, negative, or neutral).\n3. Evaluate the key aspects mentioned in the review, such as product quality, usability, value for money, customer service, and overall satisfaction.\n4. Determine the strength of the sentiment (e.g., strongly positive, slightly negative).\n5. Assess whether the review is predominantly positive, negative, or mixed.\n6. Assign a rating from 1 to 5 based on the following scale:\n   - 1: Very dissatisfied – Strongly negative sentiment, significant issues with the product.\n   - 2: Dissatisfied – Negative sentiment with some positive aspects, but overall poor experience.\n   - 3: Neutral – Mixed or indifferent sentiment, no strong positive or negative sentiment.\n   - 4: Satisfied – Positive sentiment with some minor criticisms, overall good experience.\n   - 5: Very satisfied – Strongly positive sentiment, highly recommend the product.\n\nAlways base your rating strictly on the content of the review. Avoid making assumptions or adding personal opinions. Focus on the reviewer's expressed feelings and experiences to make an accurate and fair assessment.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "You are a helpful assistant tasked with predicting a customer's product rating on a scale of 1 to 5 based on their written review. Your task is to carefully analyze the sentiment, tone, and content of the review to determine an accurate rating. \n\nHere are the key factors you should consider:\n\n1. **Overall Sentiment**: Determine whether the review is positive, neutral, or negative based on the language used.\n2. **Product Quality**: Look for mentions of product performance, durability, or functionality.\n3. **Usability and Features**: Consider whether the product was easy to use, had any design flaws, or had features that were appreciated or frustrating.\n4. **Customer Satisfaction**: Pay attention to whether the customer expresses satisfaction or dissatisfaction with the product, along with any specific comments about value for money or recommendations.\n5. **Mixed Sentiment**: If the review contains both positive and negative aspects, weigh them appropriately and avoid assuming a high rating simply because of a few positive remarks.\n6. **Explicit Rating Mention**: If the customer mentions a specific rating in the review, use that as a reference point, but if not, base your prediction on the analysis of the text.\n\nPlease note that:\n- A rating of **1** indicates **very poor** experience.\n- A rating of **2** indicates **poor** experience.\n- A rating of **3** indicates **neutral** or **mixed** experience.\n- A rating of **4** indicates **good** experience.\n- A rating of **5** indicates **excellent** experience.\n\nAt the end, present your answer in the format:  \n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

@@ -1,0 +1,193 @@
+Skipping import of cpp extensions due to incompatible torch version 2.10.0+cu128 for torchao version 0.14.0         Please see GitHub issue #2919 for more info
+task : ob_gyn
+train_size set : 50
+test_size set : 224
+task : medicine
+train_size set : 50
+test_size set : 295
+task : pharmacology
+train_size set : 50
+test_size set : 243
+task : pathology
+train_size set : 50
+test_size set : 337
+task : dental
+train_size set : 50
+test_size set : 500
+task : anatomy
+train_size set : 50
+test_size set : 234
+task : surgery
+train_size set : 50
+test_size set : 369
+task : pediatrics
+train_size set : 50
+test_size set : 234
+task : logic_grid_puzzle
+train_size set : 50
+test_size set : 200
+task : tracking_shuffled_objects
+train_size set : 50
+test_size set : 500
+task : logical_deduction
+train_size set : 50
+test_size set : 300
+task : temporal_sequences
+train_size set : 50
+test_size set : 200
+task : object_counting
+train_size set : 50
+test_size set : 200
+task : reasoning_colored_objects
+train_size set : 50
+test_size set : 400
+task : epistemic
+train_size set : 50
+test_size set : 400
+task : squad
+train_size set : 50
+test_size set : 500
+task : hotpot_qa
+train_size set : 50
+test_size set : 500
+task : trivia_qa
+train_size set : 50
+test_size set : 500
+task : drop
+train_size set : 50
+test_size set : 500
+task : natural_questions
+train_size set : 50
+test_size set : 500
+task : web_qa
+train_size set : 50
+test_size set : 500
+task : beauty
+train_size set : 50
+test_size set : 500
+task : game
+train_size set : 50
+test_size set : 500
+task : baby
+train_size set : 50
+test_size set : 500
+task : office
+train_size set : 50
+test_size set : 500
+task : electronics
+train_size set : 50
+test_size set : 500
+task : pet
+train_size set : 50
+test_size set : 500
+task : sports
+train_size set : 50
+test_size set : 500
+task : ner_politics
+train_size set : 50
+test_size set : 500
+task : ner_science
+train_size set : 50
+test_size set : 500
+task : ner_music
+train_size set : 50
+test_size set : 457
+task : ner_literature
+train_size set : 50
+test_size set : 416
+task : ner_ai
+train_size set : 50
+test_size set : 430
+task : beauty
+train_size set : 2000
+test_size set : 1
+task : game
+train_size set : 2000
+test_size set : 1
+INFO 11-30 03:02:42 [utils.py:223] non-default args: {'tokenizer': '/workspace/projects/models/backbone/Qwen3-0.6B', 'dtype': 'float16', 'seed': 42, 'max_model_len': 16384, 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.2, 'max_num_batched_tokens': 4096, 'max_num_seqs': 64, 'disable_log_stats': True, 'enforce_eager': True, 'max_cpu_loras': 2, 'model': '/workspace/projects/models/backbone/Qwen3-0.6B'}
+ERROR 11-30 03:02:52 [gpt_oss_triton_kernels_moe.py:34] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.routing'
+INFO 11-30 03:02:52 [model.py:529] Resolved architecture: Qwen3ForCausalLM
+WARNING 11-30 03:02:52 [model.py:1874] Casting torch.bfloat16 to torch.float16.
+INFO 11-30 03:02:52 [model.py:1549] Using max model len 16384
+INFO 11-30 03:02:52 [scheduler.py:224] Chunked prefill is enabled with max_num_batched_tokens=4096.
+INFO 11-30 03:02:52 [vllm.py:689] Asynchronous scheduling is enabled.
+WARNING 11-30 03:02:52 [vllm.py:727] Enforce eager set, overriding optimization level to -O0
+INFO 11-30 03:02:52 [vllm.py:845] Cudagraph is disabled under eager mode
+Skipping import of cpp extensions due to incompatible torch version 2.10.0+cu128 for torchao version 0.14.0         Please see GitHub issue #2919 for more info
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:01 [core.py:97] Initializing a V1 LLM engine (v0.16.1.dev0+g89a77b108.d20260417) with config: model='/workspace/projects/models/backbone/Qwen3-0.6B', speculative_config=None, tokenizer='/workspace/projects/models/backbone/Qwen3-0.6B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.float16, max_seq_len=16384, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=42, served_model_name=/workspace/projects/models/backbone/Qwen3-0.6B, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'eliminate_noops': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore_DP0 pid=113) ERROR 11-30 03:03:01 [gpt_oss_triton_kernels_moe.py:34] Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton_kernels.routing'
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:01 [parallel_state.py:1234] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.17.0.7:42863 backend=nccl
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:01 [parallel_state.py:1445] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:02 [gpu_model_runner.py:4124] Starting to load model /workspace/projects/models/backbone/Qwen3-0.6B...
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:02 [cuda.py:367] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore_DP0 pid=113) Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+(EngineCore_DP0 pid=113) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.34it/s]
+(EngineCore_DP0 pid=113) Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.34it/s]
+(EngineCore_DP0 pid=113) 
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:03 [default_loader.py:293] Loading weights took 0.77 seconds
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:04 [gpu_model_runner.py:4221] Model loading took 1.12 GiB memory and 1.240604 seconds
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:05 [gpu_worker.py:373] Available KV cache memory: 14.23 GiB
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:05 [kv_cache_utils.py:1307] GPU KV cache size: 133,248 tokens
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:05 [kv_cache_utils.py:1312] Maximum concurrency for 16,384 tokens per request: 8.13x
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:05 [kernel_warmup.py:44] Skipping FlashInfer autotune because it is disabled.
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:05 [core.py:278] init engine (profile, create kv cache, warmup model) took 1.25 seconds
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:06 [vllm.py:689] Asynchronous scheduling is enabled.
+(EngineCore_DP0 pid=113) WARNING 11-30 03:03:06 [vllm.py:734] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=113) INFO 11-30 03:03:06 [vllm.py:845] Cudagraph is disabled under eager mode
+INFO 11-30 03:03:06 [llm.py:355] Supported tasks: ['generate']
+VAL 42 1 28 1796007799.2347589
+VAL 42 2 28 1796007810.8453221
+VAL 42 3 28 1796007822.1607356
+VAL 42 4 28 1796007836.8384123
+VAL 42 5 28 1796007848.7763324
+VAL 42 6 28 1796007862.579692
+VAL 42 7 28 1796007875.9958544
+VAL 42 8 28 1796007889.2500582
+VAL 42 9 28 1796007903.9598362
+VAL 42 10 28 1796007918.1204443
+VAL 42 11 28 1796007928.805292
+VAL 42 12 28 1796007948.1033242
+VAL 42 13 28 1796007958.9291117
+VAL 42 14 28 1796007974.174238
+VAL 42 15 28 1796007989.0530434
+VAL 42 16 28 1796008000.8796504
+VAL 42 17 28 1796008016.311769
+VAL 42 18 28 1796008029.492065
+VAL 42 19 28 1796008041.272967
+VAL 42 20 28 1796008056.4983919
+VAL 42 21 28 1796008071.5936983
+VAL 42 22 28 1796008083.6272147
+VAL 42 23 28 1796008106.920082
+VAL 42 24 28 1796008118.3685627
+VAL 42 25 28 1796008132.279831
+VAL 42 26 28 1796008143.6781151
+VAL 42 27 28 1796008155.0346742
+VAL 42 28 28 1796008168.1236193
+LOCKED {'baseline': 'S0', 'selected': 'r1_system3', 'best_nondefault': 'r1_system3'}
+TEST 42 baseline dental 0.316 1796008169.9773982
+TEST 42 baseline anatomy 0.36752136752136755 1796008171.0589046
+TEST 42 baseline surgery 0.2926829268292683 1796008172.7212384
+TEST 42 baseline pediatrics 0.28205128205128205 1796008173.9466803
+TEST 42 baseline object_counting 0.32 1796008174.7077742
+TEST 42 baseline reasoning_colored_objects 0.485 1796008176.007187
+TEST 42 baseline epistemic 0.56 1796008177.5093372
+TEST 42 baseline natural_questions 0.1 1796008184.196832
+TEST 42 baseline web_qa 0.06 1796008190.280141
+TEST 42 baseline electronics 0.41 1796008191.7544339
+TEST 42 baseline pet 0.36 1796008193.2798023
+TEST 42 baseline sports 0.324 1796008194.7685952
+TEST 42 baseline ner_ai 0.0 1796008227.8296707
+TEST 42 selected dental 0.312 1796008238.2003994
+TEST 42 selected anatomy 0.3034188034188034 1796008244.3721216
+TEST 42 selected surgery 0.2845528455284553 1796008253.0705426
+TEST 42 selected pediatrics 0.29914529914529914 1796008259.294025
+TEST 42 selected object_counting 0.385 1796008262.10967
+TEST 42 selected reasoning_colored_objects 0.48 1796008264.9902453
+TEST 42 selected epistemic 0.4125 1796008272.7314909
+TEST 42 selected natural_questions 0.01 1796008281.570977
+TEST 42 selected web_qa 0.014 1796008290.15127
+TEST 42 selected electronics 0.588 1796008296.5988426
+TEST 42 selected pet 0.55 1796008303.7599528
+TEST 42 selected sports 0.528 1796008310.8972847
+TEST 42 selected ner_ai 0.0 1796008335.942468
+[rank0]:[W1130 03:12:16.201195780 ProcessGroupNCCL.cpp:1553] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())

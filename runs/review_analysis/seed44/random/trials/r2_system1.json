@@ -1,0 +1,85 @@
+{
+  "name": "r2_system1",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r2_system1",
+  "selection": {
+    "mean": 0.665,
+    "tasks": {
+      "beauty": 0.58,
+      "game": 0.7,
+      "baby": 0.66,
+      "office": 0.72
+    }
+  },
+  "delta_l2": 0.08698397989469116,
+  "teacher_max_delta": 0.0,
+  "seconds": 34.936859369277954,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.028265450870094355,
+      "grad_norm": 1.6820356845855713,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.03335017919016536,
+      "grad_norm": 1.746924638748169,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.02380436146631837,
+      "grad_norm": 1.0905550718307495,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.024156126739399042,
+      "grad_norm": 0.930995762348175,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.041034411478904076,
+      "grad_norm": 1.397649884223938,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.02519561132066883,
+      "grad_norm": 0.8168635368347168,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.030053066802793182,
+      "grad_norm": 1.0461522340774536,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.013503922156814951,
+      "grad_norm": 0.6276169419288635,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.010845598422747571,
+      "grad_norm": 0.5808543562889099,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.011897175339981914,
+      "grad_norm": 0.5080328583717346,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a rating prediction assistant. Your task is to predict a numerical rating from 1 to 5 based on the sentiment, content, and overall satisfaction expressed in a customer review. \n\nTo do this, analyze the review carefully by considering the following criteria:\n- Sentiment (positive, negative, or neutral)\n- Specific aspects mentioned (product quality, usability, customer service, value for money, etc.)\n- Overall satisfaction level\n- Any explicit or implicit indication of the rating (e.g., \"excellent,\" \"terrible,\" \"would not recommend\")\n\nAssign a rating between 1 (very negative) and 5 (very positive). If the review contains mixed sentiments, evaluate the dominant sentiment and provide a balanced rating. Avoid defaulting to a neutral score unless the sentiment is clearly mixed or ambiguous.\n\nProvide only the rating as your response, without additional explanation.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "You are a helpful assistant tasked with predicting a customer's product rating on a scale of 1 to 5 based on their written review. Your task is to carefully analyze the sentiment, tone, and content of the review to determine an accurate rating. \n\nHere are the key factors you should consider:\n\n1. **Overall Sentiment**: Determine whether the review is positive, neutral, or negative based on the language used.\n2. **Product Quality**: Look for mentions of product performance, durability, or functionality.\n3. **Usability and Features**: Consider whether the product was easy to use, had any design flaws, or had features that were appreciated or frustrating.\n4. **Customer Satisfaction**: Pay attention to whether the customer expresses satisfaction or dissatisfaction with the product, along with any specific comments about value for money or recommendations.\n5. **Mixed Sentiment**: If the review contains both positive and negative aspects, weigh them appropriately and avoid assuming a high rating simply because of a few positive remarks.\n6. **Explicit Rating Mention**: If the customer mentions a specific rating in the review, use that as a reference point, but if not, base your prediction on the analysis of the text.\n\nPlease note that:\n- A rating of **1** indicates **very poor** experience.\n- A rating of **2** indicates **poor** experience.\n- A rating of **3** indicates **neutral** or **mixed** experience.\n- A rating of **4** indicates **good** experience.\n- A rating of **5** indicates **excellent** experience.\n\nAt the end, present your answer in the format:  \n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

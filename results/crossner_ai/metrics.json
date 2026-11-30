@@ -1,0 +1,152 @@
+{
+  "benchmark": "crossner_ai",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "四簇",
+      "target": {
+        "U0": 0.0,
+        "fixed_10UP": 0.0845460360100616
+      },
+      "domains": {
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "tasks": {
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "source_selection": 0.0
+    },
+    {
+      "seed": 42,
+      "variant": "随机",
+      "target": {
+        "U0": 0.0,
+        "fixed_10UP": 0.0845460360100616
+      },
+      "domains": {
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "tasks": {
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "source_selection": 0.0
+    },
+    {
+      "seed": 43,
+      "variant": "四簇",
+      "target": {
+        "U0": 0.0,
+        "fixed_10UP": 0.0845460360100616
+      },
+      "domains": {
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "tasks": {
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "source_selection": 0.0
+    },
+    {
+      "seed": 43,
+      "variant": "随机",
+      "target": {
+        "U0": 0.0,
+        "fixed_10UP": 0.0845460360100616
+      },
+      "domains": {
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "tasks": {
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "source_selection": 0.0
+    },
+    {
+      "seed": 44,
+      "variant": "四簇",
+      "target": {
+        "U0": 0.0,
+        "fixed_10UP": 0.0845460360100616
+      },
+      "domains": {
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "tasks": {
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "source_selection": 0.0
+    },
+    {
+      "seed": 44,
+      "variant": "随机",
+      "target": {
+        "U0": 0.0,
+        "fixed_10UP": 0.0845460360100616
+      },
+      "domains": {
+        "crossner_ai": {
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "tasks": {
+        "ner_ai": {
+          "metric": "entity micro-F1",
+          "U0": 0.0,
+          "fixed_10UP": 0.0845460360100616
+        }
+      },
+      "source_selection": 0.0
+    }
+  ],
+  "other_evaluations": {
+    "paper_8b": {
+      "42": {
+        "micro_f1": 10.95890410958904,
+        "precision": 12.93233082706767,
+        "recall": 9.508015478164731,
+        "tp": 172,
+        "fp": 1158,
+        "fn": 1637,
+        "invalid_count": 33
+      }
+    }
+  },
+  "partial_seeds": []
+}

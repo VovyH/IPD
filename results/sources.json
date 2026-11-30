@@ -1,0 +1,284 @@
+[
+  {
+    "path": "runs/medical/seed42/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/benchmark/runs/medmcqa/ipd_seed42/result.json",
+    "sha256": "dda7704c8a21922380e396c9ea301c73efa8fa1c20005c3f452da844bb6e4f97"
+  },
+  {
+    "path": "runs/medical/seed42/random/result.json",
+    "source_host": "baidu03",
+    "source": "rerun-20261128/benchmark/runs/medmcqa/ipd_seed42/result.json",
+    "sha256": "02eb8d7124bbbbd5efc029bd27ef2d915bee8f462e7d2338c3a1ec754a89c8b3"
+  },
+  {
+    "path": "runs/reasoning/seed42/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/benchmark/runs/bigbench/ipd_seed42/result.json",
+    "sha256": "c8bfa9204dab4984904b4ad9531c5db28b929b5ee607139987c714f5b7ce8d71"
+  },
+  {
+    "path": "runs/reasoning/seed42/random/result.json",
+    "source_host": "baidu03",
+    "source": "rerun-20261128/benchmark/runs/bigbench/ipd_seed42/result.json",
+    "sha256": "cb6ac0118b6465266aa13220bdf0601834e19c4d691e89c4bfe2af104f8707db"
+  },
+  {
+    "path": "runs/grounding/seed42/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/benchmark/runs/grounding/ipd_seed42/result.json",
+    "sha256": "cae02b098e748805115f7a4a52ad89c1939de1e9d34d307d022b25cfcf45a848"
+  },
+  {
+    "path": "runs/grounding/seed42/random/result.json",
+    "source_host": "baidu03",
+    "source": "rerun-20261128/benchmark/runs/grounding/ipd_seed42/result.json",
+    "sha256": "e73e65546aa24d8a502566e7959c77f35286039848afbb2b4c61bb1ed37b9a8d"
+  },
+  {
+    "path": "runs/review_analysis/seed42/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/iterative-prompt-distillation/runs/matched_seed42/result.json",
+    "sha256": "22aadd930517c018ef1e1acb79fb584b14e27df1f57e761103f10deedb33de67"
+  },
+  {
+    "path": "runs/review_analysis/seed42/random/result.json",
+    "source_host": "baidu03",
+    "source": "iterative-prompt-distillation/runs/matched_seed42/result.json",
+    "sha256": "6630fbe64821a89d4e88f491ae736d503f8c452a70010e089262b1e5b11cb595"
+  },
+  {
+    "path": "runs/review_analysis/seed42/lora_sft/result.json",
+    "source_host": "baidu03",
+    "source": "iterative-prompt-distillation/runs/lora_sft_seed42/result.json",
+    "sha256": "0441fff64d835e4dfe036fd1e1dd43b60e1a4bb4527841c4ca72c600548941ad"
+  },
+  {
+    "path": "runs/crossner_ai/seed42/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/ner/cluster_seed42/result.json",
+    "sha256": "61731763472d72414bf23dc8598e576cd1bd500b3b2af728461de59e2935aedb"
+  },
+  {
+    "path": "runs/crossner_ai/seed42/random/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/ner/random_seed42/result.json",
+    "sha256": "b7a9fb8376737aeff7f9d6d5957705ce87cda5a52b8f78b06ac27ca6e710346d"
+  },
+  {
+    "path": "runs/global/seed42/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/global/cluster_seed42/result.json",
+    "sha256": "d51f143b9a1f049eaaca94cd818527339cf790a5faf076923f4e6521f715abdb"
+  },
+  {
+    "path": "runs/global/seed42/random/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/global/random_seed42/result.json",
+    "sha256": "0dcf11c72f2a31151d422d3c21d837d5b1df414db309d3516290552c235958e0"
+  },
+  {
+    "path": "runs/global/seed42/frozen_u0/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/frozen_global_u0_20261130/seed42/finished.json",
+    "sha256": "66e1e3a2260dcee06f295598ad1f2c480b84349565414786385ec291756f670d"
+  },
+  {
+    "path": "runs/medical/seed43/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/benchmark/runs/medmcqa/ipd_seed43/result.json",
+    "sha256": "e2fac7ad26b7e2657f0cd4282e793707f34f512cc6fd410ec7d49a769bfb5ace"
+  },
+  {
+    "path": "runs/medical/seed43/random/result.json",
+    "source_host": "baidu03",
+    "source": "rerun-20261128/benchmark/runs/medmcqa/ipd_seed43/result.json",
+    "sha256": "daaa3777d5a3d79b70981a06ccdeb6adcce32288fd3ac86e4d88f26abd76333b"
+  },
+  {
+    "path": "runs/reasoning/seed43/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/benchmark/runs/bigbench/ipd_seed43/result.json",
+    "sha256": "00387fabdc40681ad0ec7d226cc29aa99240ccaef9b2c5023b66d3d36f241fab"
+  },
+  {
+    "path": "runs/reasoning/seed43/random/result.json",
+    "source_host": "baidu03",
+    "source": "rerun-20261128/benchmark/runs/bigbench/ipd_seed43/result.json",
+    "sha256": "7c818e64f7f68915f460ba961c04a488aba3c247e1b50d37db28f57fa9ec1ec9"
+  },
+  {
+    "path": "runs/grounding/seed43/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/benchmark/runs/grounding/ipd_seed43/result.json",
+    "sha256": "176ed2b6bb7160b6843b0420483d7c53728bf15c51029a3fa107e610deb6be21"
+  },
+  {
+    "path": "runs/grounding/seed43/random/result.json",
+    "source_host": "baidu03",
+    "source": "rerun-20261128/benchmark/runs/grounding/ipd_seed43/result.json",
+    "sha256": "8f235f6e62316662803ea57d73330c5e8580ae06bd657ce0949ef2ec06fa4bda"
+  },
+  {
+    "path": "runs/review_analysis/seed43/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/iterative-prompt-distillation/runs/matched_seed43/result.json",
+    "sha256": "61a43f8c186a601719c41170684cf60e2c674af9ccab4aacee02088e08b051ac"
+  },
+  {
+    "path": "runs/review_analysis/seed43/random/result.json",
+    "source_host": "baidu03",
+    "source": "iterative-prompt-distillation/runs/matched_seed43/result.json",
+    "sha256": "f1f21b3d4f6085369405e15120a5ef6ef36d750946d1790a192350f08e0de91d"
+  },
+  {
+    "path": "runs/review_analysis/seed43/lora_sft/result.json",
+    "source_host": "baidu03",
+    "source": "iterative-prompt-distillation/runs/lora_sft_seed43/result.json",
+    "sha256": "435edc3b5d7274670b61b056608216347f7197bc94b8174a13851dd374e6ad94"
+  },
+  {
+    "path": "runs/crossner_ai/seed43/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/ner/cluster_seed43/result.json",
+    "sha256": "ddba2f7edcaf4c8164747dafcecf1676317fe42d08dada8fccc9ee43ac76cfc0"
+  },
+  {
+    "path": "runs/crossner_ai/seed43/random/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/ner/random_seed43/result.json",
+    "sha256": "a1204ecc5f4a134c3a703de779c255a8427d5d871ae106047f3fe39e3a7969da"
+  },
+  {
+    "path": "runs/global/seed43/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/global/cluster_seed43/result.json",
+    "sha256": "2d9bc7d4c5e83c42d431655169d1558337bb7bcd1cb3674d3bbadf3a39c13f60"
+  },
+  {
+    "path": "runs/global/seed43/random/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/global/random_seed43/result.json",
+    "sha256": "987646bb4cd6550b8007422108b484e79d21e25e74050c3ec5271abcd02b2a8a"
+  },
+  {
+    "path": "runs/global/seed43/frozen_u0/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/frozen_global_u0_20261130/seed43/finished.json",
+    "sha256": "1fc289ed1c9105e8c8af15124fcafc8173a929e66f3f0f2a6433d571f1321701"
+  },
+  {
+    "path": "runs/medical/seed44/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/benchmark/runs/medmcqa/ipd_seed44/result.json",
+    "sha256": "aa26da7f92857ec73e2a684961bf1b43d9678e7d79a87dc0e7b8fc891b8d63b3"
+  },
+  {
+    "path": "runs/medical/seed44/random/result.json",
+    "source_host": "baidu03",
+    "source": "rerun-20261128/benchmark/runs/medmcqa/ipd_seed44/result.json",
+    "sha256": "4a940b58299b99937ac427c0d0f3f7d6a548f9e2e069b970805672ca3e9ed852"
+  },
+  {
+    "path": "runs/reasoning/seed44/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/benchmark/runs/bigbench/ipd_seed44/result.json",
+    "sha256": "f7a0a3f46fa8fae28e4a02f520236cff74d8b1e09834c3f8f35f291cbb907309"
+  },
+  {
+    "path": "runs/reasoning/seed44/random/result.json",
+    "source_host": "baidu03",
+    "source": "rerun-20261128/benchmark/runs/bigbench/ipd_seed44/result.json",
+    "sha256": "e231a98e57053dc5f8d41397e97677fb966834bb5474410eb871876dbfa48a91"
+  },
+  {
+    "path": "runs/grounding/seed44/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/benchmark/runs/grounding/ipd_seed44/result.json",
+    "sha256": "818a405b2979f6a88ecb3a039846b4bd9d8f80d22092218f0a8f723ed46997f0"
+  },
+  {
+    "path": "runs/grounding/seed44/random/result.json",
+    "source_host": "baidu03",
+    "source": "rerun-20261128/benchmark/runs/grounding/ipd_seed44/result.json",
+    "sha256": "40b40f2742e0529d44de0a930e570925d88730896a9a1d39a5d176aeb2024ecd"
+  },
+  {
+    "path": "runs/review_analysis/seed44/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/iterative-prompt-distillation/runs/matched_seed44/result.json",
+    "sha256": "5f9af50cbc92abe114d247297612f5056540184126fc70466a730819fd833a5f"
+  },
+  {
+    "path": "runs/review_analysis/seed44/random/result.json",
+    "source_host": "baidu03",
+    "source": "iterative-prompt-distillation/runs/matched_seed44/result.json",
+    "sha256": "51932ad90f354f049ae569d044c2ddbabcdb55c85d9dc70358efa9735cddc6f1"
+  },
+  {
+    "path": "runs/review_analysis/seed44/lora_sft/result.json",
+    "source_host": "baidu03",
+    "source": "iterative-prompt-distillation/runs/lora_sft_seed44/result.json",
+    "sha256": "889a0a05848498bddcbe5d0ce2e7f2f7aa605561bfb7aec67fa389fcb712d346"
+  },
+  {
+    "path": "runs/crossner_ai/seed44/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/ner/cluster_seed44/result.json",
+    "sha256": "35cf832272dbcb17b9712ae6ee8ad9e4dd62a5a5eab91c2e13c08b63f8dca79b"
+  },
+  {
+    "path": "runs/crossner_ai/seed44/random/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/ner/random_seed44/result.json",
+    "sha256": "97e4eb1f007097e16ac0b7ce093cf05bf1da3a12943f5def2165dc1afa73b69f"
+  },
+  {
+    "path": "runs/global/seed44/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/global/cluster_seed44/result.json",
+    "sha256": "146e76b27120b0d855fd9f0d1c87b71d49be10591aa4a4f25747c6811026eb86"
+  },
+  {
+    "path": "runs/global/seed44/random/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/runs/global/random_seed44/result.json",
+    "sha256": "8fa405e8584e1ab49b9f719b55cba2184e43f361ab4a8b2cf4fca4773bb0401d"
+  },
+  {
+    "path": "runs/global/seed44/frozen_u0/result.json",
+    "source_host": "baidu03",
+    "source": "ipd-cluster-batch-20261128/followup/frozen_global_u0_20261130/seed44/finished.json",
+    "sha256": "996c8fae4fafeb3420fb223b6c297215134fb820b123f18de2c4d997c680098f"
+  },
+  {
+    "path": "runs/crossner_ai/seed42/paper_8b/result.json",
+    "source_host": "baidu03",
+    "source": "gepa-three-methods/runs/crossner-ai/ipd/42/test.json",
+    "sha256": "d968212ec12ec3d51aaf1c61eb8c9c3825fce0733bdde4d0f7fcb15f666e4f28"
+  },
+  {
+    "path": "runs/ifbench/seed42/evaluations.jsonl",
+    "source_host": "baidu03",
+    "source": "gepa-three-methods/runs/ifbench/ipd/42/evaluations.jsonl",
+    "sha256": "7094da639d3335cec48a4da000ff5b79d951938266d5ddc708bf81b4c4616560"
+  },
+  {
+    "path": "runs/livebench_math/seed42/evaluations.jsonl",
+    "source_host": "39",
+    "source": "gepa-three-methods/runs/livebench-math/ipd/42/evaluations.jsonl",
+    "sha256": "e78d7fed8351be048212c1abda3c168c4ee381c9f20b794438c318318af3a28d"
+  },
+  {
+    "path": "runs/ifbench/seed42/round1_users.json",
+    "source_host": "baidu03",
+    "source": "gepa-three-methods/runs/ifbench/ipd/42/round1_users.json",
+    "sha256": "169fd8ee5c3fd84042398f9d09c222921bae4bfd14d7caeb14bc9f8585ea38c4"
+  },
+  {
+    "path": "runs/livebench_math/seed42/round1_users.json",
+    "source_host": "39",
+    "source": "gepa-three-methods/runs/livebench-math/ipd/42/round1_users.json",
+    "sha256": "c129308bed3654b5fb118c0c3703f7b37fdf8aac475b05524bde832a37e1a471"
+  }
+]

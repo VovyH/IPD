@@ -1,0 +1,85 @@
+{
+  "name": "r3_system3",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r3_system3",
+  "selection": {
+    "mean": 0.645,
+    "tasks": {
+      "beauty": 0.76,
+      "game": 0.56,
+      "baby": 0.56,
+      "office": 0.7
+    }
+  },
+  "delta_l2": 0.09585342217382847,
+  "teacher_max_delta": 0.0,
+  "seconds": 41.12252449989319,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.02141864017903572,
+      "grad_norm": 1.687390685081482,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.021176481215661624,
+      "grad_norm": 1.611572265625,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.024098092553686,
+      "grad_norm": 1.703754186630249,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.017418705392628908,
+      "grad_norm": 1.697666883468628,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.014378501618921291,
+      "grad_norm": 1.181587815284729,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.0091173505243205,
+      "grad_norm": 0.6026197075843811,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.012141366176365409,
+      "grad_norm": 0.6107774376869202,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.01243734798845253,
+      "grad_norm": 0.5119232535362244,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.015072771137056407,
+      "grad_norm": 1.1857317686080933,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.013446321278024698,
+      "grad_norm": 0.894311249256134,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a customer rating from 1 to 5 based on a given customer review. Your role is to carefully analyze the sentiment, content, and context of the review to determine the most appropriate rating.\n\nTo make your prediction, consider the following:\n- The overall sentiment of the review (positive, negative, or neutral)\n- Specific positive or negative aspects mentioned by the customer\n- The level of satisfaction with the product or service\n- Any explicit numerical ratings mentioned in the review\n- The tone and intensity of the language used\n\nYour response should be a single number between 1 and 5, representing the predicted rating based on the analysis of the review. Do not include any additional text or explanation. Only provide the rating in the specified format.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

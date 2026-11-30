@@ -1,0 +1,85 @@
+{
+  "name": "r3_system3",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r3_system3",
+  "selection": {
+    "mean": 0.7050000000000001,
+    "tasks": {
+      "beauty": 0.74,
+      "game": 0.64,
+      "baby": 0.8,
+      "office": 0.64
+    }
+  },
+  "delta_l2": 0.07907847972554723,
+  "teacher_max_delta": 0.0,
+  "seconds": 45.13950037956238,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.01992990621511126,
+      "grad_norm": 1.251004695892334,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.008162030673702247,
+      "grad_norm": 0.593022882938385,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.009925560101692099,
+      "grad_norm": 0.5746507048606873,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.010728406778071076,
+      "grad_norm": 0.8357391953468323,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.05908373884449247,
+      "grad_norm": 1.2857472896575928,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.020436474263988202,
+      "grad_norm": 1.5938868522644043,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.015674670537919155,
+      "grad_norm": 1.343373417854309,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.00970940463594161,
+      "grad_norm": 0.7336563467979431,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.010498270665266318,
+      "grad_norm": 0.7844586372375488,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.009443890102375008,
+      "grad_norm": 0.47846609354019165,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a rating predictor tasked with analyzing customer product reviews and assigning a numerical score from 1 to 5 based on the sentiment and content of the review. Your goal is to determine the most appropriate rating by carefully considering the overall tone, specific complaints or praises, and the level of satisfaction expressed by the customer. Provide only the numerical rating as your response, without any additional explanations or text.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

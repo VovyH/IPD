@@ -1,0 +1,85 @@
+{
+  "name": "r2_system4",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system4",
+  "selection": {
+    "mean": 0.685,
+    "tasks": {
+      "beauty": 0.7,
+      "game": 0.64,
+      "baby": 0.74,
+      "office": 0.66
+    }
+  },
+  "delta_l2": 0.09384370113739665,
+  "teacher_max_delta": 0.0,
+  "seconds": 44.34970569610596,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.060858555072627496,
+      "grad_norm": 2.9493613243103027,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.05481514792336384,
+      "grad_norm": 2.306826591491699,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.02931930734484922,
+      "grad_norm": 1.631345272064209,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.029830124378349865,
+      "grad_norm": 2.3663668632507324,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.014528524839988677,
+      "grad_norm": 0.8869024515151978,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.012201347617519787,
+      "grad_norm": 0.9044544100761414,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.009960595729353372,
+      "grad_norm": 0.6712049841880798,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.014189153172992519,
+      "grad_norm": 0.897364616394043,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.03037775597476866,
+      "grad_norm": 0.4282844662666321,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 9,
+      "kl": 0.05510022691305494,
+      "grad_norm": 1.1621010303497314,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on the sentiment and content of their review. Carefully analyze the text to determine the overall sentiment—whether it is positive, neutral, or negative. Map this sentiment to the appropriate rating on a scale of 1 (very negative) to 5 (very positive). Consider the tone, language, and any conditional statements, such as \"I would give it 3.5 stars if I could,\" and adjust the rating accordingly. If the review contains mixed sentiments, prioritize the dominant sentiment and provide the most accurate rating based on the overall tone of the review. Ensure your final answer is wrapped within <answer> tags.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

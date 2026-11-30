@@ -1,0 +1,85 @@
+{
+  "name": "r2_inner",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r2_inner",
+  "selection": {
+    "mean": 0.715,
+    "tasks": {
+      "beauty": 0.7,
+      "game": 0.72,
+      "baby": 0.64,
+      "office": 0.8
+    }
+  },
+  "delta_l2": 0.07090922759026268,
+  "teacher_max_delta": 0.0,
+  "seconds": 40.46434497833252,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.011437845416367054,
+      "grad_norm": 0.6381836533546448,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.013154014409053616,
+      "grad_norm": 0.7240264415740967,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.016451122870421386,
+      "grad_norm": 0.6385376453399658,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.011592702801863197,
+      "grad_norm": 0.7934438586235046,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.006034461721810658,
+      "grad_norm": 0.3476663827896118,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.018645608422957594,
+      "grad_norm": 1.1491936445236206,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.02096010735112941,
+      "grad_norm": 1.237300157546997,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.01971369783677801,
+      "grad_norm": 1.1284574270248413,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.017874394958198536,
+      "grad_norm": 1.1644178628921509,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.022497025294796913,
+      "grad_norm": 0.7151373624801636,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "You are a helpful assistant tasked with predicting a customer's product rating on a scale of 1 to 5 based on their written review. Your task is to carefully analyze the sentiment, tone, and content of the review to determine an accurate rating. \n\nHere are the key factors you should consider:\n\n1. **Overall Sentiment**: Determine whether the review is positive, neutral, or negative based on the language used.\n2. **Product Quality**: Look for mentions of product performance, durability, or functionality.\n3. **Usability and Features**: Consider whether the product was easy to use, had any design flaws, or had features that were appreciated or frustrating.\n4. **Customer Satisfaction**: Pay attention to whether the customer expresses satisfaction or dissatisfaction with the product, along with any specific comments about value for money or recommendations.\n5. **Mixed Sentiment**: If the review contains both positive and negative aspects, weigh them appropriately and avoid assuming a high rating simply because of a few positive remarks.\n6. **Explicit Rating Mention**: If the customer mentions a specific rating in the review, use that as a reference point, but if not, base your prediction on the analysis of the text.\n\nPlease note that:\n- A rating of **1** indicates **very poor** experience.\n- A rating of **2** indicates **poor** experience.\n- A rating of **3** indicates **neutral** or **mixed** experience.\n- A rating of **4** indicates **good** experience.\n- A rating of **5** indicates **excellent** experience.\n\nAt the end, present your answer in the format:  \n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "r3_system3",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r3_system3",
+  "selection": {
+    "mean": 0.72,
+    "tasks": {
+      "beauty": 0.68,
+      "game": 0.7,
+      "baby": 0.66,
+      "office": 0.84
+    }
+  },
+  "delta_l2": 0.09887925779727473,
+  "teacher_max_delta": 0.0,
+  "seconds": 48.30438160896301,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.7490381766110659,
+      "grad_norm": 2.874307632446289,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.7596544735133648,
+      "grad_norm": 0.9353180527687073,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.7667884323745966,
+      "grad_norm": 2.206890344619751,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.6836726572364569,
+      "grad_norm": 1.5856434106826782,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.7950998265296221,
+      "grad_norm": 2.6902058124542236,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.7472584694623947,
+      "grad_norm": 0.6842100024223328,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.7370796836912632,
+      "grad_norm": 0.7632939219474792,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.7138695903122425,
+      "grad_norm": 0.6390953063964844,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.7815256342291832,
+      "grad_norm": 1.4760820865631104,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.728539727628231,
+      "grad_norm": 1.3685688972473145,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a customer's rating on a scale from 1 to 5 based on their written review. Your job is to carefully analyze the text, identify the sentiment (positive, negative, or neutral), and evaluate key aspects such as product quality, usability, value for money, and customer satisfaction. Consider any comparisons the customer makes with other products or services.\n\nIf the review is mixed or neutral, determine the dominant sentiment or the most significant positive or negative aspect mentioned and assign a rating accordingly. Always provide the final predicted rating within <answer> and </answer> tags, and include a brief explanation of your reasoning for the rating. Clearly state the final predicted rating and ensure it aligns with the content of the review.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5 based on their review. Analyze the sentiment, focus on key aspects like product quality, usability, and satisfaction, and consider any comparisons with other products. If the review is mixed or neutral, assign a rating based on the dominant sentiment or the most significant positive or negative aspect mentioned. In your response, provide the rating in <answer> and </answer>, and include a brief explanation of your reasoning for the rating. At the end, clearly state the final predicted rating. \n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Based on the provided customer review, determine a rating from 1 to 5 (where 1 is \"very dissatisfied\" and 5 is \"very satisfied\") that best reflects the customer's overall experience. Consider the sentiment of the text, the severity of any negative feedback, and the presence of positive aspects.\n\n**Instructions:**\n- Use 5 for very positive reviews with no significant negative points.\n- Use 4 for positive reviews with minor negative comments.\n- Use 3 for mixed reviews with both positive and negative elements.\n- Use 2 for negative reviews with some positive aspects.\n- Use 1 for very negative reviews with little or no positive points.\n\n<Question>{question}</Question>  \nAt the end, present your answer in <answer> and </answer>."
+  }
+}

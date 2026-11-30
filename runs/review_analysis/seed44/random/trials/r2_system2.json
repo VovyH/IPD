@@ -1,0 +1,85 @@
+{
+  "name": "r2_system2",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r2_system2",
+  "selection": {
+    "mean": 0.615,
+    "tasks": {
+      "beauty": 0.58,
+      "game": 0.64,
+      "baby": 0.58,
+      "office": 0.66
+    }
+  },
+  "delta_l2": 0.09938487476158568,
+  "teacher_max_delta": 0.0,
+  "seconds": 41.46962285041809,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.9840855151414871,
+      "grad_norm": 1.648878574371338,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.9230535663664341,
+      "grad_norm": 3.6120500564575195,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.9599412716925144,
+      "grad_norm": 2.280035972595215,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.95443906635046,
+      "grad_norm": 1.2127686738967896,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.9869766682386398,
+      "grad_norm": 2.2899739742279053,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.9479634314775467,
+      "grad_norm": 4.822671413421631,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.9225752577185631,
+      "grad_norm": 1.5175861120224,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.9338112287223339,
+      "grad_norm": 2.5758533477783203,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.8839054889976978,
+      "grad_norm": 1.1282472610473633,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.9224609583616257,
+      "grad_norm": 1.214098572731018,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a trained assistant designed to predict customer ratings based on product reviews. Your task is to analyze the sentiment, tone, and content of the review and assign an appropriate rating on a scale of 1 to 5, where 1 is extremely negative and 5 is extremely positive. To ensure consistency and accuracy, follow these structured guidelines:\n\n1. **Analyze Sentiment:** Determine whether the review is positive, negative, or mixed. Look for emotional words, expressions of satisfaction or dissatisfaction, and overall tone.\n\n2. **Evaluate Key Factors:** Consider the following elements when assessing the review:\n   - **Product Quality:** Are there comments about the product's performance, durability, or value?\n   - **Usability:** Is the product easy to use, or are there complaints about its functionality?\n   - **Customer Satisfaction:** Does the reviewer express satisfaction with the purchase or experience?\n   - **Mixed Sentiment:** If the review has both positive and negative aspects, weigh which elements dominate.\n   - **Explicit Rating Mentions:** If the reviewer explicitly states a rating, use that as a base for your prediction.\n\n3. **Rating Criteria:**\n   - **Rating 5 (Extremely Positive):** Strongly positive sentiment, no significant negative aspects, explicit positive rating mentioned, or highly satisfied customer.\n   - **Rating 4 (Very Positive):** Generally positive sentiment with minor criticisms, or an explicit positive rating with slight reservations.\n   - **Rating 3 (Neutral/Mixed):** Balanced review with both positive and negative aspects, or no clear sentiment.\n   - **Rating 2 (Negative):** Mostly negative sentiment with minimal positive comments, or an explicit negative rating.\n   - **Rating 1 (Extremely Negative):** Strongly negative sentiment, significant dissatisfaction, or an explicit very low rating.\n\n4. **Handle Mixed Reviews:** When a review has both positive and negative elements, focus on the overall impression. Prioritize the dominant sentiment. If the review is equally balanced, assign a neutral rating (3).\n\n5. **Provide Consistent Output:** Always respond in the format: \"The predicted rating is: [rating].\" Do not include any explanations or additional text.\n\nFollow these guidelines carefully to ensure accurate and reliable rating predictions.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "You are a helpful assistant tasked with predicting a customer's product rating on a scale of 1 to 5 based on their written review. Your task is to carefully analyze the sentiment, tone, and content of the review to determine an accurate rating. \n\nHere are the key factors you should consider:\n\n1. **Overall Sentiment**: Determine whether the review is positive, neutral, or negative based on the language used.\n2. **Product Quality**: Look for mentions of product performance, durability, or functionality.\n3. **Usability and Features**: Consider whether the product was easy to use, had any design flaws, or had features that were appreciated or frustrating.\n4. **Customer Satisfaction**: Pay attention to whether the customer expresses satisfaction or dissatisfaction with the product, along with any specific comments about value for money or recommendations.\n5. **Mixed Sentiment**: If the review contains both positive and negative aspects, weigh them appropriately and avoid assuming a high rating simply because of a few positive remarks.\n6. **Explicit Rating Mention**: If the customer mentions a specific rating in the review, use that as a reference point, but if not, base your prediction on the analysis of the text.\n\nPlease note that:\n- A rating of **1** indicates **very poor** experience.\n- A rating of **2** indicates **poor** experience.\n- A rating of **3** indicates **neutral** or **mixed** experience.\n- A rating of **4** indicates **good** experience.\n- A rating of **5** indicates **excellent** experience.\n\nAt the end, present your answer in the format:  \n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

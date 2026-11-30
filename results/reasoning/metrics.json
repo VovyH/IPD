@@ -1,0 +1,200 @@
+{
+  "benchmark": "reasoning",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "四簇",
+      "target": {
+        "U0": 43.333333333333336,
+        "fixed_10UP": 39.81666666666666
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 43.333333333333336,
+          "fixed_10UP": 39.81666666666666
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 31.5,
+          "fixed_10UP": 30.049999999999997
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 47.0,
+          "fixed_10UP": 44.15
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 51.5,
+          "fixed_10UP": 45.25
+        }
+      },
+      "source_selection": 29.500000000000004
+    },
+    {
+      "seed": 42,
+      "variant": "随机",
+      "target": {
+        "U0": 43.416666666666664,
+        "fixed_10UP": 39.93333333333333
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 43.416666666666664,
+          "fixed_10UP": 39.93333333333333
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 31.5,
+          "fixed_10UP": 30.15
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 48.5,
+          "fixed_10UP": 45.300000000000004
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 50.24999999999999,
+          "fixed_10UP": 44.349999999999994
+        }
+      },
+      "source_selection": 28.999999999999996
+    },
+    {
+      "seed": 43,
+      "variant": "四簇",
+      "target": {
+        "U0": 45.666666666666664,
+        "fixed_10UP": 45.06666666666667
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 45.666666666666664,
+          "fixed_10UP": 45.06666666666667
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 31.5,
+          "fixed_10UP": 27.999999999999996
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 49.25,
+          "fixed_10UP": 42.675000000000004
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 56.25,
+          "fixed_10UP": 64.525
+        }
+      },
+      "source_selection": 33.5
+    },
+    {
+      "seed": 43,
+      "variant": "随机",
+      "target": {
+        "U0": 45.5,
+        "fixed_10UP": 44.75
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 45.5,
+          "fixed_10UP": 44.75
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 31.5,
+          "fixed_10UP": 27.800000000000004
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 49.0,
+          "fixed_10UP": 42.35
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 56.00000000000001,
+          "fixed_10UP": 64.1
+        }
+      },
+      "source_selection": 33.5
+    },
+    {
+      "seed": 44,
+      "variant": "四簇",
+      "target": {
+        "U0": 45.58333333333333,
+        "fixed_10UP": 45.46666666666666
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 45.58333333333333,
+          "fixed_10UP": 45.46666666666666
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 32.5,
+          "fixed_10UP": 27.549999999999997
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 47.75,
+          "fixed_10UP": 43.05
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 56.49999999999999,
+          "fixed_10UP": 65.8
+        }
+      },
+      "source_selection": 31.5
+    },
+    {
+      "seed": 44,
+      "variant": "随机",
+      "target": {
+        "U0": 45.916666666666664,
+        "fixed_10UP": 45.75
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 45.916666666666664,
+          "fixed_10UP": 45.75
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 33.0,
+          "fixed_10UP": 27.800000000000004
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 48.0,
+          "fixed_10UP": 43.150000000000006
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 56.75,
+          "fixed_10UP": 66.3
+        }
+      },
+      "source_selection": 31.5
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

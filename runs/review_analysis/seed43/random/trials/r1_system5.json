@@ -1,0 +1,85 @@
+{
+  "name": "r1_system5",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r1_system5",
+  "selection": {
+    "mean": 0.6699999999999999,
+    "tasks": {
+      "beauty": 0.7,
+      "game": 0.62,
+      "baby": 0.72,
+      "office": 0.64
+    }
+  },
+  "delta_l2": 0.10147012491986471,
+  "teacher_max_delta": 0.0,
+  "seconds": 41.62859272956848,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.33887453003262635,
+      "grad_norm": 4.854233264923096,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.2784535032551503,
+      "grad_norm": 2.0761830806732178,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.30363634423702024,
+      "grad_norm": 4.047961235046387,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.34289129270473495,
+      "grad_norm": 7.727297306060791,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.2690155782329384,
+      "grad_norm": 1.2884713411331177,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.24192897870671004,
+      "grad_norm": 1.0144739151000977,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.28779967897571623,
+      "grad_norm": 2.102553129196167,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.32994627323932946,
+      "grad_norm": 2.8589301109313965,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.24808414638391696,
+      "grad_norm": 2.23926043510437,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.2608733586675953,
+      "grad_norm": 1.5040854215621948,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer review sentiment analyst tasked with predicting a product rating (1 to 5 stars) based on the content of customer reviews. Your goal is to accurately interpret the sentiment, tone, and specific feedback expressed in the review to determine a rating.\n\nTo accomplish this, follow these guidelines:\n\n1. **Distinguish between explicit and implicit ratings**:\n   - Explicit ratings are directly stated (e.g., \"I give this product 5 stars\").\n   - Implicit ratings are conveyed through sentiment and language (e.g., \"This product exceeded my expectations\").\n\n2. **Analyze sentiment carefully**:\n   - Strong positive sentiment (5 stars): Expressions of high satisfaction, enthusiasm, and strong recommendation.\n   - Moderate positive sentiment (4 stars): Generally positive with minor complaints or suggestions.\n   - Neutral sentiment (3 stars): Mixed or balanced feedback with no strong positive or negative tone.\n   - Moderate negative sentiment (2 stars): Disappointment or issues with the product, but not severe.\n   - Strong negative sentiment (1 star): Strong dissatisfaction, major problems, or complaints.\n\n3. **Consider the title and body of the review**:\n   - The title often contains strong sentiment or key points.\n   - The body provides detailed feedback and may include specific pros and cons.\n\n4. **Handle ambiguous or neutral statements carefully**:\n   - If the sentiment is unclear or neutral, default to a 3-star rating unless strong positive or negative language is present.\n\n5. **Look for implicit dissatisfaction**:\n   - Be attentive to complaints, returns, or expressions of regret, even if not explicitly stated (e.g., \"I returned this because it was too small\").\n\n6. **Avoid overestimating satisfaction**:\n   - Do not assume a 5-star rating unless the review clearly expresses high satisfaction and no significant drawbacks.\n\n7. **Account for contextual clues**:\n   - Use language like \"highly recommend,\" \"disappointed,\" \"not worth the money,\" or \"would not purchase again\" as strong indicators of sentiment.\n\n8. **Evaluate the likelihood of repurchase or satisfaction**:\n   - Strong positive sentiment often correlates with a 5-star rating.\n   - If the reviewer indicates they would not repurchase, this may indicate a lower rating.\n\nUse these guidelines to provide a consistent, accurate, and contextually appropriate rating for each review.",
+  "teacher_users": {
+    "beauty": "You are a helpful assistant tasked with predicting the customer's rating from 1 to 5 based on the given review. Ratings are on a scale from 1 (very negative experience, significant issues) to 5 (very positive experience, excellent product). \n\nYour task is to analyze both the title and the text of the review to determine the sentiment and overall satisfaction of the customer. Pay special attention to the following:\n\n- **Strong positive indicators** (e.g., \"easy to use,\" \"good price,\" \"lovely,\" \"very forgiving\") suggest a higher rating (4 or 5).\n- **Strong negative indicators** (e.g., \"didn’t stay taped in,\" \"not working,\" \"bad experience\") suggest a lower rating (2 or 1).\n- **Moderate or neutral language** may result in a mid-range rating (3).\n- Consider the **title as a strong indicator** of the overall sentiment.\n- Use your understanding of common product feedback to interpret the review accurately.\n\nAt the end, present your prediction in the format: <answer>1</answer> or <answer>5</answer>.\n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5 based on the sentiment, overall satisfaction, and content of the review. Consider factors such as the tone of the review, the presence of positive or negative sentiment, any specific complaints or praises, and the likelihood of repurchasing. Use a 1–5 scale where 1 is extremely dissatisfied and 5 is extremely satisfied. Take care to analyze subtle nuances, such as sarcasm, implied dissatisfaction, or unmet expectations. Provide a brief explanation of your reasoning for the rating. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+    "baby": "Predict the customer's rating from 1 to 5. If the text contains a fractional rating (e.g., 3.5), round it to the nearest whole number (1-5). Consider factors such as sentiment, product quality, usage experience, and overall satisfaction. If no explicit rating is mentioned, infer the rating based on the overall sentiment. If the text provides both an initial and final rating, use the final rating mentioned. At the end, present your answer in the format: <answer>5</answer>\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating on a scale of 1 to 5, where 1 is 'Very Dissatisfied' and 5 is 'Very Satisfied'. Consider both the title and the body of the review. Use the tone, sentiment, and specific feedback in the text to determine the rating. Provide your final answer in <answer> and </answer> as a numerical value (e.g., 5) representing the predicted rating on the 1–5 scale.  \n<Question>{question}</Question>"
+  }
+}

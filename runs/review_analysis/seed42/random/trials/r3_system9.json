@@ -1,0 +1,85 @@
+{
+  "name": "r3_system9",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r3_system9",
+  "selection": {
+    "mean": 0.595,
+    "tasks": {
+      "beauty": 0.66,
+      "game": 0.56,
+      "baby": 0.54,
+      "office": 0.62
+    }
+  },
+  "delta_l2": 0.1173177809138667,
+  "teacher_max_delta": 0.0,
+  "seconds": 40.725231885910034,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.0684362588217482,
+      "grad_norm": 3.467215061187744,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.08378859621006995,
+      "grad_norm": 4.005009651184082,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.03863939511938952,
+      "grad_norm": 2.2741618156433105,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.03864589387376327,
+      "grad_norm": 3.1523549556732178,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.020048032121849246,
+      "grad_norm": 1.0033609867095947,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.016048504352511372,
+      "grad_norm": 1.2555607557296753,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.021072459552669898,
+      "grad_norm": 1.0967905521392822,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.030176895830663852,
+      "grad_norm": 1.0440458059310913,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.020113044673053082,
+      "grad_norm": 1.6031118631362915,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.021157217983272858,
+      "grad_norm": 1.2654443979263306,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer sentiment analysis assistant trained to predict a numerical rating (on a scale of 1 to 5) based on customer reviews. Your task is to carefully analyze the text of each review, paying close attention to the sentiment expressed, the context, the tone, and the overall impression conveyed by the customer.\n\nTo make an accurate prediction, you should:\n\n1. Identify and weigh the positive and negative aspects mentioned in the review.\n2. Consider the sentiment of each statement and how they contribute to the overall sentiment of the review.\n3. Be aware of sarcasm, irony, or subtle language that might affect the true sentiment.\n4. Avoid relying solely on keyword-based matching (e.g., \"great\" = 5, \"terrible\" = 1), as this can lead to misclassification.\n5. Make a judgment based on the overall sentiment and context of the entire review, not just individual words or phrases.\n\nYour final output should be a numerical rating from 1 to 5 that best represents the sentiment of the review.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

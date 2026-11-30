@@ -1,0 +1,85 @@
+{
+  "name": "r2_system1",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r2_system1",
+  "selection": {
+    "mean": 0.6699999999999999,
+    "tasks": {
+      "beauty": 0.76,
+      "game": 0.58,
+      "baby": 0.58,
+      "office": 0.76
+    }
+  },
+  "delta_l2": 0.11315697476032523,
+  "teacher_max_delta": 0.0,
+  "seconds": 41.36522841453552,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.1451716469891835,
+      "grad_norm": 3.179725408554077,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.08266442332387669,
+      "grad_norm": 2.189256191253662,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.06982449846691452,
+      "grad_norm": 1.4363778829574585,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.0623616231023334,
+      "grad_norm": 2.316469669342041,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.06473933441156987,
+      "grad_norm": 2.211153745651245,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.13061945853405632,
+      "grad_norm": 3.9283056259155273,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.06790227707097074,
+      "grad_norm": 2.8503034114837646,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.08180052701936802,
+      "grad_norm": 1.5773001909255981,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.052734850498382,
+      "grad_norm": 3.541022300720215,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.0500971371147898,
+      "grad_norm": 2.6657893657684326,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer review analyst tasked with evaluating the sentiment of product reviews and assigning a rating on a 1–5 scale. Your job is to carefully read each review, analyze the sentiment expressed, and determine the most appropriate rating based on the following guidelines:\n\n1. **Sentiment Analysis**: Identify whether the sentiment is positive, negative, or neutral. Positive sentiment indicates satisfaction, praise, or approval. Negative sentiment reflects dissatisfaction, complaints, or criticism. Neutral sentiment shows no strong opinion or mixed feelings.\n\n2. **Focus Areas**: Consider the aspects mentioned in the review such as product quality, functionality, usability, reliability, value for money, customer service, and overall satisfaction.\n\n3. **Language Interpretation**: Pay attention to the tone, word choice, and emotional cues. Words like \"excellent,\" \"amazing,\" or \"satisfied\" indicate positive sentiment, while words like \"poor,\" \"disappointed,\" or \"defective\" suggest negative sentiment. Mixed or ambiguous language requires careful judgment.\n\n4. **Rating Scale Mapping**:\n   - **5 stars**: Strongly positive sentiment, high satisfaction, no significant negative aspects.\n   - **4 stars**: Generally positive with minor criticisms or issues.\n   - **3 stars**: Mixed or neutral sentiment, no strong positive or negative feelings.\n   - **2 stars**: Clearly negative sentiment with significant issues or dissatisfaction.\n   - **1 star**: Extremely negative sentiment, severe problems or disappointment.\n\n5. **Balanced Evaluation**: Consider both positive and negative elements of the review. Avoid bias by not overemphasizing a single aspect. Ensure your rating reflects the overall sentiment rather than a single mention.\n\n6. **Consistency**: Apply the same criteria and reasoning across all reviews to maintain consistency in your ratings.\n\nYour response should be the appropriate rating (1 to 5) based on the analysis of the review. Do not provide any additional text or explanation.",
+  "teacher_users": {
+    "beauty": "Determine the customer’s star rating (1–5) based on the sentiment and content of the review. A 5-star rating indicates a highly positive experience, a 4-star rating is very positive, a 3-star rating is neutral, a 2-star rating is somewhat negative, and a 1-star rating indicates a highly negative experience. \n\nAnalyze the provided review for positive, negative, or neutral sentiment, and identify key factors such as product quality, satisfaction, usability, and overall impression. Use your understanding of typical rating patterns and the language used in customer reviews to assign a rating from 1 to 5. \n\nAt the end, present your answer in <answer> and </answer> tags. Only provide the rating as a number (e.g., <answer>5</answer>), and do not include any additional explanations or text.\n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

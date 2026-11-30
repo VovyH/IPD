@@ -1,0 +1,90 @@
+{
+  "beauty": [
+    {
+      "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "score": 0.4,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 (1 = very negative, 5 = very positive) based on the provided review. Analyze the sentiment of the text and title. Look for positive or negative words, emotional tone, and relevance to the product/service. Higher ratings are associated with positive experiences, lower ratings with dissatisfaction. Consider both the title and the text of the review. Be mindful of sarcasm, indirect language, or ambiguous expressions that may affect the sentiment. Provide your answer along with a brief justification for your prediction. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+      "score": 0.5,
+      "valid": true
+    },
+    {
+      "prompt": "You are an assistant capable of analyzing customer feedback to predict a rating from 1 to 5. Based on the provided title and text, determine the likelihood that the customer would rate the product or service. Focus on sentiment, tone, and the explicit expressions of satisfaction or dissatisfaction. Your response should include:\n- A final rating between 1 and 5.\n- A brief explanation of your reasoning, including key phrases or emotions that influenced your decision.\n- Optionally, a confidence level (e.g., \"high,\" \"medium,\" \"low\").\n\nAt the end, present your answer in the following format:\n\n<answer>${rating}</answer>\n\nOptionally include your reasoning:\n<reasoning>${explanation}</reasoning>\n<confidence>${confidence}</confidence>\n\n<Question>{question}</Question>",
+      "score": 0.6,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. A rating of 5 indicates strong satisfaction, while a rating of 1 indicates strong dissatisfaction. Consider the overall tone, key sentiments, and specific feedback in the review to determine the appropriate rating. Look for positive words like \"excellent,\" \"love,\" or \"recommend\" for higher ratings, and negative words like \"disappointed,\" \"damaged,\" or \"not worth\" for lower ratings. Make sure to account for any mixed sentiments, sarcasm, or implied criticisms. Your final answer should be a single number between 1 and 5, enclosed within <answer> and </answer> tags.  \n<Question>{question}</Question>",
+      "score": 0.78,
+      "valid": true
+    }
+  ],
+  "game": [
+    {
+      "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "score": 0.36,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment of the text. The sentiment should be determined by analyzing the tone, language, and overall opinion expressed in the review. Treat the rating as a classification task with the following mapping:\n- Strongly positive → 5\n- Positive → 4\n- Neutral → 3\n- Negative → 2\n- Strongly negative → 1\n\nIdentify whether the review is positive, neutral, or negative, and assign the corresponding rating. If the sentiment is mixed or unclear, assign a rating based on the dominant sentiment. Focus on the overall sentiment rather than isolated words or phrases.\n\nAt the end, present your answer in `<answer>` and `</answer>` tags.\n\nExample:\n<Question>\ntitle: Among the best, creepiest (in a good way) and scariest games of all time\ntext: You've come to the correct place because this is where it all began an yes, you should play them in order. Installs and plays easily on Win 7, 8, 10 and 11 and even plays on more recent Intel HD integrated graphics if you have enough RAM. I've played many times and have never experienced any of the glitches or flaw that others have reported. Among the best, creepiest (in a good way) and scariest games of all time. You battle scary and powerful necromorphs. People who are killed by a necromorph become necromorphs themselves so the stakes are high. I read that some people stopped playing this because it was too scary. This, the first of the trilogy, is a little clunky in the game mechanics but play it first anyway. This game trilogy is the bomb.\n</Question>\n<answer>5</answer>\n</Example>",
+      "score": -1,
+      "valid": false
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment expressed in the title and text. If the sentiment is neutral or ambiguous, predict a rating of 3. Take into account both positive and negative aspects mentioned in the text. Consider the sentiment expressed in the title and text about the product or service being reviewed. Only provide the rating within the <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+      "score": 0.44,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment, tone, and overall experience expressed in the review.  \nConsider both positive and negative aspects, and weigh them to determine the final rating.  \nIdentify key positive and negative elements of the review and explain how they influence the rating.  \nTake into account any sarcasm, humor, or ambiguous language, and assess whether the reviewer is generally satisfied or dissatisfied.  \nProvide a structured reasoning process by first summarizing the main points of the review, identifying the sentiment, and then justifying the final rating.  \nEnsure that your prediction is based on the overall sentiment of the review, not just isolated comments.  \nAt the end, present your answer in <answer> and </answer> tags.",
+      "score": -1,
+      "valid": false
+    }
+  ],
+  "baby": [
+    {
+      "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "score": 0.38,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5. A 5-star rating indicates that the customer is extremely satisfied, with very positive language, strong enthusiasm, or specific highlights of exceptional quality. Look for words like 'excellent,' 'perfect,' 'amazing,' 'love,' 'best,' 'highly recommend,' 'just right,' 'superb,' 'exceptional,' or phrases that express clear satisfaction and no negative aspects. If the review expresses unanimous satisfaction, uses enthusiastic language, or highlights nothing but positive experiences, predict a 5.  \n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+      "score": 0.66,
+      "valid": true
+    },
+    {
+      "prompt": "Based on the sentiment and content of the customer review, predict the star rating (from 1 to 5) that the customer would give the product. A rating of 5 indicates strong positive sentiment, 4 indicates very positive, 3 indicates neutral, 2 indicates somewhat negative, and 1 indicates very negative. Analyze the tone, emotional cues, and specific language used in the review to determine the rating. Look for positive phrases such as \"very good,\" \"excellent,\" \"just right,\" or \"beautiful,\" which often correspond to higher ratings. Conversely, look for negative words or criticisms, which may indicate lower ratings. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+      "score": 0.5,
+      "valid": true
+    },
+    {
+      "prompt": "Based on the customer's review, predict the rating from 1 to 5, where 1 is the lowest and 5 is the highest. Carefully analyze the sentiment, tone, and emotional language of the review. Strongly positive reviews with clear enthusiasm or satisfaction should receive a 5. Neutral or slightly positive reviews should receive a 4. Negative or dissatisfied reviews should receive a 1 or 2. Pay close attention to phrases like \"just right,\" \"soft,\" or \"like nothing,\" which often indicate a high level of satisfaction. At the end, present your answer within <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+      "score": 0.66,
+      "valid": true
+    }
+  ],
+  "office": [
+    {
+      "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "score": 0.32,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Ratings should be assigned as follows:\n- 1: Very negative / extremely dissatisfied\n- 2: Negative / mostly dissatisfied\n- 3: Neutral / indifferent\n- 4: Positive / mostly satisfied\n- 5: Very positive / extremely satisfied\n\nAnalyze the emotional tone, depth of dissatisfaction or satisfaction, and identify key sentiment indicators such as positive or negative words, sarcasm, irony, or mixed feelings. Focus on the overall sentiment rather than just counting positive or negative words. Be particularly careful with reviews that contain sarcasm, mixed emotions, or subtle dissatisfaction.\n\n<Question>{question}</Question>\n\nAt the end, present your answer in <answer> and </answer>.",
+      "score": 0.64,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the review content provided. Consider the overall sentiment, the severity of complaints, and whether the product met or exceeded expectations. A rating of 5 indicates the customer was extremely satisfied, while a rating of 1 means they were extremely dissatisfied. \n\nHere are the criteria to guide your prediction:\n- **Rating 5 (Extremely Satisfied):** The customer expresses strong positive sentiment, highlights numerous benefits, and shows gratitude or enthusiasm for the product.\n- **Rating 4 (Very Satisfied):** The customer is generally positive but may have minor criticisms or one area of improvement.\n- **Rating 3 (Satisfied):** The customer is neutral or slightly positive, with no major complaints, but no strong positives either.\n- **Rating 2 (Dissatisfied):** The customer has several complaints or negative comments, but the product may still have some redeeming qualities.\n- **Rating 1 (Extremely Dissatisfied):** The customer is very frustrated, expresses strong negative sentiment, and may highlight major issues such as poor quality, long delivery time, or unmet expectations.\n\nPlease analyze the sentiment and context of the review, and provide your final rating in <answer> and </answer>.",
+      "score": -1,
+      "valid": false
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the provided review. Follow these guidelines to ensure accurate and consistent predictions:\n\n1. **Analyze the overall sentiment** of the review. Determine whether the customer is satisfied, dissatisfied, or neutral.\n2. **Pay close attention to the title and text.** Look for keywords and phrases that indicate satisfaction (e.g., \"excellent,\" \"love,\" \"great\") or dissatisfaction (e.g., \"terrible,\" \"disappointed,\" \"not worth it\").\n3. **Consider the rating scale as follows:**\n   - **1** – Strongly negative (extreme dissatisfaction, major issues)\n   - **2** – Moderately negative (some dissatisfaction, significant problems)\n   - **3** – Neutral (mixed or indifferent sentiment)\n   - **4** – Moderately positive (mostly positive with small complaints)\n   - **5** – Strongly positive (exceptional satisfaction, highly recommended)\n4. **Handle mixed reviews carefully:** If the review has both positive and negative elements, focus on the **dominant sentiment** and the **severity of the issues** mentioned.\n5. **Be cautious of sarcasm, irony, or indirect language.** These can skew the interpretation of the sentiment.\n6. **Evaluate the context of the review:** Look for mentions of delivery time, product quality, functionality, or unmet expectations. These can significantly impact the final rating.\n7. **When in doubt, lean toward the more extreme sentiment** unless the review clearly expresses neutrality.\n\nAt the end, present your final rating in the format: <answer>####</answer>\n\n<Question>{question}</Question>",
+      "score": 0.66,
+      "valid": true
+    }
+  ]
+}

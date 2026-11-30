@@ -1,0 +1,14 @@
+{
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/final",
+  "selection": {
+    "mean": 0.73,
+    "tasks": {
+      "beauty": 0.7,
+      "game": 0.76,
+      "baby": 0.68,
+      "office": 0.78
+    }
+  },
+  "seed": 44,
+  "target_used_for_selection": false
+}

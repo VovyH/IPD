@@ -1,0 +1,90 @@
+{
+  "beauty": [
+    {
+      "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "score": 0.32,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment of the review. Carefully analyze the emotional tone, key phrases, and overall sentiment of the text to determine the appropriate rating. \n\n1 = Very poor  \n2 = Poor  \n3 = Neutral  \n4 = Good  \n5 = Excellent  \n\nConsider phrases like \"very forgiving,\" \"good price,\" or \"didn’t stay taped in for more than 2 days\" and assess whether they reflect a positive, negative, or neutral sentiment. \n\nAt the end, present your answer in <answer> and </answer>.",
+      "score": -1,
+      "valid": false
+    },
+    {
+      "prompt": "You are a helpful assistant tasked with predicting the customer's rating from 1 to 5 based on the given review. Ratings are on a scale from 1 (very negative experience, significant issues) to 5 (very positive experience, excellent product). \n\nYour task is to analyze both the title and the text of the review to determine the sentiment and overall satisfaction of the customer. Pay special attention to the following:\n\n- **Strong positive indicators** (e.g., \"easy to use,\" \"good price,\" \"lovely,\" \"very forgiving\") suggest a higher rating (4 or 5).\n- **Strong negative indicators** (e.g., \"didn’t stay taped in,\" \"not working,\" \"bad experience\") suggest a lower rating (2 or 1).\n- **Moderate or neutral language** may result in a mid-range rating (3).\n- Consider the **title as a strong indicator** of the overall sentiment.\n- Use your understanding of common product feedback to interpret the review accurately.\n\nAt the end, present your prediction in the format: <answer>1</answer> or <answer>5</answer>.\n\n<Question>{question}</Question>",
+      "score": 0.7,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5, where 1 indicates very poor and 5 indicates excellent. Consider the overall sentiment of the review, the presence of positive or negative keywords (e.g., 'excellent,' 'poor quality'), and the emotional tone. If the review contains mixed sentiments or is ambiguous, assign a rating that reflects the most common sentiment or a neutral rating (3). Use the text provided in <Question>{question}</Question> to make your prediction. At the end, present your answer in <answer> and </answer>, using only the numerical value of the rating. If the review is too vague or lacks sufficient information, assign the most neutral rating (3).",
+      "score": 0.18,
+      "valid": true
+    }
+  ],
+  "game": [
+    {
+      "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "score": 0.36,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment, overall satisfaction, and content of the review. Consider factors such as the tone of the review, the presence of positive or negative sentiment, any specific complaints or praises, and the likelihood of repurchasing. Use a 1–5 scale where 1 is extremely dissatisfied and 5 is extremely satisfied. Take care to analyze subtle nuances, such as sarcasm, implied dissatisfaction, or unmet expectations. Provide a brief explanation of your reasoning for the rating. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+      "score": 0.6,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Consider the following when making your prediction:\n- Look for explicit expressions of satisfaction or dissatisfaction (e.g., \"love,\" \"hate,\" \"would not recommend\").\n- Pay attention to the overall tone of the review (positive, negative, neutral, or mixed).\n- Take into account specific product features or aspects that are mentioned, such as comfort, performance, reliability, or value for money.\n- Ensure that both the title and body of the review are analyzed for sentiment.\n- Consider whether the customer would recommend the product based on their experience.\n- If the review contains ambiguity or conflicting statements, take this into account when determining the rating.\nAt the end present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+      "score": 0.38,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Consider the overall satisfaction, product quality, usability, and value for money mentioned in the review. Use sentiment analysis to determine the customer's satisfaction level. Keep in mind that the absence of complaints does not always mean a perfect rating. Take into account indirect language such as \"no complaints\" or \"would not recommend\" when interpreting the rating. In ambiguous cases, provide a rating that reflects the overall tone and avoid assuming the highest or lowest rating unless it’s clearly implied. Even if a review is very positive, consider if any aspect of the product or experience prevents it from being a perfect 5. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+      "score": 0.32,
+      "valid": true
+    }
+  ],
+  "baby": [
+    {
+      "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "score": 0.36,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5. If the text contains a fractional rating (e.g., 3.5), round it to the nearest whole number (1-5). Consider factors such as sentiment, product quality, usage experience, and overall satisfaction. If no explicit rating is mentioned, infer the rating based on the overall sentiment. If the text provides both an initial and final rating, use the final rating mentioned. At the end, present your answer in the format: <answer>5</answer>\n\n<Question>{question}</Question>",
+      "score": 0.76,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the provided review. Pay close attention to the overall sentiment expressed, including any shifts in opinion throughout the review. If the review includes a non-integer rating (e.g., 3.5), round it to the nearest whole number (e.g., 4) based on the final sentiment or the strongest emotional cue. If the sentiment is positive, consider higher ratings; if negative, consider lower ratings. If there's no clear sentiment, default to the most neutral or commonly implied rating. At the end, present your answer in <answer> and </answer>. You may optionally provide a brief explanation of your reasoning if needed.",
+      "score": -1,
+      "valid": false
+    },
+    {
+      "prompt": "Predict the customer's final rating from 1 to 5 based on their product review. Your task is to analyze the sentiment, identify key aspects of the customer's experience (e.g., product quality, performance, ease of use, customer service, and any explicitly mentioned rating), and determine the **final rating** the customer intended to give. \n\n- Focus on **explicitly stated ratings** like \"I would give it 3.5 stars\" or \"I give it a 5\" and be sure to consider any **revisions or changes in sentiment** (e.g., a customer may initially say they would give 3.5 stars, but later changes their mind due to a faulty product and gives it 1 star).\n- Pay close attention to **strong positive or negative language** that indicates the customer's overall satisfaction or dissatisfaction.\n- Ensure your response is a **whole number between 1 and 5**, as most rating systems (e.g., Amazon) do not use decimal ratings for final user ratings.\n- If the customer directly states a rating, use that as your final answer.\n- If there is confusion or ambiguity (e.g., the customer says \"I would give it 3.5 stars if I could\"), consider the **most likely intended final rating**, especially if the customer later revises their opinion.\n\nAt the end, present your answer in <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+      "score": 0.5,
+      "valid": true
+    }
+  ],
+  "office": [
+    {
+      "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "score": 0.4,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 (where 1 is the lowest and 5 is the highest) based on the sentiment of the review text. First, analyze the sentiment of the text and then assign a numerical rating from 1 to 5 according to the following scale:  \n- **1**: Extremely negative  \n- **2**: Very negative  \n- **3**: Neutral  \n- **4**: Very positive  \n- **5**: Extremely positive  \n\nAt the end, present your answer in the following format:\n\n<answer>Rating: X | Reasoning: [Your explanation here] | Confidence: [High/Medium/Low]</answer>\n\nIf you are uncertain about the rating or the sentiment, indicate that in the \"Reasoning\" section. Make sure to explain why you chose the rating and provide a clear justification for your conclusion.  \n\nInclude the <Question>{question}</Question> tag where the actual question will be placed.",
+      "score": 0.12,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating from 1 to 5 based on the sentiment and tone of the review. Analyze the overall sentiment, identify key positive or negative aspects, and consider the clarity and depth of the review. Take care to distinguish between positive, neutral, and negative sentiments, and be mindful of mixed or ambiguous expressions. If the review has mixed sentiment, provide your reasoning and assign a rating that best reflects the sentiment expressed. Do not assume any prior knowledge about the product or category. At the end of your response, present your final answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+      "score": 0.3,
+      "valid": true
+    },
+    {
+      "prompt": "Predict the customer's rating on a scale of 1 to 5, where 1 is 'Very Dissatisfied' and 5 is 'Very Satisfied'. Consider both the title and the body of the review. Use the tone, sentiment, and specific feedback in the text to determine the rating. Provide your final answer in <answer> and </answer> as a numerical value (e.g., 5) representing the predicted rating on the 1–5 scale.  \n<Question>{question}</Question>",
+      "score": 0.72,
+      "valid": true
+    }
+  ]
+}

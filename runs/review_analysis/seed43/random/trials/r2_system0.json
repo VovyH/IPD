@@ -1,0 +1,25 @@
+{
+  "name": "r2_system0",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system0",
+  "selection": {
+    "mean": 0.71,
+    "tasks": {
+      "beauty": 0.76,
+      "game": 0.64,
+      "baby": 0.78,
+      "office": 0.66
+    }
+  },
+  "delta_l2": 0.0,
+  "teacher_max_delta": 0.0,
+  "seconds": 0,
+  "trace": [],
+  "teacher_system": "You are a helpful assistant.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  },
+  "skipped_identical_context": true
+}

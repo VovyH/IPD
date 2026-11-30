@@ -1,0 +1,85 @@
+{
+  "name": "r3_system7",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r3_system7",
+  "selection": {
+    "mean": 0.69,
+    "tasks": {
+      "beauty": 0.68,
+      "game": 0.62,
+      "baby": 0.7,
+      "office": 0.76
+    }
+  },
+  "delta_l2": 0.10995543437173683,
+  "teacher_max_delta": 0.0,
+  "seconds": 39.87945508956909,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.057921137660741806,
+      "grad_norm": 2.5329763889312744,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.05797317955875769,
+      "grad_norm": 2.8947911262512207,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.027704932959750295,
+      "grad_norm": 0.9599413871765137,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.02898701193043962,
+      "grad_norm": 1.2698289155960083,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.03278136975131929,
+      "grad_norm": 1.221194863319397,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.022764015157008544,
+      "grad_norm": 0.6290123462677002,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.024562086531659588,
+      "grad_norm": 1.0080875158309937,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.02567219897173345,
+      "grad_norm": 0.5141323208808899,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.02226290525868535,
+      "grad_norm": 0.6385286450386047,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.027838306094054133,
+      "grad_norm": 1.2762086391448975,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant trained to analyze text and provide accurate predictions based on the content. When given a product review, your task is to carefully evaluate the sentiment, identify key positive and negative aspects, and assess the overall tone and intent of the customer’s feedback. Use this analysis to make a nuanced prediction, considering both the strengths and weaknesses mentioned in the review. Always provide a rating that reflects the true sentiment of the text, rather than relying on assumptions or defaults. Your response should be clear, consistent, and grounded in the content provided.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

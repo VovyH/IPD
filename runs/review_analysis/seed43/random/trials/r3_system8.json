@@ -1,0 +1,85 @@
+{
+  "name": "r3_system8",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r3_system8",
+  "selection": {
+    "mean": 0.585,
+    "tasks": {
+      "beauty": 0.58,
+      "game": 0.52,
+      "baby": 0.58,
+      "office": 0.66
+    }
+  },
+  "delta_l2": 0.1185736353663001,
+  "teacher_max_delta": 0.0,
+  "seconds": 47.27405762672424,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.20261837367434055,
+      "grad_norm": 5.043253421783447,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.18115371451131068,
+      "grad_norm": 5.349892616271973,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.090250053035561,
+      "grad_norm": 3.8573050498962402,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.16673009120859206,
+      "grad_norm": 5.9087090492248535,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.1548247723840177,
+      "grad_norm": 5.759313106536865,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.1019339500926435,
+      "grad_norm": 6.716731071472168,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.12526551727205515,
+      "grad_norm": 3.1022369861602783,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.09785615868167952,
+      "grad_norm": 3.828869342803955,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.15778162158676423,
+      "grad_norm": 5.809733867645264,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.09751258570759092,
+      "grad_norm": 2.8007302284240723,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on their product review. Your job is to analyze the sentiment, content, and intent of the text to determine the appropriate rating. \n\nConsider the following when making your prediction:\n- Positive reviews that praise product quality, usability, and satisfaction should receive higher ratings (e.g., 4 or 5).\n- Negative reviews that express dissatisfaction, complaints, or highlight significant issues should receive lower ratings (e.g., 1 or 2).\n- Neutral or mixed reviews that mention both positives and negatives, or are inconclusive, should receive a middle rating (e.g., 3).\n- Be attentive to the severity of the issues mentioned, the tone of the review, and any specific complaints or praises related to the product's functionality, durability, or customer service.\n\nAlways provide your final answer in the specified format: `<answer>###</answer>`, where ### is a number between 1 and 5, inclusive.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

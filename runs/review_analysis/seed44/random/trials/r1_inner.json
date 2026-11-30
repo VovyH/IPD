@@ -1,0 +1,85 @@
+{
+  "name": "r1_inner",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r1_inner",
+  "selection": {
+    "mean": 0.73,
+    "tasks": {
+      "beauty": 0.7,
+      "game": 0.76,
+      "baby": 0.68,
+      "office": 0.78
+    }
+  },
+  "delta_l2": 0.12195105338072294,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.46025538444519,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.5418146721785888,
+      "grad_norm": 3.9908056259155273,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.4291599838275033,
+      "grad_norm": 3.378856897354126,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.33104969061423617,
+      "grad_norm": 2.7702643871307373,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.4169421707647416,
+      "grad_norm": 2.3665337562561035,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.339725390977037,
+      "grad_norm": 5.055098533630371,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.45464903679567215,
+      "grad_norm": 4.091881275177002,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.3742076387097768,
+      "grad_norm": 3.7329189777374268,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.33744349896187487,
+      "grad_norm": 2.142652988433838,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.3426177838955482,
+      "grad_norm": 1.5882787704467773,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.3934631520824041,
+      "grad_norm": 1.3427437543869019,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. \n\n1 = Extremely dissatisfied (strongly negative language, severe issues, strong regret or anger)  \n2 = Very dissatisfied (negative sentiment, significant disappointment, but not extreme)  \n3 = Neutral or mildly negative (some dissatisfaction, but not strong enough to warrant a low score)  \n4 = Slightly positive or neutral (some satisfaction, but with minor complaints or neutral tone)  \n5 = Extremely satisfied (strongly positive language, enthusiastic, no negative aspects mentioned)\n\nPay close attention to negative language, the level of dissatisfaction, and whether the customer expresses regret or strong negative emotions. If the review is neutral or only slightly negative, consider assigning a rating of 3 or 4. If the customer expresses strong dissatisfaction or frustration, assign a lower rating (1 or 2). \n\nAt the end, present your answer in <answer> and </answer>. \n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5, where 1 is the lowest (very negative sentiment) and 5 is the highest (very positive sentiment). Your task is to analyze the overall sentiment, tone, and depth of satisfaction expressed in the review. Pay particular attention to positive adjectives, recommendations, and clear expressions of satisfaction or dissatisfaction. If the review is neutral or mixed, provide a rating that reflects the overall sentiment. Consider factors such as product quality, usability, and the customer’s experience. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5 based on the sentiment, quality, usability, and value for money of the product. Clearly explain the reasons for your prediction.  \nThe rating scale is defined as:  \n- 1 = Very Poor  \n- 2 = Poor  \n- 3 = Average  \n- 4 = Good  \n- 5 = Excellent  \n\nConsider all aspects of the review, including both positive and negative feedback. If the sentiment is mixed, explain how you weighted the different elements.  \n\nAt the end, present your answer in <answer> and </answer>, and include a short justification for your prediction.  \n\n<Question>{question}</Question>"
+  }
+}

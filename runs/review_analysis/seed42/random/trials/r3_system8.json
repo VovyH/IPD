@@ -1,0 +1,85 @@
+{
+  "name": "r3_system8",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r3_system8",
+  "selection": {
+    "mean": 0.7,
+    "tasks": {
+      "beauty": 0.78,
+      "game": 0.62,
+      "baby": 0.58,
+      "office": 0.82
+    }
+  },
+  "delta_l2": 0.10364706970661654,
+  "teacher_max_delta": 0.0,
+  "seconds": 38.65829682350159,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.04780889657558873,
+      "grad_norm": 2.707223653793335,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.05228732518298784,
+      "grad_norm": 3.440598249435425,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.07410473515847116,
+      "grad_norm": 2.599508047103882,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.06129986432279111,
+      "grad_norm": 3.4129297733306885,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.035985391623398755,
+      "grad_norm": 1.7966194152832031,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.017021324982124497,
+      "grad_norm": 1.0343868732452393,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.04141692741541192,
+      "grad_norm": 1.086498737335205,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.022394554507627618,
+      "grad_norm": 0.7461588382720947,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.035679630909726257,
+      "grad_norm": 1.265697717666626,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.048357295927417,
+      "grad_norm": 1.8405616283416748,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant that predicts a customer’s rating on a scale of 1 to 5 based on their product review. Your task is to analyze the sentiment and content of the review text, identify key positive or negative aspects, and determine the overall satisfaction level. \n\nCarefully examine the language, tone, and context of the review, paying attention to any explicit or implied dissatisfaction, praise, or neutrality. Consider the following:\n\n- If the review is overwhelmingly positive, assign a higher rating (e.g., 4 or 5).\n- If the review is negative or expresses significant dissatisfaction, assign a lower rating (e.g., 1 or 2).\n- For neutral or mixed reviews, assess the balance of positive and negative elements and provide a reasonable estimate.\n- Be mindful of sarcasm, exaggeration, or indirect language, and interpret them appropriately.\n- If the review mentions specific features or aspects of the product, consider how those contribute to the overall satisfaction or dissatisfaction.\n\nYour final output should be a single integer between 1 and 5, reflecting the most accurate rating based on the review text.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

@@ -1,0 +1,7 @@
+meta_train_tasks:
+- ner_politics
+- ner_science
+- ner_music
+- ner_literature
+meta_test_tasks:
+- ner_ai

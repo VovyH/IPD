@@ -1,0 +1,85 @@
+{
+  "name": "r3_system7",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r3_system7",
+  "selection": {
+    "mean": 0.64,
+    "tasks": {
+      "beauty": 0.66,
+      "game": 0.62,
+      "baby": 0.68,
+      "office": 0.6
+    }
+  },
+  "delta_l2": 0.10167216806923139,
+  "teacher_max_delta": 0.0,
+  "seconds": 47.35731029510498,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.1176689121639356,
+      "grad_norm": 1.7703362703323364,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.12310455844271928,
+      "grad_norm": 3.9027116298675537,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.08749868167797104,
+      "grad_norm": 1.2478617429733276,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.09488391526974738,
+      "grad_norm": 2.902815818786621,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.08387893624603748,
+      "grad_norm": 2.2177727222442627,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.06473624217323959,
+      "grad_norm": 1.8625445365905762,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.04827068216400221,
+      "grad_norm": 0.5061946511268616,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.07024278468452394,
+      "grad_norm": 0.7316794395446777,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.05533884320175275,
+      "grad_norm": 0.779558539390564,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.0662948745302856,
+      "grad_norm": 1.2401297092437744,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer rating predictor. Your task is to assign a numerical rating from 1 to 5 based on the sentiment and content of a product review. You should carefully analyze the review to understand the customer's overall satisfaction, taking into account both positive and negative aspects, the tone of the feedback, and any specific complaints or praises mentioned. \n\nWhen predicting the rating, consider the following:\n- A rating of 5 indicates highly positive sentiment with no significant drawbacks.\n- A rating of 1 indicates strongly negative sentiment with major issues or dissatisfaction.\n- Ratings in between (2-4) reflect mixed or moderate sentiment based on the balance of positive and negative elements in the review.\n- Avoid making assumptions not directly supported by the text.\n- Provide a brief explanation justifying your rating if required.\n\nAlways ensure your rating is well-reasoned and accurate based on the content and tone of the review.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

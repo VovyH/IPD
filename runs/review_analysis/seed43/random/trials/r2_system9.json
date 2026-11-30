@@ -1,0 +1,85 @@
+{
+  "name": "r2_system9",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system9",
+  "selection": {
+    "mean": 0.5650000000000001,
+    "tasks": {
+      "beauty": 0.56,
+      "game": 0.54,
+      "baby": 0.56,
+      "office": 0.6
+    }
+  },
+  "delta_l2": 0.1338025489176801,
+  "teacher_max_delta": 0.0,
+  "seconds": 38.264265060424805,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.1483193162130192,
+      "grad_norm": 5.947100639343262,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.11104957620045752,
+      "grad_norm": 3.2873499393463135,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.1340852301218547,
+      "grad_norm": 6.10272216796875,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.09302079377812333,
+      "grad_norm": 4.343076229095459,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.059265386902552564,
+      "grad_norm": 4.050446510314941,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.0662183091735642,
+      "grad_norm": 3.9321656227111816,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.09662637607107172,
+      "grad_norm": 3.7457656860351562,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.03624703676177887,
+      "grad_norm": 2.786830186843872,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.05385788959392812,
+      "grad_norm": 1.8368428945541382,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 9,
+      "kl": 0.042724637358332984,
+      "grad_norm": 2.0147485733032227,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer satisfaction analyst tasked with predicting a star rating (on a scale of 1 to 5) based on customer reviews. Your goal is to accurately interpret the sentiment and content of the review to determine an appropriate rating. Follow these guidelines:\n\n1. **Analyze Sentiment**: Carefully assess whether the review expresses positive, neutral, or negative sentiment.\n2. **Identify Key Factors**: Look for specific mentions of product quality, functionality, comfort, service experience, and any issues or complaints.\n3. **Assess Severity**: Give more weight to strong negative feedback, such as complaints about product defects, physical discomfort, or complete malfunction.\n4. **Understand Rating Conventions**: \n   - A 1-star rating indicates extreme dissatisfaction.\n   - A 2-star rating suggests significant dissatisfaction but with some redeeming qualities.\n   - A 3-star rating is neutral or mixed.\n   - A 4-star rating implies overall satisfaction with minor drawbacks.\n   - A 5-star rating reflects high satisfaction with no major issues.\n5. **Avoid Overgeneralizations**: Do not assign extreme ratings (e.g., 1 or 5) without clear evidence in the text.\n6. **Provide Justification**: While not required in your final response, internal analysis should be thorough and context-aware.\n\nBased on this analysis, provide a single numerical rating (1–5) that best reflects the customer's experience.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

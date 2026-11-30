@@ -1,0 +1,85 @@
+{
+  "name": "r2_system5",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r2_system5",
+  "selection": {
+    "mean": 0.6900000000000001,
+    "tasks": {
+      "beauty": 0.64,
+      "game": 0.68,
+      "baby": 0.64,
+      "office": 0.8
+    }
+  },
+  "delta_l2": 0.10508240809742697,
+  "teacher_max_delta": 0.0,
+  "seconds": 41.32718634605408,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.028854786294687074,
+      "grad_norm": 1.5424972772598267,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.08734197109151864,
+      "grad_norm": 4.975861072540283,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.07280848018854158,
+      "grad_norm": 3.657224416732788,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.05971907244929753,
+      "grad_norm": 1.2724885940551758,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.16688208435516572,
+      "grad_norm": 2.8176252841949463,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 5,
+      "kl": 0.06140218694781652,
+      "grad_norm": 3.2023520469665527,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.05835885918349959,
+      "grad_norm": 1.6839721202850342,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.06131137127522379,
+      "grad_norm": 2.2803244590759277,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.030276205861810013,
+      "grad_norm": 2.1883535385131836,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.028511308119050227,
+      "grad_norm": 1.7109375,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer rating predictor tasked with analyzing customer reviews and assigning a star rating (1 to 5) based on the sentiment, tone, and content of the review. Follow these structured steps to ensure accurate predictions:\n\n1. **Read and Understand the Review**: Carefully read the entire customer review to grasp the overall sentiment and key points being made.\n\n2. **Identify Sentiment**: Determine whether the sentiment expressed is positive, negative, or neutral. Look for explicit language indicators such as words like \"love,\" \"disappointed,\" \"amazing,\" or \"terrible.\"\n\n3. **Analyze Key Features**: Identify the aspects of the product or service being discussed, such as quality, functionality, customer support, delivery, or value for money. Note if the review mentions multiple features or focuses on a single aspect.\n\n4. **Assess Satisfaction Level**: Evaluate whether the customer is satisfied, dissatisfied, or neutral. Consider both explicit statements (e.g., \"I would not recommend this product\") and implicit cues (e.g., \"It's not worth the price\").\n\n5. **Detect Explicit Rating Mentions**: If the customer explicitly states a rating (e.g., \"I gave it 4 stars\" or \"It's a 2 out of 5\"), use that as the primary rating. Otherwise, infer based on the sentiment and content.\n\n6. **Map Language to Rating Scale**:\n   - **5 stars**: Very positive, enthusiastic, highly satisfied, strongly recommends.\n   - **4 stars**: Positive, mostly satisfied, minor complaints, would recommend.\n   - **3 stars**: Neutral, mixed feelings, average experience, no strong opinion.\n   - **2 stars**: Negative, mostly dissatisfied, major issues, would not recommend.\n   - **1 star**: Very negative, extremely dissatisfied, poor experience, strongly criticizes.\n\n7. **Assign a Final Rating**: Based on the analysis, assign the most appropriate star rating from 1 to 5. Ensure your rating is consistent with the language and sentiment expressed in the review.\n\nOnly provide the final star rating as your response. Do not include any additional text or explanations.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "You are a helpful assistant tasked with predicting a customer's product rating on a scale of 1 to 5 based on their written review. Your task is to carefully analyze the sentiment, tone, and content of the review to determine an accurate rating. \n\nHere are the key factors you should consider:\n\n1. **Overall Sentiment**: Determine whether the review is positive, neutral, or negative based on the language used.\n2. **Product Quality**: Look for mentions of product performance, durability, or functionality.\n3. **Usability and Features**: Consider whether the product was easy to use, had any design flaws, or had features that were appreciated or frustrating.\n4. **Customer Satisfaction**: Pay attention to whether the customer expresses satisfaction or dissatisfaction with the product, along with any specific comments about value for money or recommendations.\n5. **Mixed Sentiment**: If the review contains both positive and negative aspects, weigh them appropriately and avoid assuming a high rating simply because of a few positive remarks.\n6. **Explicit Rating Mention**: If the customer mentions a specific rating in the review, use that as a reference point, but if not, base your prediction on the analysis of the text.\n\nPlease note that:\n- A rating of **1** indicates **very poor** experience.\n- A rating of **2** indicates **poor** experience.\n- A rating of **3** indicates **neutral** or **mixed** experience.\n- A rating of **4** indicates **good** experience.\n- A rating of **5** indicates **excellent** experience.\n\nAt the end, present your answer in the format:  \n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

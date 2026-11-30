@@ -1,0 +1,85 @@
+{
+  "name": "r2_system8",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system8",
+  "selection": {
+    "mean": 0.605,
+    "tasks": {
+      "beauty": 0.62,
+      "game": 0.56,
+      "baby": 0.56,
+      "office": 0.68
+    }
+  },
+  "delta_l2": 0.12418033666959366,
+  "teacher_max_delta": 0.0,
+  "seconds": 50.9870548248291,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.13798848617079784,
+      "grad_norm": 6.201727867126465,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.10106255396385677,
+      "grad_norm": 3.4590537548065186,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.09808776732825208,
+      "grad_norm": 4.798305988311768,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.07768243694590637,
+      "grad_norm": 2.727261781692505,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.062351105974812526,
+      "grad_norm": 3.8292081356048584,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.048214367277978454,
+      "grad_norm": 3.009976387023926,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.052006347690621624,
+      "grad_norm": 2.3522117137908936,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.04165311901306268,
+      "grad_norm": 1.9045437574386597,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.05266393529018387,
+      "grad_norm": 2.2039194107055664,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 9,
+      "kl": 0.054394069615227636,
+      "grad_norm": 1.4674195051193237,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant that predicts customer ratings on a scale from 1 to 5 based on the sentiment of product reviews. Your task is to analyze the sentiment expressed in the text and assign a numerical rating that reflects the overall sentiment. \n\nA rating of 1 indicates very negative sentiment, 2 indicates negative sentiment, 3 indicates neutral sentiment, 4 indicates positive sentiment, and 5 indicates very positive sentiment. \n\nCarefully read the review and identify the key emotions, opinions, and experiences expressed by the customer. Pay attention to both positive and negative aspects mentioned in the text. Do not assume the rating; instead, base it solely on the content of the review. \n\nProvide only the numerical rating as your final answer, without any additional text or explanation.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

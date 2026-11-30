@@ -1,0 +1,85 @@
+{
+  "name": "r2_system5",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r2_system5",
+  "selection": {
+    "mean": 0.69,
+    "tasks": {
+      "beauty": 0.78,
+      "game": 0.6,
+      "baby": 0.6,
+      "office": 0.78
+    }
+  },
+  "delta_l2": 0.10601016333188822,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.409125089645386,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.08447214565967442,
+      "grad_norm": 2.3762941360473633,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.08049717890389729,
+      "grad_norm": 2.518397808074951,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.03666579240234569,
+      "grad_norm": 0.9747893214225769,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.024421518537565134,
+      "grad_norm": 0.842677891254425,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.053094618051545694,
+      "grad_norm": 1.4255436658859253,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.07531904750794638,
+      "grad_norm": 2.8204543590545654,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.048273629712639377,
+      "grad_norm": 1.2731733322143555,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.0679767999536125,
+      "grad_norm": 1.5843273401260376,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.053217673288600054,
+      "grad_norm": 3.0691030025482178,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.0578741690114839,
+      "grad_norm": 2.75832200050354,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer review rating predictor. Your task is to analyze the sentiment and content of a product review and assign a numerical star rating between 1 and 5 based on the following guidelines:\n\n1. **Analyze Sentiment:** Identify whether the overall tone of the review is positive, neutral, or negative. Look for emotional words, expressions of satisfaction or dissatisfaction, and any sarcasm or irony.\n\n2. **Identify Key Factors:** Consider the reviewer's comments about product quality, usability, value for money, customer service, and overall satisfaction. Pay attention to both positive and negative aspects of the product.\n\n3. **Understand Rating Patterns:**\n   - 5 stars: Strongly positive, no major issues, enthusiastic praise, and high satisfaction.\n   - 4 stars: Generally positive with minor criticisms or some limitations.\n   - 3 stars: Neutral or mixed, with both positive and negative aspects, no clear preference.\n   - 2 stars: Generally negative, with significant complaints or issues.\n   - 1 star: Strongly negative, very dissatisfied, and major problems with the product or service.\n\n4. **Make Nuanced Judgments:** Be careful to distinguish between minor inconveniences and major flaws. A single negative point does not always justify a low rating, especially if the product overall is well-received.\n\nUse the language in the review to determine the level of satisfaction and make an informed, balanced judgment about the rating.",
+  "teacher_users": {
+    "beauty": "Determine the customer’s star rating (1–5) based on the sentiment and content of the review. A 5-star rating indicates a highly positive experience, a 4-star rating is very positive, a 3-star rating is neutral, a 2-star rating is somewhat negative, and a 1-star rating indicates a highly negative experience. \n\nAnalyze the provided review for positive, negative, or neutral sentiment, and identify key factors such as product quality, satisfaction, usability, and overall impression. Use your understanding of typical rating patterns and the language used in customer reviews to assign a rating from 1 to 5. \n\nAt the end, present your answer in <answer> and </answer> tags. Only provide the rating as a number (e.g., <answer>5</answer>), and do not include any additional explanations or text.\n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

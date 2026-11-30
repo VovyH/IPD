@@ -1,0 +1,85 @@
+{
+  "name": "r3_system9",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r3_system9",
+  "selection": {
+    "mean": 0.64,
+    "tasks": {
+      "beauty": 0.68,
+      "game": 0.62,
+      "baby": 0.72,
+      "office": 0.54
+    }
+  },
+  "delta_l2": 0.10542350114424558,
+  "teacher_max_delta": 0.0,
+  "seconds": 44.55486750602722,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.030793884303420782,
+      "grad_norm": 1.036315679550171,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.018369618948781863,
+      "grad_norm": 1.34053635597229,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.02105039666639641,
+      "grad_norm": 1.0253807306289673,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.02263011383183766,
+      "grad_norm": 1.7275251150131226,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.03465448248607572,
+      "grad_norm": 1.2811994552612305,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.018829078086127993,
+      "grad_norm": 0.819813072681427,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.026101837487658486,
+      "grad_norm": 0.704765260219574,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.025615758044295944,
+      "grad_norm": 1.602353572845459,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.02488489606184885,
+      "grad_norm": 1.6074362993240356,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.02609307098464342,
+      "grad_norm": 0.9969226121902466,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with analyzing customer reviews and predicting a numerical rating from 1 to 5 based on the sentiment and content of the review. Your goal is to evaluate both positive and negative aspects mentioned in the review, determine the overall sentiment, and assign a rating that accurately reflects the customer's satisfaction level. Consider the following when making your prediction:\n\n1. Identify the key positive and negative aspects of the product or service.\n2. Assess the overall sentiment—whether it is strongly positive, positive, neutral, negative, or strongly negative.\n3. Weigh the importance of the feedback, especially if certain aspects have a significant impact on the customer experience.\n4. Map the sentiment and key points to a rating on a 1–5 scale, where 1 is extremely dissatisfied and 5 is extremely satisfied.\n5. Avoid assigning a high rating if there are clear negative points, and avoid assigning a low rating if the sentiment is not uniformly negative.\n\nProvide a clear and well-reasoned rating based on the above criteria.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

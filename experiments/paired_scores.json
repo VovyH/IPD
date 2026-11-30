@@ -1,0 +1,650 @@
+[
+  {
+    "domain": "medmcqa",
+    "seed": 42,
+    "prompt": "original_U0",
+    "target": "dental",
+    "random": 0.344,
+    "cluster": 0.366,
+    "delta_pp": 2.200000000000002
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 42,
+    "prompt": "original_U0",
+    "target": "anatomy",
+    "random": 0.3333333333333333,
+    "cluster": 0.3803418803418803,
+    "delta_pp": 4.700854700854701
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 42,
+    "prompt": "original_U0",
+    "target": "surgery",
+    "random": 0.3143631436314363,
+    "cluster": 0.3116531165311653,
+    "delta_pp": -0.27100271002710175
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 42,
+    "prompt": "original_U0",
+    "target": "pediatrics",
+    "random": 0.28205128205128205,
+    "cluster": 0.2905982905982906,
+    "delta_pp": 0.8547008547008572
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 42,
+    "prompt": "fixed_10UP",
+    "target": "dental",
+    "random": 0.364,
+    "cluster": 0.38580000000000003,
+    "delta_pp": 2.180000000000004
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 42,
+    "prompt": "fixed_10UP",
+    "target": "anatomy",
+    "random": 0.3457264957264957,
+    "cluster": 0.358974358974359,
+    "delta_pp": 1.3247863247863256
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 42,
+    "prompt": "fixed_10UP",
+    "target": "surgery",
+    "random": 0.3146341463414634,
+    "cluster": 0.3233062330623306,
+    "delta_pp": 0.8672086720867167
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 42,
+    "prompt": "fixed_10UP",
+    "target": "pediatrics",
+    "random": 0.28846153846153844,
+    "cluster": 0.2965811965811966,
+    "delta_pp": 0.8119658119658146
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 43,
+    "prompt": "original_U0",
+    "target": "dental",
+    "random": 0.334,
+    "cluster": 0.318,
+    "delta_pp": -1.6000000000000014
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 43,
+    "prompt": "original_U0",
+    "target": "anatomy",
+    "random": 0.3547008547008547,
+    "cluster": 0.31196581196581197,
+    "delta_pp": -4.273504273504275
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 43,
+    "prompt": "original_U0",
+    "target": "surgery",
+    "random": 0.2791327913279133,
+    "cluster": 0.31978319783197834,
+    "delta_pp": 4.0650406504065035
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 43,
+    "prompt": "original_U0",
+    "target": "pediatrics",
+    "random": 0.2863247863247863,
+    "cluster": 0.28205128205128205,
+    "delta_pp": -0.42735042735042583
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 43,
+    "prompt": "fixed_10UP",
+    "target": "dental",
+    "random": 0.3518,
+    "cluster": 0.33340000000000003,
+    "delta_pp": -1.8399999999999972
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 43,
+    "prompt": "fixed_10UP",
+    "target": "anatomy",
+    "random": 0.35256410256410253,
+    "cluster": 0.3581196581196581,
+    "delta_pp": 0.5555555555555591
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 43,
+    "prompt": "fixed_10UP",
+    "target": "surgery",
+    "random": 0.3065040650406504,
+    "cluster": 0.3048780487804878,
+    "delta_pp": -0.16260162601626216
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 43,
+    "prompt": "fixed_10UP",
+    "target": "pediatrics",
+    "random": 0.28205128205128205,
+    "cluster": 0.2982905982905983,
+    "delta_pp": 1.6239316239316237
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 44,
+    "prompt": "original_U0",
+    "target": "dental",
+    "random": 0.298,
+    "cluster": 0.292,
+    "delta_pp": -0.6000000000000005
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 44,
+    "prompt": "original_U0",
+    "target": "anatomy",
+    "random": 0.3162393162393162,
+    "cluster": 0.358974358974359,
+    "delta_pp": 4.273504273504275
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 44,
+    "prompt": "original_U0",
+    "target": "surgery",
+    "random": 0.3062330623306233,
+    "cluster": 0.2953929539295393,
+    "delta_pp": -1.0840108401084014
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 44,
+    "prompt": "original_U0",
+    "target": "pediatrics",
+    "random": 0.28205128205128205,
+    "cluster": 0.2863247863247863,
+    "delta_pp": 0.42735042735042583
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 44,
+    "prompt": "fixed_10UP",
+    "target": "dental",
+    "random": 0.27240000000000003,
+    "cluster": 0.3316,
+    "delta_pp": 5.919999999999997
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 44,
+    "prompt": "fixed_10UP",
+    "target": "anatomy",
+    "random": 0.30726495726495723,
+    "cluster": 0.3435897435897436,
+    "delta_pp": 3.6324786324786364
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 44,
+    "prompt": "fixed_10UP",
+    "target": "surgery",
+    "random": 0.2848238482384824,
+    "cluster": 0.2915989159891599,
+    "delta_pp": 0.6775067750677488
+  },
+  {
+    "domain": "medmcqa",
+    "seed": 44,
+    "prompt": "fixed_10UP",
+    "target": "pediatrics",
+    "random": 0.26880341880341885,
+    "cluster": 0.2846153846153846,
+    "delta_pp": 1.5811965811965756
+  },
+  {
+    "domain": "bigbench",
+    "seed": 42,
+    "prompt": "original_U0",
+    "target": "object_counting",
+    "random": 0.315,
+    "cluster": 0.315,
+    "delta_pp": 0.0
+  },
+  {
+    "domain": "bigbench",
+    "seed": 42,
+    "prompt": "original_U0",
+    "target": "reasoning_colored_objects",
+    "random": 0.485,
+    "cluster": 0.47,
+    "delta_pp": -1.5000000000000013
+  },
+  {
+    "domain": "bigbench",
+    "seed": 42,
+    "prompt": "original_U0",
+    "target": "epistemic",
+    "random": 0.5025,
+    "cluster": 0.515,
+    "delta_pp": 1.2500000000000067
+  },
+  {
+    "domain": "bigbench",
+    "seed": 42,
+    "prompt": "fixed_10UP",
+    "target": "object_counting",
+    "random": 0.3015,
+    "cluster": 0.3005,
+    "delta_pp": -0.10000000000000009
+  },
+  {
+    "domain": "bigbench",
+    "seed": 42,
+    "prompt": "fixed_10UP",
+    "target": "reasoning_colored_objects",
+    "random": 0.453,
+    "cluster": 0.4415,
+    "delta_pp": -1.150000000000001
+  },
+  {
+    "domain": "bigbench",
+    "seed": 42,
+    "prompt": "fixed_10UP",
+    "target": "epistemic",
+    "random": 0.44349999999999995,
+    "cluster": 0.4525,
+    "delta_pp": 0.9000000000000064
+  },
+  {
+    "domain": "bigbench",
+    "seed": 43,
+    "prompt": "original_U0",
+    "target": "object_counting",
+    "random": 0.315,
+    "cluster": 0.315,
+    "delta_pp": 0.0
+  },
+  {
+    "domain": "bigbench",
+    "seed": 43,
+    "prompt": "original_U0",
+    "target": "reasoning_colored_objects",
+    "random": 0.49,
+    "cluster": 0.4925,
+    "delta_pp": 0.2500000000000002
+  },
+  {
+    "domain": "bigbench",
+    "seed": 43,
+    "prompt": "original_U0",
+    "target": "epistemic",
+    "random": 0.56,
+    "cluster": 0.5625,
+    "delta_pp": 0.24999999999999467
+  },
+  {
+    "domain": "bigbench",
+    "seed": 43,
+    "prompt": "fixed_10UP",
+    "target": "object_counting",
+    "random": 0.278,
+    "cluster": 0.27999999999999997,
+    "delta_pp": 0.19999999999999463
+  },
+  {
+    "domain": "bigbench",
+    "seed": 43,
+    "prompt": "fixed_10UP",
+    "target": "reasoning_colored_objects",
+    "random": 0.42350000000000004,
+    "cluster": 0.42675,
+    "delta_pp": 0.3249999999999975
+  },
+  {
+    "domain": "bigbench",
+    "seed": 43,
+    "prompt": "fixed_10UP",
+    "target": "epistemic",
+    "random": 0.641,
+    "cluster": 0.6452500000000001,
+    "delta_pp": 0.4250000000000087
+  },
+  {
+    "domain": "bigbench",
+    "seed": 44,
+    "prompt": "original_U0",
+    "target": "object_counting",
+    "random": 0.33,
+    "cluster": 0.325,
+    "delta_pp": -0.5000000000000004
+  },
+  {
+    "domain": "bigbench",
+    "seed": 44,
+    "prompt": "original_U0",
+    "target": "reasoning_colored_objects",
+    "random": 0.48,
+    "cluster": 0.4775,
+    "delta_pp": -0.2500000000000002
+  },
+  {
+    "domain": "bigbench",
+    "seed": 44,
+    "prompt": "original_U0",
+    "target": "epistemic",
+    "random": 0.5675,
+    "cluster": 0.565,
+    "delta_pp": -0.2500000000000058
+  },
+  {
+    "domain": "bigbench",
+    "seed": 44,
+    "prompt": "fixed_10UP",
+    "target": "object_counting",
+    "random": 0.278,
+    "cluster": 0.27549999999999997,
+    "delta_pp": -0.2500000000000058
+  },
+  {
+    "domain": "bigbench",
+    "seed": 44,
+    "prompt": "fixed_10UP",
+    "target": "reasoning_colored_objects",
+    "random": 0.43150000000000005,
+    "cluster": 0.4305,
+    "delta_pp": -0.10000000000000564
+  },
+  {
+    "domain": "bigbench",
+    "seed": 44,
+    "prompt": "fixed_10UP",
+    "target": "epistemic",
+    "random": 0.663,
+    "cluster": 0.658,
+    "delta_pp": -0.5000000000000004
+  },
+  {
+    "domain": "grounding",
+    "seed": 42,
+    "prompt": "original_U0",
+    "target": "natural_questions",
+    "random": 0.126,
+    "cluster": 0.164,
+    "delta_pp": 3.8000000000000007
+  },
+  {
+    "domain": "grounding",
+    "seed": 42,
+    "prompt": "original_U0",
+    "target": "web_qa",
+    "random": 0.102,
+    "cluster": 0.126,
+    "delta_pp": 2.400000000000001
+  },
+  {
+    "domain": "grounding",
+    "seed": 42,
+    "prompt": "fixed_10UP",
+    "target": "natural_questions",
+    "random": 0.1318,
+    "cluster": 0.157,
+    "delta_pp": 2.52
+  },
+  {
+    "domain": "grounding",
+    "seed": 42,
+    "prompt": "fixed_10UP",
+    "target": "web_qa",
+    "random": 0.1052,
+    "cluster": 0.123,
+    "delta_pp": 1.7799999999999996
+  },
+  {
+    "domain": "grounding",
+    "seed": 43,
+    "prompt": "original_U0",
+    "target": "natural_questions",
+    "random": 0.156,
+    "cluster": 0.148,
+    "delta_pp": -0.8000000000000007
+  },
+  {
+    "domain": "grounding",
+    "seed": 43,
+    "prompt": "original_U0",
+    "target": "web_qa",
+    "random": 0.12,
+    "cluster": 0.094,
+    "delta_pp": -2.5999999999999996
+  },
+  {
+    "domain": "grounding",
+    "seed": 43,
+    "prompt": "fixed_10UP",
+    "target": "natural_questions",
+    "random": 0.154,
+    "cluster": 0.1476,
+    "delta_pp": -0.6399999999999989
+  },
+  {
+    "domain": "grounding",
+    "seed": 43,
+    "prompt": "fixed_10UP",
+    "target": "web_qa",
+    "random": 0.123,
+    "cluster": 0.11079999999999998,
+    "delta_pp": -1.2200000000000015
+  },
+  {
+    "domain": "grounding",
+    "seed": 44,
+    "prompt": "original_U0",
+    "target": "natural_questions",
+    "random": 0.148,
+    "cluster": 0.16,
+    "delta_pp": 1.200000000000001
+  },
+  {
+    "domain": "grounding",
+    "seed": 44,
+    "prompt": "original_U0",
+    "target": "web_qa",
+    "random": 0.104,
+    "cluster": 0.12,
+    "delta_pp": 1.6
+  },
+  {
+    "domain": "grounding",
+    "seed": 44,
+    "prompt": "fixed_10UP",
+    "target": "natural_questions",
+    "random": 0.1412,
+    "cluster": 0.16,
+    "delta_pp": 1.8800000000000012
+  },
+  {
+    "domain": "grounding",
+    "seed": 44,
+    "prompt": "fixed_10UP",
+    "target": "web_qa",
+    "random": 0.1072,
+    "cluster": 0.12279999999999999,
+    "delta_pp": 1.559999999999999
+  },
+  {
+    "domain": "review",
+    "seed": 42,
+    "prompt": "final_original_user",
+    "target": "electronics",
+    "random": 0.782,
+    "cluster": 0.794,
+    "delta_pp": 1.200000000000001
+  },
+  {
+    "domain": "review",
+    "seed": 42,
+    "prompt": "final_original_user",
+    "target": "pet",
+    "random": 0.692,
+    "cluster": 0.69,
+    "delta_pp": -0.20000000000000018
+  },
+  {
+    "domain": "review",
+    "seed": 42,
+    "prompt": "final_original_user",
+    "target": "sports",
+    "random": 0.762,
+    "cluster": 0.764,
+    "delta_pp": 0.20000000000000018
+  },
+  {
+    "domain": "review",
+    "seed": 42,
+    "prompt": "final_fixed_qwen_users",
+    "target": "electronics",
+    "random": 0.6811999999999999,
+    "cluster": 0.687,
+    "delta_pp": 0.5800000000000138
+  },
+  {
+    "domain": "review",
+    "seed": 42,
+    "prompt": "final_fixed_qwen_users",
+    "target": "pet",
+    "random": 0.6712,
+    "cluster": 0.6719999999999999,
+    "delta_pp": 0.07999999999999119
+  },
+  {
+    "domain": "review",
+    "seed": 42,
+    "prompt": "final_fixed_qwen_users",
+    "target": "sports",
+    "random": 0.6245999999999999,
+    "cluster": 0.6266,
+    "delta_pp": 0.20000000000001128
+  },
+  {
+    "domain": "review",
+    "seed": 43,
+    "prompt": "final_original_user",
+    "target": "electronics",
+    "random": 0.782,
+    "cluster": 0.786,
+    "delta_pp": 0.40000000000000036
+  },
+  {
+    "domain": "review",
+    "seed": 43,
+    "prompt": "final_original_user",
+    "target": "pet",
+    "random": 0.698,
+    "cluster": 0.704,
+    "delta_pp": 0.6000000000000005
+  },
+  {
+    "domain": "review",
+    "seed": 43,
+    "prompt": "final_original_user",
+    "target": "sports",
+    "random": 0.754,
+    "cluster": 0.764,
+    "delta_pp": 1.0000000000000009
+  },
+  {
+    "domain": "review",
+    "seed": 43,
+    "prompt": "final_fixed_qwen_users",
+    "target": "electronics",
+    "random": 0.6938,
+    "cluster": 0.6696,
+    "delta_pp": -2.42
+  },
+  {
+    "domain": "review",
+    "seed": 43,
+    "prompt": "final_fixed_qwen_users",
+    "target": "pet",
+    "random": 0.6708000000000001,
+    "cluster": 0.6686,
+    "delta_pp": -0.22000000000000908
+  },
+  {
+    "domain": "review",
+    "seed": 43,
+    "prompt": "final_fixed_qwen_users",
+    "target": "sports",
+    "random": 0.6284,
+    "cluster": 0.6242,
+    "delta_pp": -0.41999999999999815
+  },
+  {
+    "domain": "review",
+    "seed": 44,
+    "prompt": "final_original_user",
+    "target": "electronics",
+    "random": 0.778,
+    "cluster": 0.774,
+    "delta_pp": -0.40000000000000036
+  },
+  {
+    "domain": "review",
+    "seed": 44,
+    "prompt": "final_original_user",
+    "target": "pet",
+    "random": 0.682,
+    "cluster": 0.694,
+    "delta_pp": 1.19999999999999
+  },
+  {
+    "domain": "review",
+    "seed": 44,
+    "prompt": "final_original_user",
+    "target": "sports",
+    "random": 0.742,
+    "cluster": 0.754,
+    "delta_pp": 1.200000000000001
+  },
+  {
+    "domain": "review",
+    "seed": 44,
+    "prompt": "final_fixed_qwen_users",
+    "target": "electronics",
+    "random": 0.6472,
+    "cluster": 0.6632,
+    "delta_pp": 1.6000000000000014
+  },
+  {
+    "domain": "review",
+    "seed": 44,
+    "prompt": "final_fixed_qwen_users",
+    "target": "pet",
+    "random": 0.6374000000000001,
+    "cluster": 0.6548,
+    "delta_pp": 1.739999999999997
+  },
+  {
+    "domain": "review",
+    "seed": 44,
+    "prompt": "final_fixed_qwen_users",
+    "target": "sports",
+    "random": 0.5995999999999999,
+    "cluster": 0.604,
+    "delta_pp": 0.44000000000000705
+  }
+]

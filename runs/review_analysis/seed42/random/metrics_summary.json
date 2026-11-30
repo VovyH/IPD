@@ -1,0 +1,29 @@
+{
+  "electronics": {
+    "initial_accuracy": 0.41,
+    "final_accuracy": 0.782,
+    "initial_macro_f1": 0.28114720200690496,
+    "final_macro_f1": 0.4443463058557147,
+    "fixed_prompt_accuracy": 0.6811999999999999,
+    "fixed_prompt_macro_f1": 0.3337567652515939,
+    "four_star_recall": 0.07692307692307693
+  },
+  "pet": {
+    "initial_accuracy": 0.36,
+    "final_accuracy": 0.692,
+    "initial_macro_f1": 0.25228888621437534,
+    "final_macro_f1": 0.3606936205815511,
+    "fixed_prompt_accuracy": 0.6712,
+    "fixed_prompt_macro_f1": 0.28221007915741136,
+    "four_star_recall": 0.08045977011494253
+  },
+  "sports": {
+    "initial_accuracy": 0.324,
+    "final_accuracy": 0.762,
+    "initial_macro_f1": 0.24518427534812118,
+    "final_macro_f1": 0.43969267891665603,
+    "fixed_prompt_accuracy": 0.6245999999999999,
+    "fixed_prompt_macro_f1": 0.24976976063715103,
+    "four_star_recall": 0.06060606060606061
+  }
+}

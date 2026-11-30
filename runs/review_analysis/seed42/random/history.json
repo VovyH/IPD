@@ -1,0 +1,440 @@
+[
+  {
+    "round": 1,
+    "inner_accepted": true,
+    "trials": [
+      {
+        "name": "r1_system0",
+        "selection": {
+          "mean": 0.715,
+          "tasks": {
+            "beauty": 0.74,
+            "game": 0.64,
+            "baby": 0.66,
+            "office": 0.82
+          }
+        },
+        "is_default": true
+      },
+      {
+        "name": "r1_system1",
+        "selection": {
+          "mean": 0.49,
+          "tasks": {
+            "beauty": 0.56,
+            "game": 0.44,
+            "baby": 0.42,
+            "office": 0.54
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r1_system2",
+        "selection": {
+          "mean": 0.7,
+          "tasks": {
+            "beauty": 0.78,
+            "game": 0.6,
+            "baby": 0.6,
+            "office": 0.82
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r1_system3",
+        "selection": {
+          "mean": 0.725,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.68,
+            "baby": 0.64,
+            "office": 0.82
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r1_system4",
+        "selection": {
+          "mean": 0.47000000000000003,
+          "tasks": {
+            "beauty": 0.54,
+            "game": 0.44,
+            "baby": 0.38,
+            "office": 0.52
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r1_system5",
+        "selection": {
+          "mean": 0.51,
+          "tasks": {
+            "beauty": 0.6,
+            "game": 0.44,
+            "baby": 0.46,
+            "office": 0.54
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r1_system6",
+        "selection": {
+          "mean": 0.515,
+          "tasks": {
+            "beauty": 0.64,
+            "game": 0.44,
+            "baby": 0.4,
+            "office": 0.58
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r1_system7",
+        "selection": {
+          "mean": 0.51,
+          "tasks": {
+            "beauty": 0.62,
+            "game": 0.42,
+            "baby": 0.42,
+            "office": 0.58
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r1_system8",
+        "selection": {
+          "mean": 0.48,
+          "tasks": {
+            "beauty": 0.54,
+            "game": 0.48,
+            "baby": 0.4,
+            "office": 0.5
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r1_system9",
+        "selection": {
+          "mean": 0.59,
+          "tasks": {
+            "beauty": 0.74,
+            "game": 0.5,
+            "baby": 0.5,
+            "office": 0.62
+          }
+        },
+        "is_default": false
+      }
+    ],
+    "selected_adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r1_system3",
+    "selection": {
+      "mean": 0.725,
+      "tasks": {
+        "beauty": 0.76,
+        "game": 0.68,
+        "baby": 0.64,
+        "office": 0.82
+      }
+    }
+  },
+  {
+    "round": 2,
+    "inner_accepted": false,
+    "trials": [
+      {
+        "name": "r2_system0",
+        "selection": {
+          "mean": 0.6950000000000001,
+          "tasks": {
+            "beauty": 0.78,
+            "game": 0.6,
+            "baby": 0.6,
+            "office": 0.8
+          }
+        },
+        "is_default": true
+      },
+      {
+        "name": "r2_system1",
+        "selection": {
+          "mean": 0.6699999999999999,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.58,
+            "baby": 0.58,
+            "office": 0.76
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r2_system2",
+        "selection": {
+          "mean": 0.6950000000000001,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.62,
+            "baby": 0.6,
+            "office": 0.8
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r2_system3",
+        "selection": {
+          "mean": 0.685,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.6,
+            "baby": 0.58,
+            "office": 0.8
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r2_system4",
+        "selection": {
+          "mean": 0.585,
+          "tasks": {
+            "beauty": 0.74,
+            "game": 0.5,
+            "baby": 0.46,
+            "office": 0.64
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r2_system5",
+        "selection": {
+          "mean": 0.69,
+          "tasks": {
+            "beauty": 0.78,
+            "game": 0.6,
+            "baby": 0.6,
+            "office": 0.78
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r2_system6",
+        "selection": {
+          "mean": 0.69,
+          "tasks": {
+            "beauty": 0.78,
+            "game": 0.6,
+            "baby": 0.6,
+            "office": 0.78
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r2_system7",
+        "selection": {
+          "mean": 0.685,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.6,
+            "baby": 0.58,
+            "office": 0.8
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r2_system8",
+        "selection": {
+          "mean": 0.6799999999999999,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.6,
+            "baby": 0.58,
+            "office": 0.78
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r2_system9",
+        "selection": {
+          "mean": 0.6950000000000001,
+          "tasks": {
+            "beauty": 0.78,
+            "game": 0.6,
+            "baby": 0.6,
+            "office": 0.8
+          }
+        },
+        "is_default": false
+      }
+    ],
+    "selected_adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r1_system3",
+    "selection": {
+      "mean": 0.725,
+      "tasks": {
+        "beauty": 0.76,
+        "game": 0.68,
+        "baby": 0.64,
+        "office": 0.82
+      }
+    }
+  },
+  {
+    "round": 3,
+    "inner_accepted": false,
+    "trials": [
+      {
+        "name": "r3_system0",
+        "selection": {
+          "mean": 0.725,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.68,
+            "baby": 0.64,
+            "office": 0.82
+          }
+        },
+        "is_default": true
+      },
+      {
+        "name": "r3_system1",
+        "selection": {
+          "mean": 0.715,
+          "tasks": {
+            "beauty": 0.74,
+            "game": 0.68,
+            "baby": 0.62,
+            "office": 0.82
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r3_system2",
+        "selection": {
+          "mean": 0.72,
+          "tasks": {
+            "beauty": 0.78,
+            "game": 0.66,
+            "baby": 0.62,
+            "office": 0.82
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r3_system3",
+        "selection": {
+          "mean": 0.645,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.56,
+            "baby": 0.56,
+            "office": 0.7
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r3_system4",
+        "selection": {
+          "mean": 0.6799999999999999,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.62,
+            "baby": 0.58,
+            "office": 0.76
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r3_system5",
+        "selection": {
+          "mean": 0.645,
+          "tasks": {
+            "beauty": 0.74,
+            "game": 0.56,
+            "baby": 0.56,
+            "office": 0.72
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r3_system6",
+        "selection": {
+          "mean": 0.67,
+          "tasks": {
+            "beauty": 0.76,
+            "game": 0.6,
+            "baby": 0.56,
+            "office": 0.76
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r3_system7",
+        "selection": {
+          "mean": 0.69,
+          "tasks": {
+            "beauty": 0.68,
+            "game": 0.62,
+            "baby": 0.7,
+            "office": 0.76
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r3_system8",
+        "selection": {
+          "mean": 0.7,
+          "tasks": {
+            "beauty": 0.78,
+            "game": 0.62,
+            "baby": 0.58,
+            "office": 0.82
+          }
+        },
+        "is_default": false
+      },
+      {
+        "name": "r3_system9",
+        "selection": {
+          "mean": 0.595,
+          "tasks": {
+            "beauty": 0.66,
+            "game": 0.56,
+            "baby": 0.54,
+            "office": 0.62
+          }
+        },
+        "is_default": false
+      }
+    ],
+    "selected_adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r1_system3",
+    "selection": {
+      "mean": 0.725,
+      "tasks": {
+        "beauty": 0.76,
+        "game": 0.68,
+        "baby": 0.64,
+        "office": 0.82
+      }
+    }
+  }
+]

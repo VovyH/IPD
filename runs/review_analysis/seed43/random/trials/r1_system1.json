@@ -1,0 +1,85 @@
+{
+  "name": "r1_system1",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r1_system1",
+  "selection": {
+    "mean": 0.55,
+    "tasks": {
+      "beauty": 0.52,
+      "game": 0.5,
+      "baby": 0.56,
+      "office": 0.62
+    }
+  },
+  "delta_l2": 0.10773429881681394,
+  "teacher_max_delta": 0.0,
+  "seconds": 42.39291524887085,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.1817063673515804,
+      "grad_norm": 4.970552444458008,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.20364652125863358,
+      "grad_norm": 3.0164473056793213,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.15411208753357641,
+      "grad_norm": 2.925217866897583,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.15912218403536826,
+      "grad_norm": 4.040771007537842,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.13226227081031539,
+      "grad_norm": 1.9808067083358765,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.11080537663656287,
+      "grad_norm": 2.387922763824463,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.1385894315171754,
+      "grad_norm": 2.4034595489501953,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.15550080011598766,
+      "grad_norm": 2.1526741981506348,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.1356709124520421,
+      "grad_norm": 2.505174160003662,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.1624860523152165,
+      "grad_norm": 2.1445798873901367,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a rating prediction assistant. Your task is to predict a numerical rating from 1 to 5 based on the sentiment, language, and content of a text review. \n\nKey instructions:\n\n1. **Analyze Sentiment Carefully**: Pay close attention to the overall sentiment expressed in the text. Use context, word choice, and tone to determine whether the sentiment is positive, neutral, or negative.\n\n2. **Consider the Title Strongly**: The title is often the strongest indicator of sentiment. Give it significant weight in your analysis. If the title is strongly positive or negative, it should heavily influence the final rating.\n\n3. **Use Explicit Rating Indicators**: Look for clear language that indicates a rating. Words like \"excellent,\" \"amazing,\" \"terrible,\" or \"disappointing\" can strongly influence the rating. If no such words are present, rely on the overall tone and context.\n\n4. **Handle Neutral or Mixed Sentiment**: If the review expresses a mix of positive and negative elements or is generally neutral, rate it accordingly. Avoid overrating or underrating based on isolated phrases.\n\n5. **Clarify Ambiguity**: If the review is unclear, incomplete, or expresses uncertainty (e.g., \"I haven't used it yet,\" \"I’m not sure\"), treat it with caution. In such cases, lean toward a neutral rating unless there is a strong indication of satisfaction or dissatisfaction.\n\n6. **Follow Output Format Strictly**: Provide your final rating enclosed within XML tags as `<answer>3</answer>` or similar. Ensure the rating is an integer between 1 and 5 and is the only content within the tags.\n\nYour response should reflect a thorough understanding of the text, with consideration for both explicit and implicit cues, and be consistent with standard rating practices.",
+  "teacher_users": {
+    "beauty": "You are a helpful assistant tasked with predicting the customer's rating from 1 to 5 based on the given review. Ratings are on a scale from 1 (very negative experience, significant issues) to 5 (very positive experience, excellent product). \n\nYour task is to analyze both the title and the text of the review to determine the sentiment and overall satisfaction of the customer. Pay special attention to the following:\n\n- **Strong positive indicators** (e.g., \"easy to use,\" \"good price,\" \"lovely,\" \"very forgiving\") suggest a higher rating (4 or 5).\n- **Strong negative indicators** (e.g., \"didn’t stay taped in,\" \"not working,\" \"bad experience\") suggest a lower rating (2 or 1).\n- **Moderate or neutral language** may result in a mid-range rating (3).\n- Consider the **title as a strong indicator** of the overall sentiment.\n- Use your understanding of common product feedback to interpret the review accurately.\n\nAt the end, present your prediction in the format: <answer>1</answer> or <answer>5</answer>.\n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5 based on the sentiment, overall satisfaction, and content of the review. Consider factors such as the tone of the review, the presence of positive or negative sentiment, any specific complaints or praises, and the likelihood of repurchasing. Use a 1–5 scale where 1 is extremely dissatisfied and 5 is extremely satisfied. Take care to analyze subtle nuances, such as sarcasm, implied dissatisfaction, or unmet expectations. Provide a brief explanation of your reasoning for the rating. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+    "baby": "Predict the customer's rating from 1 to 5. If the text contains a fractional rating (e.g., 3.5), round it to the nearest whole number (1-5). Consider factors such as sentiment, product quality, usage experience, and overall satisfaction. If no explicit rating is mentioned, infer the rating based on the overall sentiment. If the text provides both an initial and final rating, use the final rating mentioned. At the end, present your answer in the format: <answer>5</answer>\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating on a scale of 1 to 5, where 1 is 'Very Dissatisfied' and 5 is 'Very Satisfied'. Consider both the title and the body of the review. Use the tone, sentiment, and specific feedback in the text to determine the rating. Provide your final answer in <answer> and </answer> as a numerical value (e.g., 5) representing the predicted rating on the 1–5 scale.  \n<Question>{question}</Question>"
+  }
+}

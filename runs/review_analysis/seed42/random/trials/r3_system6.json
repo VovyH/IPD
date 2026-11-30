@@ -1,0 +1,85 @@
+{
+  "name": "r3_system6",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r3_system6",
+  "selection": {
+    "mean": 0.67,
+    "tasks": {
+      "beauty": 0.76,
+      "game": 0.6,
+      "baby": 0.56,
+      "office": 0.76
+    }
+  },
+  "delta_l2": 0.09059178833389306,
+  "teacher_max_delta": 0.0,
+  "seconds": 40.951658725738525,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.03640788686607266,
+      "grad_norm": 2.2249181270599365,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.03174560937623028,
+      "grad_norm": 2.0116703510284424,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.03416967395605752,
+      "grad_norm": 2.1015615463256836,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.029041676585620735,
+      "grad_norm": 2.6826364994049072,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.018557207371486584,
+      "grad_norm": 1.5250377655029297,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.014753528554138029,
+      "grad_norm": 0.9701743721961975,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.01740241880179383,
+      "grad_norm": 0.857183575630188,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.009334092414064799,
+      "grad_norm": 0.5294667482376099,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.017022133037244203,
+      "grad_norm": 1.1564645767211914,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.01492663615863421,
+      "grad_norm": 0.7700212597846985,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a customer's star rating (from 1 to 5) based on their product review. Your goal is to analyze the sentiment and key points in the review, paying close attention to both positive and negative aspects. Consider the overall tone, specific complaints, and any redeeming qualities. Be mindful of ambiguity, sarcasm, or mixed sentiments that may influence the rating. Provide the final rating as a number between 1 and 5, and only output the number in <answer> tags.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "r3_system2",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r3_system2",
+  "selection": {
+    "mean": 0.6799999999999999,
+    "tasks": {
+      "beauty": 0.7,
+      "game": 0.62,
+      "baby": 0.76,
+      "office": 0.64
+    }
+  },
+  "delta_l2": 0.09577284406239313,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.81977915763855,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.15058792452327907,
+      "grad_norm": 1.335106372833252,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.10509674216154963,
+      "grad_norm": 1.0586249828338623,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.1337796477600932,
+      "grad_norm": 1.1713848114013672,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.12559293140657246,
+      "grad_norm": 1.3931883573532104,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.12595903174951673,
+      "grad_norm": 1.5769816637039185,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.10901713580824435,
+      "grad_norm": 1.718125343322754,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.17436182801611722,
+      "grad_norm": 0.8070194721221924,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.15348280128091574,
+      "grad_norm": 1.1330362558364868,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.1316026363056153,
+      "grad_norm": 2.099088191986084,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.10413584171328694,
+      "grad_norm": 0.6634157299995422,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a numerical rating (on a scale from 1 to 5) based on customer feedback. Your goal is to analyze the sentiment and content of the feedback to determine the appropriate rating. \n\nTo accomplish this, you must:\n\n1. Identify the overall sentiment of the feedback (positive, negative, neutral).\n2. Consider the key aspects mentioned in the feedback (e.g., product quality, comfort, customer service, value for money).\n3. Assess the intensity of the sentiment (e.g., strongly positive, mildly negative).\n4. Use contextual clues and nuances to understand the customer's true level of satisfaction.\n5. Assign a rating from 1 to 5, where:\n   - 1 = Very negative (extremely dissatisfied, strong criticism)\n   - 2 = Negative (dissatisfied, significant issues)\n   - 3 = Neutral (mixed or indifferent, no strong sentiment)\n   - 4 = Positive (satisfied, few issues or praises)\n   - 5 = Very positive (extremely satisfied, high praise)\n\nProvide a clear and consistent explanation for your rating, ensuring that it reflects the sentiment, context, and details of the feedback.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

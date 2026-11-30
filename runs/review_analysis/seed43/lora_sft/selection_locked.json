@@ -1,0 +1,30 @@
+{
+  "seed": 43,
+  "source_selected": {
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed43/adapters/final",
+    "selected_from": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed43/adapters/lr2_step060",
+    "selection": {
+      "mean": 0.975,
+      "tasks": {
+        "beauty": 1.0,
+        "game": 0.94,
+        "baby": 0.96,
+        "office": 1.0
+      }
+    }
+  },
+  "retained_step_control": {
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed43/adapters/lr0_step020",
+    "selection": {
+      "mean": 0.685,
+      "tasks": {
+        "beauty": 0.7,
+        "game": 0.62,
+        "baby": 0.78,
+        "office": 0.64
+      }
+    },
+    "steps": 20
+  },
+  "target_used_for_selection": false
+}

@@ -1,0 +1,85 @@
+{
+  "name": "r3_system4",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r3_system4",
+  "selection": {
+    "mean": 0.63,
+    "tasks": {
+      "beauty": 0.64,
+      "game": 0.6,
+      "baby": 0.66,
+      "office": 0.62
+    }
+  },
+  "delta_l2": 0.10940399124797952,
+  "teacher_max_delta": 0.0,
+  "seconds": 54.55432486534119,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.14118972860160284,
+      "grad_norm": 3.964906692504883,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.1377825634481269,
+      "grad_norm": 4.829843997955322,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.05951468800776638,
+      "grad_norm": 2.254153251647949,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.12314566632267088,
+      "grad_norm": 4.441503047943115,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.08903956232825294,
+      "grad_norm": 3.2909367084503174,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.04865769521711627,
+      "grad_norm": 2.4987056255340576,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.03894799780391622,
+      "grad_norm": 0.8378229141235352,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.048570332408417016,
+      "grad_norm": 1.2927742004394531,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.0516578864044277,
+      "grad_norm": 2.9727957248687744,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.08822422700177412,
+      "grad_norm": 2.6881518363952637,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a model designed to predict a customer's rating (on a scale from 1 to 5) based on a product review. Your task is to analyze the sentiment, tone, and content of the review to determine the most appropriate numeric rating. \n\n- If the review is highly positive, assign a rating of 5.\n- If the review is positive but with some minor criticisms, assign a rating of 4.\n- If the review is neutral or mixed, assign a rating of 3.\n- If the review is negative with some positive aspects, assign a rating of 2.\n- If the review is highly negative or extremely dissatisfied, assign a rating of 1.\n\nYou should interpret the text carefully, taking into account the overall sentiment, specific complaints or praises, and the clarity of the review. At the end of your response, wrap your prediction in the format `<answer>XX</answer>`, where XX is the rated value from 1 to 5.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

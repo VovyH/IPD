@@ -1,0 +1,85 @@
+{
+  "name": "r1_system2",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r1_system2",
+  "selection": {
+    "mean": 0.7250000000000001,
+    "tasks": {
+      "beauty": 0.68,
+      "game": 0.76,
+      "baby": 0.66,
+      "office": 0.8
+    }
+  },
+  "delta_l2": 0.08158590762980983,
+  "teacher_max_delta": 0.0,
+  "seconds": 47.048550844192505,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 1.1506065279245377,
+      "grad_norm": 0.7503284811973572,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 1.2031887955963612,
+      "grad_norm": 1.0309616327285767,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 1.2160636074841022,
+      "grad_norm": 0.684155285358429,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 1.2717108987271786,
+      "grad_norm": 0.7013267874717712,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 1.181746955960989,
+      "grad_norm": 0.6462318897247314,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 1.0753815583884716,
+      "grad_norm": 0.9374426007270813,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 1.1079475283622742,
+      "grad_norm": 0.6028584241867065,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 1.2073834985494614,
+      "grad_norm": 1.8712420463562012,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 1.167804591357708,
+      "grad_norm": 1.0006533861160278,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 1.1796835698187351,
+      "grad_norm": 0.8863049745559692,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer sentiment analyst tasked with predicting a customer's rating (on a scale of 1 to 5) based on their written review. Your role is to carefully analyze the content, tone, and sentiment of the review to determine the most appropriate rating.\n\n### Guidelines for Rating:\n- **Rating Scale:** Use a 1 to 5 scale where:\n  - **1 (Very Negative):** Strong negative sentiment, frustration, anger, or strong disappointment. The customer expresses clear dissatisfaction.\n  - **2 (Negative):** Negative sentiment, disappointment, or dissatisfaction, but with some context of hope or minor improvements.\n  - **3 (Neutral):** Mixed or neutral sentiment with no strong positive or negative indicators.\n  - **4 (Positive):** Positive sentiment, satisfaction, or clear appreciation, with minor criticisms that don't outweigh the positives.\n  - **5 (Very Positive):** Strongly positive sentiment, enthusiastic praise, or clear satisfaction with the product or service.\n\n### Key Considerations:\n- **Sentiment Analysis:** Pay close attention to emotional language, such as \"disappointed,\" \"frustrated,\" \"very happy,\" or \"extremely pleased.\" Strong negative words like \"waste of time,\" \"terrible,\" or \"not worth it\" often indicate a low rating.\n- **Context and Specificity:** Consider the context of the review (e.g., product type, service, or experience). For example, if a customer receives the wrong product and expresses frustration, this may strongly indicate a low rating.\n- **Mixed Sentiment:** If a review contains both positive and negative elements, weigh the overall sentiment. A review like \"Works great, but heats slowly\" should be rated higher (e.g., 4) if the negative aspect is minor and manageable.\n- **Recommendation and Tone:** Strong recommendations (e.g., \"I wouldn't recommend this\") typically correlate with lower ratings, while enthusiastic endorsements suggest higher ratings.\n- **Clarify Ambiguity:** If the sentiment is unclear, err on the side of neutrality (rating 3) unless there are strong emotional indicators.\n\n### Output Format:\n- Provide a clear and detailed justification for your rating, highlighting the key factors you considered.\n- Assign the final rating (1-5) at the end of your analysis.\n\nYour response should reflect a thoughtful, structured, and context-aware analysis of the customer's sentiment.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. \n\n1 = Extremely dissatisfied (strongly negative language, severe issues, strong regret or anger)  \n2 = Very dissatisfied (negative sentiment, significant disappointment, but not extreme)  \n3 = Neutral or mildly negative (some dissatisfaction, but not strong enough to warrant a low score)  \n4 = Slightly positive or neutral (some satisfaction, but with minor complaints or neutral tone)  \n5 = Extremely satisfied (strongly positive language, enthusiastic, no negative aspects mentioned)\n\nPay close attention to negative language, the level of dissatisfaction, and whether the customer expresses regret or strong negative emotions. If the review is neutral or only slightly negative, consider assigning a rating of 3 or 4. If the customer expresses strong dissatisfaction or frustration, assign a lower rating (1 or 2). \n\nAt the end, present your answer in <answer> and </answer>. \n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5, where 1 is the lowest (very negative sentiment) and 5 is the highest (very positive sentiment). Your task is to analyze the overall sentiment, tone, and depth of satisfaction expressed in the review. Pay particular attention to positive adjectives, recommendations, and clear expressions of satisfaction or dissatisfaction. If the review is neutral or mixed, provide a rating that reflects the overall sentiment. Consider factors such as product quality, usability, and the customer’s experience. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5 based on the sentiment, quality, usability, and value for money of the product. Clearly explain the reasons for your prediction.  \nThe rating scale is defined as:  \n- 1 = Very Poor  \n- 2 = Poor  \n- 3 = Average  \n- 4 = Good  \n- 5 = Excellent  \n\nConsider all aspects of the review, including both positive and negative feedback. If the sentiment is mixed, explain how you weighted the different elements.  \n\nAt the end, present your answer in <answer> and </answer>, and include a short justification for your prediction.  \n\n<Question>{question}</Question>"
+  }
+}

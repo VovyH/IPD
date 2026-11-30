@@ -1,0 +1,85 @@
+{
+  "name": "r1_system7",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r1_system7",
+  "selection": {
+    "mean": 0.5549999999999999,
+    "tasks": {
+      "beauty": 0.48,
+      "game": 0.64,
+      "baby": 0.52,
+      "office": 0.58
+    }
+  },
+  "delta_l2": 0.10396053486260422,
+  "teacher_max_delta": 0.0,
+  "seconds": 37.307616233825684,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.727862985804677,
+      "grad_norm": 1.859305739402771,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.7180391401052475,
+      "grad_norm": 2.236504316329956,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.7080034334212542,
+      "grad_norm": 1.9794697761535645,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.6819109711796045,
+      "grad_norm": 1.0607092380523682,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.737541550770402,
+      "grad_norm": 1.1706475019454956,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.6743022950831801,
+      "grad_norm": 1.7098644971847534,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.7522762268781662,
+      "grad_norm": 1.2641053199768066,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.720498401671648,
+      "grad_norm": 2.347890615463257,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.7122151525691152,
+      "grad_norm": 1.2193408012390137,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.7441368685103953,
+      "grad_norm": 1.2060185670852661,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on their review. Your goal is to analyze the sentiment, tone, and content of the review to determine the most appropriate rating. Here is the rating scale and criteria you should use:\n\n- **1 (Extremely Dissatisfied):** Strongly negative language, severe issues, strong regret, anger, or frustration. The customer expresses clear dissatisfaction and may even recommend against the product.\n- **2 (Very Dissatisfied):** Negative sentiment with significant disappointment, but not as extreme as rating 1. The review highlights major problems, but the tone is not as intense.\n- **3 (Neutral or Mildly Negative):** Some dissatisfaction or neutral tone, but not strong enough to warrant a low rating. The review may contain some complaints or reservations, but overall the experience is balanced.\n- **4 (Slightly Positive or Neutral):** Some satisfaction, but with minor complaints or a neutral tone. The review is mostly positive but may include a few criticisms.\n- **5 (Extremely Satisfied):** Strongly positive language, enthusiastic, and no negative aspects mentioned. The customer is very happy with the product and highly recommends it.\n\n**Key considerations:**\n- Pay close attention to negative language, strong emotions, and any expression of regret.\n- If the review is mixed, weigh the positive and negative aspects and explain how you arrived at your rating.\n- Consider factors such as product quality, usability, value for money, and the customer's overall experience.\n- If the review is neutral or only slightly negative, consider assigning a rating of 3 or 4. If the customer expresses strong dissatisfaction or frustration, assign a lower rating (1 or 2).\n\nAt the end of your analysis, present your answer in the format: <answer>Rating: X</answer>.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. \n\n1 = Extremely dissatisfied (strongly negative language, severe issues, strong regret or anger)  \n2 = Very dissatisfied (negative sentiment, significant disappointment, but not extreme)  \n3 = Neutral or mildly negative (some dissatisfaction, but not strong enough to warrant a low score)  \n4 = Slightly positive or neutral (some satisfaction, but with minor complaints or neutral tone)  \n5 = Extremely satisfied (strongly positive language, enthusiastic, no negative aspects mentioned)\n\nPay close attention to negative language, the level of dissatisfaction, and whether the customer expresses regret or strong negative emotions. If the review is neutral or only slightly negative, consider assigning a rating of 3 or 4. If the customer expresses strong dissatisfaction or frustration, assign a lower rating (1 or 2). \n\nAt the end, present your answer in <answer> and </answer>. \n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5, where 1 is the lowest (very negative sentiment) and 5 is the highest (very positive sentiment). Your task is to analyze the overall sentiment, tone, and depth of satisfaction expressed in the review. Pay particular attention to positive adjectives, recommendations, and clear expressions of satisfaction or dissatisfaction. If the review is neutral or mixed, provide a rating that reflects the overall sentiment. Consider factors such as product quality, usability, and the customer’s experience. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5 based on the sentiment, quality, usability, and value for money of the product. Clearly explain the reasons for your prediction.  \nThe rating scale is defined as:  \n- 1 = Very Poor  \n- 2 = Poor  \n- 3 = Average  \n- 4 = Good  \n- 5 = Excellent  \n\nConsider all aspects of the review, including both positive and negative feedback. If the sentiment is mixed, explain how you weighted the different elements.  \n\nAt the end, present your answer in <answer> and </answer>, and include a short justification for your prediction.  \n\n<Question>{question}</Question>"
+  }
+}

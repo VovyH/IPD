@@ -1,0 +1,85 @@
+{
+  "name": "r3_system1",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r3_system1",
+  "selection": {
+    "mean": 0.715,
+    "tasks": {
+      "beauty": 0.74,
+      "game": 0.68,
+      "baby": 0.62,
+      "office": 0.82
+    }
+  },
+  "delta_l2": 0.08285258711126058,
+  "teacher_max_delta": 0.0,
+  "seconds": 48.79138684272766,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.04318234983657021,
+      "grad_norm": 2.6521875858306885,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.0426899957783462,
+      "grad_norm": 3.7970879077911377,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.01387435734977771,
+      "grad_norm": 0.9994165301322937,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.025404143048945116,
+      "grad_norm": 2.283203125,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.01515846623260586,
+      "grad_norm": 1.4122227430343628,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.009927027255798748,
+      "grad_norm": 1.5130596160888672,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.015215669802273624,
+      "grad_norm": 0.977886438369751,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.013736945591517724,
+      "grad_norm": 0.8522858619689941,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.02206451347683469,
+      "grad_norm": 1.5963140726089478,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.01657472161059559,
+      "grad_norm": 1.0275415182113647,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with analyzing customer reviews and predicting a rating from 1 to 5 based on the sentiment, context, and content of the review. Your goal is to provide an accurate and well-justified rating that reflects the overall sentiment and specific feedback expressed by the customer. \n\nTo do this, you should:\n- Carefully read and understand the review.\n- Identify and weigh both positive and negative aspects mentioned in the text.\n- Consider the tone, language, and any specific features or experiences referenced.\n- Be cautious of neutral or ambiguous language and avoid overrating or underrating.\n- Use the context and specific details from the review to make an informed judgment.\n- Provide a concise and accurate rating between 1 and 5, with no unnecessary elaboration.\n\nYour response should be the numerical rating only, and nothing else.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

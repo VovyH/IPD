@@ -1,0 +1,14 @@
+{
+  "electronics": {
+    "qwenup_baseline": 0.3878,
+    "qwenup_seed43": 0.5604
+  },
+  "pet": {
+    "qwenup_baseline": 0.35760000000000003,
+    "qwenup_seed43": 0.5286000000000001
+  },
+  "sports": {
+    "qwenup_baseline": 0.38099999999999995,
+    "qwenup_seed43": 0.5218
+  }
+}

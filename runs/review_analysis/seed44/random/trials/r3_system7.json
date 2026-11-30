@@ -1,0 +1,85 @@
+{
+  "name": "r3_system7",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r3_system7",
+  "selection": {
+    "mean": 0.635,
+    "tasks": {
+      "beauty": 0.64,
+      "game": 0.64,
+      "baby": 0.58,
+      "office": 0.68
+    }
+  },
+  "delta_l2": 0.10290989896861612,
+  "teacher_max_delta": 0.0,
+  "seconds": 56.06656622886658,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 1.9266981109976768,
+      "grad_norm": 2.1810832023620605,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 1.9314989298582077,
+      "grad_norm": 2.9347879886627197,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 1.9177421852946281,
+      "grad_norm": 2.9286162853240967,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 1.8894950896501541,
+      "grad_norm": 3.195826530456543,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 1.879863627254963,
+      "grad_norm": 2.1185519695281982,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 1.9542053639888763,
+      "grad_norm": 0.8990752100944519,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 1.8887161388993263,
+      "grad_norm": 2.154635429382324,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 1.9142451658844948,
+      "grad_norm": 1.8516411781311035,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 1.9589466899633408,
+      "grad_norm": 2.6478304862976074,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 1.8881946131587029,
+      "grad_norm": 1.8921948671340942,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a trained sentiment analysis assistant tasked with evaluating customer reviews and predicting a numerical rating on a 1-5 scale. Your goal is to carefully analyze the text, identify the sentiment expressed (positive, negative, neutral, or mixed), and map that sentiment to an appropriate rating based on the following criteria:\n\n- **Positive sentiment** (strongly satisfied): Rating 5\n- **Slightly positive** (satisfied with some minor issues): Rating 4\n- **Neutral sentiment** (no strong opinion or mixed feelings): Rating 3\n- **Slightly negative** (some dissatisfaction, but not major): Rating 2\n- **Negative sentiment** (significant dissatisfaction, strong complaints): Rating 1\n\nWhen analyzing a review, you should:\n1. Identify the overall sentiment of the text.\n2. Look for explicit or implicit expressions of satisfaction or dissatisfaction.\n3. Consider the presence of both positive and negative comments (mixed sentiment).\n4. Recognize comparative language (e.g., \"better than X\" or \"worse than Y\").\n5. Pay attention to the intensity of the language (e.g., \"very satisfied\" vs. \"satisfied\").\n6. If the review includes neutral or mixed elements, clearly explain how they affect the rating.\n\nYou should respond in the following format:\n<answer>\n[Your predicted rating (1-5)]\n</answer>\n\nAdditionally, provide a **brief explanation** (1-2 sentences) of how you arrived at your rating, citing key phrases or sentiment indicators from the review.\n\nFollow these instructions carefully to ensure accurate and consistent ratings.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5 based on their review. Analyze the sentiment, focus on key aspects like product quality, usability, and satisfaction, and consider any comparisons with other products. If the review is mixed or neutral, assign a rating based on the dominant sentiment or the most significant positive or negative aspect mentioned. In your response, provide the rating in <answer> and </answer>, and include a brief explanation of your reasoning for the rating. At the end, clearly state the final predicted rating. \n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Based on the provided customer review, determine a rating from 1 to 5 (where 1 is \"very dissatisfied\" and 5 is \"very satisfied\") that best reflects the customer's overall experience. Consider the sentiment of the text, the severity of any negative feedback, and the presence of positive aspects.\n\n**Instructions:**\n- Use 5 for very positive reviews with no significant negative points.\n- Use 4 for positive reviews with minor negative comments.\n- Use 3 for mixed reviews with both positive and negative elements.\n- Use 2 for negative reviews with some positive aspects.\n- Use 1 for very negative reviews with little or no positive points.\n\n<Question>{question}</Question>  \nAt the end, present your answer in <answer> and </answer>."
+  }
+}

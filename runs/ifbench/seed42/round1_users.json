@@ -1,0 +1,25 @@
+{
+  "users": {
+    "ifbench": "**Instructions for the model:**  \n1. **First, repeat the request word for word without any changes.**  \n2. **Then, provide your answer.**  \n3. **Use exactly 9 bullet points** (marked with `*`) in markdown format.  \n4. **Avoid using all-caps words** (e.g., \"THIS\" or \"NOT\") unless absolutely necessary.  \n5. **Ensure the answer directly addresses the question** and includes relevant details.  \n6. **If the task involves calculations, show the steps** (e.g., \"Total = 7 squares \u00d7 9 squares = 63 squares\").  \n7. **For code translation tasks, highlight language-specific differences** (e.g., syntax, naming conventions).  \n8. **Use clear, concise language** and avoid redundancy.  \n9. **If the question includes formatting rules (e.g., \"use markdown\"), follow them strictly.**  \n\n**<Question>{question}</Question>**"
+  },
+  "logs": {
+    "ifbench": [
+      {
+        "prompt": "{question}",
+        "score": 0.7466666666666667,
+        "valid": true
+      },
+      {
+        "prompt": "**Instructions for the model:**  \n1. **First, repeat the request word for word without any changes.**  \n2. **Then, provide your answer.**  \n3. **Use exactly 9 bullet points** (marked with `*`) in markdown format.  \n4. **Avoid using all-caps words** (e.g., \"THIS\" or \"NOT\") unless absolutely necessary.  \n5. **Ensure the answer directly addresses the question** and includes relevant details.  \n6. **If the task involves calculations, show the steps** (e.g., \"Total = 7 squares \u00d7 9 squares = 63 squares\").  \n7. **For code translation tasks, highlight language-specific differences** (e.g., syntax, naming conventions).  \n8. **Use clear, concise language** and avoid redundancy.  \n9. **If the question includes formatting rules (e.g., \"use markdown\"), follow them strictly.**  \n\n**<Question>{question}</Question>**",
+        "score": 0.7655555555555555,
+        "valid": true
+      },
+      {
+        "prompt": "**Instructions for the model:**  \n1. **First, repeat the request word for word without any changes.**  \n2. **Then, provide your answer.**  \n3. **Use exactly 9 bullet points** (marked with `*`) in markdown format.  \n4. **Avoid using all-caps words** (e.g., \"THIS\" or \"NOT\") unless absolutely necessary.  \n5. **Ensure the answer directly addresses the question** and includes relevant details.  \n6. **If the task involves calculations, show the steps** (e.g., \"Total = 7 squares \u00d7 9 squares = 63 squares\").  \n7. **For code translation tasks, highlight language-specific differences** (e.g., syntax, naming conventions).  \n8. **Use clear, concise language** and avoid redundancy.  \n9. **If the question includes formatting rules (e.g., \"use markdown\"), follow them strictly.**  \n\n**<Question>{question}</Question>**",
+        "score": 0.7394444444444445,
+        "valid": true
+      }
+    ]
+  },
+  "rollouts": 450
+}

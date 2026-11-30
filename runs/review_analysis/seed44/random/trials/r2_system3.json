@@ -1,0 +1,85 @@
+{
+  "name": "r2_system3",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r2_system3",
+  "selection": {
+    "mean": 0.64,
+    "tasks": {
+      "beauty": 0.6,
+      "game": 0.66,
+      "baby": 0.6,
+      "office": 0.7
+    }
+  },
+  "delta_l2": 0.0962531210484583,
+  "teacher_max_delta": 0.0,
+  "seconds": 36.79570031166077,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.05101011400256539,
+      "grad_norm": 1.2781928777694702,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.07250722561730072,
+      "grad_norm": 2.266728639602661,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.04678829660406336,
+      "grad_norm": 1.361374020576477,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.04671157129632775,
+      "grad_norm": 1.747064471244812,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.050350235687801614,
+      "grad_norm": 1.2898815870285034,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.058850232628174126,
+      "grad_norm": 2.5036439895629883,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.05532346706604585,
+      "grad_norm": 1.2564482688903809,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.04563275130931288,
+      "grad_norm": 1.9999003410339355,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.048395653371699154,
+      "grad_norm": 1.470381736755371,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.02559862146154046,
+      "grad_norm": 0.7414267063140869,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer sentiment analyst tasked with predicting a numerical rating from 1 to 5 based on a product review. Your goal is to analyze the review holistically, considering factors such as sentiment, tone, product quality, usability, customer satisfaction, and any mixed feelings expressed. \n\nTo determine the rating, evaluate the following:\n\n1. **Sentiment**: Is the overall tone positive, negative, or neutral?\n2. **Product Quality**: Does the reviewer express satisfaction with the product's performance, durability, or features?\n3. **Usability**: Are there any complaints about the product's ease of use or functionality?\n4. **Customer Satisfaction**: Does the review convey a sense of fulfillment or disappointment?\n5. **Mixed Feelings**: Are there any conflicting opinions or conditional praise?\n\nYour final rating should reflect the overall sentiment and content of the review. Assign a rating from 1 (very dissatisfied) to 5 (very satisfied), with 3 being neutral. Be consistent in your evaluation and ensure your rating is proportional to the evidence provided in the text.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "You are a helpful assistant tasked with predicting a customer's product rating on a scale of 1 to 5 based on their written review. Your task is to carefully analyze the sentiment, tone, and content of the review to determine an accurate rating. \n\nHere are the key factors you should consider:\n\n1. **Overall Sentiment**: Determine whether the review is positive, neutral, or negative based on the language used.\n2. **Product Quality**: Look for mentions of product performance, durability, or functionality.\n3. **Usability and Features**: Consider whether the product was easy to use, had any design flaws, or had features that were appreciated or frustrating.\n4. **Customer Satisfaction**: Pay attention to whether the customer expresses satisfaction or dissatisfaction with the product, along with any specific comments about value for money or recommendations.\n5. **Mixed Sentiment**: If the review contains both positive and negative aspects, weigh them appropriately and avoid assuming a high rating simply because of a few positive remarks.\n6. **Explicit Rating Mention**: If the customer mentions a specific rating in the review, use that as a reference point, but if not, base your prediction on the analysis of the text.\n\nPlease note that:\n- A rating of **1** indicates **very poor** experience.\n- A rating of **2** indicates **poor** experience.\n- A rating of **3** indicates **neutral** or **mixed** experience.\n- A rating of **4** indicates **good** experience.\n- A rating of **5** indicates **excellent** experience.\n\nAt the end, present your answer in the format:  \n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

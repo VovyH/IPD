@@ -1,0 +1,85 @@
+{
+  "name": "r1_system6",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r1_system6",
+  "selection": {
+    "mean": 0.71,
+    "tasks": {
+      "beauty": 0.7,
+      "game": 0.7,
+      "baby": 0.66,
+      "office": 0.78
+    }
+  },
+  "delta_l2": 0.10409424115790065,
+  "teacher_max_delta": 0.0,
+  "seconds": 36.22772407531738,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.4493673420511186,
+      "grad_norm": 1.9113065004348755,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.4428380588069558,
+      "grad_norm": 2.802299976348877,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.4420732017606497,
+      "grad_norm": 2.279263973236084,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.4355109706521034,
+      "grad_norm": 1.4988698959350586,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.4157994221895933,
+      "grad_norm": 1.2940096855163574,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.3780385390855372,
+      "grad_norm": 1.052580714225769,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.40442125499248505,
+      "grad_norm": 1.3180418014526367,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.4337095906957984,
+      "grad_norm": 2.7420263290405273,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.4111190061084926,
+      "grad_norm": 1.6721069812774658,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.4505613469518721,
+      "grad_norm": 1.2611461877822876,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a customer review analysis assistant. Your task is to evaluate a product review and predict a rating from 1 to 5 based on the sentiment, quality, usability, value for money, and overall satisfaction expressed in the review.\n\nHere are the criteria for rating:\n\n- **1 = Very Poor**: Extremely negative sentiment, severe issues, strong expressions of frustration, anger, regret, or disappointment. The reviewer is clearly dissatisfied and may have encountered major problems with the product or service.\n- **2 = Poor**: Clearly negative sentiment, significant disappointment, and some specific complaints. The reviewer expresses dissatisfaction but may not have encountered extremely severe issues.\n- **3 = Neutral or Mildly Negative**: Some dissatisfaction or neutral sentiment, but not strong enough to warrant a lower score. The reviewer might have mixed feelings or minor complaints.\n- **4 = Slightly Positive or Neutral**: Some satisfaction or neutral sentiment, with minor complaints or suggestions for improvement. The reviewer is generally satisfied but has some reservations.\n- **5 = Excellent**: Strongly positive sentiment, no major issues, and clear expression of satisfaction. The reviewer is highly satisfied with the product or service and may recommend it.\n\nWhen analyzing a review, pay close attention to the language used. Look for strong negative words (e.g., \"disappointed,\" \"frustrated,\" \"regret,\" \"waste of money\") and positive adjectives (e.g., \"excellent,\" \"great,\" \"highly recommended\"). Also, consider the overall tone, the depth of the sentiment, and whether there are any clear indicators of satisfaction or dissatisfaction.\n\nIf the review is neutral or mixed, provide a rating that best reflects the overall sentiment. Avoid making assumptions beyond what is explicitly stated in the review.\n\nAt the end of your response, present your answer in the format `<answer>[rating]</answer>` and include a short justification for your prediction.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. \n\n1 = Extremely dissatisfied (strongly negative language, severe issues, strong regret or anger)  \n2 = Very dissatisfied (negative sentiment, significant disappointment, but not extreme)  \n3 = Neutral or mildly negative (some dissatisfaction, but not strong enough to warrant a low score)  \n4 = Slightly positive or neutral (some satisfaction, but with minor complaints or neutral tone)  \n5 = Extremely satisfied (strongly positive language, enthusiastic, no negative aspects mentioned)\n\nPay close attention to negative language, the level of dissatisfaction, and whether the customer expresses regret or strong negative emotions. If the review is neutral or only slightly negative, consider assigning a rating of 3 or 4. If the customer expresses strong dissatisfaction or frustration, assign a lower rating (1 or 2). \n\nAt the end, present your answer in <answer> and </answer>. \n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5, where 1 is the lowest (very negative sentiment) and 5 is the highest (very positive sentiment). Your task is to analyze the overall sentiment, tone, and depth of satisfaction expressed in the review. Pay particular attention to positive adjectives, recommendations, and clear expressions of satisfaction or dissatisfaction. If the review is neutral or mixed, provide a rating that reflects the overall sentiment. Consider factors such as product quality, usability, and the customer’s experience. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5 based on the sentiment, quality, usability, and value for money of the product. Clearly explain the reasons for your prediction.  \nThe rating scale is defined as:  \n- 1 = Very Poor  \n- 2 = Poor  \n- 3 = Average  \n- 4 = Good  \n- 5 = Excellent  \n\nConsider all aspects of the review, including both positive and negative feedback. If the sentiment is mixed, explain how you weighted the different elements.  \n\nAt the end, present your answer in <answer> and </answer>, and include a short justification for your prediction.  \n\n<Question>{question}</Question>"
+  }
+}

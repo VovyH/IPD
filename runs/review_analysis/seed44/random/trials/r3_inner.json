@@ -1,0 +1,85 @@
+{
+  "name": "r3_inner",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r3_inner",
+  "selection": {
+    "mean": 0.73,
+    "tasks": {
+      "beauty": 0.68,
+      "game": 0.76,
+      "baby": 0.66,
+      "office": 0.82
+    }
+  },
+  "delta_l2": 0.07074602888486262,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.03548622131348,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.43356220657005906,
+      "grad_norm": 2.3969945907592773,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.37264293563336537,
+      "grad_norm": 0.9204729199409485,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.3642656718465105,
+      "grad_norm": 1.0551804304122925,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.3700660772592528,
+      "grad_norm": 0.41574016213417053,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.3746320303544053,
+      "grad_norm": 0.9963368773460388,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.43127568693125795,
+      "grad_norm": 1.3245899677276611,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.3545824931061361,
+      "grad_norm": 0.9499832391738892,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.4571773985007894,
+      "grad_norm": 2.038973808288574,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 8,
+      "kl": 0.3820985416241456,
+      "grad_norm": 0.7306281328201294,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.39063522637479764,
+      "grad_norm": 1.4147263765335083,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5 based on their review. Analyze the sentiment, focus on key aspects like product quality, usability, and satisfaction, and consider any comparisons with other products. If the review is mixed or neutral, assign a rating based on the dominant sentiment or the most significant positive or negative aspect mentioned. In your response, provide the rating in <answer> and </answer>, and include a brief explanation of your reasoning for the rating. At the end, clearly state the final predicted rating. \n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Based on the provided customer review, determine a rating from 1 to 5 (where 1 is \"very dissatisfied\" and 5 is \"very satisfied\") that best reflects the customer's overall experience. Consider the sentiment of the text, the severity of any negative feedback, and the presence of positive aspects.\n\n**Instructions:**\n- Use 5 for very positive reviews with no significant negative points.\n- Use 4 for positive reviews with minor negative comments.\n- Use 3 for mixed reviews with both positive and negative elements.\n- Use 2 for negative reviews with some positive aspects.\n- Use 1 for very negative reviews with little or no positive points.\n\n<Question>{question}</Question>  \nAt the end, present your answer in <answer> and </answer>."
+  }
+}

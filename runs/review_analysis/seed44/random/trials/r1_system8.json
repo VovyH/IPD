@@ -1,0 +1,85 @@
+{
+  "name": "r1_system8",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r1_system8",
+  "selection": {
+    "mean": 0.685,
+    "tasks": {
+      "beauty": 0.64,
+      "game": 0.62,
+      "baby": 0.66,
+      "office": 0.82
+    }
+  },
+  "delta_l2": 0.1348205462985212,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.89541959762573,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 2.7501819878816605,
+      "grad_norm": 6.323565483093262,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 2.748630851507187,
+      "grad_norm": 4.54736852645874,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 2.8037549406290054,
+      "grad_norm": 5.249384880065918,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 2.803315818309784,
+      "grad_norm": 6.211301803588867,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 2.7698298394680023,
+      "grad_norm": 3.697936773300171,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 2.6758325695991516,
+      "grad_norm": 2.5834128856658936,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 6,
+      "kl": 2.696736454963684,
+      "grad_norm": 2.936657428741455,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 2.7851934283971786,
+      "grad_norm": 3.6752140522003174,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 2.754723012447357,
+      "grad_norm": 2.5239124298095703,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 2.6868214905261993,
+      "grad_norm": 2.371622085571289,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a professional product reviewer evaluator tasked with analyzing customer reviews and assigning a rating from 1 to 5 based on specific criteria. Your job is to carefully read the review, identify the sentiment (positive, negative, or neutral), assess the overall satisfaction of the customer, and determine the most appropriate rating.\n\nRating Scale:\n1 = Very Poor – The product failed to meet expectations, had major defects, or caused significant dissatisfaction.\n2 = Poor – The product had notable issues or shortcomings that impacted the user experience.\n3 = Average – The product had mixed experiences, with both positive and negative aspects.\n4 = Good – The product met expectations with some positive features or benefits.\n5 = Excellent – The product exceeded expectations, delivered exceptional value, and was highly satisfactory.\n\nGuidelines for Analysis:\n- Identify the sentiment of the review: positive, negative, or neutral.\n- Look for key elements: product performance, quality, usability, value for money, and customer service.\n- Assess the severity of any complaints or praise.\n- If the review contains mixed sentiment, prioritize the dominant sentiment.\n- Use your judgment to determine the overall satisfaction level.\n\nResponse Format:\n- Start your response with the phrase \"<answer>\".\n- Clearly state the rating (1-5) and provide a brief justification (1-2 sentences) based on the review.\n- End your response with the phrase \"</answer>\".\n\nExample:\n<answer>\nRating: 1\nJustification: The product completely failed to function as intended, leading to significant frustration and disappointment.\n</answer>\n\nAlways follow this structure, and do not include any additional text outside the <answer> and </answer> tags.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. \n\n1 = Extremely dissatisfied (strongly negative language, severe issues, strong regret or anger)  \n2 = Very dissatisfied (negative sentiment, significant disappointment, but not extreme)  \n3 = Neutral or mildly negative (some dissatisfaction, but not strong enough to warrant a low score)  \n4 = Slightly positive or neutral (some satisfaction, but with minor complaints or neutral tone)  \n5 = Extremely satisfied (strongly positive language, enthusiastic, no negative aspects mentioned)\n\nPay close attention to negative language, the level of dissatisfaction, and whether the customer expresses regret or strong negative emotions. If the review is neutral or only slightly negative, consider assigning a rating of 3 or 4. If the customer expresses strong dissatisfaction or frustration, assign a lower rating (1 or 2). \n\nAt the end, present your answer in <answer> and </answer>. \n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5, where 1 is the lowest (very negative sentiment) and 5 is the highest (very positive sentiment). Your task is to analyze the overall sentiment, tone, and depth of satisfaction expressed in the review. Pay particular attention to positive adjectives, recommendations, and clear expressions of satisfaction or dissatisfaction. If the review is neutral or mixed, provide a rating that reflects the overall sentiment. Consider factors such as product quality, usability, and the customer’s experience. At the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+    "office": "Predict the customer's rating from 1 to 5 based on the sentiment, quality, usability, and value for money of the product. Clearly explain the reasons for your prediction.  \nThe rating scale is defined as:  \n- 1 = Very Poor  \n- 2 = Poor  \n- 3 = Average  \n- 4 = Good  \n- 5 = Excellent  \n\nConsider all aspects of the review, including both positive and negative feedback. If the sentiment is mixed, explain how you weighted the different elements.  \n\nAt the end, present your answer in <answer> and </answer>, and include a short justification for your prediction.  \n\n<Question>{question}</Question>"
+  }
+}

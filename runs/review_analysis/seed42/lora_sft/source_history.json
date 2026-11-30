@@ -1,0 +1,529 @@
+[
+  {
+    "name": "lr0_step010",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step010",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 10,
+    "selection": {
+      "mean": 0.71,
+      "tasks": {
+        "beauty": 0.76,
+        "game": 0.58,
+        "baby": 0.68,
+        "office": 0.82
+      }
+    },
+    "last_loss": 0.150574209226761
+  },
+  {
+    "name": "lr0_step020",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step020",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 20,
+    "selection": {
+      "mean": 0.7,
+      "tasks": {
+        "beauty": 0.76,
+        "game": 0.66,
+        "baby": 0.58,
+        "office": 0.8
+      }
+    },
+    "last_loss": 0.0969251488277223
+  },
+  {
+    "name": "lr0_step030",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step030",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 30,
+    "selection": {
+      "mean": 0.71,
+      "tasks": {
+        "beauty": 0.78,
+        "game": 0.68,
+        "baby": 0.58,
+        "office": 0.8
+      }
+    },
+    "last_loss": 0.03984650784695987
+  },
+  {
+    "name": "lr0_step040",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step040",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 40,
+    "selection": {
+      "mean": 0.725,
+      "tasks": {
+        "beauty": 0.82,
+        "game": 0.66,
+        "baby": 0.6,
+        "office": 0.82
+      }
+    },
+    "last_loss": 0.08252623939551995
+  },
+  {
+    "name": "lr0_step050",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step050",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 50,
+    "selection": {
+      "mean": 0.74,
+      "tasks": {
+        "beauty": 0.82,
+        "game": 0.68,
+        "baby": 0.64,
+        "office": 0.82
+      }
+    },
+    "last_loss": 0.10643542820616858
+  },
+  {
+    "name": "lr0_step060",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step060",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 60,
+    "selection": {
+      "mean": 0.75,
+      "tasks": {
+        "beauty": 0.86,
+        "game": 0.66,
+        "baby": 0.64,
+        "office": 0.84
+      }
+    },
+    "last_loss": 0.05569920079506119
+  },
+  {
+    "name": "lr0_step070",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step070",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 70,
+    "selection": {
+      "mean": 0.765,
+      "tasks": {
+        "beauty": 0.9,
+        "game": 0.66,
+        "baby": 0.66,
+        "office": 0.84
+      }
+    },
+    "last_loss": 0.05653348500163702
+  },
+  {
+    "name": "lr0_step080",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step080",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 80,
+    "selection": {
+      "mean": 0.765,
+      "tasks": {
+        "beauty": 0.9,
+        "game": 0.66,
+        "baby": 0.66,
+        "office": 0.84
+      }
+    },
+    "last_loss": 0.06191345740080578
+  },
+  {
+    "name": "lr0_step090",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step090",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 90,
+    "selection": {
+      "mean": 0.775,
+      "tasks": {
+        "beauty": 0.92,
+        "game": 0.68,
+        "baby": 0.66,
+        "office": 0.84
+      }
+    },
+    "last_loss": 0.0497920896668802
+  },
+  {
+    "name": "lr0_step100",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step100",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 100,
+    "selection": {
+      "mean": 0.7949999999999999,
+      "tasks": {
+        "beauty": 0.9,
+        "game": 0.7,
+        "baby": 0.7,
+        "office": 0.88
+      }
+    },
+    "last_loss": 0.08436011766025331
+  },
+  {
+    "name": "lr0_step110",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr0_step110",
+    "arm": 0,
+    "lr": 5e-06,
+    "step": 110,
+    "selection": {
+      "mean": 0.765,
+      "tasks": {
+        "beauty": 0.9,
+        "game": 0.68,
+        "baby": 0.66,
+        "office": 0.82
+      }
+    },
+    "last_loss": 0.07651928222185234
+  },
+  {
+    "name": "lr1_step010",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step010",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 10,
+    "selection": {
+      "mean": 0.72,
+      "tasks": {
+        "beauty": 0.8,
+        "game": 0.66,
+        "baby": 0.6,
+        "office": 0.82
+      }
+    },
+    "last_loss": 0.0945791813719552
+  },
+  {
+    "name": "lr1_step020",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step020",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 20,
+    "selection": {
+      "mean": 0.8049999999999999,
+      "tasks": {
+        "beauty": 0.88,
+        "game": 0.7,
+        "baby": 0.76,
+        "office": 0.88
+      }
+    },
+    "last_loss": 0.07750674543785863
+  },
+  {
+    "name": "lr1_step030",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step030",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 30,
+    "selection": {
+      "mean": 0.83,
+      "tasks": {
+        "beauty": 0.96,
+        "game": 0.76,
+        "baby": 0.74,
+        "office": 0.86
+      }
+    },
+    "last_loss": 0.04070599739861791
+  },
+  {
+    "name": "lr1_step040",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step040",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 40,
+    "selection": {
+      "mean": 0.84,
+      "tasks": {
+        "beauty": 0.94,
+        "game": 0.8,
+        "baby": 0.72,
+        "office": 0.9
+      }
+    },
+    "last_loss": 0.06310085137374699
+  },
+  {
+    "name": "lr1_step050",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step050",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 50,
+    "selection": {
+      "mean": 0.875,
+      "tasks": {
+        "beauty": 0.92,
+        "game": 0.82,
+        "baby": 0.9,
+        "office": 0.86
+      }
+    },
+    "last_loss": 0.0827252925173525
+  },
+  {
+    "name": "lr1_step060",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step060",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 60,
+    "selection": {
+      "mean": 0.865,
+      "tasks": {
+        "beauty": 0.94,
+        "game": 0.8,
+        "baby": 0.78,
+        "office": 0.94
+      }
+    },
+    "last_loss": 0.025997517876930942
+  },
+  {
+    "name": "lr1_step070",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step070",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 70,
+    "selection": {
+      "mean": 0.88,
+      "tasks": {
+        "beauty": 0.96,
+        "game": 0.86,
+        "baby": 0.8,
+        "office": 0.9
+      }
+    },
+    "last_loss": 0.03938667550391983
+  },
+  {
+    "name": "lr1_step080",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step080",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 80,
+    "selection": {
+      "mean": 0.9349999999999999,
+      "tasks": {
+        "beauty": 0.98,
+        "game": 0.84,
+        "baby": 0.94,
+        "office": 0.98
+      }
+    },
+    "last_loss": 0.019417501762291067
+  },
+  {
+    "name": "lr1_step090",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step090",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 90,
+    "selection": {
+      "mean": 0.955,
+      "tasks": {
+        "beauty": 0.98,
+        "game": 0.92,
+        "baby": 0.94,
+        "office": 0.98
+      }
+    },
+    "last_loss": 0.016011851226380713
+  },
+  {
+    "name": "lr1_step100",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr1_step100",
+    "arm": 1,
+    "lr": 2e-05,
+    "step": 100,
+    "selection": {
+      "mean": 0.985,
+      "tasks": {
+        "beauty": 1.0,
+        "game": 1.0,
+        "baby": 0.98,
+        "office": 0.96
+      }
+    },
+    "last_loss": 0.007602976103044057
+  },
+  {
+    "name": "lr2_step010",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step010",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 10,
+    "selection": {
+      "mean": 0.81,
+      "tasks": {
+        "beauty": 0.9,
+        "game": 0.72,
+        "baby": 0.78,
+        "office": 0.84
+      }
+    },
+    "last_loss": 0.11456028575776145
+  },
+  {
+    "name": "lr2_step020",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step020",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 20,
+    "selection": {
+      "mean": 0.8300000000000001,
+      "tasks": {
+        "beauty": 0.92,
+        "game": 0.78,
+        "baby": 0.76,
+        "office": 0.86
+      }
+    },
+    "last_loss": 0.06511673004570184
+  },
+  {
+    "name": "lr2_step030",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step030",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 30,
+    "selection": {
+      "mean": 0.88,
+      "tasks": {
+        "beauty": 0.98,
+        "game": 0.82,
+        "baby": 0.8,
+        "office": 0.92
+      }
+    },
+    "last_loss": 0.022059523818825255
+  },
+  {
+    "name": "lr2_step040",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step040",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 40,
+    "selection": {
+      "mean": 0.89,
+      "tasks": {
+        "beauty": 0.94,
+        "game": 0.84,
+        "baby": 0.88,
+        "office": 0.9
+      }
+    },
+    "last_loss": 0.04490700509995804
+  },
+  {
+    "name": "lr2_step050",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step050",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 50,
+    "selection": {
+      "mean": 0.9299999999999999,
+      "tasks": {
+        "beauty": 0.98,
+        "game": 0.86,
+        "baby": 0.92,
+        "office": 0.96
+      }
+    },
+    "last_loss": 0.024865034764843585
+  },
+  {
+    "name": "lr2_step060",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step060",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 60,
+    "selection": {
+      "mean": 0.94,
+      "tasks": {
+        "beauty": 0.96,
+        "game": 0.92,
+        "baby": 0.9,
+        "office": 0.98
+      }
+    },
+    "last_loss": 0.008587687276531142
+  },
+  {
+    "name": "lr2_step070",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step070",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 70,
+    "selection": {
+      "mean": 0.97,
+      "tasks": {
+        "beauty": 0.98,
+        "game": 1.0,
+        "baby": 0.96,
+        "office": 0.94
+      }
+    },
+    "last_loss": 0.012754390063719256
+  },
+  {
+    "name": "lr2_step080",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step080",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 80,
+    "selection": {
+      "mean": 0.96,
+      "tasks": {
+        "beauty": 0.96,
+        "game": 0.94,
+        "baby": 0.94,
+        "office": 1.0
+      }
+    },
+    "last_loss": 0.001177133730834612
+  },
+  {
+    "name": "lr2_step090",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step090",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 90,
+    "selection": {
+      "mean": 0.99,
+      "tasks": {
+        "beauty": 1.0,
+        "game": 1.0,
+        "baby": 0.98,
+        "office": 0.98
+      }
+    },
+    "last_loss": 0.0028295542202840807
+  },
+  {
+    "name": "lr2_step100",
+    "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/lora_sft_seed42/adapters/lr2_step100",
+    "arm": 2,
+    "lr": 0.0001,
+    "step": 100,
+    "selection": {
+      "mean": 0.995,
+      "tasks": {
+        "beauty": 1.0,
+        "game": 1.0,
+        "baby": 0.98,
+        "office": 1.0
+      }
+    },
+    "last_loss": 0.0006790982444613292
+  }
+]

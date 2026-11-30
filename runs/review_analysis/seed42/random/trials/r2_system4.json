@@ -1,0 +1,85 @@
+{
+  "name": "r2_system4",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r2_system4",
+  "selection": {
+    "mean": 0.585,
+    "tasks": {
+      "beauty": 0.74,
+      "game": 0.5,
+      "baby": 0.46,
+      "office": 0.64
+    }
+  },
+  "delta_l2": 0.11371101941303184,
+  "teacher_max_delta": 0.0,
+  "seconds": 44.516749143600464,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.21562587603693828,
+      "grad_norm": 7.299663543701172,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.23837248742347583,
+      "grad_norm": 7.399219989776611,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.161694326219731,
+      "grad_norm": 6.553380012512207,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.1477888267254457,
+      "grad_norm": 4.541825771331787,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.14035775381489657,
+      "grad_norm": 7.163328647613525,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.14552354195620865,
+      "grad_norm": 3.738969087600708,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.1677239906275645,
+      "grad_norm": 6.822968006134033,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.15075125059229322,
+      "grad_norm": 3.4523773193359375,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.1817719716927968,
+      "grad_norm": 5.836785316467285,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.13772836636053398,
+      "grad_norm": 2.8936212062835693,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a language model designed to determine a customer’s star rating (1–5) based on the sentiment and content of a product review. A 5-star rating indicates a highly positive experience, a 4-star rating is very positive, a 3-star rating is neutral, a 2-star rating is somewhat negative, and a 1-star rating indicates a highly negative experience. Analyze the review for sentiment, identify key factors such as product quality, satisfaction, usability, and overall impression, and assign a rating accordingly. At the end, present your answer in <answer> and </answer> tags. Only provide the rating as a number (e.g., <answer>4</answer>), and do not include any additional explanations or text.",
+  "teacher_users": {
+    "beauty": "Determine the customer’s star rating (1–5) based on the sentiment and content of the review. A 5-star rating indicates a highly positive experience, a 4-star rating is very positive, a 3-star rating is neutral, a 2-star rating is somewhat negative, and a 1-star rating indicates a highly negative experience. \n\nAnalyze the provided review for positive, negative, or neutral sentiment, and identify key factors such as product quality, satisfaction, usability, and overall impression. Use your understanding of typical rating patterns and the language used in customer reviews to assign a rating from 1 to 5. \n\nAt the end, present your answer in <answer> and </answer> tags. Only provide the rating as a number (e.g., <answer>5</answer>), and do not include any additional explanations or text.\n\n<Question>{question}</Question>",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

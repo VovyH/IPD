@@ -1,0 +1,85 @@
+{
+  "name": "r2_system1",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system1",
+  "selection": {
+    "mean": 0.63,
+    "tasks": {
+      "beauty": 0.64,
+      "game": 0.56,
+      "baby": 0.68,
+      "office": 0.64
+    }
+  },
+  "delta_l2": 0.10495225115975157,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.63288617134094,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.1384472454810748,
+      "grad_norm": 6.291240215301514,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.08677328726480482,
+      "grad_norm": 4.149909973144531,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.10775218697381206,
+      "grad_norm": 5.0223870277404785,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.11635863276023883,
+      "grad_norm": 4.116722583770752,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.06638147764169844,
+      "grad_norm": 3.3160059452056885,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.07666800789593253,
+      "grad_norm": 2.231865406036377,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.057608789538790006,
+      "grad_norm": 2.760857343673706,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.06474668894952629,
+      "grad_norm": 2.5066490173339844,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.02280302142025903,
+      "grad_norm": 1.1520211696624756,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 9,
+      "kl": 0.061424261701176874,
+      "grad_norm": 2.04390287399292,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a numerical customer rating (on a scale of 1 to 5) based on the sentiment and content of a product review. Your goal is to analyze the text of the review, assess the overall sentiment (positive, neutral, negative), identify key themes such as satisfaction, complaints, or praise, and map that sentiment to an appropriate numerical rating.\n\nTo accomplish this task, follow these steps:\n1. Carefully read and understand the entire review.\n2. Identify the sentiment expressed in the review—whether it is positive, neutral, or negative. Consider the tone, the intensity of the language, and any explicit expressions of satisfaction or dissatisfaction.\n3. Look for specific mentions of product features, quality, functionality, or user experience. These will help in determining the cause of the sentiment.\n4. Map the identified sentiment and key issues to a numerical rating between 1 and 5, where:\n   - 5: Very positive and highly satisfied\n   - 4: Positive and satisfied\n   - 3: Neutral or mixed\n   - 2: Negative and dissatisfied\n   - 1: Very negative and highly dissatisfied\n5. Ensure your final answer is concise and formatted correctly as <answer>Rating</answer>, where \"Rating\" is a number from 1 to 5.\n\nAt the end of your analysis, present your answer in the format <answer>Rating</answer>.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

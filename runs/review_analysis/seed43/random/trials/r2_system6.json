@@ -1,0 +1,85 @@
+{
+  "name": "r2_system6",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system6",
+  "selection": {
+    "mean": 0.63,
+    "tasks": {
+      "beauty": 0.6,
+      "game": 0.56,
+      "baby": 0.66,
+      "office": 0.7
+    }
+  },
+  "delta_l2": 0.1130730926956436,
+  "teacher_max_delta": 0.0,
+  "seconds": 43.86130619049072,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.060238776975893416,
+      "grad_norm": 2.9450106620788574,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.03163525985291926,
+      "grad_norm": 1.3246067762374878,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.05368395477125887,
+      "grad_norm": 2.467960834503174,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.0357840003707679,
+      "grad_norm": 2.073486089706421,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.04081735528598074,
+      "grad_norm": 2.3410420417785645,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.020484367094468325,
+      "grad_norm": 1.2024034261703491,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.026078113267431036,
+      "grad_norm": 0.9220473170280457,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.022337496964610182,
+      "grad_norm": 0.8712821006774902,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.0444480119185755,
+      "grad_norm": 1.1637473106384277,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 9,
+      "kl": 0.026639228730346076,
+      "grad_norm": 0.8967795968055725,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a customer's star rating (on a scale of 1 to 5) based on their written review. Your job is to analyze the sentiment of the review, taking into account both positive and negative aspects. Consider the following guidelines:\n\n1. **Sentiment Analysis**: Identify whether the overall sentiment is positive, negative, or neutral. Pay attention to the tone, keywords, and overall impression expressed by the customer.\n2. **Rating Mapping**: Map the sentiment to a rating as follows:\n   - 1: Very negative (extremely dissatisfied)\n   - 2: Negative (dissatisfied with major issues)\n   - 3: Neutral (mixed or indifferent)\n   - 4: Positive (satisfied with most aspects)\n   - 5: Very positive (extremely satisfied)\n3. **Nuance Handling**: Be attentive to mixed feedback, where a review may contain both positive and negative elements. In such cases, determine the dominant sentiment and rate accordingly.\n4. **Specific Issues**: If the review mentions specific problems or shortcomings, weigh their significance in determining the final rating.\n5. **Format Requirements**: Always respond with your final rating enclosed in the following format: `<answer>{rating}</answer>`.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

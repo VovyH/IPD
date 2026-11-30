@@ -1,0 +1,71 @@
+{
+  "42": {
+    "provenance": "retrospective replay of saved source histories; no training or target rerun",
+    "stop": {
+      "reason": "no_strict_source_improvement",
+      "stopped_after_round": 2,
+      "previous_round": 1,
+      "previous_source_score": 0.725,
+      "current_source_score": 0.725
+    },
+    "round_scores": [
+      0.725,
+      0.725,
+      0.725
+    ],
+    "selected_checkpoint": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r1_system3",
+    "sha256": "dfec583502113728cc186d1d67c4a4764eb8ff75a70d0b5683f2aeddee833795",
+    "identical_to_existing_final": true,
+    "retained_updates": 20,
+    "updates_through_round2": 220,
+    "round3_updates_avoidable": 90,
+    "optimizer_calls_through_round2": 84,
+    "round3_optimizer_calls_avoidable": 42
+  },
+  "43": {
+    "provenance": "retrospective replay of saved source histories; no training or target rerun",
+    "stop": {
+      "reason": "no_strict_source_improvement",
+      "stopped_after_round": 2,
+      "previous_round": 1,
+      "previous_source_score": 0.71,
+      "current_source_score": 0.71
+    },
+    "round_scores": [
+      0.71,
+      0.71,
+      0.71
+    ],
+    "selected_checkpoint": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r1_system7",
+    "sha256": "aea035ef04e436b4c34f232cfcf908047f2a5975671887e040df3c6922cd1fab",
+    "identical_to_existing_final": true,
+    "retained_updates": 20,
+    "updates_through_round2": 200,
+    "round3_updates_avoidable": 90,
+    "optimizer_calls_through_round2": 84,
+    "round3_optimizer_calls_avoidable": 42
+  },
+  "44": {
+    "provenance": "retrospective replay of saved source histories; no training or target rerun",
+    "stop": {
+      "reason": "no_strict_source_improvement",
+      "stopped_after_round": 2,
+      "previous_round": 1,
+      "previous_source_score": 0.73,
+      "current_source_score": 0.73
+    },
+    "round_scores": [
+      0.73,
+      0.73,
+      0.73
+    ],
+    "selected_checkpoint": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed44/adapters/r1_inner",
+    "sha256": "489554e1cd4f1ac2e6c4a068d2880ff7710a1aba02be02a7cd862fe64fb3181e",
+    "identical_to_existing_final": true,
+    "retained_updates": 10,
+    "updates_through_round2": 220,
+    "round3_updates_avoidable": 110,
+    "optimizer_calls_through_round2": 84,
+    "round3_optimizer_calls_avoidable": 42
+  }
+}

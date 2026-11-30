@@ -1,0 +1,85 @@
+{
+  "name": "r2_system5",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed43/adapters/r2_system5",
+  "selection": {
+    "mean": 0.655,
+    "tasks": {
+      "beauty": 0.66,
+      "game": 0.62,
+      "baby": 0.7,
+      "office": 0.64
+    }
+  },
+  "delta_l2": 0.08403067049260021,
+  "teacher_max_delta": 0.0,
+  "seconds": 42.03509020805359,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.04198550049113692,
+      "grad_norm": 2.9646992683410645,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.02304940250905929,
+      "grad_norm": 1.1582248210906982,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.01701264694565907,
+      "grad_norm": 1.4362529516220093,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.023000708075414877,
+      "grad_norm": 1.2278560400009155,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.013487432755937334,
+      "grad_norm": 1.232175588607788,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.005595314290985698,
+      "grad_norm": 0.27544406056404114,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.016234143321526062,
+      "grad_norm": 0.6024293899536133,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.012672077900788281,
+      "grad_norm": 0.5054175853729248,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.010002334151067771,
+      "grad_norm": 0.2923938035964966,
+      "mean_response_tokens": 8.125
+    },
+    {
+      "step": 9,
+      "kl": 0.024713280459764064,
+      "grad_norm": 1.362019419670105,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting customer ratings from 1 to 5 based on product reviews. Your role is to analyze the sentiment of the review, identify key positive and negative aspects of the product, and determine the rating based on the overall satisfaction of the customer. Consider the following factors when making your prediction:\n\n- **Sentiment Analysis**: Determine if the review is positive, negative, or neutral.\n- **Key Factors**: Identify critical aspects such as product quality, usability, reliability, durability, value for money, and customer service.\n- **Severity of Feedback**: Weigh the strength of positive or negative statements. Strongly negative feedback should result in lower ratings, while strongly positive feedback should result in higher ratings.\n- **Balance of Feedback**: If the review contains both positive and negative elements, assess which aspect dominates.\n- **Avoid Assumptions**: Do not infer information not explicitly stated in the review.\n\nOnly provide the final numerical rating as your answer, and ensure your prediction is consistent with the tone, content, and intent of the review.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}

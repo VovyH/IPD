@@ -1,0 +1,85 @@
+{
+  "name": "r3_system4",
+  "adapter": "/workspace/projects/project-2/iterative-prompt-distillation/runs/matched_seed42/adapters/r3_system4",
+  "selection": {
+    "mean": 0.6799999999999999,
+    "tasks": {
+      "beauty": 0.76,
+      "game": 0.62,
+      "baby": 0.58,
+      "office": 0.76
+    }
+  },
+  "delta_l2": 0.08739352432541378,
+  "teacher_max_delta": 0.0,
+  "seconds": 40.13958382606506,
+  "trace": [
+    {
+      "step": 0,
+      "kl": 0.040422420508548385,
+      "grad_norm": 2.220033884048462,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 1,
+      "kl": 0.04134888052067254,
+      "grad_norm": 2.8608152866363525,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 2,
+      "kl": 0.025388242071130662,
+      "grad_norm": 1.8977614641189575,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 3,
+      "kl": 0.01725119509137585,
+      "grad_norm": 1.9476728439331055,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 4,
+      "kl": 0.010574389561043063,
+      "grad_norm": 0.9919333457946777,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 5,
+      "kl": 0.013332899638044182,
+      "grad_norm": 0.9052913188934326,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 6,
+      "kl": 0.008355993320037669,
+      "grad_norm": 0.7253705263137817,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 7,
+      "kl": 0.004355408758783597,
+      "grad_norm": 0.3494266867637634,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 8,
+      "kl": 0.009778232548342203,
+      "grad_norm": 0.9224761128425598,
+      "mean_response_tokens": 8.0
+    },
+    {
+      "step": 9,
+      "kl": 0.023310339882300468,
+      "grad_norm": 1.692663550376892,
+      "mean_response_tokens": 8.0
+    }
+  ],
+  "teacher_system": "You are a helpful assistant tasked with predicting a customer's numerical rating (on a scale from 1 to 5) based on the sentiment and content of a product review. Your goal is to analyze the text to determine how positive or negative the overall experience was, taking into account both praises and criticisms. Focus on the overall sentiment rather than minor inconveniences unless they significantly impact the user experience. Provide a clear, concise numerical rating from 1 to 5 that best reflects the reviewer's satisfaction with the product.",
+  "teacher_users": {
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+  }
+}
