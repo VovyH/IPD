@@ -1,0 +1,102 @@
+{
+  "method": "gepa",
+  "benchmark": "grounding",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "GEPA",
+      "target": {
+        "U0": 10.0,
+        "fixed_10UP": 10.33
+      },
+      "domains": {
+        "grounding": {
+          "U0": 10.0,
+          "fixed_10UP": 10.33
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 12.0,
+          "fixed_10UP": 12.34
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 8.0,
+          "fixed_10UP": 8.32
+        }
+      },
+      "source": {
+        "host": "baidu03",
+        "path": "rerun-20261128/benchmark/runs/grounding/gepa_seed42/result.json",
+        "sha256": "ff96ca2fb10a35fd77dd5defcf389207306b6d036324f640a427baae5685f41a"
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "GEPA",
+      "target": {
+        "U0": 8.9,
+        "fixed_10UP": 8.34
+      },
+      "domains": {
+        "grounding": {
+          "U0": 8.9,
+          "fixed_10UP": 8.34
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 10.8,
+          "fixed_10UP": 10.280000000000001
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 7.000000000000001,
+          "fixed_10UP": 6.4
+        }
+      },
+      "source": {
+        "host": "baidu03",
+        "path": "rerun-20261128/benchmark/runs/grounding/gepa_seed43/result.json",
+        "sha256": "0faa89966e164c7d7f8927f08c08b6654878183a63809e261f4a70a0100816c3"
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "GEPA",
+      "target": {
+        "U0": 11.3,
+        "fixed_10UP": 10.950000000000001
+      },
+      "domains": {
+        "grounding": {
+          "U0": 11.3,
+          "fixed_10UP": 10.950000000000001
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 13.4,
+          "fixed_10UP": 13.320000000000002
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 9.2,
+          "fixed_10UP": 8.58
+        }
+      },
+      "source": {
+        "host": "baidu03",
+        "path": "rerun-20261128/benchmark/runs/grounding/gepa_seed44/result.json",
+        "sha256": "788fc739f40773a2fd54aa21bdc4ac48b9655198e7c0874291f872bb34de5bcc"
+      }
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

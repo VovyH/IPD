@@ -1,0 +1,32 @@
+[
+  {
+    "method": "default",
+    "benchmark": "grounding",
+    "seed": 42,
+    "targets": {
+      "original_U0": {
+        "natural_questions": {
+          "accuracy": 0.1,
+          "metric": "normalized_EM"
+        },
+        "web_qa": {
+          "accuracy": 0.06,
+          "metric": "normalized_EM"
+        }
+      },
+      "fixed_10UP": {
+        "natural_questions": {
+          "accuracy": 0.11420000000000001
+        },
+        "web_qa": {
+          "accuracy": 0.0892
+        }
+      }
+    },
+    "source": {
+      "host": "baidu03",
+      "path": "rerun-20261128/benchmark/runs/grounding/baseline/result.json",
+      "sha256": "2873bb73bf2533ec177e7018ea4f5cafbfd9678a6d1213d0760681e1c78c6dff"
+    }
+  }
+]

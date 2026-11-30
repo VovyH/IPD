@@ -1,0 +1,113 @@
+[
+  {
+    "method": "gepa",
+    "benchmark": "reasoning",
+    "seed": 42,
+    "targets": {
+      "original_U0": {
+        "object_counting": {
+          "accuracy": 0.345,
+          "metric": "accuracy"
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.465,
+          "metric": "accuracy"
+        },
+        "epistemic": {
+          "accuracy": 0.4375,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "object_counting": {
+          "accuracy": 0.29500000000000004
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.43425
+        },
+        "epistemic": {
+          "accuracy": 0.59575
+        }
+      }
+    },
+    "source": {
+      "host": "baidu03",
+      "path": "rerun-20261128/benchmark/runs/bigbench/gepa_seed42/result.json",
+      "sha256": "a90a8c9d0d011b294fb858b7cfbe7699d1a87bc2ee28bb3cbe8c7aa90a55fa6f"
+    }
+  },
+  {
+    "method": "gepa",
+    "benchmark": "reasoning",
+    "seed": 43,
+    "targets": {
+      "original_U0": {
+        "object_counting": {
+          "accuracy": 0.33,
+          "metric": "accuracy"
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.435,
+          "metric": "accuracy"
+        },
+        "epistemic": {
+          "accuracy": 0.475,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "object_counting": {
+          "accuracy": 0.2665
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.394
+        },
+        "epistemic": {
+          "accuracy": 0.57225
+        }
+      }
+    },
+    "source": {
+      "host": "baidu03",
+      "path": "rerun-20261128/benchmark/runs/bigbench/gepa_seed43/result.json",
+      "sha256": "85e72cfcc26b612a0ac44967806b497c029a78d334a37720f1b47f6e42a5180f"
+    }
+  },
+  {
+    "method": "gepa",
+    "benchmark": "reasoning",
+    "seed": 44,
+    "targets": {
+      "original_U0": {
+        "object_counting": {
+          "accuracy": 0.305,
+          "metric": "accuracy"
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.4575,
+          "metric": "accuracy"
+        },
+        "epistemic": {
+          "accuracy": 0.445,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "object_counting": {
+          "accuracy": 0.2915
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.41974999999999996
+        },
+        "epistemic": {
+          "accuracy": 0.47300000000000003
+        }
+      }
+    },
+    "source": {
+      "host": "baidu03",
+      "path": "rerun-20261128/benchmark/runs/bigbench/gepa_seed44/result.json",
+      "sha256": "1c48b607a6c9c05956df423cf813818f5aa259fe60256c93dc9d90f8eaf24eaf"
+    }
+  }
+]

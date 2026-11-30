@@ -1,0 +1,102 @@
+{
+  "method": "metaspo",
+  "benchmark": "grounding",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "MetaSPO",
+      "target": {
+        "U0": 6.300000000000001,
+        "fixed_10UP": 5.38
+      },
+      "domains": {
+        "grounding": {
+          "U0": 6.300000000000001,
+          "fixed_10UP": 5.38
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 7.000000000000001,
+          "fixed_10UP": 5.88
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 5.6000000000000005,
+          "fixed_10UP": 4.88
+        }
+      },
+      "source": {
+        "host": "39",
+        "path": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed42/result.json",
+        "sha256": "0e757e2ddde4b5ec473f02dfda0e45378c9c47dbafcb78ace04cdfaf016d1ecc"
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "MetaSPO",
+      "target": {
+        "U0": 9.2,
+        "fixed_10UP": 7.8
+      },
+      "domains": {
+        "grounding": {
+          "U0": 9.2,
+          "fixed_10UP": 7.8
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 9.6,
+          "fixed_10UP": 7.76
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 8.799999999999999,
+          "fixed_10UP": 7.84
+        }
+      },
+      "source": {
+        "host": "39",
+        "path": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed43/result.json",
+        "sha256": "31246e7505daf7aafe31081a7bdba0aa9f16a2a33e7c6056cf5771926c98de7d"
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "MetaSPO",
+      "target": {
+        "U0": 8.9,
+        "fixed_10UP": 7.6899999999999995
+      },
+      "domains": {
+        "grounding": {
+          "U0": 8.9,
+          "fixed_10UP": 7.6899999999999995
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 10.0,
+          "fixed_10UP": 9.02
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 7.8,
+          "fixed_10UP": 6.36
+        }
+      },
+      "source": {
+        "host": "39",
+        "path": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed44/result.json",
+        "sha256": "53aebe6458eff471603e144ff248c1de94e99b6410e351598219b04ae80f8d28"
+      }
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

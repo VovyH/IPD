@@ -10,12 +10,12 @@ rows = []
 for domain in ("medmcqa", "bigbench", "grounding", "review"):
     for seed in (42, 43, 44):
         if domain == "review":
-            subdir = Path(f"iterative-prompt-distillation/runs/matched_seed{seed}")
-            before, after = old/subdir, root/subdir
+            subdir = Path(f"review_analysis/runs/matched_seed{seed}")
+            before, after = old/"iterative-prompt-distillation"/"runs"/f"matched_seed{seed}", root/subdir
             u0, prompts = "final_original_user", "final_fixed_qwen_users"
         else:
-            subdir = Path(f"benchmark/runs/{domain}/ipd_seed{seed}")
-            before, after = old/"rerun-20261128"/subdir, root/subdir
+            subdir = Path(f"single_domain/runs/{domain}/ipd_seed{seed}")
+            before, after = old/"rerun-20261128"/"benchmark"/"runs"/domain/f"ipd_seed{seed}", root/subdir
             u0, prompts = "original_U0", "fixed_10UP"
         if not (after/"result.json").exists():
             continue

@@ -1,0 +1,195 @@
+{
+  "method": "sft",
+  "benchmark": "review_analysis",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "retained_steps",
+      "target": {
+        "U0": 72.33333333333334,
+        "fixed_10UP": 67.33333333333334
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 72.33333333333334,
+          "fixed_10UP": 67.33333333333334
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 74.4,
+          "fixed_10UP": 71.76
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 68.60000000000001,
+          "fixed_10UP": 66.7
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 74.0,
+          "fixed_10UP": 63.54
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "variant": "total_steps_source_selected",
+      "target": {
+        "U0": 75.86666666666667,
+        "fixed_10UP": 70.18666666666667
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 75.86666666666667,
+          "fixed_10UP": 70.18666666666667
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 78.4,
+          "fixed_10UP": 73.8
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 74.4,
+          "fixed_10UP": 71.41999999999999
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 74.8,
+          "fixed_10UP": 65.34
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "retained_steps",
+      "target": {
+        "U0": 73.4,
+        "fixed_10UP": 67.13333333333333
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 73.4,
+          "fixed_10UP": 67.13333333333333
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 76.0,
+          "fixed_10UP": 71.14
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 69.8,
+          "fixed_10UP": 66.75999999999999
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 74.4,
+          "fixed_10UP": 63.5
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "total_steps_source_selected",
+      "target": {
+        "U0": 72.26666666666667,
+        "fixed_10UP": 64.25333333333333
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 72.26666666666667,
+          "fixed_10UP": 64.25333333333333
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 74.4,
+          "fixed_10UP": 67.82000000000001
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 71.0,
+          "fixed_10UP": 65.0
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 71.39999999999999,
+          "fixed_10UP": 59.93999999999999
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "retained_steps",
+      "target": {
+        "U0": 74.26666666666667,
+        "fixed_10UP": 63.14666666666667
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 74.26666666666667,
+          "fixed_10UP": 63.14666666666667
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 77.4,
+          "fixed_10UP": 64.9
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 70.0,
+          "fixed_10UP": 63.959999999999994
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 75.4,
+          "fixed_10UP": 60.58
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "total_steps_source_selected",
+      "target": {
+        "U0": 77.2,
+        "fixed_10UP": 67.08
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 77.2,
+          "fixed_10UP": 67.08
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 80.80000000000001,
+          "fixed_10UP": 69.08000000000001
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 74.4,
+          "fixed_10UP": 68.82
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 76.4,
+          "fixed_10UP": 63.339999999999996
+        }
+      }
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

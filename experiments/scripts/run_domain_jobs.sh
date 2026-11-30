@@ -14,10 +14,10 @@ for job in "$@"; do
   domain=${job%_*}
   seed=${job##*_}
   if [[ $domain == review ]]; then
-    work="$root/iterative-prompt-distillation"
+    work="$root/review_analysis"
     cmd=(python -u train.py --seed "$seed" --out "runs/matched_seed$seed" --no-early-stop)
   else
-    work="$root/benchmark"
+    work="$root/single_domain"
     cmd=(python -u run.py --domain "$domain" --method ipd --seed "$seed")
   fi
   (cd "$work" && "${cmd[@]}") >"$root/logs/$job.log" 2>&1

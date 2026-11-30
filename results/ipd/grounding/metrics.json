@@ -1,0 +1,171 @@
+{
+  "method": "ipd",
+  "benchmark": "grounding",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "四簇",
+      "target": {
+        "U0": 14.5,
+        "fixed_10UP": 14.0
+      },
+      "domains": {
+        "grounding": {
+          "U0": 14.5,
+          "fixed_10UP": 14.0
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 16.400000000000002,
+          "fixed_10UP": 15.7
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 12.6,
+          "fixed_10UP": 12.3
+        }
+      },
+      "source_selection": 37.5
+    },
+    {
+      "seed": 42,
+      "variant": "随机",
+      "target": {
+        "U0": 11.399999999999999,
+        "fixed_10UP": 11.85
+      },
+      "domains": {
+        "grounding": {
+          "U0": 11.399999999999999,
+          "fixed_10UP": 11.85
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 12.6,
+          "fixed_10UP": 13.18
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 10.2,
+          "fixed_10UP": 10.52
+        }
+      },
+      "source_selection": 28.000000000000004
+    },
+    {
+      "seed": 43,
+      "variant": "四簇",
+      "target": {
+        "U0": 12.1,
+        "fixed_10UP": 12.92
+      },
+      "domains": {
+        "grounding": {
+          "U0": 12.1,
+          "fixed_10UP": 12.92
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 14.799999999999999,
+          "fixed_10UP": 14.760000000000002
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 9.4,
+          "fixed_10UP": 11.079999999999998
+        }
+      },
+      "source_selection": 31.5
+    },
+    {
+      "seed": 43,
+      "variant": "随机",
+      "target": {
+        "U0": 13.8,
+        "fixed_10UP": 13.850000000000001
+      },
+      "domains": {
+        "grounding": {
+          "U0": 13.8,
+          "fixed_10UP": 13.850000000000001
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 15.6,
+          "fixed_10UP": 15.4
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 12.0,
+          "fixed_10UP": 12.3
+        }
+      },
+      "source_selection": 31.5
+    },
+    {
+      "seed": 44,
+      "variant": "四簇",
+      "target": {
+        "U0": 14.0,
+        "fixed_10UP": 14.14
+      },
+      "domains": {
+        "grounding": {
+          "U0": 14.0,
+          "fixed_10UP": 14.14
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 16.0,
+          "fixed_10UP": 16.0
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 12.0,
+          "fixed_10UP": 12.28
+        }
+      },
+      "source_selection": 37.0
+    },
+    {
+      "seed": 44,
+      "variant": "随机",
+      "target": {
+        "U0": 12.6,
+        "fixed_10UP": 12.42
+      },
+      "domains": {
+        "grounding": {
+          "U0": 12.6,
+          "fixed_10UP": 12.42
+        }
+      },
+      "tasks": {
+        "natural_questions": {
+          "metric": "normalized EM",
+          "U0": 14.799999999999999,
+          "fixed_10UP": 14.12
+        },
+        "web_qa": {
+          "metric": "normalized EM",
+          "U0": 10.4,
+          "fixed_10UP": 10.72
+        }
+      },
+      "source_selection": 33.0
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

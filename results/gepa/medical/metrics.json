@@ -1,0 +1,132 @@
+{
+  "method": "gepa",
+  "benchmark": "medical",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "GEPA",
+      "target": {
+        "U0": 33.35376276839691,
+        "fixed_10UP": 32.80279341254951
+      },
+      "domains": {
+        "medical": {
+          "U0": 33.35376276839691,
+          "fixed_10UP": 32.80279341254951
+        }
+      },
+      "tasks": {
+        "dental": {
+          "metric": "accuracy",
+          "U0": 36.0,
+          "fixed_10UP": 35.0
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 41.02564102564102,
+          "fixed_10UP": 38.07692307692308
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 28.184281842818425,
+          "fixed_10UP": 28.048780487804876
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 28.205128205128204,
+          "fixed_10UP": 30.085470085470085
+        }
+      },
+      "source": {
+        "host": "baidu03",
+        "path": "rerun-20261128/benchmark/runs/medmcqa/gepa_seed42/result.json",
+        "sha256": "f78bfd95556830f3e7911da473f520567144b93251cfb37461a4ce0533ece8a0"
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "GEPA",
+      "target": {
+        "U0": 32.106389410047946,
+        "fixed_10UP": 31.232828851365436
+      },
+      "domains": {
+        "medical": {
+          "U0": 32.106389410047946,
+          "fixed_10UP": 31.232828851365436
+        }
+      },
+      "tasks": {
+        "dental": {
+          "metric": "accuracy",
+          "U0": 34.2,
+          "fixed_10UP": 34.160000000000004
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 34.61538461538461,
+          "fixed_10UP": 35.04273504273504
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 29.268292682926827,
+          "fixed_10UP": 27.181571815718154
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 30.34188034188034,
+          "fixed_10UP": 28.547008547008545
+        }
+      },
+      "source": {
+        "host": "baidu03",
+        "path": "rerun-20261128/benchmark/runs/medmcqa/gepa_seed43/result.json",
+        "sha256": "ffcb9f8c8834f789ccb4e36fe4d1095b61243d47b4e363652872264263da0749"
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "GEPA",
+      "target": {
+        "U0": 31.453960808838858,
+        "fixed_10UP": 30.92862101313321
+      },
+      "domains": {
+        "medical": {
+          "U0": 31.453960808838858,
+          "fixed_10UP": 30.92862101313321
+        }
+      },
+      "tasks": {
+        "dental": {
+          "metric": "accuracy",
+          "U0": 33.800000000000004,
+          "fixed_10UP": 34.54
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 36.324786324786324,
+          "fixed_10UP": 33.58974358974359
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 27.91327913279133,
+          "fixed_10UP": 28.319783197831978
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 27.77777777777778,
+          "fixed_10UP": 27.264957264957268
+        }
+      },
+      "source": {
+        "host": "baidu03",
+        "path": "rerun-20261128/benchmark/runs/medmcqa/gepa_seed44/result.json",
+        "sha256": "e110277621b54d868f1a8acf0cfd4bad390463b6c0b86bb45e18e30a9ed19519"
+      }
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

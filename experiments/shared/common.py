@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 
 from experiment_protocol import ROOT, prompt_domain
-IPD = ROOT.parent / "iterative-prompt-distillation"
+IPD = ROOT.parent / "review_analysis"
 sys.path[:0] = [str(ROOT / "reference"), str(ROOT / "gepa/src"), str(IPD)]
 os.environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")

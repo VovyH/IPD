@@ -1,21 +1,18 @@
-# IPD 实验结果
+# 实验指标
 
-主结果使用四簇选题、Qwen3-0.6B 学生。U₀ 使用默认用户提示，10UP 对固定十条用户提示取平均。表内分数乘以 100。
+选择方法后，再选择 benchmark。IPD 的逐题结果见 [runs/](../runs/README.md)；其他方法保存了从服务器结果提取的指标和来源哈希。
 
-逐题文件位于 `runs/<bench>/seed<seed>/result.json`。同一种子下的 `random/` 保存随机采样对照。原始文件位置和 SHA-256 见 [来源清单](sources.json)。
+| 方法 | 入口 | 已归档的 benchmark 页面 |
+| --- | --- | --- |
+| IPD | [ipd/](ipd/README.md) | Review Analysis, Medical, Reasoning, Grounding, CrossNER-AI, Global, IFBench, LiveBench-Math, HotpotQA |
+| GEPA | [gepa/](gepa/README.md) | Grounding, Medical, Reasoning, Review Analysis |
+| LoRA-SFT | [sft/](sft/README.md) | Review Analysis |
+| MetaSPO | [metaspo/](metaspo/README.md) | Grounding, Medical, Reasoning |
+| Default | [default/](default/README.md) | Grounding, Medical, Reasoning |
 
-| Benchmark | 完整种子 | 四簇 U₀ | 四簇 10UP | 指标或状态 |
-| --- | --- | --- | --- | --- |
-| [Review Analysis](review_analysis/metrics.md) | 42, 43, 44 | 74.71 | 65.22 | accuracy |
-| [Medical](medical/metrics.md) | 42, 43, 44 | 31.78 | 32.59 | accuracy |
-| [Reasoning](reasoning/metrics.md) | 42, 43, 44 | 44.86 | 43.45 | accuracy |
-| [Grounding](grounding/metrics.md) | 42, 43, 44 | 13.53 | 13.69 | normalized EM |
-| [CrossNER-AI](crossner_ai/metrics.md) | 42, 43, 44 | 0.00 | 0.08 | entity micro-F1 |
-| [Global](global/metrics.md) | 42, 43, 44 | 31.67 | 29.89 | 五领域宏平均 |
-| [IFBench](ifbench/metrics.md) | — | — | — | 已有 seed 42 的搜索记录，尚无最终测试分数。 |
-| [LiveBench-Math](livebench_math/metrics.md) | — | — | — | 已有 seed 42 的搜索记录，尚无最终测试分数。 |
-| [HotpotQA](hotpotqa/metrics.md) | — | — | — | 本次两台服务器的 IPD 归档中未找到该任务的最终测试结果。 |
+IPD 使用四簇主结果；SFT 的两个预算条件基于原版 Review 协议。GEPA、MetaSPO、Default 的指标从已有最终测试结果提取。
+这些页面记录各方法已有实验，比较时应同时核对页内的协议、模型和种子。
+Review 的早期 MetaSPO 固定 10UP 结果另见 [历史结果](../docs/RESULTS.md)。
 
-每个 benchmark 的指标页同时列出已有对照。Global 的冻结提示评估和 CrossNER-AI 的早期 8B 评估单列。
-
-更新各表可在项目根目录执行 `python scripts/summarize_benchmarks.py`。
+IPD 原文件的来源和 SHA-256 见 [sources.json](sources.json)。其他方法各 benchmark 的 source_metrics.json 保存其服务器来源和 SHA-256。
+在项目根目录执行 `python scripts/summarize_benchmarks.py` 可重建指标页。

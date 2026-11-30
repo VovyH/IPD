@@ -1,0 +1,201 @@
+{
+  "method": "ipd",
+  "benchmark": "review_analysis",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "四簇",
+      "target": {
+        "U0": 74.93333333333334,
+        "fixed_10UP": 66.18666666666667
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 74.93333333333334,
+          "fixed_10UP": 66.18666666666667
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 79.4,
+          "fixed_10UP": 68.7
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 69.0,
+          "fixed_10UP": 67.19999999999999
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 76.4,
+          "fixed_10UP": 62.660000000000004
+        }
+      },
+      "source_selection": 72.0
+    },
+    {
+      "seed": 42,
+      "variant": "随机",
+      "target": {
+        "U0": 74.53333333333333,
+        "fixed_10UP": 65.89999999999999
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 74.53333333333333,
+          "fixed_10UP": 65.89999999999999
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 78.2,
+          "fixed_10UP": 68.11999999999999
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 69.19999999999999,
+          "fixed_10UP": 67.12
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 76.2,
+          "fixed_10UP": 62.459999999999994
+        }
+      },
+      "source_selection": 72.5
+    },
+    {
+      "seed": 43,
+      "variant": "四簇",
+      "target": {
+        "U0": 75.13333333333334,
+        "fixed_10UP": 65.41333333333333
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 75.13333333333334,
+          "fixed_10UP": 65.41333333333333
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 78.60000000000001,
+          "fixed_10UP": 66.96
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 70.39999999999999,
+          "fixed_10UP": 66.86
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 76.4,
+          "fixed_10UP": 62.419999999999995
+        }
+      },
+      "source_selection": 73.5
+    },
+    {
+      "seed": 43,
+      "variant": "随机",
+      "target": {
+        "U0": 74.46666666666667,
+        "fixed_10UP": 66.43333333333334
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 74.46666666666667,
+          "fixed_10UP": 66.43333333333334
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 78.2,
+          "fixed_10UP": 69.38
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 69.8,
+          "fixed_10UP": 67.08000000000001
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 75.4,
+          "fixed_10UP": 62.839999999999996
+        }
+      },
+      "source_selection": 71.0
+    },
+    {
+      "seed": 44,
+      "variant": "四簇",
+      "target": {
+        "U0": 74.06666666666666,
+        "fixed_10UP": 64.06666666666666
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 74.06666666666666,
+          "fixed_10UP": 64.06666666666666
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 77.4,
+          "fixed_10UP": 66.32000000000001
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 69.39999999999999,
+          "fixed_10UP": 65.48
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 75.4,
+          "fixed_10UP": 60.4
+        }
+      },
+      "source_selection": 73.0
+    },
+    {
+      "seed": 44,
+      "variant": "随机",
+      "target": {
+        "U0": 73.4,
+        "fixed_10UP": 62.806666666666665
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 73.4,
+          "fixed_10UP": 62.806666666666665
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 77.8,
+          "fixed_10UP": 64.72
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 68.2,
+          "fixed_10UP": 63.74000000000001
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 74.2,
+          "fixed_10UP": 59.959999999999994
+        }
+      },
+      "source_selection": 73.0
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

@@ -1,0 +1,117 @@
+{
+  "method": "gepa",
+  "benchmark": "review_analysis",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "GEPA",
+      "target": {
+        "U0": 74.33333333333333,
+        "fixed_10UP": 73.40666666666667
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 74.33333333333333,
+          "fixed_10UP": 73.40666666666667
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 80.4,
+          "fixed_10UP": 77.5
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 68.8,
+          "fixed_10UP": 69.38
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 73.8,
+          "fixed_10UP": 73.33999999999999
+        }
+      },
+      "source": {
+        "host": "39",
+        "path": "gepa-review-analysis/runs/seed42/result.json",
+        "sha256": "8749226a0429b438733de792d48a3bc64f980e657f608df0356684a308b9fcf6"
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "GEPA",
+      "target": {
+        "U0": 69.0,
+        "fixed_10UP": 66.47333333333333
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 69.0,
+          "fixed_10UP": 66.47333333333333
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 73.4,
+          "fixed_10UP": 68.1
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 64.8,
+          "fixed_10UP": 63.46000000000001
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 68.8,
+          "fixed_10UP": 67.86
+        }
+      },
+      "source": {
+        "host": "39",
+        "path": "gepa-review-analysis/runs/seed43/result.json",
+        "sha256": "7040516f41138182bd7f58c42472916ba43ab2c0cfe4b7176b25d58d413ee8fd"
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "GEPA",
+      "target": {
+        "U0": 70.26666666666667,
+        "fixed_10UP": 70.60666666666667
+      },
+      "domains": {
+        "review_analysis": {
+          "U0": 70.26666666666667,
+          "fixed_10UP": 70.60666666666667
+        }
+      },
+      "tasks": {
+        "electronics": {
+          "metric": "accuracy",
+          "U0": 76.8,
+          "fixed_10UP": 74.8
+        },
+        "pet": {
+          "metric": "accuracy",
+          "U0": 65.8,
+          "fixed_10UP": 65.92
+        },
+        "sports": {
+          "metric": "accuracy",
+          "U0": 68.2,
+          "fixed_10UP": 71.1
+        }
+      },
+      "source": {
+        "host": "39",
+        "path": "gepa-review-analysis/runs/seed44/result.json",
+        "sha256": "388697912e3248e50c35276e1c40250c67b2ffef7f0fa1964bfc90bc95128412"
+      }
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

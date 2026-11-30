@@ -1,0 +1,104 @@
+[
+  {
+    "method": "gepa",
+    "benchmark": "review_analysis",
+    "seed": 42,
+    "targets": {
+      "original_U0": {
+        "electronics": {
+          "accuracy": 0.804
+        },
+        "pet": {
+          "accuracy": 0.688
+        },
+        "sports": {
+          "accuracy": 0.738
+        }
+      },
+      "fixed_10UP": {
+        "electronics": {
+          "accuracy": 0.775
+        },
+        "pet": {
+          "accuracy": 0.6938
+        },
+        "sports": {
+          "accuracy": 0.7333999999999999
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "gepa-review-analysis/runs/seed42/result.json",
+      "sha256": "8749226a0429b438733de792d48a3bc64f980e657f608df0356684a308b9fcf6"
+    }
+  },
+  {
+    "method": "gepa",
+    "benchmark": "review_analysis",
+    "seed": 43,
+    "targets": {
+      "original_U0": {
+        "electronics": {
+          "accuracy": 0.734
+        },
+        "pet": {
+          "accuracy": 0.648
+        },
+        "sports": {
+          "accuracy": 0.688
+        }
+      },
+      "fixed_10UP": {
+        "electronics": {
+          "accuracy": 0.6809999999999999
+        },
+        "pet": {
+          "accuracy": 0.6346
+        },
+        "sports": {
+          "accuracy": 0.6786
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "gepa-review-analysis/runs/seed43/result.json",
+      "sha256": "7040516f41138182bd7f58c42472916ba43ab2c0cfe4b7176b25d58d413ee8fd"
+    }
+  },
+  {
+    "method": "gepa",
+    "benchmark": "review_analysis",
+    "seed": 44,
+    "targets": {
+      "original_U0": {
+        "electronics": {
+          "accuracy": 0.768
+        },
+        "pet": {
+          "accuracy": 0.658
+        },
+        "sports": {
+          "accuracy": 0.682
+        }
+      },
+      "fixed_10UP": {
+        "electronics": {
+          "accuracy": 0.748
+        },
+        "pet": {
+          "accuracy": 0.6592
+        },
+        "sports": {
+          "accuracy": 0.711
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "gepa-review-analysis/runs/seed44/result.json",
+      "sha256": "388697912e3248e50c35276e1c40250c67b2ffef7f0fa1964bfc90bc95128412"
+    }
+  }
+]

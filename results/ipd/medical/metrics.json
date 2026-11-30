@@ -1,0 +1,231 @@
+{
+  "method": "ipd",
+  "benchmark": "medical",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "四簇",
+      "target": {
+        "U0": 33.714832186783404,
+        "fixed_10UP": 34.116544715447155
+      },
+      "domains": {
+        "medical": {
+          "U0": 33.714832186783404,
+          "fixed_10UP": 34.116544715447155
+        }
+      },
+      "tasks": {
+        "dental": {
+          "metric": "accuracy",
+          "U0": 36.6,
+          "fixed_10UP": 38.580000000000005
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 38.034188034188034,
+          "fixed_10UP": 35.8974358974359
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 31.16531165311653,
+          "fixed_10UP": 32.33062330623306
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 29.059829059829063,
+          "fixed_10UP": 29.65811965811966
+        }
+      },
+      "source_selection": 36.0
+    },
+    {
+      "seed": 42,
+      "variant": "随机",
+      "target": {
+        "U0": 31.84369397540129,
+        "fixed_10UP": 32.82055451323744
+      },
+      "domains": {
+        "medical": {
+          "U0": 31.84369397540129,
+          "fixed_10UP": 32.82055451323744
+        }
+      },
+      "tasks": {
+        "dental": {
+          "metric": "accuracy",
+          "U0": 34.4,
+          "fixed_10UP": 36.4
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 33.33333333333333,
+          "fixed_10UP": 34.572649572649574
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 31.43631436314363,
+          "fixed_10UP": 31.463414634146343
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 28.205128205128204,
+          "fixed_10UP": 28.846153846153843
+        }
+      },
+      "source_selection": 36.5
+    },
+    {
+      "seed": 43,
+      "variant": "四簇",
+      "target": {
+        "U0": 30.795007296226807,
+        "fixed_10UP": 32.36720762976861
+      },
+      "domains": {
+        "medical": {
+          "U0": 30.795007296226807,
+          "fixed_10UP": 32.36720762976861
+        }
+      },
+      "tasks": {
+        "dental": {
+          "metric": "accuracy",
+          "U0": 31.8,
+          "fixed_10UP": 33.34
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 31.196581196581196,
+          "fixed_10UP": 35.81196581196581
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 31.978319783197833,
+          "fixed_10UP": 30.48780487804878
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 28.205128205128204,
+          "fixed_10UP": 29.82905982905983
+        }
+      },
+      "source_selection": 40.5
+    },
+    {
+      "seed": 43,
+      "variant": "随机",
+      "target": {
+        "U0": 31.353960808838856,
+        "fixed_10UP": 32.322986241400876
+      },
+      "domains": {
+        "medical": {
+          "U0": 31.353960808838856,
+          "fixed_10UP": 32.322986241400876
+        }
+      },
+      "tasks": {
+        "dental": {
+          "metric": "accuracy",
+          "U0": 33.4,
+          "fixed_10UP": 35.18
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 35.47008547008547,
+          "fixed_10UP": 35.256410256410255
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 27.91327913279133,
+          "fixed_10UP": 30.650406504065042
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 28.63247863247863,
+          "fixed_10UP": 28.205128205128204
+        }
+      },
+      "source_selection": 41.5
+    },
+    {
+      "seed": 44,
+      "variant": "四簇",
+      "target": {
+        "U0": 30.817302480717114,
+        "fixed_10UP": 31.2851011048572
+      },
+      "domains": {
+        "medical": {
+          "U0": 30.817302480717114,
+          "fixed_10UP": 31.2851011048572
+        }
+      },
+      "tasks": {
+        "dental": {
+          "metric": "accuracy",
+          "U0": 29.2,
+          "fixed_10UP": 33.160000000000004
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 35.8974358974359,
+          "fixed_10UP": 34.35897435897436
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 29.539295392953928,
+          "fixed_10UP": 29.159891598915987
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 28.63247863247863,
+          "fixed_10UP": 28.46153846153846
+        }
+      },
+      "source_selection": 40.5
+    },
+    {
+      "seed": 44,
+      "variant": "随机",
+      "target": {
+        "U0": 30.063091515530537,
+        "fixed_10UP": 28.33230560767146
+      },
+      "domains": {
+        "medical": {
+          "U0": 30.063091515530537,
+          "fixed_10UP": 28.33230560767146
+        }
+      },
+      "tasks": {
+        "dental": {
+          "metric": "accuracy",
+          "U0": 29.799999999999997,
+          "fixed_10UP": 27.240000000000002
+        },
+        "anatomy": {
+          "metric": "accuracy",
+          "U0": 31.62393162393162,
+          "fixed_10UP": 30.726495726495724
+        },
+        "surgery": {
+          "metric": "accuracy",
+          "U0": 30.62330623306233,
+          "fixed_10UP": 28.48238482384824
+        },
+        "pediatrics": {
+          "metric": "accuracy",
+          "U0": 28.205128205128204,
+          "fixed_10UP": 26.880341880341884
+        }
+      },
+      "source_selection": 39.5
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

@@ -1,0 +1,10 @@
+{
+  "method": "ipd",
+  "benchmark": "livebench_math",
+  "units": "percent (counts are integers)",
+  "runs": [],
+  "other_evaluations": {},
+  "partial_seeds": [
+    42
+  ]
+}

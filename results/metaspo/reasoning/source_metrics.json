@@ -1,0 +1,113 @@
+[
+  {
+    "method": "metaspo",
+    "benchmark": "reasoning",
+    "seed": 42,
+    "targets": {
+      "original_U0": {
+        "object_counting": {
+          "accuracy": 0.38,
+          "metric": "accuracy"
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.4925,
+          "metric": "accuracy"
+        },
+        "epistemic": {
+          "accuracy": 0.46,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "object_counting": {
+          "accuracy": 0.3095
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.44625000000000004
+        },
+        "epistemic": {
+          "accuracy": 0.42750000000000005
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed42/result.json",
+      "sha256": "cff7c440b99ccaef82f30b2eb95082efcca866eb9457b5d736ccdf261cd3340f"
+    }
+  },
+  {
+    "method": "metaspo",
+    "benchmark": "reasoning",
+    "seed": 43,
+    "targets": {
+      "original_U0": {
+        "object_counting": {
+          "accuracy": 0.39,
+          "metric": "accuracy"
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.455,
+          "metric": "accuracy"
+        },
+        "epistemic": {
+          "accuracy": 0.4625,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "object_counting": {
+          "accuracy": 0.308
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.367
+        },
+        "epistemic": {
+          "accuracy": 0.6005
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed43/result.json",
+      "sha256": "8282520b6d3974607314c0e9cfd19428796352af91f1b4d42f62ddf59d5c559e"
+    }
+  },
+  {
+    "method": "metaspo",
+    "benchmark": "reasoning",
+    "seed": 44,
+    "targets": {
+      "original_U0": {
+        "object_counting": {
+          "accuracy": 0.355,
+          "metric": "accuracy"
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.3775,
+          "metric": "accuracy"
+        },
+        "epistemic": {
+          "accuracy": 0.4425,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "object_counting": {
+          "accuracy": 0.319
+        },
+        "reasoning_colored_objects": {
+          "accuracy": 0.38825
+        },
+        "epistemic": {
+          "accuracy": 0.43674999999999997
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed44/result.json",
+      "sha256": "a7518b4c226e0ebbdd4ebb6fdc0a512dc09d3a1977f1ed7985ded446158c58fa"
+    }
+  }
+]

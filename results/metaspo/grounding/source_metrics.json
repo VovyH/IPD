@@ -1,0 +1,92 @@
+[
+  {
+    "method": "metaspo",
+    "benchmark": "grounding",
+    "seed": 42,
+    "targets": {
+      "original_U0": {
+        "natural_questions": {
+          "accuracy": 0.07,
+          "metric": "normalized_EM"
+        },
+        "web_qa": {
+          "accuracy": 0.056,
+          "metric": "normalized_EM"
+        }
+      },
+      "fixed_10UP": {
+        "natural_questions": {
+          "accuracy": 0.0588
+        },
+        "web_qa": {
+          "accuracy": 0.048799999999999996
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed42/result.json",
+      "sha256": "0e757e2ddde4b5ec473f02dfda0e45378c9c47dbafcb78ace04cdfaf016d1ecc"
+    }
+  },
+  {
+    "method": "metaspo",
+    "benchmark": "grounding",
+    "seed": 43,
+    "targets": {
+      "original_U0": {
+        "natural_questions": {
+          "accuracy": 0.096,
+          "metric": "normalized_EM"
+        },
+        "web_qa": {
+          "accuracy": 0.088,
+          "metric": "normalized_EM"
+        }
+      },
+      "fixed_10UP": {
+        "natural_questions": {
+          "accuracy": 0.0776
+        },
+        "web_qa": {
+          "accuracy": 0.0784
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed43/result.json",
+      "sha256": "31246e7505daf7aafe31081a7bdba0aa9f16a2a33e7c6056cf5771926c98de7d"
+    }
+  },
+  {
+    "method": "metaspo",
+    "benchmark": "grounding",
+    "seed": 44,
+    "targets": {
+      "original_U0": {
+        "natural_questions": {
+          "accuracy": 0.1,
+          "metric": "normalized_EM"
+        },
+        "web_qa": {
+          "accuracy": 0.078,
+          "metric": "normalized_EM"
+        }
+      },
+      "fixed_10UP": {
+        "natural_questions": {
+          "accuracy": 0.0902
+        },
+        "web_qa": {
+          "accuracy": 0.0636
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed44/result.json",
+      "sha256": "53aebe6458eff471603e144ff248c1de94e99b6410e351598219b04ae80f8d28"
+    }
+  }
+]

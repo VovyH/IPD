@@ -1,28 +1,54 @@
-# 多领域实验
+# experiments 怎样对应各个实验
 
-本目录来自 baidu03 的四簇 IPD 实验代码。指标从仓库根目录的 [results/README.md](../results/README.md) 查看，逐种子完整结果从 `runs/<bench>/seed42/result.json` 查看。
+这里保存四簇 IPD 和多领域适配代码。根目录的 `train.py` 运行原版随机采样 Review；本目录的 `review_analysis/train.py` 运行四簇 Review。两者使用各自的训练器，方便对照采样规则。
 
-| 实验 | 代码入口 |
-|---|---|
-| Medical、Reasoning、Grounding | `benchmark/run.py` |
-| CrossNER-AI、Global | `followup/run_transfer.py` |
-| 冻结原始 0.6B、固定 U₀ 的提示评估 | `followup/frozen_global/evaluate.py` |
-| 四簇版 Review Analysis | `iterative-prompt-distillation/train.py` |
-| 共用训练器和评估器 | `shared/` |
+先按研究任务选入口，再读共用实现。
 
-## 运行准备
+| 子目录 | 解决的具体工作 | 说明 |
+|---|---|---|
+| [single_domain/](single_domain/README.md) | 分别在 Medical、Reasoning、Grounding 上运行 | 每次训练一个领域 |
+| [transfer/](transfer/README.md) | CrossNER 与 Global | Global 一起学习五领域源任务 |
+| [review_analysis/](review_analysis/README.md) | Review 的四簇组批 | 与原版 Review 作采样对照 |
+| [shared/](shared/README.md) | 多领域数据、评分、蒸馏 | 单领域与迁移实验复用 |
+| `vendor/` | MetaSPO 任务实现与 GEPA 源码 | 来源见 [THIRD_PARTY.md](../THIRD_PARTY.md) |
+| `scripts/` | 原批次调度与采样对比脚本 | 沿用该批次的运行目录约定 |
 
-代码沿用原容器的 Python/CUDA 依赖，精确版本见仓库根目录的 `environment.json`。以独立于仓库的目录存放 Qwen3-0.6B、Qwen3-8B，并通过环境变量 `PROMPT_DISTILL_MODEL_ROOT` 指定该目录。
+## 代码怎样连接
 
-多领域预处理数据保存在 baidu03 的 `/data/wuyuhang/projects/project-2/ipd-cluster-batch-20261128/followup/datasets/`，该目录包含指向既有数据的链接。将其实际内容复制到本目录的 `followup/datasets/`。单领域代码需在 `benchmark/datasets/` 配置相同的 medmcqa、bigbench 和 grounding 数据。选题清单保存在 `benchmark/manifests/` 和 `followup/manifests/`，供复现核对。
+```text
+single_domain/run.py       transfer/run_transfer.py
+         ↓                           ↓
+各自的 experiment_protocol.py（选择数据根目录、组批和计数规则）
+         ↓                           ↓
+              shared/trainers.py
+                      ↓
+    四簇 Review 的训练控制 + prompt_distill 基础模块
+                      ↓
+        runtime.py / prompt_writer.py / 评分
+```
 
-在配置好数据后，可执行下面的预检。它会核对原种子的数据清单。
+`single_domain/common.py` 和 `transfer/common.py` 都指向 `shared/common.py`。各自的 `experiment_protocol.py` 提供该实验需要的路径、批次选择及训练数据计数，因此公共训练器能保持一份实现。
+
+## 在有数据和模型的环境里运行
+
+模型目录用 `PROMPT_DISTILL_MODEL_ROOT` 指定，含 `Qwen3-0.6B/` 和 `Qwen3-8B/`。Python/CUDA 版本见 [environment.json](../environment.json)。
+
+Review 的数据在仓库根目录 `datasets/amazon/`，由实验目录相对链接复用。多领域预处理数据在 baidu03 原目录 `/data/wuyuhang/projects/project-2/ipd-cluster-batch-20261128/followup/datasets/`。复制时需取得符号链接所指向的实际内容，并按以下位置放置。
+
+```text
+experiments/single_domain/datasets/{medmcqa,bigbench,grounding}/
+experiments/transfer/datasets/{medmcqa,bigbench,grounding,amazon,ner}/
+```
+
+数据准备好后，先执行只核对数据和评分的预检。
 
 ```bash
-cd experiments/followup
+cd experiments/transfer
 python run_transfer.py global cluster 42 --preflight
 ```
 
-仓库归档仅供核查已完成结果。首次重训应指定新的输出目录。历史队列和比较脚本保留了原服务器的运行目录约定，其原位置记录见根目录 `results/sources.json`。
+`manifests/` 记录原实验各任务使用的题目哈希。预检会对照它检查数据口径。各实验入口的输出仍遵循原批次的运行约定；新运行应使用新目录，已有汇总从仓库根目录 [results/](../results/README.md) 查看。
 
-`vendor/reference/` 保留 MetaSPO 的任务处理与评分，`vendor/gepa/` 保留当时使用的 GEPA 源码。第三方来源见根目录 `THIRD_PARTY.md`。
+`sampling-comparison.json`、`paired_scores.json` 是原批次的逐项对照记录。旧调度和对照脚本还需要服务器上的原始训练目录，调用前先检查脚本的输入路径。
+
+[返回项目首页](../README.md)

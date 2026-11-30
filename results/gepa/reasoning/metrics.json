@@ -1,0 +1,117 @@
+{
+  "method": "gepa",
+  "benchmark": "reasoning",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "GEPA",
+      "target": {
+        "U0": 41.583333333333336,
+        "fixed_10UP": 44.16666666666667
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 41.583333333333336,
+          "fixed_10UP": 44.16666666666667
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 34.5,
+          "fixed_10UP": 29.500000000000004
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 46.5,
+          "fixed_10UP": 43.425000000000004
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 43.75,
+          "fixed_10UP": 59.575
+        }
+      },
+      "source": {
+        "host": "baidu03",
+        "path": "rerun-20261128/benchmark/runs/bigbench/gepa_seed42/result.json",
+        "sha256": "a90a8c9d0d011b294fb858b7cfbe7699d1a87bc2ee28bb3cbe8c7aa90a55fa6f"
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "GEPA",
+      "target": {
+        "U0": 41.333333333333336,
+        "fixed_10UP": 41.09166666666667
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 41.333333333333336,
+          "fixed_10UP": 41.09166666666667
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 33.0,
+          "fixed_10UP": 26.650000000000002
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 43.5,
+          "fixed_10UP": 39.4
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 47.5,
+          "fixed_10UP": 57.225
+        }
+      },
+      "source": {
+        "host": "baidu03",
+        "path": "rerun-20261128/benchmark/runs/bigbench/gepa_seed43/result.json",
+        "sha256": "85e72cfcc26b612a0ac44967806b497c029a78d334a37720f1b47f6e42a5180f"
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "GEPA",
+      "target": {
+        "U0": 40.25,
+        "fixed_10UP": 39.475
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 40.25,
+          "fixed_10UP": 39.475
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 30.5,
+          "fixed_10UP": 29.15
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 45.75,
+          "fixed_10UP": 41.974999999999994
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 44.5,
+          "fixed_10UP": 47.300000000000004
+        }
+      },
+      "source": {
+        "host": "baidu03",
+        "path": "rerun-20261128/benchmark/runs/bigbench/gepa_seed44/result.json",
+        "sha256": "1c48b607a6c9c05956df423cf813818f5aa259fe60256c93dc9d90f8eaf24eaf"
+      }
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

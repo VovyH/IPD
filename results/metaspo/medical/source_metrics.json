@@ -1,0 +1,134 @@
+[
+  {
+    "method": "metaspo",
+    "benchmark": "medical",
+    "seed": 42,
+    "targets": {
+      "original_U0": {
+        "dental": {
+          "accuracy": 0.37,
+          "metric": "accuracy"
+        },
+        "anatomy": {
+          "accuracy": 0.37606837606837606,
+          "metric": "accuracy"
+        },
+        "surgery": {
+          "accuracy": 0.3089430894308943,
+          "metric": "accuracy"
+        },
+        "pediatrics": {
+          "accuracy": 0.3034188034188034,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "dental": {
+          "accuracy": 0.3594
+        },
+        "anatomy": {
+          "accuracy": 0.3594017094017094
+        },
+        "surgery": {
+          "accuracy": 0.3073170731707317
+        },
+        "pediatrics": {
+          "accuracy": 0.31752136752136756
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "rerun-20261128/benchmark/runs/medmcqa/metaspo_eval_seed42/result.json",
+      "sha256": "da61ef386ed33b93a17182478853267a4facb6e2d829a79ed48f7708a7fdb863"
+    }
+  },
+  {
+    "method": "metaspo",
+    "benchmark": "medical",
+    "seed": 43,
+    "targets": {
+      "original_U0": {
+        "dental": {
+          "accuracy": 0.36,
+          "metric": "accuracy"
+        },
+        "anatomy": {
+          "accuracy": 0.37606837606837606,
+          "metric": "accuracy"
+        },
+        "surgery": {
+          "accuracy": 0.2926829268292683,
+          "metric": "accuracy"
+        },
+        "pediatrics": {
+          "accuracy": 0.29914529914529914,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "dental": {
+          "accuracy": 0.36
+        },
+        "anatomy": {
+          "accuracy": 0.36666666666666664
+        },
+        "surgery": {
+          "accuracy": 0.2948509485094851
+        },
+        "pediatrics": {
+          "accuracy": 0.3277777777777778
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "rerun-20261128/benchmark/runs/medmcqa/metaspo_eval_seed43/result.json",
+      "sha256": "446e580665b72bd8c7f2a8d9cf9437999cd083b9c4fbc538dec753f1133c68ca"
+    }
+  },
+  {
+    "method": "metaspo",
+    "benchmark": "medical",
+    "seed": 44,
+    "targets": {
+      "original_U0": {
+        "dental": {
+          "accuracy": 0.304,
+          "metric": "accuracy"
+        },
+        "anatomy": {
+          "accuracy": 0.33760683760683763,
+          "metric": "accuracy"
+        },
+        "surgery": {
+          "accuracy": 0.3089430894308943,
+          "metric": "accuracy"
+        },
+        "pediatrics": {
+          "accuracy": 0.31196581196581197,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "dental": {
+          "accuracy": 0.2908
+        },
+        "anatomy": {
+          "accuracy": 0.3230769230769231
+        },
+        "surgery": {
+          "accuracy": 0.3075880758807588
+        },
+        "pediatrics": {
+          "accuracy": 0.31880341880341884
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "rerun-20261128/benchmark/runs/medmcqa/metaspo_eval_seed44/result.json",
+      "sha256": "bbeaeb3bd2b85ac78929cfdeffda7f64d36d08149861d854847c5e5a58663a04"
+    }
+  }
+]

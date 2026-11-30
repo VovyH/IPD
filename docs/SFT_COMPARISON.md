@@ -58,4 +58,4 @@
 - 全猜五星的三个任务平均准确率为67.40%。必须同时看macro-F1与逐类召回，不能只看accuracy。
 - 本次没有依据SFT的target结果调参，但此前已观察过这些target；仅一个domain、三个seed，不给出普遍显著性结论。
 
-每个task、每个seed及逐条配对纠错数见 sft_comparison/metrics.csv 和 details.json。
+每个task、每个seed及逐条配对纠错数见 results/sft/review_analysis/comparison/metrics.csv 和 details.json。

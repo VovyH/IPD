@@ -1,0 +1,117 @@
+{
+  "method": "metaspo",
+  "benchmark": "reasoning",
+  "units": "percent (counts are integers)",
+  "runs": [
+    {
+      "seed": 42,
+      "variant": "MetaSPO",
+      "target": {
+        "U0": 44.416666666666664,
+        "fixed_10UP": 39.44166666666667
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 44.416666666666664,
+          "fixed_10UP": 39.44166666666667
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 38.0,
+          "fixed_10UP": 30.95
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 49.25,
+          "fixed_10UP": 44.625
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 46.0,
+          "fixed_10UP": 42.75000000000001
+        }
+      },
+      "source": {
+        "host": "39",
+        "path": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed42/result.json",
+        "sha256": "cff7c440b99ccaef82f30b2eb95082efcca866eb9457b5d736ccdf261cd3340f"
+      }
+    },
+    {
+      "seed": 43,
+      "variant": "MetaSPO",
+      "target": {
+        "U0": 43.583333333333336,
+        "fixed_10UP": 42.516666666666666
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 43.583333333333336,
+          "fixed_10UP": 42.516666666666666
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 39.0,
+          "fixed_10UP": 30.8
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 45.5,
+          "fixed_10UP": 36.7
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 46.25,
+          "fixed_10UP": 60.050000000000004
+        }
+      },
+      "source": {
+        "host": "39",
+        "path": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed43/result.json",
+        "sha256": "8282520b6d3974607314c0e9cfd19428796352af91f1b4d42f62ddf59d5c559e"
+      }
+    },
+    {
+      "seed": 44,
+      "variant": "MetaSPO",
+      "target": {
+        "U0": 39.166666666666664,
+        "fixed_10UP": 38.13333333333333
+      },
+      "domains": {
+        "reasoning": {
+          "U0": 39.166666666666664,
+          "fixed_10UP": 38.13333333333333
+        }
+      },
+      "tasks": {
+        "object_counting": {
+          "metric": "accuracy",
+          "U0": 35.5,
+          "fixed_10UP": 31.900000000000002
+        },
+        "reasoning_colored_objects": {
+          "metric": "accuracy",
+          "U0": 37.75,
+          "fixed_10UP": 38.824999999999996
+        },
+        "epistemic": {
+          "metric": "accuracy",
+          "U0": 44.25,
+          "fixed_10UP": 43.675
+        }
+      },
+      "source": {
+        "host": "39",
+        "path": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed44/result.json",
+        "sha256": "a7518b4c226e0ebbdd4ebb6fdc0a512dc09d3a1977f1ed7985ded446158c58fa"
+      }
+    }
+  ],
+  "other_evaluations": {},
+  "partial_seeds": []
+}

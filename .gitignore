@@ -13,6 +13,6 @@ venv/
 *.onnx
 models/
 **/adapters/
-experiments/benchmark/datasets/
-experiments/followup/datasets/
+experiments/single_domain/datasets/
+experiments/transfer/datasets/
 examples/predictions_new*.jsonl
