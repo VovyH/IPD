@@ -300,17 +300,26 @@ class Experiment:
             return result, {k: v.clone() for k, v in start_state.items()}
         params = [p for p in self.student.parameters() if p.requires_grad]
         optimizer = torch.optim.AdamW(params, lr=self.args.lr, weight_decay=0)
-        rng = random.Random(block_seed)
-        per_task = self.args.batch_size // len(SOURCES)
+        sampling = getattr(self.args, "sampling", "random")
+        if sampling == "cluster":
+            from prompt_distill.cluster_batches import batch_schedule
+
+            batches = batch_schedule(self, S0, {task: U0 for task in SOURCES}, block_seed)
+        else:
+            rng = random.Random(block_seed)
+            per_task = self.args.batch_size // len(SOURCES)
         trace = []
         start = time.time()
         for step in range(self.args.steps):
             # New adapter ID after each update prevents stale vLLM weights.
             live = self.save_adapter("live")
             self.base.use_adapter(live)
-            batch = [
-                (t, e) for t in SOURCES for e in rng.sample(self.train[t], per_task)
-            ]
+            if sampling == "cluster":
+                batch = batches[step]
+            else:
+                batch = [
+                    (t, e) for t in SOURCES for e in rng.sample(self.train[t], per_task)
+                ]
             student_prefixes = [
                 self.base.encode(S0, U0.replace("{question}", e["question"]))
                 for t, e in batch
@@ -605,6 +614,12 @@ def parse_args(argv=None):
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--rounds", type=int, default=3)
     p.add_argument(
+        "--sampling",
+        choices=["random", "cluster"],
+        default="random",
+        help="Source batch sampling mode: random or 4-cluster",
+    )
+    p.add_argument(
         "--user-candidates",
         type=int,
         default=3,
@@ -694,6 +709,7 @@ def check_run_config(args):
     previous.setdefault("user_error_examples", 3)
     previous.setdefault("system_error_examples", 2)
     previous.setdefault("early_stop", False)
+    previous.setdefault("sampling", "random")
     ignored = {"out", "resume"}
     changed = [
         k for k, v in vars(args).items() if k not in ignored and previous.get(k) != v

@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "domain": "global",
+  "method": "metaspo",
+  "scores": {
+    "dental": 0.548,
+    "anatomy": 0.6239316239316239,
+    "surgery": 0.6151761517615176,
+    "pediatrics": 0.6965811965811965,
+    "object_counting": 0.61,
+    "reasoning_colored_objects": 0.795,
+    "epistemic": 0.73,
+    "natural_questions": 0.274,
+    "web_qa": 0.206,
+    "electronics": 0.806,
+    "pet": 0.762,
+    "sports": 0.786,
+    "ner_ai": 0.20630157539384847
+  },
+  "table2_percent": {
+    "dental": 54.800000000000004,
+    "anatomy": 62.39316239316239,
+    "surgery": 61.517615176151764,
+    "pediatrics": 69.65811965811966,
+    "object_counting": 61.0,
+    "reasoning_colored_objects": 79.5,
+    "epistemic": 73.0,
+    "natural_questions": 27.400000000000002,
+    "web_qa": 20.599999999999998,
+    "electronics": 80.60000000000001,
+    "pet": 76.2,
+    "sports": 78.60000000000001
+  },
+  "avg_percent": 62.105741435619485
+}

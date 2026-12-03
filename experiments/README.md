@@ -1,59 +1,28 @@
-# experiments 怎样对应各个实验
+# experiments 目录说明
 
-这里保存四簇 IPD 和多领域适配代码。根目录的 `train.py` 运行原版随机采样 Review；本目录的 `review_analysis/train.py` 运行四簇 Review。两者使用各自的训练器，方便对照采样规则。
+本目录包含 IPD 多领域、跨任务迁移、9B 自进化以及 GRPO / LoRA 对照实验的脚本。**日常复现与横向对比推荐直接从仓库根目录使用统一入口 `python3 run.py`**（见 [项目首页](../README.md)）。
 
-先按研究任务选入口，再读共用实现。
+## 子目录与去重说明
 
-| 子目录 | 解决的具体工作 | 说明 |
+| 子目录 | 负责的实验 | 代码复用情况 |
 |---|---|---|
-| [single_domain/](single_domain/README.md) | 分别在 Medical、Reasoning、Grounding 上运行 | 每次训练一个领域 |
-| [transfer/](transfer/README.md) | CrossNER 与 Global | Global 一起学习五领域源任务 |
-| [review_analysis/](review_analysis/README.md) | Review 的四簇组批 | 与原版 Review 作采样对照 |
-| [shared/](shared/README.md) | 多领域数据、评分、蒸馏 | 单领域与迁移实验复用 |
+| [review_analysis/](review_analysis/README.md) | Review Analysis 四簇组批 | 已移除重复的 `prompt_distill/` 副本，`train.py` 直接复用根目录 `prompt_distill`（默认 `--sampling cluster`） |
+| [single_domain/](single_domain/README.md) | Medical / Reasoning / Grounding 0.6B 四方法对照 | `common.py`、`trainers.py`、`writer_context.py` 均通过软链接共用 `shared/` |
+| [transfer/](transfer/README.md) | CrossNER-AI 与 Global 跨任务迁移（含冻结基座评估 `frozen_global/`） | 同上，通过软链接共用 `shared/`；`frozen_global_u0_20261130/` 软链接复用 `frozen_global/` |
+| [shared/](shared/README.md) | 多领域数据加载、评分与蒸馏公共实现 | `single_domain` 与 `transfer` 唯一代码源 |
+| [paired_controls/](paired_controls/README.md) | 同更新步数的 GRPO、直接 LoRA 与 IPD+LoRA 对照 | 独立参数训练对照算法 |
+| [self_evolution/](self_evolution/README.md) | Qwen3.5-9B 单模型三角色自进化（B50 双卡并发） | 9B 专用推理与并发搜索实现 |
 | `vendor/` | MetaSPO 任务实现与 GEPA 源码 | 来源见 [THIRD_PARTY.md](../THIRD_PARTY.md) |
-| `scripts/` | 原批次调度与采样对比脚本 | 沿用该批次的运行目录约定 |
+| `scripts/` | 历史批次调度与采样对比脚本 | 沿用原批次目录约定 |
 
-## 代码怎样连接
+## 数据与模型准备
 
-```text
-single_domain/run.py       transfer/run_transfer.py
-         ↓                           ↓
-各自的 experiment_protocol.py（选择数据根目录、组批和计数规则）
-         ↓                           ↓
-              shared/trainers.py
-                      ↓
-    四簇 Review 的训练控制 + prompt_distill 基础模块
-                      ↓
-        runtime.py / prompt_writer.py / 评分
-```
-
-`single_domain/common.py` 和 `transfer/common.py` 都指向 `shared/common.py`。各自的 `experiment_protocol.py` 提供该实验需要的路径、批次选择及训练数据计数，因此公共训练器能保持一份实现。
-
-## 在有数据和模型的环境里运行
-
-模型目录用 `PROMPT_DISTILL_MODEL_ROOT` 指定，含 `Qwen3-0.6B/` 和 `Qwen3-8B/`。Python/CUDA 版本见 [environment.json](../environment.json)。
-
-Review 的数据在仓库根目录 `datasets/amazon/`，由实验目录相对链接复用。多领域预处理数据在 baidu03 原目录 `/data/wuyuhang/projects/project-2/ipd-cluster-batch-20261128/followup/datasets/`。复制时需取得符号链接所指向的实际内容，并按以下位置放置。
-
-```text
-experiments/single_domain/datasets/{medmcqa,bigbench,grounding}/
-experiments/transfer/datasets/{medmcqa,bigbench,grounding,amazon,ner}/
-```
-
-数据准备好后，先执行只核对数据和评分的预检。
+* 模型目录通过环境变量 `PROMPT_DISTILL_MODEL_ROOT=/data/wuyuhang/projects/models/backbone` 指定。
+* Review 数据集已内置于仓库根目录 `../datasets/amazon/`。
+* 多领域预检示例：
 
 ```bash
-cd experiments/transfer
-python run_transfer.py global cluster 42 --preflight
+python3 ../run.py transfer --domain global --sampling cluster --seed 42 --preflight
 ```
 
-`manifests/` 记录原实验各任务使用的题目哈希。预检会对照它检查数据口径。各实验入口的输出仍遵循原批次的运行约定；新运行应使用新目录，已有汇总从仓库根目录 [results/](../results/README.md) 查看。
-
-`sampling-comparison.json`、`paired_scores.json` 是原批次的逐项对照记录。旧调度和对照脚本还需要服务器上的原始训练目录，调用前先检查脚本的输入路径。
-
 [返回项目首页](../README.md)
-
-## 自进化和参数训练对照
-
-- [Qwen3.5-9B 自进化](self_evolution/README.md)
-- [相同步数的 GRPO、直接 LoRA 和 IPD 后再做 LoRA](paired_controls/README.md)
