@@ -1,0 +1,19 @@
+{
+  "domain": "reasoning",
+  "seed": 44,
+  "steps": 20,
+  "questions": 16,
+  "group": 8,
+  "updates_per_batch": 1,
+  "lr": 5e-06,
+  "kl_beta": 0.04,
+  "clip": 0.2,
+  "max_new_tokens": 512,
+  "temperature": 1,
+  "top_p": 1,
+  "thinking": false,
+  "model": "Qwen3-0.6B",
+  "score": "task correctness, normalized EM for grounding",
+  "initial": "IPD initial adapter (zero update)",
+  "source_manifest": "IPD matched seed"
+}

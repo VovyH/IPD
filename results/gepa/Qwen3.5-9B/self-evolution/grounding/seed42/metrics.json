@@ -1,0 +1,33 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "gepa",
+  "domain": "grounding",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/gepa-grounding",
+    "entry_point": "gepa_job.py"
+  },
+  "status": "selection_locked",
+  "selection": {
+    "source_score": 0.73,
+    "candidate_index": 30,
+    "num_candidates": 33,
+    "target_used_for_selection": false,
+    "seed": 42,
+    "optimization_seconds": 9617.377931118011,
+    "metric_calls_actual": 8672,
+    "reflection_calls_actual": 126,
+    "answerer_usage_optimization": {
+      "calls": 292,
+      "sequences": 8672,
+      "input_tokens": 14660337,
+      "output_tokens": 76394
+    },
+    "writer_usage": {
+      "calls": 126,
+      "sequences": 126,
+      "input_tokens": 962277,
+      "output_tokens": 125027
+    }
+  }
+}

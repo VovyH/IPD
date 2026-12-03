@@ -1,0 +1,212 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "ipd",
+  "domain": "grounding",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/ipd-grounding",
+    "entry_point": "ipd.py",
+    "file": "result.json",
+    "sha256": "2046e1502165dab98ce63f812f9ad80ac214ee625ebe13e5a4f3fe434b7b73bd"
+  },
+  "status": "complete",
+  "targets": {
+    "original_U0": {
+      "natural_questions": {
+        "accuracy": 0.298,
+        "metric": "normalized_EM",
+        "invalid": 0,
+        "n": 500
+      },
+      "web_qa": {
+        "accuracy": 0.23,
+        "metric": "normalized_EM",
+        "invalid": 0,
+        "n": 500
+      }
+    },
+    "fixed_10UP": {
+      "natural_questions": {
+        "accuracy": 0.2864,
+        "details": [
+          {
+            "accuracy": 0.286,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.296,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.28,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.286,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.282,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.29,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.284,
+            "metric": "normalized_EM",
+            "invalid": 1,
+            "n": 500
+          },
+          {
+            "accuracy": 0.288,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.284,
+            "metric": "normalized_EM",
+            "invalid": 1,
+            "n": 500
+          },
+          {
+            "accuracy": 0.288,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          }
+        ]
+      },
+      "web_qa": {
+        "accuracy": 0.22280000000000003,
+        "details": [
+          {
+            "accuracy": 0.222,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.236,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.224,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.228,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.21,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.206,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.23,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.226,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.226,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.22,
+            "metric": "normalized_EM",
+            "invalid": 0,
+            "n": 500
+          }
+        ]
+      }
+    }
+  },
+  "table2_percent": {
+    "natural_questions": 29.799999999999997,
+    "web_qa": 23.0
+  },
+  "avg_percent": 26.4,
+  "initial_selection": {
+    "mean": 0.7,
+    "tasks": {
+      "squad": 0.72,
+      "hotpot_qa": 0.86,
+      "trivia_qa": 0.68,
+      "drop": 0.54
+    }
+  },
+  "final_selection": {
+    "mean": 0.77,
+    "tasks": {
+      "squad": 0.82,
+      "hotpot_qa": 0.86,
+      "trivia_qa": 0.78,
+      "drop": 0.62
+    }
+  },
+  "optimization_seconds": 6045.170570850372,
+  "target_eval_seconds": 1945.6929247379303,
+  "total_seconds": 8040.09476685524,
+  "retained_steps": 30,
+  "total_steps": 310,
+  "training_budget": {
+    "retained_steps": 30,
+    "total_steps": 310,
+    "source_labels": 200,
+    "retained_blocks": [
+      "r1_inner",
+      "r1_system5",
+      "r2_inner"
+    ],
+    "optimization_seconds": 6045.170570850372,
+    "writer_usage": {
+      "calls": 42,
+      "sequences": 126,
+      "input_tokens": 439381,
+      "output_tokens": 79021
+    },
+    "answerer_usage_optimization": {
+      "calls": 499,
+      "sequences": 14410,
+      "input_tokens": 11349459,
+      "output_tokens": 103129
+    }
+  }
+}

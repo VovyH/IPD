@@ -76,4 +76,4 @@ python scripts/train_lora_sft.py --seed 42 --out runs/sft_repro_seed42
 | 固定三轮与早停的关系 | [早停说明](EARLY_STOP_UPDATE.md) |
 | 固定三轮版的方法快照 | [历史 PDF](method.pdf) |
 
-训练读取 `datasets/amazon/`，固定十条用户提示的评测读取 `evaluation_prompts/`。LoRA-SFT 汇总保存在 `results/sft/review_analysis/comparison/`。`analysis/provenance.json` 记录历史快照的哈希。返回 [项目首页](../README.md)。
+训练读取 `datasets/amazon/`，固定十条用户提示的评测读取 `evaluation_prompts/`。LoRA-SFT 汇总保存在 `results/sft/Qwen3-0.6B/review_analysis/comparison/`。`analysis/provenance.json` 记录历史快照的哈希。返回 [项目首页](../README.md)。

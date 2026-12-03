@@ -1,0 +1,29 @@
+{
+  "domain": "review_analysis",
+  "seed": 43,
+  "K": 20,
+  "ipd_search_updates": 310,
+  "lr": 5e-06,
+  "batch_size": 16,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "thinking": false,
+  "endpoints": {
+    "ipd_only": {
+      "tasks": {
+        "electronics": 78.60000000000001,
+        "pet": 70.39999999999999,
+        "sports": 76.4
+      },
+      "avg": 75.13333333333334
+    },
+    "ipd_sft": {
+      "tasks": {
+        "electronics": 75.8,
+        "pet": 71.2,
+        "sports": 74.8
+      },
+      "avg": 73.93333333333334
+    }
+  }
+}

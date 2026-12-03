@@ -1,0 +1,11 @@
+{
+  "domain": "bigbench",
+  "seed": 42,
+  "steps": 20,
+  "scores": {
+    "object_counting": 32.0,
+    "reasoning_colored_objects": 48.25,
+    "epistemic": 56.99999999999999
+  },
+  "mean": 45.75
+}

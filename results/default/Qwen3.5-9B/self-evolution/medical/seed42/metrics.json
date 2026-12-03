@@ -1,0 +1,26 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "default",
+  "domain": "medical",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/default-medmcqa",
+    "entry_point": "default_eval.py",
+    "file": "result.json",
+    "sha256": "8939021cb675f80f2bc565f5da5821c3a236ee8cad9004e943d1c56872320f1b"
+  },
+  "status": "complete",
+  "scores": {
+    "dental": 0.504,
+    "anatomy": 0.6538461538461539,
+    "surgery": 0.5718157181571816,
+    "pediatrics": 0.5299145299145299
+  },
+  "table2_percent": {
+    "dental": 50.4,
+    "anatomy": 65.38461538461539,
+    "surgery": 57.18157181571816,
+    "pediatrics": 52.991452991452995
+  },
+  "avg_percent": 56.489410047946635
+}

@@ -1,9 +1,5 @@
-# Default 指标
+# Default
 
-[返回全部方法](../README.md)
+[Qwen3-0.6B 的结果](Qwen3-0.6B/README.md)
 
-| Benchmark | 完整种子 | U₀ | 10UP | 实验条件 |
-| --- | --- | --- | --- | --- |
-| [Grounding](grounding/metrics.md) | 42 | 8.00 | 10.17 | Default |
-| [Medical](medical/metrics.md) | 42 | 31.46 | 32.40 | Default |
-| [Reasoning](reasoning/metrics.md) | 42 | 45.50 | 44.65 | Default |
+[Qwen3.5-9B 自进化实验](Qwen3.5-9B/self-evolution/README.md)

@@ -1,0 +1,24 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "metaspo",
+  "domain": "reasoning",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/metaspo-bigbench",
+    "entry_point": "metaspo.py",
+    "file": "result.json",
+    "sha256": "7e7754c0d4401c5c6c9257dffbe4a7336be6ffb9d5add1f54b5cd9f5625e55dc"
+  },
+  "status": "complete",
+  "scores": {
+    "object_counting": 0.92,
+    "reasoning_colored_objects": 0.985,
+    "epistemic": 0.86
+  },
+  "table2_percent": {
+    "object_counting": 92.0,
+    "reasoning_colored_objects": 98.5,
+    "epistemic": 86.0
+  },
+  "avg_percent": 92.16666666666667
+}

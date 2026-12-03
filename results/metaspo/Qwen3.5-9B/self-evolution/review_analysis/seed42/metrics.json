@@ -1,0 +1,24 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "metaspo",
+  "domain": "review_analysis",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/metaspo-review",
+    "entry_point": "metaspo.py",
+    "file": "result.json",
+    "sha256": "1d95dfa7b2072e3a1b51132e0b08f2f6ccb0468a0a465e7044356000310590ac"
+  },
+  "status": "complete",
+  "scores": {
+    "electronics": 0.814,
+    "pet": 0.774,
+    "sports": 0.78
+  },
+  "table2_percent": {
+    "electronics": 81.39999999999999,
+    "pet": 77.4,
+    "sports": 78.0
+  },
+  "avg_percent": 78.93333333333334
+}

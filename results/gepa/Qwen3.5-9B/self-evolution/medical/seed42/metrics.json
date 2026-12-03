@@ -1,0 +1,335 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "gepa",
+  "domain": "medical",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/gepa-medmcqa",
+    "entry_point": "gepa_job.py",
+    "file": "result.json",
+    "sha256": "28e0071f78d92ca9618187a015be458599ff8b8c623c3d8b9f6b4bc72007beb8"
+  },
+  "status": "complete",
+  "targets": {
+    "original_U0": {
+      "dental": {
+        "accuracy": 0.482,
+        "metric": "accuracy",
+        "invalid": 121,
+        "n": 500
+      },
+      "anatomy": {
+        "accuracy": 0.6623931623931624,
+        "metric": "accuracy",
+        "invalid": 53,
+        "n": 234
+      },
+      "surgery": {
+        "accuracy": 0.5474254742547425,
+        "metric": "accuracy",
+        "invalid": 110,
+        "n": 369
+      },
+      "pediatrics": {
+        "accuracy": 0.4658119658119658,
+        "metric": "accuracy",
+        "invalid": 104,
+        "n": 234
+      }
+    },
+    "fixed_10UP": {
+      "dental": {
+        "accuracy": 0.4694,
+        "details": [
+          {
+            "accuracy": 0.448,
+            "metric": "accuracy",
+            "invalid": 141,
+            "n": 500
+          },
+          {
+            "accuracy": 0.47,
+            "metric": "accuracy",
+            "invalid": 121,
+            "n": 500
+          },
+          {
+            "accuracy": 0.466,
+            "metric": "accuracy",
+            "invalid": 129,
+            "n": 500
+          },
+          {
+            "accuracy": 0.468,
+            "metric": "accuracy",
+            "invalid": 121,
+            "n": 500
+          },
+          {
+            "accuracy": 0.484,
+            "metric": "accuracy",
+            "invalid": 127,
+            "n": 500
+          },
+          {
+            "accuracy": 0.486,
+            "metric": "accuracy",
+            "invalid": 129,
+            "n": 500
+          },
+          {
+            "accuracy": 0.474,
+            "metric": "accuracy",
+            "invalid": 117,
+            "n": 500
+          },
+          {
+            "accuracy": 0.478,
+            "metric": "accuracy",
+            "invalid": 116,
+            "n": 500
+          },
+          {
+            "accuracy": 0.474,
+            "metric": "accuracy",
+            "invalid": 131,
+            "n": 500
+          },
+          {
+            "accuracy": 0.446,
+            "metric": "accuracy",
+            "invalid": 142,
+            "n": 500
+          }
+        ]
+      },
+      "anatomy": {
+        "accuracy": 0.6440170940170941,
+        "details": [
+          {
+            "accuracy": 0.6452991452991453,
+            "metric": "accuracy",
+            "invalid": 52,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6452991452991453,
+            "metric": "accuracy",
+            "invalid": 57,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6495726495726496,
+            "metric": "accuracy",
+            "invalid": 56,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6538461538461539,
+            "metric": "accuracy",
+            "invalid": 51,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6367521367521367,
+            "metric": "accuracy",
+            "invalid": 53,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6324786324786325,
+            "metric": "accuracy",
+            "invalid": 57,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6495726495726496,
+            "metric": "accuracy",
+            "invalid": 49,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6410256410256411,
+            "metric": "accuracy",
+            "invalid": 51,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6282051282051282,
+            "metric": "accuracy",
+            "invalid": 56,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6581196581196581,
+            "metric": "accuracy",
+            "invalid": 50,
+            "n": 234
+          }
+        ]
+      },
+      "surgery": {
+        "accuracy": 0.5195121951219512,
+        "details": [
+          {
+            "accuracy": 0.5365853658536586,
+            "metric": "accuracy",
+            "invalid": 114,
+            "n": 369
+          },
+          {
+            "accuracy": 0.5338753387533876,
+            "metric": "accuracy",
+            "invalid": 110,
+            "n": 369
+          },
+          {
+            "accuracy": 0.5474254742547425,
+            "metric": "accuracy",
+            "invalid": 107,
+            "n": 369
+          },
+          {
+            "accuracy": 0.5176151761517616,
+            "metric": "accuracy",
+            "invalid": 110,
+            "n": 369
+          },
+          {
+            "accuracy": 0.4986449864498645,
+            "metric": "accuracy",
+            "invalid": 131,
+            "n": 369
+          },
+          {
+            "accuracy": 0.5149051490514905,
+            "metric": "accuracy",
+            "invalid": 123,
+            "n": 369
+          },
+          {
+            "accuracy": 0.5718157181571816,
+            "metric": "accuracy",
+            "invalid": 87,
+            "n": 369
+          },
+          {
+            "accuracy": 0.5799457994579946,
+            "metric": "accuracy",
+            "invalid": 88,
+            "n": 369
+          },
+          {
+            "accuracy": 0.3523035230352303,
+            "metric": "accuracy",
+            "invalid": 190,
+            "n": 369
+          },
+          {
+            "accuracy": 0.5420054200542005,
+            "metric": "accuracy",
+            "invalid": 106,
+            "n": 369
+          }
+        ]
+      },
+      "pediatrics": {
+        "accuracy": 0.4431623931623932,
+        "details": [
+          {
+            "accuracy": 0.4829059829059829,
+            "metric": "accuracy",
+            "invalid": 100,
+            "n": 234
+          },
+          {
+            "accuracy": 0.45726495726495725,
+            "metric": "accuracy",
+            "invalid": 102,
+            "n": 234
+          },
+          {
+            "accuracy": 0.26495726495726496,
+            "metric": "accuracy",
+            "invalid": 138,
+            "n": 234
+          },
+          {
+            "accuracy": 0.452991452991453,
+            "metric": "accuracy",
+            "invalid": 108,
+            "n": 234
+          },
+          {
+            "accuracy": 0.5213675213675214,
+            "metric": "accuracy",
+            "invalid": 95,
+            "n": 234
+          },
+          {
+            "accuracy": 0.4700854700854701,
+            "metric": "accuracy",
+            "invalid": 106,
+            "n": 234
+          },
+          {
+            "accuracy": 0.44871794871794873,
+            "metric": "accuracy",
+            "invalid": 112,
+            "n": 234
+          },
+          {
+            "accuracy": 0.4829059829059829,
+            "metric": "accuracy",
+            "invalid": 98,
+            "n": 234
+          },
+          {
+            "accuracy": 0.43162393162393164,
+            "metric": "accuracy",
+            "invalid": 107,
+            "n": 234
+          },
+          {
+            "accuracy": 0.4188034188034188,
+            "metric": "accuracy",
+            "invalid": 113,
+            "n": 234
+          }
+        ]
+      }
+    }
+  },
+  "table2_percent": {
+    "dental": 48.199999999999996,
+    "anatomy": 66.23931623931624,
+    "surgery": 54.74254742547425,
+    "pediatrics": 46.58119658119658
+  },
+  "avg_percent": 53.94076506149676,
+  "optimization_seconds": 29954.59338450432,
+  "target_eval_seconds": 34750.479895591736,
+  "total_seconds": 64710.484973192215,
+  "selection": {
+    "source_score": 0.735,
+    "candidate_index": 23,
+    "num_candidates": 38,
+    "target_used_for_selection": false,
+    "seed": 42,
+    "optimization_seconds": 29954.59338450432,
+    "metric_calls_actual": 9632,
+    "reflection_calls_actual": 126,
+    "answerer_usage_optimization": {
+      "calls": 292,
+      "sequences": 9632,
+      "input_tokens": 10366678,
+      "output_tokens": 4034629
+    },
+    "writer_usage": {
+      "calls": 126,
+      "sequences": 126,
+      "input_tokens": 676687,
+      "output_tokens": 124832
+    }
+  }
+}

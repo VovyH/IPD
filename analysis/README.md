@@ -8,7 +8,7 @@
 |---|---|---|
 | `benchmark_metrics.py` | 将不同 result.json 的字段统一为逐任务、逐领域分数 | 返回给汇总脚本的数据 |
 | `summarize.py` | 原版 Review 三个种子的逐题预测；计算 accuracy、macro-F1、逐类召回 | `docs/RESULTS.md`、`analysis/results_summary.json` 等历史报告 |
-| `summarize_lora_sft.py` | 原版 Review 与 SFT 的相同数据、预算和逐题对照 | `results/sft/review_analysis/comparison/`、`docs/SFT_COMPARISON.md` |
+| `summarize_lora_sft.py` | 原版 Review 与 SFT 的相同数据、预算和逐题对照 | `results/sft/Qwen3-0.6B/review_analysis/comparison/`、`docs/SFT_COMPARISON.md` |
 | `status.py` | 读取原版 Review 日志与候选分支，显示最近事件 | 终端 |
 | `runtime_loss/collect.py` | 原服务器上的 IPD、MetaSPO 日志 | 耗时与损失的历史报告 |
 

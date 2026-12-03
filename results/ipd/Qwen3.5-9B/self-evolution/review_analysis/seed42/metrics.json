@@ -1,0 +1,333 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "ipd",
+  "domain": "review_analysis",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/ipd-review",
+    "entry_point": "ipd.py",
+    "file": "result.json",
+    "sha256": "7afcdc215ee25a6729e4329a3fe3baf591638e56ce4c568db988362c594f1068"
+  },
+  "status": "complete",
+  "targets": {
+    "initial_original_user": {
+      "electronics": {
+        "accuracy": 0.304,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 500
+      },
+      "pet": {
+        "accuracy": 0.294,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 500
+      },
+      "sports": {
+        "accuracy": 0.25,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 500
+      }
+    },
+    "final_original_user": {
+      "electronics": {
+        "accuracy": 0.758,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 500
+      },
+      "pet": {
+        "accuracy": 0.696,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 500
+      },
+      "sports": {
+        "accuracy": 0.71,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 500
+      }
+    },
+    "final_fixed_qwen_users": {
+      "electronics": {
+        "mean": 0.6597999999999999,
+        "scores": [
+          0.706,
+          0.708,
+          0.582,
+          0.646,
+          0.654,
+          0.684,
+          0.64,
+          0.624,
+          0.648,
+          0.706
+        ],
+        "details": [
+          {
+            "accuracy": 0.706,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.708,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.582,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.646,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.654,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.684,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.64,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.624,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.648,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.706,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          }
+        ]
+      },
+      "pet": {
+        "mean": 0.633,
+        "scores": [
+          0.602,
+          0.64,
+          0.648,
+          0.618,
+          0.646,
+          0.646,
+          0.648,
+          0.632,
+          0.62,
+          0.63
+        ],
+        "details": [
+          {
+            "accuracy": 0.602,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.64,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.648,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.618,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.646,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.646,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.648,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.632,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.62,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.63,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          }
+        ]
+      },
+      "sports": {
+        "mean": 0.563,
+        "scores": [
+          0.554,
+          0.598,
+          0.666,
+          0.058,
+          0.762,
+          0.616,
+          0.63,
+          0.588,
+          0.564,
+          0.594
+        ],
+        "details": [
+          {
+            "accuracy": 0.554,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.598,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.666,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.058,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.762,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.616,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.63,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.588,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.564,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.594,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          }
+        ]
+      }
+    }
+  },
+  "table2_percent": {
+    "electronics": 75.8,
+    "pet": 69.6,
+    "sports": 71.0
+  },
+  "avg_percent": 72.13333333333333,
+  "initial_selection": {
+    "mean": 0.295,
+    "tasks": {
+      "beauty": 0.42,
+      "game": 0.18,
+      "baby": 0.3,
+      "office": 0.28
+    }
+  },
+  "final_selection": {
+    "mean": 0.69,
+    "tasks": {
+      "beauty": 0.8,
+      "game": 0.58,
+      "baby": 0.7,
+      "office": 0.68
+    }
+  },
+  "stopping": {
+    "reason": "max_rounds",
+    "stopped_after_round": 3,
+    "max_rounds": 3
+  },
+  "budget": {
+    "source_labels": 200,
+    "extra_validation_labels": 0,
+    "optimizer": {
+      "calls": 42,
+      "sequences": 126,
+      "input_tokens": 152635,
+      "output_tokens": 73700
+    },
+    "answerer": {
+      "calls": 500,
+      "sequences": 31680,
+      "input_tokens": 6623892,
+      "output_tokens": 604797
+    }
+  }
+}

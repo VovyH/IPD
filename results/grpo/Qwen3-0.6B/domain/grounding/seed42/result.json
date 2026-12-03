@@ -1,0 +1,10 @@
+{
+  "domain": "grounding",
+  "seed": 42,
+  "steps": 40,
+  "scores": {
+    "natural_questions": 18.0,
+    "web_qa": 11.799999999999999
+  },
+  "mean": 14.899999999999999
+}

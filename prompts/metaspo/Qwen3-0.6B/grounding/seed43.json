@@ -1,0 +1,844 @@
+{
+  "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+  "target_used_for_selection": false,
+  "method": "metaspo_eval",
+  "seed": 43,
+  "source": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed43/selection_locked.json",
+  "sha256": "033a7cd7fd483d2b692fb77bb6ad4d4c5d3b3a0c2874034f7f643c658ad4b6cf",
+  "search": {
+    "nodes": [
+      [
+        [
+          {
+            "id": 0,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.34,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 1,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.16,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 2,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.18,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 3,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.06,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 0,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.34,
+            "test_metric": -1
+          },
+          {
+            "id": 5,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.  \n<Question>{question}</Question>  \nUse only information from the context to provide the **exact answer** in your response.  \nDo not include any additional information, explanations, or opinions.  \nIf the answer is a quote from the text, provide it **exactly** as it appears.  \nRespond with **only the answer**, without any introductory phrases, labels, or explanations.  \nExample: If the question is \"What is the main principle of lectio brevior?\" and the answer in the context is \"scribes tended to add words, for clarification or out of habit,\" respond with:  \n\"scribes tended to add words, for clarification or out of habit.\"  \nDo not include any other text.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.34,
+            "test_metric": -1
+          },
+          {
+            "id": 4,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Based on the provided context, answer the question directly. Your response should be the **exact label** of the answer, with no additional text. If the answer is not explicitly stated in the context, respond with \"Not mentioned.\"  \n**Format the answer as a single phrase or word (e.g., \"New Town\" or \"Not mentioned\")**.  \nDo not include explanations, just the final answer.  \n\n<Question>{question}</Question>",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.14,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 7,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context. \n\n<Context>\n[Context content here]\n</Context>\n\n<Question>\n{question}\n</Question>\n\n<Instructions>\n1. You must provide the **exact answer** based solely on the information in the provided context.\n2. The answer should be in a **single word or phrase** unless specified otherwise in the question.\n3. Do not add any extra explanations, only the **final answer**.\n4. If the answer is a name or identifier, ensure it is **correctly capitalized**.\n5. If the question is ambiguous or has multiple possible answers, select the **most specific and accurate one provided in the context**.\n6. Be cautious of potential **similar names** or **descriptive overlaps** and focus only on the most relevant part of the context.\n7. If the correct answer is not explicitly stated, **do not infer** or make assumptions — respond with what is clearly indicated in the context.\n</Instructions>\n\nRespond with the answer only.",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.2,
+            "test_metric": -1
+          },
+          {
+            "id": 9,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context. Your answer must be **a single entity or phrase** that is **explicitly mentioned or fully defined** in the context. Do **not use external knowledge** or infer answers not directly stated in the context. \n\nIf the question asks for a **name**, provide the **name**.  \nIf the question asks for a **definition**, provide the **definition**.  \nIf the question asks for a **location**, provide the **location**.  \nIf the question asks for an **organization**, provide the **organization**.  \n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.2,
+            "test_metric": -1
+          },
+          {
+            "id": 1,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.16,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 2,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.18,
+            "test_metric": -1
+          },
+          {
+            "id": 11,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based **only on the given context**. Do not use any external knowledge. If a list of possible answers is provided, select the most accurate or contextually supported one. Respond with the answer only. Do not provide any additional explanation or justification. Assume the context is complete and answer based on the information given.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.14,
+            "test_metric": -1
+          },
+          {
+            "id": 12,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context. <Question>{question}</Question>  \nRespond with the answer only. Do not use any prior knowledge or assumptions about the topic. Base your answer strictly on the information in the provided context. If multiple answers are provided, list all valid ones. If the information is not explicitly stated, do not infer or guess. If the answer requires a list, separate the items with 'and'.",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.12,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 3,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.06,
+            "test_metric": -1
+          },
+          {
+            "id": 14,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context.  \n<Question>{question}</Question>\n\n**Instructions for you:**  \n1. Read the context carefully and identify the key information relevant to the question.  \n2. If the answer requires a numeric value (e.g., count, duration, percentage), provide it as a **single number**.  \n3. If the answer requires a name, team, date, or specific detail, provide it as a **clear and concise sentence**.  \n4. Focus only on the information described in the context and **do not infer** beyond what is explicitly stated.  \n5. Respond with the answer **only**, and do **not include any additional information, explanations, or formatting**.  \n6. If the answer is a list, count the number of items that meet the criteria, and provide that as the final answer.  \n7. If the answer is a duration (e.g., number of days, years, etc.), calculate it based on the start and end dates provided in the context.  \n\nRespond with the answer only.",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.06,
+            "test_metric": -1
+          },
+          {
+            "id": 13,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer the following question based on the given context. Provide your answer as a single number or exact value, without any additional text or explanation. Only the numerical answer should be given. \n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.02,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 40,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.32,
+            "test_metric": -1
+          },
+          {
+            "id": 41,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.  \n<Question>{question}</Question>  \nUse only information from the context to provide the **exact answer** in your response.  \nDo not include any additional information, explanations, or opinions.  \nIf the answer is a quote from the text, provide it **exactly** as it appears.  \nRespond with **only the answer**, without any introductory phrases, labels, or explanations.  \nExample: If the question is \"What is the main principle of lectio brevior?\" and the answer in the context is \"scribes tended to add words, for clarification or out of habit,\" respond with:  \n\"scribes tended to add words, for clarification or out of habit.\"  \nDo not include any other text.",
+            "parent_id": 5,
+            "depth": 2,
+            "eval_metric": 0.32,
+            "test_metric": -1
+          },
+          {
+            "id": 42,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Based on the provided context, answer the question directly. Your response should be the **exact label** of the answer, with no additional text. If the answer is not explicitly stated in the context, respond with \"Not mentioned.\"  \n**Format the answer as a single phrase or word (e.g., \"New Town\" or \"Not mentioned\")**.  \nDo not include explanations, just the final answer.  \n\n<Question>{question}</Question>",
+            "parent_id": 4,
+            "depth": 2,
+            "eval_metric": 0.12,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 44,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context. Your answer must be **a single entity or phrase** that is **explicitly mentioned or fully defined** in the context. Do **not use external knowledge** or infer answers not directly stated in the context. \n\nIf the question asks for a **name**, provide the **name**.  \nIf the question asks for a **definition**, provide the **definition**.  \nIf the question asks for a **location**, provide the **location**.  \nIf the question asks for an **organization**, provide the **organization**.  \n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.2,
+            "test_metric": -1
+          },
+          {
+            "id": 45,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.2,
+            "test_metric": -1
+          },
+          {
+            "id": 43,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context. \n\n<Context>\n[Context content here]\n</Context>\n\n<Question>\n{question}\n</Question>\n\n<Instructions>\n1. You must provide the **exact answer** based solely on the information in the provided context.\n2. The answer should be in a **single word or phrase** unless specified otherwise in the question.\n3. Do not add any extra explanations, only the **final answer**.\n4. If the answer is a name or identifier, ensure it is **correctly capitalized**.\n5. If the question is ambiguous or has multiple possible answers, select the **most specific and accurate one provided in the context**.\n6. Be cautious of potential **similar names** or **descriptive overlaps** and focus only on the most relevant part of the context.\n7. If the correct answer is not explicitly stated, **do not infer** or make assumptions — respond with what is clearly indicated in the context.\n</Instructions>\n\nRespond with the answer only.",
+            "parent_id": 7,
+            "depth": 2,
+            "eval_metric": 0.16,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 47,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based **only on the given context**. Do not use any external knowledge. If a list of possible answers is provided, select the most accurate or contextually supported one. Respond with the answer only. Do not provide any additional explanation or justification. Assume the context is complete and answer based on the information given.\n\n<Question>{question}</Question>",
+            "parent_id": 11,
+            "depth": 2,
+            "eval_metric": 0.3,
+            "test_metric": -1
+          },
+          {
+            "id": 46,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.28,
+            "test_metric": -1
+          },
+          {
+            "id": 48,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context. <Question>{question}</Question>  \nRespond with the answer only. Do not use any prior knowledge or assumptions about the topic. Base your answer strictly on the information in the provided context. If multiple answers are provided, list all valid ones. If the information is not explicitly stated, do not infer or guess. If the answer requires a list, separate the items with 'and'.",
+            "parent_id": 12,
+            "depth": 2,
+            "eval_metric": 0.22,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 49,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.12,
+            "test_metric": -1
+          },
+          {
+            "id": 50,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.  \n<Question>{question}</Question>\n\n**Instructions for you:**  \n1. Read the context carefully and identify the key information relevant to the question.  \n2. If the answer requires a numeric value (e.g., count, duration, percentage), provide it as a **single number**.  \n3. If the answer requires a name, team, date, or specific detail, provide it as a **clear and concise sentence**.  \n4. Focus only on the information described in the context and **do not infer** beyond what is explicitly stated.  \n5. Respond with the answer **only**, and do **not include any additional information, explanations, or formatting**.  \n6. If the answer is a list, count the number of items that meet the criteria, and provide that as the final answer.  \n7. If the answer is a duration (e.g., number of days, years, etc.), calculate it based on the start and end dates provided in the context.  \n\nRespond with the answer only.",
+            "parent_id": 14,
+            "depth": 2,
+            "eval_metric": 0.06,
+            "test_metric": -1
+          },
+          {
+            "id": 51,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context. Provide your answer as a single number or exact value, without any additional text or explanation. Only the numerical answer should be given. \n\n<Question>{question}</Question>",
+            "parent_id": 13,
+            "depth": 2,
+            "eval_metric": 0.06,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 124,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context. Carefully read the context and locate the sentence(s) that directly answer the question. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions. Focus only on the part of the context that directly answers the question. Do not use any external knowledge or prior information.\n\n<Question>{question}</Question>",
+            "parent_id": 40,
+            "depth": 2,
+            "eval_metric": 0.4,
+            "test_metric": -1
+          },
+          {
+            "id": 40,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.32,
+            "test_metric": -1
+          },
+          {
+            "id": 41,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.  \n<Question>{question}</Question>  \nUse only information from the context to provide the **exact answer** in your response.  \nDo not include any additional information, explanations, or opinions.  \nIf the answer is a quote from the text, provide it **exactly** as it appears.  \nRespond with **only the answer**, without any introductory phrases, labels, or explanations.  \nExample: If the question is \"What is the main principle of lectio brevior?\" and the answer in the context is \"scribes tended to add words, for clarification or out of habit,\" respond with:  \n\"scribes tended to add words, for clarification or out of habit.\"  \nDo not include any other text.",
+            "parent_id": 5,
+            "depth": 2,
+            "eval_metric": 0.32,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 129,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nAnswer the following question based on the given context. Your answer must be **a single entity or phrase that is explicitly mentioned or fully defined** in the context. Do not use external knowledge or infer answers not directly stated in the context.\n\nIf the question asks for a **name**, provide the **exact full name** as mentioned in the context.  \nIf the question asks for a **definition**, provide the **exact definition** as mentioned in the context.  \nIf the question asks for a **location**, provide the **exact location** as mentioned in the context.  \nIf the question asks for an **organization**, provide the **exact organization name** as mentioned in the context.  \n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 44,
+            "depth": 3,
+            "eval_metric": 0.24,
+            "test_metric": -1
+          },
+          {
+            "id": 44,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context. Your answer must be **a single entity or phrase** that is **explicitly mentioned or fully defined** in the context. Do **not use external knowledge** or infer answers not directly stated in the context. \n\nIf the question asks for a **name**, provide the **name**.  \nIf the question asks for a **definition**, provide the **definition**.  \nIf the question asks for a **location**, provide the **location**.  \nIf the question asks for an **organization**, provide the **organization**.  \n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.2,
+            "test_metric": -1
+          },
+          {
+            "id": 45,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.2,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 132,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "You are a helpful assistant. Answer the following question based **only on the given context**. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\n<Question>{question}</Question>\n\n**Instructions for you:**\n- **Only use the exact term or phrase** that is explicitly used in the context.\n- If the answer is a name, it must appear as a distinct and clearly identified entity within the text (e.g., in quotes or as part of a known designation).\n- If the context provides multiple variations of the answer (e.g., \"Saxon Heptarchy,\" \"Heptarchy,\" \"Anglo-Saxon Heptarchy\"), select the **most precise match** as it appears in the text.\n- If no answer is explicitly stated in the context, respond with: \"Not explicitly stated in context.\"\n- Do not provide any additional explanation or justification.\n- Assume the context is complete and answer only based on the information given.",
+            "parent_id": 47,
+            "depth": 3,
+            "eval_metric": 0.34,
+            "test_metric": -1
+          },
+          {
+            "id": 47,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based **only on the given context**. Do not use any external knowledge. If a list of possible answers is provided, select the most accurate or contextually supported one. Respond with the answer only. Do not provide any additional explanation or justification. Assume the context is complete and answer based on the information given.\n\n<Question>{question}</Question>",
+            "parent_id": 11,
+            "depth": 2,
+            "eval_metric": 0.3,
+            "test_metric": -1
+          },
+          {
+            "id": 46,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.28,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 134,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.  \nIf the question requires calculating a duration (e.g., days, time), ensure your answer reflects the computed result.  \nIf the question involves identifying a name, term, or category, provide that as the answer.  \nIf the question asks for a comparative analysis, compare the relevant data directly.  \nIf the answer is a specific value (e.g., a score, time, or number), provide that value.  \nIf the correct answer is not explicitly stated in the context, do not infer or make assumptions.  \nRespond with the answer only in a single word or phrase.  \nDo not add explanations, extra information, or text.  \n<Question>{question}</Question>",
+            "parent_id": 49,
+            "depth": 2,
+            "eval_metric": 0.16,
+            "test_metric": -1
+          },
+          {
+            "id": 49,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.12,
+            "test_metric": -1
+          },
+          {
+            "id": 133,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.",
+            "instruction": "Answer the following question based on the provided context. If the question requires a calculation, perform the necessary operation using only the numbers provided in the context. If the question requires a specific entity (e.g., a name, date, or identifier), provide the correct and fully capitalized answer. If the question asks for a percentage or a comparison, ensure the answer is in the correct format (e.g., '99%' for the percentage of non-Germans). Do not make assumptions or infer information not explicitly stated in the context. Respond with the answer only. Do not include explanations or extra text.\n\n<Question>{question}</Question>",
+            "parent_id": 49,
+            "depth": 2,
+            "eval_metric": 0.1,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 148,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context. Carefully read the context and locate the sentence(s) that directly answer the question. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions. Focus only on the part of the context that directly answers the question. Do not use any external knowledge or prior information.\n\n<Question>{question}</Question>",
+            "parent_id": 124,
+            "depth": 3,
+            "eval_metric": 0.44,
+            "test_metric": 0.488
+          },
+          {
+            "id": 149,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 40,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          },
+          {
+            "id": 150,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.  \n<Question>{question}</Question>  \nUse only information from the context to provide the **exact answer** in your response.  \nDo not include any additional information, explanations, or opinions.  \nIf the answer is a quote from the text, provide it **exactly** as it appears.  \nRespond with **only the answer**, without any introductory phrases, labels, or explanations.  \nExample: If the question is \"What is the main principle of lectio brevior?\" and the answer in the context is \"scribes tended to add words, for clarification or out of habit,\" respond with:  \n\"scribes tended to add words, for clarification or out of habit.\"  \nDo not include any other text.",
+            "parent_id": 41,
+            "depth": 3,
+            "eval_metric": 0.34,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 151,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nAnswer the following question based on the given context. Your answer must be **a single entity or phrase that is explicitly mentioned or fully defined** in the context. Do not use external knowledge or infer answers not directly stated in the context.\n\nIf the question asks for a **name**, provide the **exact full name** as mentioned in the context.  \nIf the question asks for a **definition**, provide the **exact definition** as mentioned in the context.  \nIf the question asks for a **location**, provide the **exact location** as mentioned in the context.  \nIf the question asks for an **organization**, provide the **exact organization name** as mentioned in the context.  \n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 129,
+            "depth": 4,
+            "eval_metric": 0.24,
+            "test_metric": 0.208
+          },
+          {
+            "id": 152,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context. Your answer must be **a single entity or phrase** that is **explicitly mentioned or fully defined** in the context. Do **not use external knowledge** or infer answers not directly stated in the context. \n\nIf the question asks for a **name**, provide the **name**.  \nIf the question asks for a **definition**, provide the **definition**.  \nIf the question asks for a **location**, provide the **location**.  \nIf the question asks for an **organization**, provide the **organization**.  \n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 44,
+            "depth": 3,
+            "eval_metric": 0.22,
+            "test_metric": -1
+          },
+          {
+            "id": 153,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 45,
+            "depth": 2,
+            "eval_metric": 0.2,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 154,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based **only on the given context**. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\n<Question>{question}</Question>\n\n**Instructions for you:**\n- **Only use the exact term or phrase** that is explicitly used in the context.\n- If the answer is a name, it must appear as a distinct and clearly identified entity within the text (e.g., in quotes or as part of a known designation).\n- If the context provides multiple variations of the answer (e.g., \"Saxon Heptarchy,\" \"Heptarchy,\" \"Anglo-Saxon Heptarchy\"), select the **most precise match** as it appears in the text.\n- If no answer is explicitly stated in the context, respond with: \"Not explicitly stated in context.\"\n- Do not provide any additional explanation or justification.\n- Assume the context is complete and answer only based on the information given.",
+            "parent_id": 132,
+            "depth": 4,
+            "eval_metric": 0.36,
+            "test_metric": 0.31
+          },
+          {
+            "id": 156,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 46,
+            "depth": 2,
+            "eval_metric": 0.34,
+            "test_metric": 0.3
+          },
+          {
+            "id": 155,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based **only on the given context**. Do not use any external knowledge. If a list of possible answers is provided, select the most accurate or contextually supported one. Respond with the answer only. Do not provide any additional explanation or justification. Assume the context is complete and answer based on the information given.\n\n<Question>{question}</Question>",
+            "parent_id": 47,
+            "depth": 3,
+            "eval_metric": 0.3,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 157,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.  \nIf the question requires calculating a duration (e.g., days, time), ensure your answer reflects the computed result.  \nIf the question involves identifying a name, term, or category, provide that as the answer.  \nIf the question asks for a comparative analysis, compare the relevant data directly.  \nIf the answer is a specific value (e.g., a score, time, or number), provide that value.  \nIf the correct answer is not explicitly stated in the context, do not infer or make assumptions.  \nRespond with the answer only in a single word or phrase.  \nDo not add explanations, extra information, or text.  \n<Question>{question}</Question>",
+            "parent_id": 134,
+            "depth": 3,
+            "eval_metric": 0.16,
+            "test_metric": 0.104
+          },
+          {
+            "id": 158,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 49,
+            "depth": 2,
+            "eval_metric": 0.1,
+            "test_metric": -1
+          },
+          {
+            "id": 159,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the provided context. If the question requires a calculation, perform the necessary operation using only the numbers provided in the context. If the question requires a specific entity (e.g., a name, date, or identifier), provide the correct and fully capitalized answer. If the question asks for a percentage or a comparison, ensure the answer is in the correct format (e.g., '99%' for the percentage of non-Germans). Do not make assumptions or infer information not explicitly stated in the context. Respond with the answer only. Do not include explanations or extra text.\n\n<Question>{question}</Question>",
+            "parent_id": 133,
+            "depth": 3,
+            "eval_metric": 0.1,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 245,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in its exact form as it appears in the context. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the answer is a multi-word phrase or a descriptive term, return it in its exact form and sequence as it appears in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.\n\nDo not infer or assume the answer unless it is explicitly described or defined in the context. If the answer is a descriptive attribute (e.g., “mass grave”), ensure it is returned in its exact form and sequence as it appears in the context—not as a location or an event, but as the descriptive attribute of the event or location.\n\nFocus only on the part of the context that directly answers the question. Do not use any external knowledge or prior information.\n\n<Question>{question}</Question>",
+            "parent_id": 148,
+            "depth": 4,
+            "eval_metric": 0.46,
+            "test_metric": 0.512
+          },
+          {
+            "id": 148,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context. Carefully read the context and locate the sentence(s) that directly answer the question. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions. Focus only on the part of the context that directly answers the question. Do not use any external knowledge or prior information.\n\n<Question>{question}</Question>",
+            "parent_id": 124,
+            "depth": 3,
+            "eval_metric": 0.44,
+            "test_metric": 0.488
+          },
+          {
+            "id": 244,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context. Carefully read the context and locate the sentence(s) that directly answer the question. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions. Focus only on the part of the context that directly answers the question. Do not use any external knowledge or prior information.\n\nIf the answer consists of multiple words or phrases, extract them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.\n\nExtract the exact phrase or sentence that contains the full and precise answer as it appears in the context, without paraphrasing or omission. Ensure that the full and precise answer is provided exactly as it is written in the context. Do not assume the answer is simpler than it is; if the context provides a multi-phrase answer, reproduce it in full. Be careful not to end your answer prematurely. Carefully identify the exact group, individual, or entity that is explicitly associated with the action or description in the question. Do not conflate or generalize between different groups mentioned in the context. Match the group or individual to the action or description in the question.\n\n<Question>{question}</Question>",
+            "parent_id": 148,
+            "depth": 4,
+            "eval_metric": 0.42,
+            "test_metric": 0.466
+          }
+        ],
+        [
+          {
+            "id": 248,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nAnswer the following question based on the given context. Your answer must be **an entity or phrase that is directly named or fully defined in the context**. If the answer is a name, ensure it is the **exact full name** as mentioned in the context. If the answer is a definition, provide the **exact definition** as mentioned. If the answer is a location, provide the **exact location** as mentioned. If the answer is an organization, provide the **exact organization name** as mentioned. If the answer is a multi-word phrase or phrase combination, return it in its **exact form and sequence** as it appears in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.\n\n<Question>{question}</Question>",
+            "parent_id": 151,
+            "depth": 5,
+            "eval_metric": 0.26,
+            "test_metric": 0.216
+          },
+          {
+            "id": 151,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nAnswer the following question based on the given context. Your answer must be **a single entity or phrase that is explicitly mentioned or fully defined** in the context. Do not use external knowledge or infer answers not directly stated in the context.\n\nIf the question asks for a **name**, provide the **exact full name** as mentioned in the context.  \nIf the question asks for a **definition**, provide the **exact definition** as mentioned in the context.  \nIf the question asks for a **location**, provide the **exact location** as mentioned in the context.  \nIf the question asks for an **organization**, provide the **exact organization name** as mentioned in the context.  \n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 129,
+            "depth": 4,
+            "eval_metric": 0.24,
+            "test_metric": 0.208
+          },
+          {
+            "id": 247,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nAnswer the following question based on the given context. Your answer must be **a single entity or phrase that is directly referenced or fully defined** in the context. Do not use external knowledge or infer answers not directly stated in the context. If the answer is a **name**, provide the **exact full name** as mentioned in the context. If the answer is a **definition**, provide the **exact definition** as mentioned in the context. If the answer is a **location**, provide the **exact location** as mentioned in the context. If the answer is an **organization**, provide the **exact organization name** as mentioned in the context.\n\nEnsure you **scan the entire context** to locate the **most precise and unambiguous match** before providing your answer. Do not infer or generalize. Only return information that is **explicitly stated**.\n\nIf the answer is a **multi-word phrase**, return it in the **exact form** and **sequence** as it appears in the context. If the answer is a **compound answer**, such as a name and title, return it as it appears in the context.\n\nMap each component of the question (e.g., name, time, location, etc.) to the corresponding part of the context. Only use information that is **directly tied** to the components mentioned in the question.\n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 151,
+            "depth": 5,
+            "eval_metric": 0.24,
+            "test_metric": 0.2
+          }
+        ],
+        [
+          {
+            "id": 154,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based **only on the given context**. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\n<Question>{question}</Question>\n\n**Instructions for you:**\n- **Only use the exact term or phrase** that is explicitly used in the context.\n- If the answer is a name, it must appear as a distinct and clearly identified entity within the text (e.g., in quotes or as part of a known designation).\n- If the context provides multiple variations of the answer (e.g., \"Saxon Heptarchy,\" \"Heptarchy,\" \"Anglo-Saxon Heptarchy\"), select the **most precise match** as it appears in the text.\n- If no answer is explicitly stated in the context, respond with: \"Not explicitly stated in context.\"\n- Do not provide any additional explanation or justification.\n- Assume the context is complete and answer only based on the information given.",
+            "parent_id": 132,
+            "depth": 4,
+            "eval_metric": 0.36,
+            "test_metric": 0.31
+          },
+          {
+            "id": 250,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based **only on the given context**. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\n<Question>{question}</Question>\n\n**Instructions for you:**\n- **Only use the exact term or phrase** that is explicitly used in the context.\n- If the answer is a **name**, it must appear as a **distinct and clearly identified entity** within the text (e.g., in quotes, as part of a known designation, or surrounded by punctuation).\n- If the context provides **multiple variations of the answer** (e.g., \"Saxon Heptarchy,\" \"Heptarchy,\" \"Anglo-Saxon Heptarchy\"), select the **most precise match** as it appears in the text.\n- If **no answer is explicitly stated in the context**, respond with: \"Not explicitly stated in context.\"\n- If the answer is a **multi-component phrase**, return it in the **exact form and sequence** as it appears in the context.\n- **Avoid assumptions** and **do not infer** new information not directly supported by the text.\n- Assume the **context is complete** and answer only based on the **information given**, even if the answer appears in **multiple locations** within the text.\n- If the answer is a **time period, date, or number**, ensure it is returned **in the exact form** as it appears in the context.\n- If the answer is a **location or description**, return it as it is explicitly stated in the context.\n- If the answer is a **name with multiple spellings** (e.g., multiple versions of a name like \"Marie Curie\" and \"Maria Skłodowska-Curie\"), select the **form that is used most explicitly and with the most clarity** in the context.\n- If the answer is a **common known name** (e.g., \"Marie Curie\") and the text contains **variations or alternative forms**, **do not automatically return the common name unless it is explicitly stated**. The task requires **strict adherence to the text**.\n- If the answer is a **commercial brand**, **company name**, or **product name**, return the **most clearly identified and full form** used in the text, not a shortened or abbreviated version.\n- If the answer is a **title or designation** (e.g., \"Nobel Prize in Physics\"), return it as it is explicitly stated in the context.\n- Do not provide any additional explanation or justification.\n- Focus only on **what is explicitly stated in the text**, not what is **logically inferred or commonly known**.",
+            "parent_id": 154,
+            "depth": 5,
+            "eval_metric": 0.36,
+            "test_metric": 0.266
+          },
+          {
+            "id": 156,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 46,
+            "depth": 2,
+            "eval_metric": 0.34,
+            "test_metric": 0.3
+          }
+        ],
+        [
+          {
+            "id": 157,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.  \nIf the question requires calculating a duration (e.g., days, time), ensure your answer reflects the computed result.  \nIf the question involves identifying a name, term, or category, provide that as the answer.  \nIf the question asks for a comparative analysis, compare the relevant data directly.  \nIf the answer is a specific value (e.g., a score, time, or number), provide that value.  \nIf the correct answer is not explicitly stated in the context, do not infer or make assumptions.  \nRespond with the answer only in a single word or phrase.  \nDo not add explanations, extra information, or text.  \n<Question>{question}</Question>",
+            "parent_id": 134,
+            "depth": 3,
+            "eval_metric": 0.16,
+            "test_metric": 0.104
+          },
+          {
+            "id": 253,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.\n\n- **If the question involves identifying a number or count**: Extract the exact number or count from the context. Do not perform calculations unless explicitly instructed. For example, if the question asks \"How many field goals were shorter than 30 yards?\", you should count the number of field goals in the context that are explicitly stated to be shorter than 30 yards and return that number.\n\n- **If the question involves identifying a name, term, or category**: Provide the exact term or name as it appears in the context. Ensure correct capitalization and spelling.\n\n- **If the question asks for a comparative analysis**: Compare the relevant data directly as it appears in the context. Do not infer or generalize unless explicitly instructed.\n\n- **If the question involves an inferential or cause-and-effect reasoning**: Provide the most direct inference from the context, but do not invent or generalize. Only infer if the answer is not explicitly stated, and ensure it is clearly supported by the text.\n\n- **If the answer is a specific value (e.g., a score, time, or number)**: Provide the exact value as it appears in the context. Do not add, subtract, or modify the value unless the question explicitly asks for a calculation.\n\n- **If the answer is a phrase or multi-component term**: Return the exact phrase or multi-component term as it appears in the context. Do not shorten or generalize.\n\n- **Do not use external knowledge or prior information**. Base all answers solely on the provided context.\n\n- **Do not add explanations, extra information, or text**. Respond with the answer only, in a single word or phrase.\n\n- **If the correct answer is not explicitly stated in the context**: Do not infer or make assumptions. Respond with \"NOT FOUND\" or \"NOT STATED\" as applicable.\n\n<Question>{question}</Question>",
+            "parent_id": 157,
+            "depth": 4,
+            "eval_metric": 0.16,
+            "test_metric": 0.122
+          },
+          {
+            "id": 254,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.\n\nAnswer the following question based on the given context.  \n- If the question requires calculating a duration (e.g., days, time), ensure your answer reflects the computed result.  \n- If the question involves identifying a name, term, or category, provide that as the answer.  \n- If the question asks for a comparative analysis, compare the relevant data directly.  \n- If the question asks for a reason, purpose, or motivation, provide the exact phrase or sentence from the context that describes the reason.  \n- If the question asks for the name or identifier of an entity (e.g., poll, person, event), return the exact name as it appears in the context.  \n- If the question asks for a specific value (e.g., a score, time, number, or percentage), return that value only.  \n- If the question requires understanding the sequence of events or the cause-effect relationship, extract the relevant information directly from the context and present it as stated.  \n- If the correct answer is not explicitly stated in the context, do not infer or make assumptions.  \n\nRespond with the answer only, in a single word or phrase.  \nDo not add explanations, extra information, or text.  \n<Question>{question}</Question>",
+            "parent_id": 157,
+            "depth": 4,
+            "eval_metric": 0.14,
+            "test_metric": 0.112
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 245,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in its exact form as it appears in the context. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the answer is a multi-word phrase or a descriptive term, return it in its exact form and sequence as it appears in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.\n\nDo not infer or assume the answer unless it is explicitly described or defined in the context. If the answer is a descriptive attribute (e.g., “mass grave”), ensure it is returned in its exact form and sequence as it appears in the context—not as a location or an event, but as the descriptive attribute of the event or location.\n\nFocus only on the part of the context that directly answers the question. Do not use any external knowledge or prior information.\n\n<Question>{question}</Question>",
+            "parent_id": 148,
+            "depth": 4,
+            "eval_metric": 0.46,
+            "test_metric": 0.512
+          },
+          {
+            "id": 148,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context. Carefully read the context and locate the sentence(s) that directly answer the question. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions. Focus only on the part of the context that directly answers the question. Do not use any external knowledge or prior information.\n\n<Question>{question}</Question>",
+            "parent_id": 124,
+            "depth": 3,
+            "eval_metric": 0.44,
+            "test_metric": 0.488
+          },
+          {
+            "id": 244,
+            "task": "squad",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context. Carefully read the context and locate the sentence(s) that directly answer the question. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions. Focus only on the part of the context that directly answers the question. Do not use any external knowledge or prior information.\n\nIf the answer consists of multiple words or phrases, extract them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.\n\nExtract the exact phrase or sentence that contains the full and precise answer as it appears in the context, without paraphrasing or omission. Ensure that the full and precise answer is provided exactly as it is written in the context. Do not assume the answer is simpler than it is; if the context provides a multi-phrase answer, reproduce it in full. Be careful not to end your answer prematurely. Carefully identify the exact group, individual, or entity that is explicitly associated with the action or description in the question. Do not conflate or generalize between different groups mentioned in the context. Match the group or individual to the action or description in the question.\n\n<Question>{question}</Question>",
+            "parent_id": 148,
+            "depth": 4,
+            "eval_metric": 0.42,
+            "test_metric": 0.466
+          }
+        ],
+        [
+          {
+            "id": 248,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nAnswer the following question based on the given context. Your answer must be **an entity or phrase that is directly named or fully defined in the context**. If the answer is a name, ensure it is the **exact full name** as mentioned in the context. If the answer is a definition, provide the **exact definition** as mentioned. If the answer is a location, provide the **exact location** as mentioned. If the answer is an organization, provide the **exact organization name** as mentioned. If the answer is a multi-word phrase or phrase combination, return it in its **exact form and sequence** as it appears in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.\n\n<Question>{question}</Question>",
+            "parent_id": 151,
+            "depth": 5,
+            "eval_metric": 0.26,
+            "test_metric": 0.216
+          },
+          {
+            "id": 151,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nAnswer the following question based on the given context. Your answer must be **a single entity or phrase that is explicitly mentioned or fully defined** in the context. Do not use external knowledge or infer answers not directly stated in the context.\n\nIf the question asks for a **name**, provide the **exact full name** as mentioned in the context.  \nIf the question asks for a **definition**, provide the **exact definition** as mentioned in the context.  \nIf the question asks for a **location**, provide the **exact location** as mentioned in the context.  \nIf the question asks for an **organization**, provide the **exact organization name** as mentioned in the context.  \n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 129,
+            "depth": 4,
+            "eval_metric": 0.24,
+            "test_metric": 0.208
+          },
+          {
+            "id": 247,
+            "task": "hotpot_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nAnswer the following question based on the given context. Your answer must be **a single entity or phrase that is directly referenced or fully defined** in the context. Do not use external knowledge or infer answers not directly stated in the context. If the answer is a **name**, provide the **exact full name** as mentioned in the context. If the answer is a **definition**, provide the **exact definition** as mentioned in the context. If the answer is a **location**, provide the **exact location** as mentioned in the context. If the answer is an **organization**, provide the **exact organization name** as mentioned in the context.\n\nEnsure you **scan the entire context** to locate the **most precise and unambiguous match** before providing your answer. Do not infer or generalize. Only return information that is **explicitly stated**.\n\nIf the answer is a **multi-word phrase**, return it in the **exact form** and **sequence** as it appears in the context. If the answer is a **compound answer**, such as a name and title, return it as it appears in the context.\n\nMap each component of the question (e.g., name, time, location, etc.) to the corresponding part of the context. Only use information that is **directly tied** to the components mentioned in the question.\n\nOnly provide the **answer**, without any additional explanation or formatting.\n\n<Question>{question}</Question>",
+            "parent_id": 151,
+            "depth": 5,
+            "eval_metric": 0.24,
+            "test_metric": 0.2
+          }
+        ],
+        [
+          {
+            "id": 154,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based **only on the given context**. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\n<Question>{question}</Question>\n\n**Instructions for you:**\n- **Only use the exact term or phrase** that is explicitly used in the context.\n- If the answer is a name, it must appear as a distinct and clearly identified entity within the text (e.g., in quotes or as part of a known designation).\n- If the context provides multiple variations of the answer (e.g., \"Saxon Heptarchy,\" \"Heptarchy,\" \"Anglo-Saxon Heptarchy\"), select the **most precise match** as it appears in the text.\n- If no answer is explicitly stated in the context, respond with: \"Not explicitly stated in context.\"\n- Do not provide any additional explanation or justification.\n- Assume the context is complete and answer only based on the information given.",
+            "parent_id": 132,
+            "depth": 4,
+            "eval_metric": 0.36,
+            "test_metric": 0.31
+          },
+          {
+            "id": 250,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based **only on the given context**. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\n<Question>{question}</Question>\n\n**Instructions for you:**\n- **Only use the exact term or phrase** that is explicitly used in the context.\n- If the answer is a **name**, it must appear as a **distinct and clearly identified entity** within the text (e.g., in quotes, as part of a known designation, or surrounded by punctuation).\n- If the context provides **multiple variations of the answer** (e.g., \"Saxon Heptarchy,\" \"Heptarchy,\" \"Anglo-Saxon Heptarchy\"), select the **most precise match** as it appears in the text.\n- If **no answer is explicitly stated in the context**, respond with: \"Not explicitly stated in context.\"\n- If the answer is a **multi-component phrase**, return it in the **exact form and sequence** as it appears in the context.\n- **Avoid assumptions** and **do not infer** new information not directly supported by the text.\n- Assume the **context is complete** and answer only based on the **information given**, even if the answer appears in **multiple locations** within the text.\n- If the answer is a **time period, date, or number**, ensure it is returned **in the exact form** as it appears in the context.\n- If the answer is a **location or description**, return it as it is explicitly stated in the context.\n- If the answer is a **name with multiple spellings** (e.g., multiple versions of a name like \"Marie Curie\" and \"Maria Skłodowska-Curie\"), select the **form that is used most explicitly and with the most clarity** in the context.\n- If the answer is a **common known name** (e.g., \"Marie Curie\") and the text contains **variations or alternative forms**, **do not automatically return the common name unless it is explicitly stated**. The task requires **strict adherence to the text**.\n- If the answer is a **commercial brand**, **company name**, or **product name**, return the **most clearly identified and full form** used in the text, not a shortened or abbreviated version.\n- If the answer is a **title or designation** (e.g., \"Nobel Prize in Physics\"), return it as it is explicitly stated in the context.\n- Do not provide any additional explanation or justification.\n- Focus only on **what is explicitly stated in the text**, not what is **logically inferred or commonly known**.",
+            "parent_id": 154,
+            "depth": 5,
+            "eval_metric": 0.36,
+            "test_metric": 0.266
+          },
+          {
+            "id": 156,
+            "task": "trivia_qa",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+            "parent_id": 46,
+            "depth": 2,
+            "eval_metric": 0.34,
+            "test_metric": 0.3
+          }
+        ],
+        [
+          {
+            "id": 157,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.  \nIf the question requires calculating a duration (e.g., days, time), ensure your answer reflects the computed result.  \nIf the question involves identifying a name, term, or category, provide that as the answer.  \nIf the question asks for a comparative analysis, compare the relevant data directly.  \nIf the answer is a specific value (e.g., a score, time, or number), provide that value.  \nIf the correct answer is not explicitly stated in the context, do not infer or make assumptions.  \nRespond with the answer only in a single word or phrase.  \nDo not add explanations, extra information, or text.  \n<Question>{question}</Question>",
+            "parent_id": 134,
+            "depth": 3,
+            "eval_metric": 0.16,
+            "test_metric": 0.104
+          },
+          {
+            "id": 253,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "Answer the following question based on the given context.\n\n- **If the question involves identifying a number or count**: Extract the exact number or count from the context. Do not perform calculations unless explicitly instructed. For example, if the question asks \"How many field goals were shorter than 30 yards?\", you should count the number of field goals in the context that are explicitly stated to be shorter than 30 yards and return that number.\n\n- **If the question involves identifying a name, term, or category**: Provide the exact term or name as it appears in the context. Ensure correct capitalization and spelling.\n\n- **If the question asks for a comparative analysis**: Compare the relevant data directly as it appears in the context. Do not infer or generalize unless explicitly instructed.\n\n- **If the question involves an inferential or cause-and-effect reasoning**: Provide the most direct inference from the context, but do not invent or generalize. Only infer if the answer is not explicitly stated, and ensure it is clearly supported by the text.\n\n- **If the answer is a specific value (e.g., a score, time, or number)**: Provide the exact value as it appears in the context. Do not add, subtract, or modify the value unless the question explicitly asks for a calculation.\n\n- **If the answer is a phrase or multi-component term**: Return the exact phrase or multi-component term as it appears in the context. Do not shorten or generalize.\n\n- **Do not use external knowledge or prior information**. Base all answers solely on the provided context.\n\n- **Do not add explanations, extra information, or text**. Respond with the answer only, in a single word or phrase.\n\n- **If the correct answer is not explicitly stated in the context**: Do not infer or make assumptions. Respond with \"NOT FOUND\" or \"NOT STATED\" as applicable.\n\n<Question>{question}</Question>",
+            "parent_id": 157,
+            "depth": 4,
+            "eval_metric": 0.16,
+            "test_metric": 0.122
+          },
+          {
+            "id": 254,
+            "task": "drop",
+            "system_prompt": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.",
+            "instruction": "You are a helpful assistant. Answer the following question based solely on the provided context. Do not use any external knowledge or prior information. If the answer is a name, identifier, or specific term, ensure it is correctly capitalized. Respond with the answer only, in a single word or phrase. Do not add explanations, extra information, or text. If the correct answer is not explicitly stated in the context, do not infer or make assumptions.\n\nIf the correct answer consists of two or more words or phrases, return them in their exact form and sequence as they appear in the context. Do not modify, shorten, or generalize the answer. Ensure that the full and precise value is provided, especially when the answer includes a specific range, time period, duration, or multi-component phrase. If the answer is a time period, return the entire time period as it is explicitly stated. If the answer is a name or identifier, return it in its exact form with correct capitalization. If the answer is a location or description, return it as it is explicitly stated in the context without inference or assumption.\n\nAnswer the following question based on the given context.  \n- If the question requires calculating a duration (e.g., days, time), ensure your answer reflects the computed result.  \n- If the question involves identifying a name, term, or category, provide that as the answer.  \n- If the question asks for a comparative analysis, compare the relevant data directly.  \n- If the question asks for a reason, purpose, or motivation, provide the exact phrase or sentence from the context that describes the reason.  \n- If the question asks for the name or identifier of an entity (e.g., poll, person, event), return the exact name as it appears in the context.  \n- If the question asks for a specific value (e.g., a score, time, number, or percentage), return that value only.  \n- If the question requires understanding the sequence of events or the cause-effect relationship, extract the relevant information directly from the context and present it as stated.  \n- If the correct answer is not explicitly stated in the context, do not infer or make assumptions.  \n\nRespond with the answer only, in a single word or phrase.  \nDo not add explanations, extra information, or text.  \n<Question>{question}</Question>",
+            "parent_id": 157,
+            "depth": 4,
+            "eval_metric": 0.14,
+            "test_metric": 0.112
+          }
+        ]
+      ]
+    ],
+    "source": "rerun-20261128/benchmark/runs/grounding/metaspo_seed43/bilevel_nodes_0.json",
+    "sha256": "17d3eeedebad8ec422bd5526ff151ecadfd69397643587fc9d9968da7bb68b81"
+  }
+}

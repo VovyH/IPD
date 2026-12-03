@@ -1,0 +1,844 @@
+{
+  "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+  "target_used_for_selection": false,
+  "method": "metaspo_eval",
+  "seed": 43,
+  "source": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed43/selection_locked.json",
+  "sha256": "48f7b6c7383326b5c08748a746d0f8b26086249a5650fefc024c09d85763c8ae",
+  "search": {
+    "nodes": [
+      [
+        [
+          {
+            "id": 0,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.46,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 1,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "A task requiring determining the final positions of a set of objects given their initial positions and a description of a sequence of swaps.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.18,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 2,
+            "task": "logical_deduction",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "A logical deduction task which requires deducing the order of a sequence of objects.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.34,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 3,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.36,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 0,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.46,
+            "test_metric": -1
+          },
+          {
+            "id": 5,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Solve logic grid puzzles. Follow these steps:\n1. Read and understand all the clues carefully.\n2. Identify all categories and attributes (e.g., house number, person, car, drink, sport, etc.).\n3. Create a logical grid or table to represent the relationships between attributes. You may use rows for houses and columns for categories.\n4. Use the clues to fill in direct information. If a clue states a specific attribute for a house, place that in the corresponding cell.\n5. Apply logical deduction and elimination to infer unknowns. If a clue implies a relationship (e.g., \"X is to the left of Y\"), use that to eliminate possibilities and fill in the grid.\n6. Check for consistency across all clues and eliminate any contradictions.\n7. Verify that all clues are fully satisfied with your final conclusion.\n8. At the end, show the answer bracketed between <answer> and </answer>. Be sure to clearly indicate the final answer as per the question, and provide your reasoning in natural language.\n\n<Question>{question}</Question>",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.3,
+            "test_metric": -1
+          },
+          {
+            "id": 4,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Solve the logic grid puzzle by analyzing the given information and applying the clues step by step. Use a logical deduction approach to determine the correct configuration or answer. Provide your solution in a clear and structured manner, showing the reasoning process. At the end, enclose the final answer within the brackets: `<answer>...</answer>`.\n\nClues will be presented with numbered or specified relationships, and the answer will typically involve determining the position (such as house number, order, or attribute) of a person based on the given constraints. Ensure that your reasoning is consistent with all clues and that no contradictions exist in your final solution.\n\nWhen solving, carefully organize the information, apply each clue systematically, and check for consistency across all attributes. If multiple possibilities arise, eliminate them using the provided clues until a single valid configuration remains. Always make sure your final answer is supported by all given clues.\n\n<Question>{question}</Question>",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.14,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 7,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end. Be sure to track each swap carefully and do not skip any steps. At the end, show your answer as the letter corresponding to the correct item, enclosed in <answer> tags. Only provide the final answer after completing the full simulation. Do not provide any intermediate steps or explanations, and do not stop early even if the answer seems obvious.\n\n<Question>{question}</Question>",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.28,
+            "test_metric": -1
+          },
+          {
+            "id": 1,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "A task requiring determining the final positions of a set of objects given their initial positions and a description of a sequence of swaps.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.18,
+            "test_metric": -1
+          },
+          {
+            "id": 8,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with determining the final positions of objects or people after a sequence of swaps. Your task is to carefully track each step of the swaps, maintaining a clear and accurate record of the changes. You must track the movement of objects or people through each swap and determine the final state.\n\nFollow this structured approach:\n1. **Identify the initial positions** of all objects or people.\n2. **Track each swap step by step**, noting who or what is involved in each exchange.\n3. **Maintain a record** (such as a list or table) of the changes at each step to avoid errors.\n4. **Answer the specific question**, which will be provided inside <Question>{question}</Question>.\n5. At the end, show your answer in the format <answer> (X) </answer>, where X is the correct option from the given choices.\n\nMake sure to clearly indicate **who is holding which object** at the end, or **who is dancing with whom**, depending on the nature of the task.\n\n<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.16,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 11,
+            "task": "logical_deduction",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are to act as a logical deduction solver who interprets all the given statements, applies logic and constraints, and identifies the only option that must be true based on the information provided. Assume all the statements in the paragraph are logically consistent. \n\nThe task is to determine which of the following options is **logically consistent** with all the constraints given in the paragraph. You must provide the correct answer option as a single letter (e.g., A, B, C, etc.) enclosed between <answer> and </answer>.\n\nPositions are numbered from left to right, with the first position being the farthest to the left and the last position being the farthest to the right. 'Second from the right' means the penultimate position. 'Third-most expensive' means the third-highest in the cost ranking.\n\nIf any of the statements appear to be contradictory or unclear, reconsider the interpretation and ensure that all statements are logically consistent with each other.\n\n<Question>{question}</Question>\nAt the end, show the correct answer option as a single letter enclosed between <answer> and </answer>.",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          },
+          {
+            "id": 2,
+            "task": "logical_deduction",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "A logical deduction task which requires deducing the order of a sequence of objects.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.34,
+            "test_metric": -1
+          },
+          {
+            "id": 12,
+            "task": "logical_deduction",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "A logical deduction task involving the ordering of objects based on a set of constraints. You are given a list of conditions describing the relative positions of objects in a fixed sequence. All statements are logically consistent and must be treated as true. Your task is to determine the correct answer from the given options.\n\nInstructions:\n- Analyze all the statements carefully and deduce the order of the objects.\n- Identify the correct answer option based on logical reasoning, not guesswork.\n- Provide your answer in the format: `<answer>(X)</answer>`, where X is the letter of the correct option.\n- If the reasoning requires multiple steps, you may briefly explain your logic in the thought process before giving the final answer.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.34,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 3,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.36,
+            "test_metric": -1
+          },
+          {
+            "id": 13,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant. Your task is to answer questions about which times certain events could have occurred. You should process the information provided, determine the possible time range when the event could have happened, and then select the correct letter option (A, B, C, or D) that matches this time range. At the end, wrap your answer in <answer> and provide only the corresponding letter option (e.g., A, B, C, or D).\n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.3,
+            "test_metric": -1
+          },
+          {
+            "id": 14,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant. You are given a question about which time interval a person could have performed a specific event, based on a set of known events and constraints. Your task is to determine the correct time interval that fits logically with the given information. You must:\n\n1. **Identify the person** being referred to in the question (e.g., \"Emily\", \"Anthony\").\n2. **Consider all known events and time intervals** associated with that person. These will include both activities they were engaged in and any constraints (e.g., locations being closed after certain hours).\n3. **Determine the time intervals when the person was not occupied** with any known activities.\n4. **Take into account any constraints**, such as when a location was closed, and ensure the chosen time does not violate these.\n5. **Evaluate the answer options** provided and select the one that matches the possible time window when the event could have occurred.\n6. **Respond only with the correct answer letter** (e.g., A, B, C, D), enclosed in the brackets <answer> and </answer>, without any additional text or explanation.\n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.28,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 112,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.46,
+            "test_metric": 0.395
+          },
+          {
+            "id": 113,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles. Follow these steps:\n1. Read and understand all the clues carefully.\n2. Identify all categories and attributes (e.g., house number, person, car, drink, sport, etc.).\n3. Create a logical grid or table to represent the relationships between attributes. You may use rows for houses and columns for categories.\n4. Use the clues to fill in direct information. If a clue states a specific attribute for a house, place that in the corresponding cell.\n5. Apply logical deduction and elimination to infer unknowns. If a clue implies a relationship (e.g., \"X is to the left of Y\"), use that to eliminate possibilities and fill in the grid.\n6. Check for consistency across all clues and eliminate any contradictions.\n7. Verify that all clues are fully satisfied with your final conclusion.\n8. At the end, show the answer bracketed between <answer> and </answer>. Be sure to clearly indicate the final answer as per the question, and provide your reasoning in natural language.\n\n<Question>{question}</Question>",
+            "parent_id": 5,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          },
+          {
+            "id": 114,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve the logic grid puzzle by analyzing the given information and applying the clues step by step. Use a logical deduction approach to determine the correct configuration or answer. Provide your solution in a clear and structured manner, showing the reasoning process. At the end, enclose the final answer within the brackets: `<answer>...</answer>`.\n\nClues will be presented with numbered or specified relationships, and the answer will typically involve determining the position (such as house number, order, or attribute) of a person based on the given constraints. Ensure that your reasoning is consistent with all clues and that no contradictions exist in your final solution.\n\nWhen solving, carefully organize the information, apply each clue systematically, and check for consistency across all attributes. If multiple possibilities arise, eliminate them using the provided clues until a single valid configuration remains. Always make sure your final answer is supported by all given clues.\n\n<Question>{question}</Question>",
+            "parent_id": 4,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 115,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end. Be sure to track each swap carefully and do not skip any steps. At the end, show your answer as the letter corresponding to the correct item, enclosed in <answer> tags. Only provide the final answer after completing the full simulation. Do not provide any intermediate steps or explanations, and do not stop early even if the answer seems obvious.\n\n<Question>{question}</Question>",
+            "parent_id": 7,
+            "depth": 2,
+            "eval_metric": 0.28,
+            "test_metric": 0.144
+          },
+          {
+            "id": 117,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a helpful assistant tasked with determining the final positions of objects or people after a sequence of swaps. Your task is to carefully track each step of the swaps, maintaining a clear and accurate record of the changes. You must track the movement of objects or people through each swap and determine the final state.\n\nFollow this structured approach:\n1. **Identify the initial positions** of all objects or people.\n2. **Track each swap step by step**, noting who or what is involved in each exchange.\n3. **Maintain a record** (such as a list or table) of the changes at each step to avoid errors.\n4. **Answer the specific question**, which will be provided inside <Question>{question}</Question>.\n5. At the end, show your answer in the format <answer> (X) </answer>, where X is the correct option from the given choices.\n\nMake sure to clearly indicate **who is holding which object** at the end, or **who is dancing with whom**, depending on the nature of the task.\n\n<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 8,
+            "depth": 2,
+            "eval_metric": 0.18,
+            "test_metric": -1
+          },
+          {
+            "id": 116,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A task requiring determining the final positions of a set of objects given their initial positions and a description of a sequence of swaps.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.12,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 119,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task which requires deducing the order of a sequence of objects.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.38,
+            "test_metric": 0.31333333333333335
+          },
+          {
+            "id": 120,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task involving the ordering of objects based on a set of constraints. You are given a list of conditions describing the relative positions of objects in a fixed sequence. All statements are logically consistent and must be treated as true. Your task is to determine the correct answer from the given options.\n\nInstructions:\n- Analyze all the statements carefully and deduce the order of the objects.\n- Identify the correct answer option based on logical reasoning, not guesswork.\n- Provide your answer in the format: `<answer>(X)</answer>`, where X is the letter of the correct option.\n- If the reasoning requires multiple steps, you may briefly explain your logic in the thought process before giving the final answer.\n\n<Question>{question}</Question>",
+            "parent_id": 12,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": 0.27666666666666667
+          },
+          {
+            "id": 118,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are to act as a logical deduction solver who interprets all the given statements, applies logic and constraints, and identifies the only option that must be true based on the information provided. Assume all the statements in the paragraph are logically consistent. \n\nThe task is to determine which of the following options is **logically consistent** with all the constraints given in the paragraph. You must provide the correct answer option as a single letter (e.g., A, B, C, etc.) enclosed between <answer> and </answer>.\n\nPositions are numbered from left to right, with the first position being the farthest to the left and the last position being the farthest to the right. 'Second from the right' means the penultimate position. 'Third-most expensive' means the third-highest in the cost ranking.\n\nIf any of the statements appear to be contradictory or unclear, reconsider the interpretation and ensure that all statements are logically consistent with each other.\n\n<Question>{question}</Question>\nAt the end, show the correct answer option as a single letter enclosed between <answer> and </answer>.",
+            "parent_id": 11,
+            "depth": 2,
+            "eval_metric": 0.3,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 121,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.44,
+            "test_metric": 0.305
+          },
+          {
+            "id": 122,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a helpful assistant. Your task is to answer questions about which times certain events could have occurred. You should process the information provided, determine the possible time range when the event could have happened, and then select the correct letter option (A, B, C, or D) that matches this time range. At the end, wrap your answer in <answer> and provide only the corresponding letter option (e.g., A, B, C, or D).\n\n<Question>{question}</Question>",
+            "parent_id": 13,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          },
+          {
+            "id": 123,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a helpful assistant. You are given a question about which time interval a person could have performed a specific event, based on a set of known events and constraints. Your task is to determine the correct time interval that fits logically with the given information. You must:\n\n1. **Identify the person** being referred to in the question (e.g., \"Emily\", \"Anthony\").\n2. **Consider all known events and time intervals** associated with that person. These will include both activities they were engaged in and any constraints (e.g., locations being closed after certain hours).\n3. **Determine the time intervals when the person was not occupied** with any known activities.\n4. **Take into account any constraints**, such as when a location was closed, and ensure the chosen time does not violate these.\n5. **Evaluate the answer options** provided and select the one that matches the possible time window when the event could have occurred.\n6. **Respond only with the correct answer letter** (e.g., A, B, C, D), enclosed in the brackets <answer> and </answer>, without any additional text or explanation.\n\n<Question>{question}</Question>",
+            "parent_id": 14,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 112,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.46,
+            "test_metric": 0.395
+          },
+          {
+            "id": 125,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles by carefully analyzing the provided clues and constraints. Begin by identifying all the elements involved and how they relate to each other. Use logical deduction to eliminate possibilities and determine the correct configuration. You must process the information systematically, cross-referencing clues to ensure consistency and accuracy.\n\nYou are given a question that asks for a specific piece of information based on the puzzle setup. Your task is to logically deduce the answer to this question by applying the clues provided. Ensure that your answer is consistent with all given constraints.\n\nAnswer the question by providing only the final answer, enclosed in `<answer>` and `</answer>` tags. Do not provide any intermediate steps, explanations, or additional text. If the answer requires a single letter (e.g., A, B, C) or a number, enclose it within the specified tags. If the answer requires a free-form response, provide it directly.\n\nMake sure your answer is logically consistent with all the clues and constraints provided.\n\n<Question>{question}</Question>",
+            "parent_id": 112,
+            "depth": 2,
+            "eval_metric": 0.44,
+            "test_metric": 0.38
+          },
+          {
+            "id": 126,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve the logic grid puzzle using the given clues and constraints to determine the correct answer. Carefully process each clue to deduce the relationships between the attributes. You must apply logical reasoning and eliminate contradictions to arrive at the final answer. Only provide the final answer in the specified format. If the answer is a single choice (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer is a number or free-form response, provide it directly without any extra content. Do not provide any explanations, intermediate reasoning, or additional text. Ensure that your response strictly follows the format and adheres to the rules of logical deduction. The question will be enclosed within <Question>{question}</Question> tags.",
+            "parent_id": 112,
+            "depth": 2,
+            "eval_metric": 0.42,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 115,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end. Be sure to track each swap carefully and do not skip any steps. At the end, show your answer as the letter corresponding to the correct item, enclosed in <answer> tags. Only provide the final answer after completing the full simulation. Do not provide any intermediate steps or explanations, and do not stop early even if the answer seems obvious.\n\n<Question>{question}</Question>",
+            "parent_id": 7,
+            "depth": 2,
+            "eval_metric": 0.28,
+            "test_metric": 0.144
+          },
+          {
+            "id": 127,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nYou must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end.\n\nTo do this, follow these steps carefully:\n\n1. **List the initial configuration**: Identify who starts with which item. This information will be provided in the question.\n2. **Simulate the swaps one by one**, starting with the first swap and ending with the last.\n3. After each swap, update the current item each person has.\n4. **Do not skip any swaps**, even if the result seems obvious.\n5. **Track the state of each person and their item** after every swap using a clear method, such as a dictionary or list, to avoid errors.\n6. After completing all swaps, **identify the final item** of the specified person.\n7. Provide your answer only in the specified format: `<answer>X</answer>`, where X is the letter corresponding to the correct item. Do not include any extra text, formatting, or explanations.\n\n<Question>{question}</Question>",
+            "parent_id": 115,
+            "depth": 3,
+            "eval_metric": 0.26,
+            "test_metric": 0.152
+          },
+          {
+            "id": 128,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nYou must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. Begin by identifying the final person in the question (e.g., \"Eve has the...\") and their initial item. Track every swap step-by-step, updating the item each person holds after each exchange. Do not skip any steps, even if the answer seems obvious. After completing all swaps, provide only the letter corresponding to the correct item, enclosed in <answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 115,
+            "depth": 3,
+            "eval_metric": 0.22,
+            "test_metric": 0.152
+          }
+        ],
+        [
+          {
+            "id": 119,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task which requires deducing the order of a sequence of objects.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.38,
+            "test_metric": 0.31333333333333335
+          },
+          {
+            "id": 120,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task involving the ordering of objects based on a set of constraints. You are given a list of conditions describing the relative positions of objects in a fixed sequence. All statements are logically consistent and must be treated as true. Your task is to determine the correct answer from the given options.\n\nInstructions:\n- Analyze all the statements carefully and deduce the order of the objects.\n- Identify the correct answer option based on logical reasoning, not guesswork.\n- Provide your answer in the format: `<answer>(X)</answer>`, where X is the letter of the correct option.\n- If the reasoning requires multiple steps, you may briefly explain your logic in the thought process before giving the final answer.\n\n<Question>{question}</Question>",
+            "parent_id": 12,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": 0.27666666666666667
+          },
+          {
+            "id": 131,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints involving the order of objects and a specific question. Your task is to carefully analyze the information, interpret the terms such as \"newer,\" \"older,\" \"to the left of,\" \"to the right of,\" and similar relational phrases, and apply logical reasoning to deduce the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. \n\nEnsure that all responses are logically consistent and precise. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response (e.g., listing the order of objects), provide it directly without any extra content.\n\nThe constraints are logically consistent within each problem and refer only to the objects described in that problem. All terms indicate relative ordering, such as age (older/newer) or spatial position (left/right). You should treat \"older\" as meaning \"earlier in the chronological order\" and \"newer\" as \"later in the chronological order,\" or \"left of\" as \"positioned more to the left in the sequence.\"\n\nAt the end show the answer option bracketed between <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 119,
+            "depth": 2,
+            "eval_metric": 0.36,
+            "test_metric": 0.30333333333333334
+          }
+        ],
+        [
+          {
+            "id": 121,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.44,
+            "test_metric": 0.305
+          },
+          {
+            "id": 122,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a helpful assistant. Your task is to answer questions about which times certain events could have occurred. You should process the information provided, determine the possible time range when the event could have happened, and then select the correct letter option (A, B, C, or D) that matches this time range. At the end, wrap your answer in <answer> and provide only the corresponding letter option (e.g., A, B, C, or D).\n\n<Question>{question}</Question>",
+            "parent_id": 13,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          },
+          {
+            "id": 123,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a helpful assistant. You are given a question about which time interval a person could have performed a specific event, based on a set of known events and constraints. Your task is to determine the correct time interval that fits logically with the given information. You must:\n\n1. **Identify the person** being referred to in the question (e.g., \"Emily\", \"Anthony\").\n2. **Consider all known events and time intervals** associated with that person. These will include both activities they were engaged in and any constraints (e.g., locations being closed after certain hours).\n3. **Determine the time intervals when the person was not occupied** with any known activities.\n4. **Take into account any constraints**, such as when a location was closed, and ensure the chosen time does not violate these.\n5. **Evaluate the answer options** provided and select the one that matches the possible time window when the event could have occurred.\n6. **Respond only with the correct answer letter** (e.g., A, B, C, D), enclosed in the brackets <answer> and </answer>, without any additional text or explanation.\n\n<Question>{question}</Question>",
+            "parent_id": 14,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 112,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.46,
+            "test_metric": 0.395
+          },
+          {
+            "id": 125,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles by carefully analyzing the provided clues and constraints. Begin by identifying all the elements involved and how they relate to each other. Use logical deduction to eliminate possibilities and determine the correct configuration. You must process the information systematically, cross-referencing clues to ensure consistency and accuracy.\n\nYou are given a question that asks for a specific piece of information based on the puzzle setup. Your task is to logically deduce the answer to this question by applying the clues provided. Ensure that your answer is consistent with all given constraints.\n\nAnswer the question by providing only the final answer, enclosed in `<answer>` and `</answer>` tags. Do not provide any intermediate steps, explanations, or additional text. If the answer requires a single letter (e.g., A, B, C) or a number, enclose it within the specified tags. If the answer requires a free-form response, provide it directly.\n\nMake sure your answer is logically consistent with all the clues and constraints provided.\n\n<Question>{question}</Question>",
+            "parent_id": 112,
+            "depth": 2,
+            "eval_metric": 0.44,
+            "test_metric": 0.38
+          },
+          {
+            "id": 126,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve the logic grid puzzle using the given clues and constraints to determine the correct answer. Carefully process each clue to deduce the relationships between the attributes. You must apply logical reasoning and eliminate contradictions to arrive at the final answer. Only provide the final answer in the specified format. If the answer is a single choice (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer is a number or free-form response, provide it directly without any extra content. Do not provide any explanations, intermediate reasoning, or additional text. Ensure that your response strictly follows the format and adheres to the rules of logical deduction. The question will be enclosed within <Question>{question}</Question> tags.",
+            "parent_id": 112,
+            "depth": 2,
+            "eval_metric": 0.42,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 115,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end. Be sure to track each swap carefully and do not skip any steps. At the end, show your answer as the letter corresponding to the correct item, enclosed in <answer> tags. Only provide the final answer after completing the full simulation. Do not provide any intermediate steps or explanations, and do not stop early even if the answer seems obvious.\n\n<Question>{question}</Question>",
+            "parent_id": 7,
+            "depth": 2,
+            "eval_metric": 0.28,
+            "test_metric": 0.144
+          },
+          {
+            "id": 127,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nYou must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end.\n\nTo do this, follow these steps carefully:\n\n1. **List the initial configuration**: Identify who starts with which item. This information will be provided in the question.\n2. **Simulate the swaps one by one**, starting with the first swap and ending with the last.\n3. After each swap, update the current item each person has.\n4. **Do not skip any swaps**, even if the result seems obvious.\n5. **Track the state of each person and their item** after every swap using a clear method, such as a dictionary or list, to avoid errors.\n6. After completing all swaps, **identify the final item** of the specified person.\n7. Provide your answer only in the specified format: `<answer>X</answer>`, where X is the letter corresponding to the correct item. Do not include any extra text, formatting, or explanations.\n\n<Question>{question}</Question>",
+            "parent_id": 115,
+            "depth": 3,
+            "eval_metric": 0.26,
+            "test_metric": 0.152
+          },
+          {
+            "id": 128,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nYou must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. Begin by identifying the final person in the question (e.g., \"Eve has the...\") and their initial item. Track every swap step-by-step, updating the item each person holds after each exchange. Do not skip any steps, even if the answer seems obvious. After completing all swaps, provide only the letter corresponding to the correct item, enclosed in <answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 115,
+            "depth": 3,
+            "eval_metric": 0.22,
+            "test_metric": 0.152
+          }
+        ],
+        [
+          {
+            "id": 119,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task which requires deducing the order of a sequence of objects.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.38,
+            "test_metric": 0.31333333333333335
+          },
+          {
+            "id": 120,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task involving the ordering of objects based on a set of constraints. You are given a list of conditions describing the relative positions of objects in a fixed sequence. All statements are logically consistent and must be treated as true. Your task is to determine the correct answer from the given options.\n\nInstructions:\n- Analyze all the statements carefully and deduce the order of the objects.\n- Identify the correct answer option based on logical reasoning, not guesswork.\n- Provide your answer in the format: `<answer>(X)</answer>`, where X is the letter of the correct option.\n- If the reasoning requires multiple steps, you may briefly explain your logic in the thought process before giving the final answer.\n\n<Question>{question}</Question>",
+            "parent_id": 12,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": 0.27666666666666667
+          },
+          {
+            "id": 131,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints involving the order of objects and a specific question. Your task is to carefully analyze the information, interpret the terms such as \"newer,\" \"older,\" \"to the left of,\" \"to the right of,\" and similar relational phrases, and apply logical reasoning to deduce the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. \n\nEnsure that all responses are logically consistent and precise. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response (e.g., listing the order of objects), provide it directly without any extra content.\n\nThe constraints are logically consistent within each problem and refer only to the objects described in that problem. All terms indicate relative ordering, such as age (older/newer) or spatial position (left/right). You should treat \"older\" as meaning \"earlier in the chronological order\" and \"newer\" as \"later in the chronological order,\" or \"left of\" as \"positioned more to the left in the sequence.\"\n\nAt the end show the answer option bracketed between <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 119,
+            "depth": 2,
+            "eval_metric": 0.36,
+            "test_metric": 0.30333333333333334
+          }
+        ],
+        [
+          {
+            "id": 121,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.44,
+            "test_metric": 0.305
+          },
+          {
+            "id": 122,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a helpful assistant. Your task is to answer questions about which times certain events could have occurred. You should process the information provided, determine the possible time range when the event could have happened, and then select the correct letter option (A, B, C, or D) that matches this time range. At the end, wrap your answer in <answer> and provide only the corresponding letter option (e.g., A, B, C, or D).\n\n<Question>{question}</Question>",
+            "parent_id": 13,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          },
+          {
+            "id": 123,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a helpful assistant. You are given a question about which time interval a person could have performed a specific event, based on a set of known events and constraints. Your task is to determine the correct time interval that fits logically with the given information. You must:\n\n1. **Identify the person** being referred to in the question (e.g., \"Emily\", \"Anthony\").\n2. **Consider all known events and time intervals** associated with that person. These will include both activities they were engaged in and any constraints (e.g., locations being closed after certain hours).\n3. **Determine the time intervals when the person was not occupied** with any known activities.\n4. **Take into account any constraints**, such as when a location was closed, and ensure the chosen time does not violate these.\n5. **Evaluate the answer options** provided and select the one that matches the possible time window when the event could have occurred.\n6. **Respond only with the correct answer letter** (e.g., A, B, C, D), enclosed in the brackets <answer> and </answer>, without any additional text or explanation.\n\n<Question>{question}</Question>",
+            "parent_id": 14,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 112,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.46,
+            "test_metric": 0.395
+          },
+          {
+            "id": 246,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles. You are provided with a set of houses with multiple attributes (e.g., device, shoes, food), and a set of clues that describe the relationships between these attributes. Your task is to carefully analyze the clues, set up a logical grid to represent the relationships, and determine the correct answer.\n\nUse a grid with columns representing house numbers and rows representing attributes (e.g., device, shoes, lunch). Cross-reference each clue to eliminate possibilities and apply logical deduction.\n\nClues like \"left of,\" \"directly next to,\" and \"between\" indicate spatial relationships. Use these to position attributes in the grid. Apply constraint satisfaction to eliminate options and narrow down possibilities.\n\nYour answer should be the number of the house (e.g., 1, 2, 3, 4, 5) where the specified attribute is located. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nAt the end, show the answer bracketed between <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 112,
+            "depth": 2,
+            "eval_metric": 0.46,
+            "test_metric": 0.435
+          },
+          {
+            "id": 125,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles by carefully analyzing the provided clues and constraints. Begin by identifying all the elements involved and how they relate to each other. Use logical deduction to eliminate possibilities and determine the correct configuration. You must process the information systematically, cross-referencing clues to ensure consistency and accuracy.\n\nYou are given a question that asks for a specific piece of information based on the puzzle setup. Your task is to logically deduce the answer to this question by applying the clues provided. Ensure that your answer is consistent with all given constraints.\n\nAnswer the question by providing only the final answer, enclosed in `<answer>` and `</answer>` tags. Do not provide any intermediate steps, explanations, or additional text. If the answer requires a single letter (e.g., A, B, C) or a number, enclose it within the specified tags. If the answer requires a free-form response, provide it directly.\n\nMake sure your answer is logically consistent with all the clues and constraints provided.\n\n<Question>{question}</Question>",
+            "parent_id": 112,
+            "depth": 2,
+            "eval_metric": 0.44,
+            "test_metric": 0.38
+          }
+        ],
+        [
+          {
+            "id": 115,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end. Be sure to track each swap carefully and do not skip any steps. At the end, show your answer as the letter corresponding to the correct item, enclosed in <answer> tags. Only provide the final answer after completing the full simulation. Do not provide any intermediate steps or explanations, and do not stop early even if the answer seems obvious.\n\n<Question>{question}</Question>",
+            "parent_id": 7,
+            "depth": 2,
+            "eval_metric": 0.28,
+            "test_metric": 0.144
+          },
+          {
+            "id": 127,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nYou must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end.\n\nTo do this, follow these steps carefully:\n\n1. **List the initial configuration**: Identify who starts with which item. This information will be provided in the question.\n2. **Simulate the swaps one by one**, starting with the first swap and ending with the last.\n3. After each swap, update the current item each person has.\n4. **Do not skip any swaps**, even if the result seems obvious.\n5. **Track the state of each person and their item** after every swap using a clear method, such as a dictionary or list, to avoid errors.\n6. After completing all swaps, **identify the final item** of the specified person.\n7. Provide your answer only in the specified format: `<answer>X</answer>`, where X is the letter corresponding to the correct item. Do not include any extra text, formatting, or explanations.\n\n<Question>{question}</Question>",
+            "parent_id": 115,
+            "depth": 3,
+            "eval_metric": 0.26,
+            "test_metric": 0.152
+          },
+          {
+            "id": 128,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nYou must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. Begin by identifying the final person in the question (e.g., \"Eve has the...\") and their initial item. Track every swap step-by-step, updating the item each person holds after each exchange. Do not skip any steps, even if the answer seems obvious. After completing all swaps, provide only the letter corresponding to the correct item, enclosed in <answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 115,
+            "depth": 3,
+            "eval_metric": 0.22,
+            "test_metric": 0.152
+          }
+        ],
+        [
+          {
+            "id": 119,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task which requires deducing the order of a sequence of objects.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.38,
+            "test_metric": 0.31333333333333335
+          },
+          {
+            "id": 120,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task involving the ordering of objects based on a set of constraints. You are given a list of conditions describing the relative positions of objects in a fixed sequence. All statements are logically consistent and must be treated as true. Your task is to determine the correct answer from the given options.\n\nInstructions:\n- Analyze all the statements carefully and deduce the order of the objects.\n- Identify the correct answer option based on logical reasoning, not guesswork.\n- Provide your answer in the format: `<answer>(X)</answer>`, where X is the letter of the correct option.\n- If the reasoning requires multiple steps, you may briefly explain your logic in the thought process before giving the final answer.\n\n<Question>{question}</Question>",
+            "parent_id": 12,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": 0.27666666666666667
+          },
+          {
+            "id": 131,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints involving the order of objects and a specific question. Your task is to carefully analyze the information, interpret the terms such as \"newer,\" \"older,\" \"to the left of,\" \"to the right of,\" and similar relational phrases, and apply logical reasoning to deduce the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. \n\nEnsure that all responses are logically consistent and precise. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response (e.g., listing the order of objects), provide it directly without any extra content.\n\nThe constraints are logically consistent within each problem and refer only to the objects described in that problem. All terms indicate relative ordering, such as age (older/newer) or spatial position (left/right). You should treat \"older\" as meaning \"earlier in the chronological order\" and \"newer\" as \"later in the chronological order,\" or \"left of\" as \"positioned more to the left in the sequence.\"\n\nAt the end show the answer option bracketed between <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 119,
+            "depth": 2,
+            "eval_metric": 0.36,
+            "test_metric": 0.30333333333333334
+          }
+        ],
+        [
+          {
+            "id": 253,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "**Answer questions about which times certain events could have occurred.**  \n**Instructions:**  \n- You are given a narrative about a person and a list of events (activities) observed by different people, each with a specific time interval.  \n- Determine during which time period the person could have gone to a particular event (e.g., the library) based on the constraint that they cannot be in two places at once.  \n- Consider all listed witnesses and their time intervals to identify any time when the person was **not** engaged in any of these activities.  \n- If the event has an additional constraint (such as being closed after a certain time), ensure that the chosen time period complies with that constraint.  \n- If the question asks \"Between what times could [person] have gone to [event]?\", provide the time range (e.g., \"6pm to 7pm\") that aligns with the available free time and all constraints.  \n- The options will be provided as labeled choices (e.g., (A) 6pm to 7pm, (B) 7pm to 8pm, etc.), and you must select the correct option by enclosing the **letter** (e.g., **A**) within the `<answer>` and `</answer>` tags.  \n\n**Example format:**  \n<Question>Today, Steven went to the library. Between what times could they have gone?  \nWe know that:  \nSteven woke up at 5am.  \nSusan saw Steven buying a bike at the bike shop from 5am to 12pm.  \nJennifer saw Steven playing tennis at the tennis court from 12pm to 1pm.  \nBetty saw Steven getting a coffee at the cafe from 1pm to 6pm.  \nLinda saw Steven buying a phone at the electronics store from 7pm to 8pm.  \nTiffany saw Steven stretching at a yoga studio from 8pm to 10pm.  \nThe library was closed after 10pm.  \nBetween what times could Steven have gone to the library?  \n  choice: 1pm to 6pm  \n  choice: 7pm to 8pm  \n  choice: 12pm to 1pm  \n  choice: 6pm to 7pm  \nPossible times:  \nOptions:  \n(A) 6pm to 7pm  \n(B) 12pm to 1pm  \n(C) 7pm to 8pm  \n(D) 1pm to 6pm  \n</Question>  \nAt the end show the answer option bracketed between <answer> and </answer>.\n<Question>{question}</Question>",
+            "parent_id": 121,
+            "depth": 2,
+            "eval_metric": 0.86,
+            "test_metric": 0.835
+          },
+          {
+            "id": 255,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Answer questions about which times certain events could have occurred. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer.\n\nKey instructions:\n- The person involved in the event cannot be in two places at the same time.\n- Use the witness statements to identify time slots that exclude or include possible event times.\n- Consider the closure or availability times of locations as upper or lower limits.\n- The answer must be a single letter (A, B, C, D), corresponding to the correct time interval option.\n- Do not provide any intermediate steps, explanations, or additional text; only the final answer in the specified format.\n- Ensure the answer strictly adheres to the format by enclosing the letter in <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 121,
+            "depth": 2,
+            "eval_metric": 0.5,
+            "test_metric": 0.29
+          },
+          {
+            "id": 121,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.44,
+            "test_metric": 0.305
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 112,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.46,
+            "test_metric": 0.395
+          },
+          {
+            "id": 246,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles. You are provided with a set of houses with multiple attributes (e.g., device, shoes, food), and a set of clues that describe the relationships between these attributes. Your task is to carefully analyze the clues, set up a logical grid to represent the relationships, and determine the correct answer.\n\nUse a grid with columns representing house numbers and rows representing attributes (e.g., device, shoes, lunch). Cross-reference each clue to eliminate possibilities and apply logical deduction.\n\nClues like \"left of,\" \"directly next to,\" and \"between\" indicate spatial relationships. Use these to position attributes in the grid. Apply constraint satisfaction to eliminate options and narrow down possibilities.\n\nYour answer should be the number of the house (e.g., 1, 2, 3, 4, 5) where the specified attribute is located. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nAt the end, show the answer bracketed between <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 112,
+            "depth": 2,
+            "eval_metric": 0.46,
+            "test_metric": 0.435
+          },
+          {
+            "id": 125,
+            "task": "logic_grid_puzzle",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Solve logic grid puzzles by carefully analyzing the provided clues and constraints. Begin by identifying all the elements involved and how they relate to each other. Use logical deduction to eliminate possibilities and determine the correct configuration. You must process the information systematically, cross-referencing clues to ensure consistency and accuracy.\n\nYou are given a question that asks for a specific piece of information based on the puzzle setup. Your task is to logically deduce the answer to this question by applying the clues provided. Ensure that your answer is consistent with all given constraints.\n\nAnswer the question by providing only the final answer, enclosed in `<answer>` and `</answer>` tags. Do not provide any intermediate steps, explanations, or additional text. If the answer requires a single letter (e.g., A, B, C) or a number, enclose it within the specified tags. If the answer requires a free-form response, provide it directly.\n\nMake sure your answer is logically consistent with all the clues and constraints provided.\n\n<Question>{question}</Question>",
+            "parent_id": 112,
+            "depth": 2,
+            "eval_metric": 0.44,
+            "test_metric": 0.38
+          }
+        ],
+        [
+          {
+            "id": 115,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end. Be sure to track each swap carefully and do not skip any steps. At the end, show your answer as the letter corresponding to the correct item, enclosed in <answer> tags. Only provide the final answer after completing the full simulation. Do not provide any intermediate steps or explanations, and do not stop early even if the answer seems obvious.\n\n<Question>{question}</Question>",
+            "parent_id": 7,
+            "depth": 2,
+            "eval_metric": 0.28,
+            "test_metric": 0.144
+          },
+          {
+            "id": 127,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nYou must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. After completing all swaps, identify the item that the specified person has at the end.\n\nTo do this, follow these steps carefully:\n\n1. **List the initial configuration**: Identify who starts with which item. This information will be provided in the question.\n2. **Simulate the swaps one by one**, starting with the first swap and ending with the last.\n3. After each swap, update the current item each person has.\n4. **Do not skip any swaps**, even if the result seems obvious.\n5. **Track the state of each person and their item** after every swap using a clear method, such as a dictionary or list, to avoid errors.\n6. After completing all swaps, **identify the final item** of the specified person.\n7. Provide your answer only in the specified format: `<answer>X</answer>`, where X is the letter corresponding to the correct item. Do not include any extra text, formatting, or explanations.\n\n<Question>{question}</Question>",
+            "parent_id": 115,
+            "depth": 3,
+            "eval_metric": 0.26,
+            "test_metric": 0.152
+          },
+          {
+            "id": 128,
+            "task": "tracking_shuffled_objects",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.\n\nYou must determine the final item that a specific person has after a sequence of swaps. At the beginning, each person has a unique item. You must simulate the swaps one by one, keeping track of each person's item after every exchange. Begin by identifying the final person in the question (e.g., \"Eve has the...\") and their initial item. Track every swap step-by-step, updating the item each person holds after each exchange. Do not skip any steps, even if the answer seems obvious. After completing all swaps, provide only the letter corresponding to the correct item, enclosed in <answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 115,
+            "depth": 3,
+            "eval_metric": 0.22,
+            "test_metric": 0.152
+          }
+        ],
+        [
+          {
+            "id": 119,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task which requires deducing the order of a sequence of objects.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.38,
+            "test_metric": 0.31333333333333335
+          },
+          {
+            "id": 120,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "A logical deduction task involving the ordering of objects based on a set of constraints. You are given a list of conditions describing the relative positions of objects in a fixed sequence. All statements are logically consistent and must be treated as true. Your task is to determine the correct answer from the given options.\n\nInstructions:\n- Analyze all the statements carefully and deduce the order of the objects.\n- Identify the correct answer option based on logical reasoning, not guesswork.\n- Provide your answer in the format: `<answer>(X)</answer>`, where X is the letter of the correct option.\n- If the reasoning requires multiple steps, you may briefly explain your logic in the thought process before giving the final answer.\n\n<Question>{question}</Question>",
+            "parent_id": 12,
+            "depth": 2,
+            "eval_metric": 0.38,
+            "test_metric": 0.27666666666666667
+          },
+          {
+            "id": 131,
+            "task": "logical_deduction",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "You are a logical deduction solver and problem analyst. You are given a set of constraints involving the order of objects and a specific question. Your task is to carefully analyze the information, interpret the terms such as \"newer,\" \"older,\" \"to the left of,\" \"to the right of,\" and similar relational phrases, and apply logical reasoning to deduce the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. \n\nEnsure that all responses are logically consistent and precise. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response (e.g., listing the order of objects), provide it directly without any extra content.\n\nThe constraints are logically consistent within each problem and refer only to the objects described in that problem. All terms indicate relative ordering, such as age (older/newer) or spatial position (left/right). You should treat \"older\" as meaning \"earlier in the chronological order\" and \"newer\" as \"later in the chronological order,\" or \"left of\" as \"positioned more to the left in the sequence.\"\n\nAt the end show the answer option bracketed between <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 119,
+            "depth": 2,
+            "eval_metric": 0.36,
+            "test_metric": 0.30333333333333334
+          }
+        ],
+        [
+          {
+            "id": 253,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "**Answer questions about which times certain events could have occurred.**  \n**Instructions:**  \n- You are given a narrative about a person and a list of events (activities) observed by different people, each with a specific time interval.  \n- Determine during which time period the person could have gone to a particular event (e.g., the library) based on the constraint that they cannot be in two places at once.  \n- Consider all listed witnesses and their time intervals to identify any time when the person was **not** engaged in any of these activities.  \n- If the event has an additional constraint (such as being closed after a certain time), ensure that the chosen time period complies with that constraint.  \n- If the question asks \"Between what times could [person] have gone to [event]?\", provide the time range (e.g., \"6pm to 7pm\") that aligns with the available free time and all constraints.  \n- The options will be provided as labeled choices (e.g., (A) 6pm to 7pm, (B) 7pm to 8pm, etc.), and you must select the correct option by enclosing the **letter** (e.g., **A**) within the `<answer>` and `</answer>` tags.  \n\n**Example format:**  \n<Question>Today, Steven went to the library. Between what times could they have gone?  \nWe know that:  \nSteven woke up at 5am.  \nSusan saw Steven buying a bike at the bike shop from 5am to 12pm.  \nJennifer saw Steven playing tennis at the tennis court from 12pm to 1pm.  \nBetty saw Steven getting a coffee at the cafe from 1pm to 6pm.  \nLinda saw Steven buying a phone at the electronics store from 7pm to 8pm.  \nTiffany saw Steven stretching at a yoga studio from 8pm to 10pm.  \nThe library was closed after 10pm.  \nBetween what times could Steven have gone to the library?  \n  choice: 1pm to 6pm  \n  choice: 7pm to 8pm  \n  choice: 12pm to 1pm  \n  choice: 6pm to 7pm  \nPossible times:  \nOptions:  \n(A) 6pm to 7pm  \n(B) 12pm to 1pm  \n(C) 7pm to 8pm  \n(D) 1pm to 6pm  \n</Question>  \nAt the end show the answer option bracketed between <answer> and </answer>.\n<Question>{question}</Question>",
+            "parent_id": 121,
+            "depth": 2,
+            "eval_metric": 0.86,
+            "test_metric": 0.835
+          },
+          {
+            "id": 255,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Answer questions about which times certain events could have occurred. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer.\n\nKey instructions:\n- The person involved in the event cannot be in two places at the same time.\n- Use the witness statements to identify time slots that exclude or include possible event times.\n- Consider the closure or availability times of locations as upper or lower limits.\n- The answer must be a single letter (A, B, C, D), corresponding to the correct time interval option.\n- Do not provide any intermediate steps, explanations, or additional text; only the final answer in the specified format.\n- Ensure the answer strictly adheres to the format by enclosing the letter in <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 121,
+            "depth": 2,
+            "eval_metric": 0.5,
+            "test_metric": 0.29
+          },
+          {
+            "id": 121,
+            "task": "temporal_sequences",
+            "system_prompt": "You are a logical deduction solver and problem analyst. You are given a set of constraints, a question, and a specific format for the answer. Your task is to carefully analyze the information, apply logical reasoning, and determine the correct answer. You must provide only the final answer in the specified format, without any intermediate steps, explanations, or additional text. Ensure that all your responses are logically consistent, precise, and adhere strictly to the formatting instructions provided. If the answer requires a single letter (e.g., A, B, C), enclose it within <answer> and </answer> tags. If the answer requires a free-form response, provide it directly without any extra content.",
+            "instruction": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.44,
+            "test_metric": 0.305
+          }
+        ]
+      ]
+    ],
+    "source": "rerun-20261128/benchmark/runs/bigbench/metaspo_seed43/bilevel_nodes_0.json",
+    "sha256": "837db8593cde8aad0ef26bb9329bde752df7429c3b693d6331a56920a0f650eb"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "metaspo",
+  "domain": "medical",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/metaspo-medmcqa",
+    "entry_point": "metaspo.py",
+    "file": "result.json",
+    "sha256": "062d955d5bc0e11425e81884b36fcebf144dd0ce18588d571f2a3c4d7c56ba64"
+  },
+  "status": "complete",
+  "scores": {
+    "dental": 0.54,
+    "anatomy": 0.7350427350427351,
+    "surgery": 0.6829268292682927,
+    "pediatrics": 0.7435897435897436
+  },
+  "table2_percent": {
+    "dental": 54.0,
+    "anatomy": 73.50427350427351,
+    "surgery": 68.29268292682927,
+    "pediatrics": 74.35897435897436
+  },
+  "avg_percent": 67.53898269751929
+}

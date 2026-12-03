@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "system_prompt": "You are a helpful assistant."
+    }
+  ],
+  "source_scores": [
+    0.525
+  ],
+  "best_idx": 0
+}

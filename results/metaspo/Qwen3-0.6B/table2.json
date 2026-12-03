@@ -1,0 +1,256 @@
+{
+  "units": "percent",
+  "prompt": "default user prompt (U0)",
+  "domains": {
+    "medical": [
+      "anatomy",
+      "pediatrics",
+      "dental",
+      "surgery"
+    ],
+    "review_analysis": [
+      "electronics",
+      "pet",
+      "sports"
+    ],
+    "reasoning": [
+      "object_counting",
+      "epistemic",
+      "reasoning_colored_objects"
+    ],
+    "grounding": [
+      "natural_questions",
+      "web_qa"
+    ]
+  },
+  "average": "Unweighted mean of the 12 displayed targets within each seed; sample standard deviation across seed means.",
+  "remote_root": "~/projects/project-2",
+  "runs": [
+    {
+      "host": "39",
+      "source": "rerun-20261128/benchmark/runs/medmcqa/metaspo_eval_seed42/result.json",
+      "row": "Domain MetaSPO",
+      "domain": "medical",
+      "seed": 42,
+      "sha256": "da61ef386ed33b93a17182478853267a4facb6e2d829a79ed48f7708a7fdb863",
+      "u0_percent": {
+        "dental": 37.0,
+        "anatomy": 37.606837606838,
+        "surgery": 30.894308943089,
+        "pediatrics": 30.34188034188
+      }
+    },
+    {
+      "host": "39",
+      "source": "rerun-20261128/benchmark/runs/medmcqa/metaspo_eval_seed43/result.json",
+      "row": "Domain MetaSPO",
+      "domain": "medical",
+      "seed": 43,
+      "sha256": "446e580665b72bd8c7f2a8d9cf9437999cd083b9c4fbc538dec753f1133c68ca",
+      "u0_percent": {
+        "dental": 36.0,
+        "anatomy": 37.606837606838,
+        "surgery": 29.268292682927,
+        "pediatrics": 29.91452991453
+      }
+    },
+    {
+      "host": "39",
+      "source": "rerun-20261128/benchmark/runs/medmcqa/metaspo_eval_seed44/result.json",
+      "row": "Domain MetaSPO",
+      "domain": "medical",
+      "seed": 44,
+      "sha256": "bbeaeb3bd2b85ac78929cfdeffda7f64d36d08149861d854847c5e5a58663a04",
+      "u0_percent": {
+        "dental": 30.4,
+        "anatomy": 33.760683760684,
+        "surgery": 30.894308943089,
+        "pediatrics": 31.196581196581
+      }
+    },
+    {
+      "host": "39",
+      "source": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed42/result.json",
+      "row": "Domain MetaSPO",
+      "domain": "reasoning",
+      "seed": 42,
+      "sha256": "cff7c440b99ccaef82f30b2eb95082efcca866eb9457b5d736ccdf261cd3340f",
+      "u0_percent": {
+        "object_counting": 38.0,
+        "reasoning_colored_objects": 49.25,
+        "epistemic": 46.0
+      }
+    },
+    {
+      "host": "39",
+      "source": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed43/result.json",
+      "row": "Domain MetaSPO",
+      "domain": "reasoning",
+      "seed": 43,
+      "sha256": "8282520b6d3974607314c0e9cfd19428796352af91f1b4d42f62ddf59d5c559e",
+      "u0_percent": {
+        "object_counting": 39.0,
+        "reasoning_colored_objects": 45.5,
+        "epistemic": 46.25
+      }
+    },
+    {
+      "host": "39",
+      "source": "rerun-20261128/benchmark/runs/bigbench/metaspo_eval_seed44/result.json",
+      "row": "Domain MetaSPO",
+      "domain": "reasoning",
+      "seed": 44,
+      "sha256": "a7518b4c226e0ebbdd4ebb6fdc0a512dc09d3a1977f1ed7985ded446158c58fa",
+      "u0_percent": {
+        "object_counting": 35.5,
+        "reasoning_colored_objects": 37.75,
+        "epistemic": 44.25
+      }
+    },
+    {
+      "host": "39",
+      "source": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed42/result.json",
+      "row": "Domain MetaSPO",
+      "domain": "grounding",
+      "seed": 42,
+      "sha256": "0e757e2ddde4b5ec473f02dfda0e45378c9c47dbafcb78ace04cdfaf016d1ecc",
+      "u0_percent": {
+        "natural_questions": 7.0,
+        "web_qa": 5.6
+      }
+    },
+    {
+      "host": "39",
+      "source": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed43/result.json",
+      "row": "Domain MetaSPO",
+      "domain": "grounding",
+      "seed": 43,
+      "sha256": "31246e7505daf7aafe31081a7bdba0aa9f16a2a33e7c6056cf5771926c98de7d",
+      "u0_percent": {
+        "natural_questions": 9.6,
+        "web_qa": 8.8
+      }
+    },
+    {
+      "host": "39",
+      "source": "rerun-20261128/benchmark/runs/grounding/metaspo_eval_seed44/result.json",
+      "row": "Domain MetaSPO",
+      "domain": "grounding",
+      "seed": 44,
+      "sha256": "53aebe6458eff471603e144ff248c1de94e99b6410e351598219b04ae80f8d28",
+      "u0_percent": {
+        "natural_questions": 10.0,
+        "web_qa": 7.8
+      }
+    },
+    {
+      "host": "39",
+      "source": "MetaSPO/logs/metaspo/original_u0_eval/results.json",
+      "row": "Domain MetaSPO",
+      "domain": "review_analysis",
+      "seed": 42,
+      "sha256": "97405eb1e609ba66586e815d0c337847f56ac3eab4c9e66fbec3a3507f28c4a2",
+      "arm": "default_system_seeds_42_44",
+      "u0_percent": {
+        "electronics": 41.0,
+        "pet": 36.0,
+        "sports": 32.4
+      }
+    },
+    {
+      "host": "39",
+      "source": "MetaSPO/logs/metaspo/original_u0_eval/results.json",
+      "row": "Domain MetaSPO",
+      "domain": "review_analysis",
+      "seed": 43,
+      "sha256": "97405eb1e609ba66586e815d0c337847f56ac3eab4c9e66fbec3a3507f28c4a2",
+      "arm": "learned_system_seed43",
+      "u0_percent": {
+        "electronics": 62.4,
+        "pet": 52.2,
+        "sports": 56.4
+      }
+    },
+    {
+      "host": "39",
+      "source": "MetaSPO/logs/metaspo/original_u0_eval/results.json",
+      "row": "Domain MetaSPO",
+      "domain": "review_analysis",
+      "seed": 44,
+      "sha256": "97405eb1e609ba66586e815d0c337847f56ac3eab4c9e66fbec3a3507f28c4a2",
+      "arm": "default_system_seeds_42_44",
+      "u0_percent": {
+        "electronics": 41.0,
+        "pet": 36.0,
+        "sports": 32.4
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "global-metaspo-table2-s42/result.json",
+      "row": "Global MetaSPO",
+      "domain": "global",
+      "seed": 42,
+      "sha256": "4ac01e0fb2b4ba9a009c08f0bdadd537bffd074e8490302757e11a70b7fc11e2",
+      "u0_percent": {
+        "anatomy": 36.75213675213676,
+        "pediatrics": 28.205128205128204,
+        "dental": 31.6,
+        "surgery": 29.268292682926827,
+        "electronics": 41.0,
+        "pet": 36.0,
+        "sports": 32.4,
+        "object_counting": 32.0,
+        "epistemic": 56.00000000000001,
+        "reasoning_colored_objects": 48.5,
+        "natural_questions": 10.0,
+        "web_qa": 6.0
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "global-metaspo-table2-s43-s44/seed43/result.json",
+      "row": "Global MetaSPO",
+      "domain": "global",
+      "seed": 43,
+      "sha256": "9dd7e6bf06cc54dd52ceba6bc1e78de39231677c8d00d8a37d40261597dfbac0",
+      "u0_percent": {
+        "anatomy": 36.75213675213676,
+        "pediatrics": 28.205128205128204,
+        "dental": 31.6,
+        "surgery": 29.268292682926827,
+        "electronics": 41.0,
+        "pet": 36.0,
+        "sports": 32.4,
+        "object_counting": 32.0,
+        "epistemic": 56.00000000000001,
+        "reasoning_colored_objects": 48.5,
+        "natural_questions": 10.0,
+        "web_qa": 6.0
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "global-metaspo-table2-s43-s44/seed44/result.json",
+      "row": "Global MetaSPO",
+      "domain": "global",
+      "seed": 44,
+      "sha256": "fb797a48c5c384b2ea184446379696b4dca0714d762ad5f8c03ddb4f7eaef1a6",
+      "u0_percent": {
+        "anatomy": 36.75213675213676,
+        "pediatrics": 28.205128205128204,
+        "dental": 31.6,
+        "surgery": 29.268292682926827,
+        "electronics": 41.0,
+        "pet": 36.0,
+        "sports": 32.4,
+        "object_counting": 32.0,
+        "epistemic": 56.00000000000001,
+        "reasoning_colored_objects": 48.5,
+        "natural_questions": 10.0,
+        "web_qa": 6.0
+      }
+    }
+  ],
+  "review_metaspo_note": "Seeds 42 and 44 selected the same default system prompt. Their common greedy evaluation is reused in the three-seed summary."
+}

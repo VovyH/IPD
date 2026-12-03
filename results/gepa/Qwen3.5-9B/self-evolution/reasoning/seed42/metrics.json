@@ -1,0 +1,263 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "gepa",
+  "domain": "reasoning",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/gepa-bigbench",
+    "entry_point": "gepa_job.py",
+    "file": "result.json",
+    "sha256": "45517476f006219fd25cb14a436eb4a488242d7c376bf7cbea1505e22c0e8fcf"
+  },
+  "status": "complete",
+  "targets": {
+    "original_U0": {
+      "object_counting": {
+        "accuracy": 0.98,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 200
+      },
+      "reasoning_colored_objects": {
+        "accuracy": 0.99,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 400
+      },
+      "epistemic": {
+        "accuracy": 0.7925,
+        "metric": "accuracy",
+        "invalid": 40,
+        "n": 400
+      }
+    },
+    "fixed_10UP": {
+      "object_counting": {
+        "accuracy": 0.9185000000000001,
+        "details": [
+          {
+            "accuracy": 0.96,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 200
+          },
+          {
+            "accuracy": 0.985,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 200
+          },
+          {
+            "accuracy": 1.0,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 200
+          },
+          {
+            "accuracy": 0.945,
+            "metric": "accuracy",
+            "invalid": 7,
+            "n": 200
+          },
+          {
+            "accuracy": 0.955,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 200
+          },
+          {
+            "accuracy": 0.48,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 200
+          },
+          {
+            "accuracy": 0.955,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 200
+          },
+          {
+            "accuracy": 0.96,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 200
+          },
+          {
+            "accuracy": 0.955,
+            "metric": "accuracy",
+            "invalid": 1,
+            "n": 200
+          },
+          {
+            "accuracy": 0.99,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 200
+          }
+        ]
+      },
+      "reasoning_colored_objects": {
+        "accuracy": 0.9722500000000001,
+        "details": [
+          {
+            "accuracy": 0.9975,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 400
+          },
+          {
+            "accuracy": 0.825,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 400
+          },
+          {
+            "accuracy": 0.995,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 400
+          },
+          {
+            "accuracy": 0.995,
+            "metric": "accuracy",
+            "invalid": 2,
+            "n": 400
+          },
+          {
+            "accuracy": 0.995,
+            "metric": "accuracy",
+            "invalid": 2,
+            "n": 400
+          },
+          {
+            "accuracy": 0.995,
+            "metric": "accuracy",
+            "invalid": 1,
+            "n": 400
+          },
+          {
+            "accuracy": 0.9925,
+            "metric": "accuracy",
+            "invalid": 1,
+            "n": 400
+          },
+          {
+            "accuracy": 0.9375,
+            "metric": "accuracy",
+            "invalid": 13,
+            "n": 400
+          },
+          {
+            "accuracy": 0.9925,
+            "metric": "accuracy",
+            "invalid": 3,
+            "n": 400
+          },
+          {
+            "accuracy": 0.9975,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 400
+          }
+        ]
+      },
+      "epistemic": {
+        "accuracy": 0.798,
+        "details": [
+          {
+            "accuracy": 0.82,
+            "metric": "accuracy",
+            "invalid": 28,
+            "n": 400
+          },
+          {
+            "accuracy": 0.8,
+            "metric": "accuracy",
+            "invalid": 30,
+            "n": 400
+          },
+          {
+            "accuracy": 0.795,
+            "metric": "accuracy",
+            "invalid": 32,
+            "n": 400
+          },
+          {
+            "accuracy": 0.785,
+            "metric": "accuracy",
+            "invalid": 34,
+            "n": 400
+          },
+          {
+            "accuracy": 0.805,
+            "metric": "accuracy",
+            "invalid": 26,
+            "n": 400
+          },
+          {
+            "accuracy": 0.8225,
+            "metric": "accuracy",
+            "invalid": 18,
+            "n": 400
+          },
+          {
+            "accuracy": 0.785,
+            "metric": "accuracy",
+            "invalid": 34,
+            "n": 400
+          },
+          {
+            "accuracy": 0.7875,
+            "metric": "accuracy",
+            "invalid": 36,
+            "n": 400
+          },
+          {
+            "accuracy": 0.795,
+            "metric": "accuracy",
+            "invalid": 32,
+            "n": 400
+          },
+          {
+            "accuracy": 0.785,
+            "metric": "accuracy",
+            "invalid": 34,
+            "n": 400
+          }
+        ]
+      }
+    }
+  },
+  "table2_percent": {
+    "object_counting": 98.0,
+    "reasoning_colored_objects": 99.0,
+    "epistemic": 79.25
+  },
+  "avg_percent": 92.08333333333333,
+  "optimization_seconds": 13122.76406955719,
+  "target_eval_seconds": 5039.9569845199585,
+  "total_seconds": 18167.886636018753,
+  "selection": {
+    "source_score": 0.525,
+    "candidate_index": 0,
+    "num_candidates": 1,
+    "target_used_for_selection": false,
+    "seed": 42,
+    "optimization_seconds": 13122.76406955719,
+    "metric_calls_actual": 2216,
+    "reflection_calls_actual": 126,
+    "answerer_usage_optimization": {
+      "calls": 253,
+      "sequences": 2216,
+      "input_tokens": 1562698,
+      "output_tokens": 1023656
+    },
+    "writer_usage": {
+      "calls": 126,
+      "sequences": 126,
+      "input_tokens": 783749,
+      "output_tokens": 116394
+    }
+  }
+}

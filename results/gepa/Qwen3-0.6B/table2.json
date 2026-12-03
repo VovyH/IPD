@@ -1,0 +1,186 @@
+{
+  "units": "percent",
+  "prompt": "default user prompt (U0)",
+  "domains": {
+    "medical": [
+      "anatomy",
+      "pediatrics",
+      "dental",
+      "surgery"
+    ],
+    "review_analysis": [
+      "electronics",
+      "pet",
+      "sports"
+    ],
+    "reasoning": [
+      "object_counting",
+      "epistemic",
+      "reasoning_colored_objects"
+    ],
+    "grounding": [
+      "natural_questions",
+      "web_qa"
+    ]
+  },
+  "average": "Unweighted mean of the 12 displayed targets within each seed; sample standard deviation across seed means.",
+  "remote_root": "~/projects/project-2",
+  "runs": [
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/medmcqa/gepa_seed42/result.json",
+      "row": "Domain GEPA",
+      "domain": "medical",
+      "seed": 42,
+      "sha256": "f78bfd95556830f3e7911da473f520567144b93251cfb37461a4ce0533ece8a0",
+      "u0_percent": {
+        "dental": 36.0,
+        "anatomy": 41.025641025641,
+        "surgery": 28.184281842818,
+        "pediatrics": 28.205128205128
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/medmcqa/gepa_seed43/result.json",
+      "row": "Domain GEPA",
+      "domain": "medical",
+      "seed": 43,
+      "sha256": "ffcb9f8c8834f789ccb4e36fe4d1095b61243d47b4e363652872264263da0749",
+      "u0_percent": {
+        "dental": 34.2,
+        "anatomy": 34.615384615385,
+        "surgery": 29.268292682927,
+        "pediatrics": 30.34188034188
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/medmcqa/gepa_seed44/result.json",
+      "row": "Domain GEPA",
+      "domain": "medical",
+      "seed": 44,
+      "sha256": "e110277621b54d868f1a8acf0cfd4bad390463b6c0b86bb45e18e30a9ed19519",
+      "u0_percent": {
+        "dental": 33.8,
+        "anatomy": 36.324786324786,
+        "surgery": 27.913279132791,
+        "pediatrics": 27.777777777778
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/bigbench/gepa_seed42/result.json",
+      "row": "Domain GEPA",
+      "domain": "reasoning",
+      "seed": 42,
+      "sha256": "a90a8c9d0d011b294fb858b7cfbe7699d1a87bc2ee28bb3cbe8c7aa90a55fa6f",
+      "u0_percent": {
+        "object_counting": 34.5,
+        "reasoning_colored_objects": 46.5,
+        "epistemic": 43.75
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/bigbench/gepa_seed43/result.json",
+      "row": "Domain GEPA",
+      "domain": "reasoning",
+      "seed": 43,
+      "sha256": "85e72cfcc26b612a0ac44967806b497c029a78d334a37720f1b47f6e42a5180f",
+      "u0_percent": {
+        "object_counting": 33.0,
+        "reasoning_colored_objects": 43.5,
+        "epistemic": 47.5
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/bigbench/gepa_seed44/result.json",
+      "row": "Domain GEPA",
+      "domain": "reasoning",
+      "seed": 44,
+      "sha256": "1c48b607a6c9c05956df423cf813818f5aa259fe60256c93dc9d90f8eaf24eaf",
+      "u0_percent": {
+        "object_counting": 30.5,
+        "reasoning_colored_objects": 45.75,
+        "epistemic": 44.5
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/grounding/gepa_seed42/result.json",
+      "row": "Domain GEPA",
+      "domain": "grounding",
+      "seed": 42,
+      "sha256": "ff96ca2fb10a35fd77dd5defcf389207306b6d036324f640a427baae5685f41a",
+      "u0_percent": {
+        "natural_questions": 12.0,
+        "web_qa": 8.0
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/grounding/gepa_seed43/result.json",
+      "row": "Domain GEPA",
+      "domain": "grounding",
+      "seed": 43,
+      "sha256": "0faa89966e164c7d7f8927f08c08b6654878183a63809e261f4a70a0100816c3",
+      "u0_percent": {
+        "natural_questions": 10.8,
+        "web_qa": 7.0
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/grounding/gepa_seed44/result.json",
+      "row": "Domain GEPA",
+      "domain": "grounding",
+      "seed": 44,
+      "sha256": "788fc739f40773a2fd54aa21bdc4ac48b9655198e7c0874291f872bb34de5bcc",
+      "u0_percent": {
+        "natural_questions": 13.4,
+        "web_qa": 9.2
+      }
+    },
+    {
+      "host": "39",
+      "source": "gepa-review-analysis/runs/seed42/result.json",
+      "row": "Domain GEPA",
+      "domain": "review_analysis",
+      "seed": 42,
+      "sha256": "8749226a0429b438733de792d48a3bc64f980e657f608df0356684a308b9fcf6",
+      "u0_percent": {
+        "electronics": 80.4,
+        "pet": 68.8,
+        "sports": 73.8
+      }
+    },
+    {
+      "host": "39",
+      "source": "gepa-review-analysis/runs/seed43/result.json",
+      "row": "Domain GEPA",
+      "domain": "review_analysis",
+      "seed": 43,
+      "sha256": "7040516f41138182bd7f58c42472916ba43ab2c0cfe4b7176b25d58d413ee8fd",
+      "u0_percent": {
+        "electronics": 73.4,
+        "pet": 64.8,
+        "sports": 68.8
+      }
+    },
+    {
+      "host": "39",
+      "source": "gepa-review-analysis/runs/seed44/result.json",
+      "row": "Domain GEPA",
+      "domain": "review_analysis",
+      "seed": 44,
+      "sha256": "388697912e3248e50c35276e1c40250c67b2ffef7f0fa1964bfc90bc95128412",
+      "u0_percent": {
+        "electronics": 76.8,
+        "pet": 65.8,
+        "sports": 68.2
+      }
+    }
+  ]
+}

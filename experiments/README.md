@@ -52,3 +52,8 @@ python run_transfer.py global cluster 42 --preflight
 `sampling-comparison.json`、`paired_scores.json` 是原批次的逐项对照记录。旧调度和对照脚本还需要服务器上的原始训练目录，调用前先检查脚本的输入路径。
 
 [返回项目首页](../README.md)
+
+## 自进化和参数训练对照
+
+- [Qwen3.5-9B 自进化](self_evolution/README.md)
+- [相同步数的 GRPO、直接 LoRA 和 IPD 后再做 LoRA](paired_controls/README.md)

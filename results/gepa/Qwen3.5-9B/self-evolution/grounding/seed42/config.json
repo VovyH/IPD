@@ -1,0 +1,17 @@
+{
+  "method": "gepa",
+  "domain": "grounding",
+  "model": "/workspace/projects/models/backbone/Qwen3.5-9B",
+  "reflector": "/workspace/projects/models/backbone/Qwen3.5-9B",
+  "max_metric_calls": 18200,
+  "max_reflections": 126,
+  "eval_batch": 50,
+  "padded_input_token_budget": 16384,
+  "context": 16384,
+  "answer_tokens": 512,
+  "greedy_evaluation": true,
+  "thinking": false,
+  "writer_tokens": 1024,
+  "seed": 42,
+  "batching": "consecutive task rows in blocks of 50; recursively halve oversized padded inputs"
+}

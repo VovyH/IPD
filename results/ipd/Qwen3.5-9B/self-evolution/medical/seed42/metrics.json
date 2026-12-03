@@ -1,0 +1,356 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "ipd",
+  "domain": "medical",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/ipd-medmcqa",
+    "entry_point": "ipd.py",
+    "file": "result.json",
+    "sha256": "a7e83e817a1055f30e9ebebc8d711f14ec9d9b76551dcca0484aece8195c3cf0"
+  },
+  "status": "complete",
+  "targets": {
+    "original_U0": {
+      "dental": {
+        "accuracy": 0.56,
+        "metric": "accuracy",
+        "invalid": 31,
+        "n": 500
+      },
+      "anatomy": {
+        "accuracy": 0.7564102564102564,
+        "metric": "accuracy",
+        "invalid": 18,
+        "n": 234
+      },
+      "surgery": {
+        "accuracy": 0.6504065040650406,
+        "metric": "accuracy",
+        "invalid": 25,
+        "n": 369
+      },
+      "pediatrics": {
+        "accuracy": 0.7521367521367521,
+        "metric": "accuracy",
+        "invalid": 17,
+        "n": 234
+      }
+    },
+    "fixed_10UP": {
+      "dental": {
+        "accuracy": 0.542,
+        "details": [
+          {
+            "accuracy": 0.526,
+            "metric": "accuracy",
+            "invalid": 46,
+            "n": 500
+          },
+          {
+            "accuracy": 0.54,
+            "metric": "accuracy",
+            "invalid": 42,
+            "n": 500
+          },
+          {
+            "accuracy": 0.548,
+            "metric": "accuracy",
+            "invalid": 37,
+            "n": 500
+          },
+          {
+            "accuracy": 0.55,
+            "metric": "accuracy",
+            "invalid": 36,
+            "n": 500
+          },
+          {
+            "accuracy": 0.548,
+            "metric": "accuracy",
+            "invalid": 43,
+            "n": 500
+          },
+          {
+            "accuracy": 0.544,
+            "metric": "accuracy",
+            "invalid": 58,
+            "n": 500
+          },
+          {
+            "accuracy": 0.532,
+            "metric": "accuracy",
+            "invalid": 42,
+            "n": 500
+          },
+          {
+            "accuracy": 0.554,
+            "metric": "accuracy",
+            "invalid": 49,
+            "n": 500
+          },
+          {
+            "accuracy": 0.536,
+            "metric": "accuracy",
+            "invalid": 36,
+            "n": 500
+          },
+          {
+            "accuracy": 0.542,
+            "metric": "accuracy",
+            "invalid": 40,
+            "n": 500
+          }
+        ]
+      },
+      "anatomy": {
+        "accuracy": 0.7183760683760684,
+        "details": [
+          {
+            "accuracy": 0.6965811965811965,
+            "metric": "accuracy",
+            "invalid": 29,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7307692307692307,
+            "metric": "accuracy",
+            "invalid": 21,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7008547008547008,
+            "metric": "accuracy",
+            "invalid": 21,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7094017094017094,
+            "metric": "accuracy",
+            "invalid": 21,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7051282051282052,
+            "metric": "accuracy",
+            "invalid": 21,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7136752136752137,
+            "metric": "accuracy",
+            "invalid": 29,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7350427350427351,
+            "metric": "accuracy",
+            "invalid": 22,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7350427350427351,
+            "metric": "accuracy",
+            "invalid": 19,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7222222222222222,
+            "metric": "accuracy",
+            "invalid": 20,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7350427350427351,
+            "metric": "accuracy",
+            "invalid": 22,
+            "n": 234
+          }
+        ]
+      },
+      "surgery": {
+        "accuracy": 0.6430894308943089,
+        "details": [
+          {
+            "accuracy": 0.6233062330623306,
+            "metric": "accuracy",
+            "invalid": 32,
+            "n": 369
+          },
+          {
+            "accuracy": 0.6395663956639567,
+            "metric": "accuracy",
+            "invalid": 33,
+            "n": 369
+          },
+          {
+            "accuracy": 0.6585365853658537,
+            "metric": "accuracy",
+            "invalid": 30,
+            "n": 369
+          },
+          {
+            "accuracy": 0.6395663956639567,
+            "metric": "accuracy",
+            "invalid": 28,
+            "n": 369
+          },
+          {
+            "accuracy": 0.6449864498644986,
+            "metric": "accuracy",
+            "invalid": 35,
+            "n": 369
+          },
+          {
+            "accuracy": 0.6151761517615176,
+            "metric": "accuracy",
+            "invalid": 40,
+            "n": 369
+          },
+          {
+            "accuracy": 0.6504065040650406,
+            "metric": "accuracy",
+            "invalid": 37,
+            "n": 369
+          },
+          {
+            "accuracy": 0.6612466124661247,
+            "metric": "accuracy",
+            "invalid": 22,
+            "n": 369
+          },
+          {
+            "accuracy": 0.6476964769647696,
+            "metric": "accuracy",
+            "invalid": 20,
+            "n": 369
+          },
+          {
+            "accuracy": 0.6504065040650406,
+            "metric": "accuracy",
+            "invalid": 27,
+            "n": 369
+          }
+        ]
+      },
+      "pediatrics": {
+        "accuracy": 0.6735042735042736,
+        "details": [
+          {
+            "accuracy": 0.688034188034188,
+            "metric": "accuracy",
+            "invalid": 28,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6965811965811965,
+            "metric": "accuracy",
+            "invalid": 25,
+            "n": 234
+          },
+          {
+            "accuracy": 0.32905982905982906,
+            "metric": "accuracy",
+            "invalid": 98,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7264957264957265,
+            "metric": "accuracy",
+            "invalid": 23,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7478632478632479,
+            "metric": "accuracy",
+            "invalid": 20,
+            "n": 234
+          },
+          {
+            "accuracy": 0.717948717948718,
+            "metric": "accuracy",
+            "invalid": 24,
+            "n": 234
+          },
+          {
+            "accuracy": 0.717948717948718,
+            "metric": "accuracy",
+            "invalid": 32,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6965811965811965,
+            "metric": "accuracy",
+            "invalid": 29,
+            "n": 234
+          },
+          {
+            "accuracy": 0.6923076923076923,
+            "metric": "accuracy",
+            "invalid": 33,
+            "n": 234
+          },
+          {
+            "accuracy": 0.7222222222222222,
+            "metric": "accuracy",
+            "invalid": 19,
+            "n": 234
+          }
+        ]
+      }
+    }
+  },
+  "table2_percent": {
+    "dental": 56.00000000000001,
+    "anatomy": 75.64102564102564,
+    "surgery": 65.04065040650406,
+    "pediatrics": 75.21367521367522
+  },
+  "avg_percent": 67.97383781530122,
+  "initial_selection": {
+    "mean": 0.725,
+    "tasks": {
+      "ob_gyn": 0.56,
+      "medicine": 0.74,
+      "pharmacology": 0.84,
+      "pathology": 0.76
+    }
+  },
+  "final_selection": {
+    "mean": 0.845,
+    "tasks": {
+      "ob_gyn": 0.78,
+      "medicine": 0.86,
+      "pharmacology": 0.9,
+      "pathology": 0.84
+    }
+  },
+  "optimization_seconds": 13869.137870788574,
+  "target_eval_seconds": 8924.76471376419,
+  "total_seconds": 22915.010065317154,
+  "retained_steps": 30,
+  "total_steps": 330,
+  "training_budget": {
+    "retained_steps": 30,
+    "total_steps": 330,
+    "source_labels": 200,
+    "retained_blocks": [
+      "r1_inner",
+      "r1_system5",
+      "r2_system0"
+    ],
+    "optimization_seconds": 13869.137870788574,
+    "writer_usage": {
+      "calls": 42,
+      "sequences": 126,
+      "input_tokens": 286876,
+      "output_tokens": 76405
+    },
+    "answerer_usage_optimization": {
+      "calls": 512,
+      "sequences": 14380,
+      "input_tokens": 1984671,
+      "output_tokens": 2764924
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "units": "percent",
+  "prompt": "default user prompt (U0)",
+  "domains": {
+    "medical": [
+      "anatomy",
+      "pediatrics",
+      "dental",
+      "surgery"
+    ],
+    "review_analysis": [
+      "electronics",
+      "pet",
+      "sports"
+    ],
+    "reasoning": [
+      "object_counting",
+      "epistemic",
+      "reasoning_colored_objects"
+    ],
+    "grounding": [
+      "natural_questions",
+      "web_qa"
+    ]
+  },
+  "average": "Unweighted mean of the 12 displayed targets within each seed; sample standard deviation across seed means.",
+  "default_reporting": "Frozen scores use the available baseline evaluation for each target. Review uses three initial-model runs. No pooled seed SD is reported for Default.",
+  "runs": [
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/medmcqa/baseline/result.json",
+      "row": "Default",
+      "domain": "medical",
+      "seed": 42,
+      "sha256": "ca96014cd93142864ccbe815c17d8782772dc0733e26cecd167656b84062b867",
+      "u0_percent": {
+        "dental": 31.6,
+        "anatomy": 36.752136752137,
+        "surgery": 29.268292682927,
+        "pediatrics": 28.205128205128
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/bigbench/baseline/result.json",
+      "row": "Default",
+      "domain": "reasoning",
+      "seed": 42,
+      "sha256": "f56a28c6935ab6e06db11857a02e6b3b05494d7cd5cae9d8470886855df572cc",
+      "u0_percent": {
+        "object_counting": 32.0,
+        "reasoning_colored_objects": 48.5,
+        "epistemic": 56.0
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "rerun-20261128/benchmark/runs/grounding/baseline/result.json",
+      "row": "Default",
+      "domain": "grounding",
+      "seed": 42,
+      "sha256": "2873bb73bf2533ec177e7018ea4f5cafbfd9678a6d1213d0760681e1c78c6dff",
+      "u0_percent": {
+        "natural_questions": 10.0,
+        "web_qa": 6.0
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "iterative-prompt-distillation/runs/review_analysis/seed42/random/result.json",
+      "row": "Default",
+      "domain": "review_analysis",
+      "seed": 42,
+      "sha256": "6630fbe64821a89d4e88f491ae736d503f8c452a70010e089262b1e5b11cb595",
+      "u0_percent": {
+        "electronics": 41.0,
+        "pet": 36.0,
+        "sports": 32.4
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "iterative-prompt-distillation/runs/review_analysis/seed43/random/result.json",
+      "row": "Default",
+      "domain": "review_analysis",
+      "seed": 43,
+      "sha256": "f1f21b3d4f6085369405e15120a5ef6ef36d750946d1790a192350f08e0de91d",
+      "u0_percent": {
+        "electronics": 41.0,
+        "pet": 36.0,
+        "sports": 32.4
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "iterative-prompt-distillation/runs/review_analysis/seed44/random/result.json",
+      "row": "Default",
+      "domain": "review_analysis",
+      "seed": 44,
+      "sha256": "51932ad90f354f049ae569d044c2ddbabcdb55c85d9dc70358efa9735cddc6f1",
+      "u0_percent": {
+        "electronics": 40.8,
+        "pet": 36.0,
+        "sports": 32.4
+      }
+    }
+  ]
+}

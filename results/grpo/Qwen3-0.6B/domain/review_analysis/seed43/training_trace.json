@@ -1,0 +1,222 @@
+[
+  {
+    "step": 1,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.34375,
+    "mixed_groups": 11,
+    "rollout_tokens": 1024,
+    "loss": -8.177896961569786e-05,
+    "grad_norm": 1.35981023311615,
+    "seconds": 10.21
+  },
+  {
+    "step": 2,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.359375,
+    "mixed_groups": 10,
+    "rollout_tokens": 1024,
+    "loss": -0.00013479104366386982,
+    "grad_norm": 2.0003371238708496,
+    "seconds": 8.63
+  },
+  {
+    "step": 3,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.375,
+    "mixed_groups": 7,
+    "rollout_tokens": 1022,
+    "loss": -0.0004132245635057874,
+    "grad_norm": 0.8911433219909668,
+    "seconds": 9.08
+  },
+  {
+    "step": 4,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.3828125,
+    "mixed_groups": 11,
+    "rollout_tokens": 1024,
+    "loss": -0.0002946542809037639,
+    "grad_norm": 1.7915655374526978,
+    "seconds": 8.38
+  },
+  {
+    "step": 5,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.4453125,
+    "mixed_groups": 15,
+    "rollout_tokens": 1024,
+    "loss": 0.000374349664994611,
+    "grad_norm": 2.502078056335449,
+    "seconds": 9.23
+  },
+  {
+    "step": 6,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.46875,
+    "mixed_groups": 11,
+    "rollout_tokens": 1018,
+    "loss": 0.0011750875308226827,
+    "grad_norm": 1.8179324865341187,
+    "seconds": 9.35
+  },
+  {
+    "step": 7,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.359375,
+    "mixed_groups": 9,
+    "rollout_tokens": 1040,
+    "loss": -0.00048295669293054247,
+    "grad_norm": 0.6929922699928284,
+    "seconds": 8.32
+  },
+  {
+    "step": 8,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.453125,
+    "mixed_groups": 12,
+    "rollout_tokens": 1024,
+    "loss": -0.000797259603881724,
+    "grad_norm": 2.876833438873291,
+    "seconds": 8.77
+  },
+  {
+    "step": 9,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.5078125,
+    "mixed_groups": 12,
+    "rollout_tokens": 1025,
+    "loss": -0.0029801308377273017,
+    "grad_norm": 2.539722204208374,
+    "seconds": 8.44
+  },
+  {
+    "step": 10,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.4375,
+    "mixed_groups": 13,
+    "rollout_tokens": 1024,
+    "loss": -0.0031069325044086327,
+    "grad_norm": 1.5944852828979492,
+    "seconds": 8.52
+  },
+  {
+    "step": 11,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.4609375,
+    "mixed_groups": 10,
+    "rollout_tokens": 1020,
+    "loss": -0.0031554743263670637,
+    "grad_norm": 1.3606895208358765,
+    "seconds": 8.82
+  },
+  {
+    "step": 12,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.5859375,
+    "mixed_groups": 14,
+    "rollout_tokens": 1021,
+    "loss": 0.0032297165728323307,
+    "grad_norm": 2.867180585861206,
+    "seconds": 8.27
+  },
+  {
+    "step": 13,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.515625,
+    "mixed_groups": 14,
+    "rollout_tokens": 1024,
+    "loss": 0.0009107897567446344,
+    "grad_norm": 2.2966768741607666,
+    "seconds": 8.29
+  },
+  {
+    "step": 14,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.4921875,
+    "mixed_groups": 7,
+    "rollout_tokens": 1024,
+    "loss": -0.0010096107961032885,
+    "grad_norm": 1.3718466758728027,
+    "seconds": 8.47
+  },
+  {
+    "step": 15,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.421875,
+    "mixed_groups": 9,
+    "rollout_tokens": 997,
+    "loss": 0.005445662185618261,
+    "grad_norm": 2.7691473960876465,
+    "seconds": 22.5
+  },
+  {
+    "step": 16,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.5859375,
+    "mixed_groups": 12,
+    "rollout_tokens": 1032,
+    "loss": 0.002629521125911083,
+    "grad_norm": 2.381356954574585,
+    "seconds": 14.92
+  },
+  {
+    "step": 17,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.6484375,
+    "mixed_groups": 6,
+    "rollout_tokens": 1024,
+    "loss": 0.0047364231517543764,
+    "grad_norm": 1.3472926616668701,
+    "seconds": 20.3
+  },
+  {
+    "step": 18,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.5703125,
+    "mixed_groups": 8,
+    "rollout_tokens": 1024,
+    "loss": 0.0014664924420344505,
+    "grad_norm": 2.442028045654297,
+    "seconds": 14.6
+  },
+  {
+    "step": 19,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.75,
+    "mixed_groups": 6,
+    "rollout_tokens": 1021,
+    "loss": 0.005501376732200358,
+    "grad_norm": 1.1085879802703857,
+    "seconds": 14.48
+  },
+  {
+    "step": 20,
+    "K": 20,
+    "answers": 128,
+    "reward": 0.8046875,
+    "mixed_groups": 10,
+    "rollout_tokens": 1024,
+    "loss": 0.0029096885036778986,
+    "grad_norm": 0.9226678013801575,
+    "seconds": 14.63
+  }
+]

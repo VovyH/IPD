@@ -1,0 +1,11 @@
+{
+  "domain": "amazon",
+  "seed": 42,
+  "steps": 20,
+  "scores": {
+    "electronics": 75.8,
+    "pet": 68.8,
+    "sports": 73.6
+  },
+  "mean": 72.73333333333333
+}

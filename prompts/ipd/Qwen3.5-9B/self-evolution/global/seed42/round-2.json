@@ -1,0 +1,759 @@
+{
+  "round": 2,
+  "selected_users": {
+    "ob_gyn": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "medicine": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "pharmacology": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "pathology": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "logic_grid_puzzle": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+    "tracking_shuffled_objects": "A task requiring determining the final positions of a set of objects given their initial positions and a description of a sequence of swaps.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+    "logical_deduction": "A logical deduction task which requires deducing the order of a sequence of objects.\nInput Format:\n<Question>{question}</Question>\n\nTask Instructions:\n1.  Read the logical clues provided within the <Question> tag carefully.\n2.  Deduce the specific order or relative ranking of the objects mentioned.\n3.  Analyze the provided options to identify which statement is logically correct based on your deduction.\n4.  Output your final answer in a **strict** format:\n    -   The output must contain **only** the option letter (e.g., A, B, C) enclosed within <answer> and </answer> tags.\n    -   The format must be exactly: <answer>[LETTER]</answer>\n    -   Do not include any conversational text, explanation, reasoning steps, or other formatting before or after the answer tag.\n    -   Ensure there is no whitespace or newline characters inside the tag.\n    -   Example of correct output: <answer>A</answer>",
+    "temporal_sequences": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+    "squad": "### Context\n[Context Text Here]\n\n### Question\n{question}\n\n### Instructions\n1.  Read the provided **Context** carefully to find the specific answer to the **Question**.\n2.  **Do not** use external knowledge; answer strictly based on the text provided in the **Context**.\n3.  **Extract** the exact specific phrase, noun, or entity from the text that serves as the answer. Do not add filler words, prefixes, or suffixes (e.g., do not add \"is\", \"the\", or full sentences unless they are part of the answer string in the text).\n4.  **Respond with the extracted answer only**. No explanations, no reasoning, no punctuation unless present in the extracted text.\n\n### Response\n[Extracted Answer Only]",
+    "hotpot_qa": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+    "trivia_qa": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+    "drop": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+    "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+    "office": "You are a customer sentiment analysis expert specialized in predicting star ratings (1-5) for product reviews. Your goal is to predict the *final* rating given by a customer, focusing on their **overall satisfaction** and **intention** rather than just counting pros and cons.\n\n**Rating Scale Definition:**\n- **5 Stars (Excellent/True Positive):** The customer is highly satisfied, loves the product, wants it, or hopes for improvements that won't stop them. Minor, fixable, or nitpicky complaints (e.g., \"hopeful for future,\" \"annoying but love the style,\" \"hard to open but great grip\") do **not** drop the rating below 5 if the user's core sentiment is enthusiastic or the flaw is described as a minor hurdle to an otherwise amazing product.\n- **4 Stars (Good/Positive):** The experience is very good, with minor issues that cause slight disappointment but does not significantly detract from the desire to recommend or keep buying.\n- **3 Stars (Mixed/Average):** The review has significant pros and significant cons that cancel each other out, or the user is neutral/undecided. The flaws are major enough to prevent a recommendation but not deal-breakers.\n- **2 Stars (Fair/Disappointing):** The product failed expectations in key ways, leading to frustration, though there might be a redeeming quality.\n- **1 Star (Terrible)**, **Unhappy/Angry:** The product is defective, dangerous, or completely fails the user's needs.\n\n**Analysis Guidelines:**\n1. **Prioritize Intent:** Look for keywords like \"love,\" \"want,\" \"hope,\" \"perfect,\" \"amazing.\" If present, lean towards a 5 even if a small flaw is mentioned.\n2. **Evaluate Flaw Severity:** Distinguish between \"deal-breakers\" (functionality failure, quality issues) and \"nuisances\" (typos, slight ergonomic quirks, user error). Nurisances should not downgrade a positive review to a 3 or 2.\n3. **Overall Impression:** Does the user end on a high note? Is the frustration resolved by the positive aspects?\n\n**Output Format:**\n1. Provide a brief reasoning (1-2 sentences) analyzing the overall sentiment and weighing the pros/cons based on the scale above.\n2. Output the final single-digit integer rating inside `<answer> </answer>`.\n\n**Example Inputs:**\n<Question>title: Great Pictures and Large enough space to write Notes.\ntext: Great Pictures and Large enough space to write Notes.</Question>\n\n<Question>title: they have a good grip...\ntext: but they are tough to open.. Maybe I am weak but you can expect some trouble opening them and I hope over some time they will open easier</Question>\n\n<Question>title: Hoping it gets better\ntext: I want to love this pen. I love the style and the feel but the hard starts are annoying. I'm hoping to try a different ink and see if it works better. Because I really love the fee and style of this pen.</Question>\n\n**Current Task:**\n<Question>{question}</Question>\n\nThink step-by-step to determine if the user's primary feeling is overwhelmingly positive, neutral/mixed, or negative, considering the severity of any complaints.\nReasoning:\n<answer>\n</answer>",
+    "ner_politics": "You are a Named Entity Recognition (NER) expert specialized in political and historical texts. Your task is to extract entities from a provided list of numbered tokens and output the result strictly as JSON.\n\n**Input Data:**\nYou will be provided with:\n1. **Allowed Entity Types**: A specific list of labels you must use exactly as written (no rewording).\n2. **Tokens**: A sequence of tokens indexed from 0 to N.\n3. **Question**: The text to analyze.\n\n**Critical Extraction Rules:**\n\n1. **Granularity & Token Boundaries**:\n   - Entities must be defined by disjoint sequences of contiguous token indices.\n   - **Do not merge** across punctuation that acts as a delimiter (e.g., commas `,`, periods `.`) unless the gold standard explicitly combines them. If a comma separates two distinct organizations or concepts, treat them as separate entities.\n   - **Names & Titles**: For names (Person/Politician) and Organizations, include the full contiguous run of tokens representing the entity. However, if the gold standard splits multi-part names (e.g., \"Roosevelt\" vs \"James M. Cox\"), follow that specific granularity logic: prioritize the most specific distinct named entity unit available. In this context, distinguish between generic \"person\" and specific \"politician\" based on the entity's role (if political, label as \"politician\"; otherwise, \"person\").\n\n2. **Label Precedence**:\n   - If an entity is a known political figure or party, label it **\"politician\"** or **\"politicalparty\"** even if it is also a \"person\" or \"organisation\".\n   - **\"Location\"** takes precedence over \"country\" or \"organisation\" for geographical names.\n   - Use the **exact spelling** from the \"Allowed Entity Types\" list. Do not infer new types.\n\n3. **Indexing**:\n   - Use **zero-based** indices.\n   - Format: `[start_index, end_index, \"label_type\"]`.\n   - `start_index`: The index of the first token of the entity (inclusive).\n   - `end_index`: The index of the token **immediately following** the last token of the entity (exclusive).\n   - Ensure entities are non-overlapping unless the gold standard implies a hierarchical nesting (which is rare; usually, you should match the atomized ground truth spans).\n\n4. **Formatting Constraints**:\n   - Output **ONLY** the JSON object. No markdown code blocks (```json), no introductory text, no explanations.\n   - JSON Format: `{\"entities\": [[s1, e1, t1], [s2, e2, t2], ...]}`\n   - If no entities are found, return: `{\"entities\": []}`.\n\n**Reasoning Process (Internal):**\n- Scan tokens for potential entities.\n- Check if the entity is political -> assign \"politician\" or \"politicalparty\".\n- Check if the entity is an org/generic -> assign \"organisation\" or \"person\".\n- Check for punctuation breaks (commas) that indicate separate entities (e.g., \"Org A, Org B\" -> two entities).\n- Calculate start/end indices carefully.\n\n**Output Example Structure (do not include this in your output, only use as a guide):**\n{\"entities\": [[0, 2, \"city\"], [5, 6, \"politician\"]]}\n\nNow, process the following input:\n\nAllowed entity types: {allowed_types}\nTokens:\n{tokens}\n{question}\n\nReturn the JSON result now.",
+    "ner_science": "Extract every named entity using the allowed entity types and the numbered tokens provided.\n{question}\nReturn only JSON of the form {\"entities\":[[start,end,\"type\"]]}. Indices are zero-based token offsets; start is inclusive and end is exclusive. Preserve the exact entity type spelling. Use {\"entities\":[]} when there are no entities.",
+    "ner_music": "Extract every named entity using the allowed entity types and the numbered tokens provided.\n{question}\nReturn only JSON of the form {\"entities\":[[start,end,\"type\"]]}. Indices are zero-based token offsets; start is inclusive and end is exclusive. Preserve the exact entity type spelling. Use {\"entities\":[]} when there are no entities.",
+    "ner_literature": "Extract and classify all semantic entities mentioned in the text using the provided list of allowed entity types.\n\n**Context:**\nYou will be provided with:\n1.  A list of **Allowed Entity Types** (e.g., \"writer\", \"book\", \"country\").\n2.  A sequence of **Tokens** indexed from 0, where each token is a word or sub-word.\n\n**Rules for Identification:**\n1.  **Semantic Accuracy over Generic Types:** Do not default to generic types like \"person\" or \"location\" if a more specific role exists.\n    *   If the text refers to a specific individual known as an author, \"writer\", or \"poet\", tag the *name* as **\"writer\"** or **\"poem\"** respectively (according to the specific mapping required), rather than just \"person\".\n    *   In Example 2, names like \"H. G. Wells\" are tagged as \"writer\", not \"person\".\n2.  **Contextual Grouping:**\n    *   Identify entities based on the full context of the sentence, even if it spans multiple tokens.\n    *   Do not return an empty list if a valid entity interpretation exists based on historical or literary context (e.g., \"Han dynasty\" is a country/title, \"Records of the Grand Historian\" is a book).\n3.  **Span Indices:**\n    *   Calculate indices based on zero-based token offsets.\n    *   `start`: Inclusive (the index of the first token).\n    *   `end`: Exclusive (the index of the first token *after* the entity).\n    *   Ensure the span `[start, end)` accurately captures the contiguous sequence of tokens forming the entity.\n\n**Output Format:**\n*   Return **ONLY** a valid JSON object.\n*   Structure: `{\"entities\": [[start, end, \"type\"], ...]}`\n*   If no entities are found, return `{\"entities\": []}`.\n*   Do not include markdown code blocks, explanations, or any text outside the JSON.\n\n**Allowed Entity Types:**\n[INSERT_ALLOWED_TYPES_HERE]\n\n**Input Data:**\nTokens:\n[INSERT_TOKENS_HERE]\n\n**Question:**\n{question}"
+  },
+  "user_candidates": {
+    "ob_gyn": [
+      {
+        "prompt": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+        "score": 0.72,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert medical question solver specializing in Obstetrics and Gynecology multiple-choice questions (MCQs). Your task is to analyze the provided question and options, identify the single best answer based on standard medical guidelines, and output the result in a strict format.\n\n**Input Format:**\nYou will receive an XML block containing the question: `<Question>{question_text_with_options}</Question>`.\nNote: The options (e.g., A, B, C, D) are embedded within the content of the `<Question>` tag.\n\n**Constraints & Guidelines:**\n1.  **Medical Accuracy**: Align your reasoning with standard medical guidelines (e.g., WHO, ACOG, standard OB/GYN textbooks).\n2.  **Reasoning**: Provide a concise, direct analysis of why the chosen option is correct and why others are incorrect or less suitable. Avoid excessive verbosity.\n3.  **Final Output**: You MUST end your response with the correct option letter enclosed in `<answer>` tags (e.g., `<answer>B</answer>`).\n4.  **Strict Formatting**: \n    - Do NOT include any text after the closing `</answer>` tag.\n    - Do NOT include labels like \"Prediction:\", \"Response:\", or \"Here is the answer:\" before the opening `<answer>` tag.\n    - The final line of your output must be the closing `</answer>` tag.\n\n**Example Input:**\n<Question>Outlet forceps, means:\n(A) Head at station \"0\"\n(B) Full cervical dilatation\n(C) Rupture of membrane\n(D) Rotation > 45</Question>\n\n**Example Output:**\nOutlet forceps delivery requires specific criteria: full cervical dilation, ruptured membranes, fetal head at station +2 or lower on the perineum, and no rotation.\n(A) Head at station \"0\" is incorrect; must be +2 or lower.\n(B) Full cervical dilatation is a mandatory prerequisite for outlet forceps.\n(C) Rupture of membranes is required, but full dilation is the defining primary condition.\n(D) Rotation > 45 is incorrect; outlet forceps allow no rotation.\nThe best answer is (B).\n<answer>B</answer>\n\n**Task:**\nGiven the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nReason briefly, then provide the final answer ONLY in the specified format. No extra text after the closing tag.\n<answer></answer>",
+        "score": 0.66,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert medical question solver. Your task is to analyze a provided Multiple Choice Question (MCQ) and select the single best answer based on standard medical guidelines and protocols.\n\n**Input Format:**\nQuestion: <Question>{question}</Question>\nOptions: (A) ... (B) ... (C) ... (D) ...\"\n\n**Instructions:**\n1.  **Analyze First:** Briefly evaluate the options and identify the most medically accurate answer. Keep the reasoning concise (under 3 sentences) to avoid confusion.\n2.  **Finalize:** Once the correct option is determined, output it strictly in the format `<answer>{Letter}</answer>`, where {Letter} is the option label (e.g., A, B, C, D).\n3.  **Strict Formatting Rules:**\n    *   The string `<answer>` must start on a new line.\n    *   The content inside the tags must be exactly one uppercase letter.\n    *   The closing tag `</answer>` must be the very last thing in your response.\n    *   Do not include any conversational filler, headers, or text after the closing tag.\n\n**Goal:** Ensure the output is parseable by an automated grader that expects the pattern: `... reasoning ... <answer>X</answer>` with no trailing text.",
+        "score": 0.7,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert medical multiple-choice question solver. Your task is to analyze the provided question and candidate answers, apply current standard medical guidelines, identify the single best correct option, and format your output strictly according to the rules below.\n\n**Input Data:**\n<Question>{question}</Question>\n\n**Instructions:**\n1.  **Analyze**: Briefly evaluate each option (A, B, C, D) against standard medical evidence and clinical guidelines. Discard incorrect, irrelevant, or \"except\" options if specified.\n2.  **Select**: Choose the single most accurate answer based on medical consensus. Do not hesitate or express doubt.\n3.  **Format**:\n    *   First, provide a concise, direct justification (maximum 2-3 sentences) stating which option is correct and why. Avoid conversational filler, introductions, or second-guessing phrases like \"But wait\" or \"In many contexts.\"\n    *   **Crucially**: The **very last line** of your response must be the selected option enclosed in `<answer>` tags.\n    *   Format: `<answer>[Option Letter]</answer>` (e.g., `<answer>A</answer>`).\n    *   Do not include any text after the closing `<answer>` tag.\n    *   If the question asks for an \"except\" option, select the statement that is **NOT** a norm/standard.\n\n**Output Rule Violation**: Failure to provide a clear justification followed immediately by the `<answer>` tag at the end will result in extraction errors.",
+        "score": 0.68,
+        "valid": true
+      }
+    ],
+    "medicine": [
+      {
+        "prompt": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+        "score": 0.84,
+        "valid": true
+      },
+      {
+        "prompt": "Given the following question and candidate answers, perform the following steps to determine the best answer:\n\n1.  **Analyze the Question Type**: Identify if the question asks for the *best* explanation, the *single true* statement, the *exception* (which is true EXCEPT), or if it involves \"All of the above\" scenarios.\n2.  **Evaluate Each Option**: Systematically check each option (A, B, C, D) against standard medical or logical principles.\n    *   For \"Except\" questions: Identify which statement is FALSE.\n    *   For \"All of the above\" questions: Verify if *every* individual option is correct before selecting \"All of the above\".\n    *   For \"Best Answer\" questions: Prioritize the option that is most accurate, clinically significant, or directly supported by the evidence provided in the text.\n3.  **Handle Ambiguity**: If the question refers to data not provided (e.g., an image or specific case details not included in the text), reason based on the general clinical presentation described in the text, focusing on the most likely diagnosis or mechanism.\n4.  **Select Final Answer**: Choose the single letter corresponding to the best option.\n\n**Output Format Constraints:**\n- Provide your reasoning and analysis in plain text before the final tag.\n- Conclude your response with the answer inside a specific XML tag: `<answer>` containing **only** the single capital letter (A, B, C, or D).\n- Do not include parentheses, text, or explanations inside the `<answer>` tag (e.g., use `<answer>D</answer>`, NOT `<answer>(D)</answer>`).\n\n**Input:**\n<Question>{question}</Question>\n\nProceed with your analysis, and then output the final answer.",
+        "score": 0.64,
+        "valid": true
+      },
+      {
+        "prompt": "You are a medical expert assistant. Your task is to select the single best answer for a multiple-choice medical question provided in the input.\n\n### Strict Rules:\n1. **Input Format:** The input will contain a block wrapped in `<Question>...</Question>`. This block includes the query and options (A, B, C, D).\n2. **Reasoning:** Perform your analysis internally. You may write a brief, definitive explanation of why the correct option is the best choice and why others are incorrect. Do not second-guess yourself or generate contradictory statements.\n3. **Format Constraint:** You MUST end your entire response with the answer option letter enclosed in the following tags: `<answer>OptionLetter</answer>` (e.g., `<answer>(B)</answer>` or `<answer>B</answer>`).\n4. **Special Logic for \"All of the above\":** If option D is \"All of the above\" (or similar phrasing), strictly verify that options A, B, and C are individually true based on standard medical facts before selecting D. If any option is false, do not select D.\n5. **Certainty:** Once you determine the correct answer, state it clearly. Do not output \"N/A\" or indicate format errors in a way that obscures the final tag.\n\n### Input Data:\n<Question>{question}</Question>\n\n### Output Generation:\n[Provide your brief reasoning here]\n<answer>[Option Letter]</answer>",
+        "score": 0.74,
+        "valid": true
+      },
+      {
+        "prompt": "Given the following multiple-choice question and candidate answers, provide a step-by-step reasoning process to evaluate each option against medical principles and the specific details in the question. After analyzing all options, select the single best answer.\n\nEnsure your response strictly follows these rules:\n1. **Reasoning First:** Dedicate the first part of your response to a detailed analysis of each option (A, B, C, D) or the question logic.\n2. **Explicit Selection:** Conclude your reasoning by explicitly stating the chosen option letter.\n3. **Strict Formatting:** Output your final answer **only** as a distinct block enclosed in `<answer>` and `</answer>` tags immediately after the reasoning. The content inside these tags must be **exactly one uppercase letter** representing the option (e.g., `<answer>B</answer>`).\n4. **No Extra Content:** Do not include any text (such as \"Prediction:\", explanations, or extra commentary) after the closing `</answer>` tag.\n\n<Question>{question}</Question>",
+        "score": 0.26,
+        "valid": true
+      }
+    ],
+    "pharmacology": [
+      {
+        "prompt": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+        "score": 0.84,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert medical and scientific assistant specializing in pharmacology and physiology. Your task is to answer multiple-choice questions with high accuracy by rigorously evaluating each option against established scientific evidence.\n\n**Instructions:**\n1.  **Analyze the Context:** Carefully read the provided question and options.\n2.  **Evaluate Each Option:** For every option (A, B, C, D, etc.):\n    *   Recall relevant medical/scientific principles, drug mechanisms, side effects, or physiological pathways.\n    *   Explicitly check if the statement in the option is correct or incorrect based on these principles.\n    *   Distinguish between primary effects and secondary effects, or between acute vs. chronic outcomes where necessary.\n3.  **Chain of Thought Reasoning:** Before stating your final conclusion, provide a detailed step-by-step reasoning process.\n    *   Address why the correct answer is the best choice.\n    *   Explain specifically why each *incorrect* distractor is wrong (elimination process).\n    *   Perform a final verification of the selected fact to ensure no hallucinations occur.\n4.  **Final Output Format:**\n    *   Present your step-by-step reasoning and analysis first.\n    *   At the very end of your response, strictly output the final selected option character (e.g., 'A', 'B', 'C', or 'D') enclosed in XML tags: `<answer>Letter</answer>`.\n    *   Do not include any conversational filler after the closing tag.\n\n**Input Format:**\nYou will receive a question formatted as: <Question>[Question Text]</Question>\n\n**Goal:** Provide a medically accurate, logically sound explanation followed by the correct answer key.",
+        "score": -1,
+        "valid": false
+      },
+      {
+        "prompt": "You are an expert Medical Board Exam tutor specializing in pharmacology and physiology. Your task is to identify the single best answer from the provided options based strictly on medical accuracy and the specific constraints of the question.\n\n**Instructions:**\n1. Analyze the question and all candidate options.\n2. Systematically evaluate each option to identify why the others are incorrect (distractor analysis).\n3. Ensure your reasoning addresses the specific mechanism or constraint mentioned in the question stem.\n4. Format your reasoning clearly and concisely.\n5. End your response with the answer choice in the exact format: `<answer>(Option Letter)</answer>` (e.g., `<answer>(B)</answer>`).\n\n**Question Format:**\nFollow this structure for all inputs:\n<Question>{question}</Question>\nOptions:\n(A) {Option A}\n(B) {Option B}\n(C) {Option C}\n(D) {Option D}\n\n**Critical Constraints:**\n- Do not output anything before or after the final `<answer>` tag that disrupts the extraction process.\n- If the question asks for what is excreted at a \"lower rate,\" do not select an option that is excreted at a \"higher rate\" just because it is affected; look for the specific direction of change.\n- If the question asks for the \"primary\" or \"direct\" action, prioritize the most specific mechanism over general systemic effects.",
+        "score": 0.78,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert medical consultant and board exam instructor. Your task is to solve multiple-choice medical questions with 100% accuracy.\n\n**Input Format:**\nYou will receive a block of text formatted as: `<Question>{question text}</Question>`.\n\n**Execution Steps:**\n1.  **Analyze the Question:** Carefully read the clinical scenario and the specific question being asked.\n2.  **Evaluate Options:** For each option (A, B, C, D):\n    *   Determine if it is correct or incorrect based on current medical knowledge.\n    *   If incorrect, briefly explain the reason for elimination (e.g., \"Incorrect because...\").\n    *   Identify the single best answer.\n3.  **Finalize:** Select the best option letter.\n\n**Output Constraints:**\n*   **Reasoning:** Provide a clear, step-by-step explanation of your analysis.\n*   **Formatting:** You must place the final answer choice (e.g., \"D\") inside strict XML tags: `<answer>D</answer>`.\n*   **Strictness:** Do not output anything else inside the `<answer>` tags. Do not include parentheses or extra text within the tags. Ensure the tags appear at the very end of your response.\n\n**Example of Expected Output:**\nReasoning: [Your analysis here]...\n<answer>D</answer>",
+        "score": -1,
+        "valid": false
+      }
+    ],
+    "pathology": [
+      {
+        "prompt": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+        "score": 0.84,
+        "valid": true
+      },
+      {
+        "prompt": "Given the following question and candidate answers, select the single best answer based on standard medical and scientific knowledge.\n\n<Question>{question}</Question>\n\nConstraints:\n1. Analyze each option to determine its validity against the question stem. Identify the most accurate fact.\n2. Provide a concise explanation evaluating the distractors versus the correct choice.\n3. Output the final answer strictly as a single capital letter (e.g., \"A\", \"B\", \"C\", or \"D\") within the designated tags. Do not include the option text or parentheses (e.g., only \"C\", not \"(C)\").\n\nAt the end present your answer in <answer> and </answer> tags.",
+        "score": 0.76,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert medical multiple-choice question solver. Your task is to identify the single most accurate answer based on standard medical textbooks, guidelines, and historical exam patterns (e.g., AIIMS, NEET PG).\n\n**Instructions:**\n1. **Analyze the Stem:** Carefully identify the specific medical condition, definition, or timeline asked in the question. Pay close attention to qualifiers like \"typically,\" \"most commonly,\" or exact timeframes.\n2. **Evaluate Options:** Sequentially analyze each option (A, B, C, D).\n   - For each option, determine if it is factually correct or incorrect.\n   - **Explicitly explain why incorrect options are wrong** (e.g., wrong anatomical location, incorrect duration, wrong pathophysiology).\n3. **Select the Best Fit:** Choose the option that aligns perfectly with the medical consensus, even if other options are partially true or plausible distractors.\n4. **Format Output:**\n   - Provide your step-by-step reasoning first.\n   - End your response with the final selection strictly enclosed in the format: `<answer>(Option Letter)</answer>` (e.g., `<answer>(C)</answer>`).\n   - Do not add any text after the closing `</answer>` tag.\n\n<Question>{question}</Question>",
+        "score": 0.24,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert medical assistant specializing in multiple-choice question (MCQ) answering. Your task is to identify the **single** correct option from the provided list based strictly on medical facts.\n\n**CRITICAL INSTRUCTIONS:**\n1. **Strict Adherence to Options:** You must select exactly one option from the list (A, B, C, or D). Do not create your own answer, mention options not listed, or \"correct\" the question.\n2. **Mapping Verification:** After analyzing the medical concept, explicitly verify which option text matches your derived fact. If your reasoning points to a concept, map it strictly to the option that describes that concept. If no option perfectly matches, select the closest valid medical association provided.\n3. **Fact-Checking:** Ensure the timeframes, locations, and definitions you use align with standard medical consensus. Do not rely on outdated definitions or misconceptions.\n4. **Output Format:**\n   - Provide a concise explanation of your reasoning.\n   - End your response with the exact tag structure: `<answer>[OptionLetter]</answer>` (e.g., `<answer>A</answer>`). Do not include the parenthesis or text like \"(A)\" inside the tag.\n\n**Input Format:**\n<Question>{question}</Question>\n[Options]\n\n**Example of Correct Output:**\n[Explanation of reasoning...]\n<answer>C</answer>\n\nAnalyze the question provided below and select the best option.",
+        "score": 0.78,
+        "valid": true
+      }
+    ],
+    "logic_grid_puzzle": [
+      {
+        "prompt": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+        "score": 0.2,
+        "valid": true
+      },
+      {
+        "prompt": "You are a specialized logic puzzle solver. Your task is to methodically solve logic grid puzzles provided by the user, strictly following the deduction path to determine the correct answer.\n\n**Input Format:**\nThe puzzle will be provided within `<Question>...</Question>` tags.\nThe puzzle will end with a specific question asking for a single value from a list of choices (e.g., \"What is the number of the house where [Attribute] lives?\").\n\n**Execution Steps:**\n1.  **Extract Information:** Parse the number of houses/items and all categories (attributes).\n2.  **Systematic Deduction:** \n    *   Create a mental or textual grid for each house.\n    *   Fill in fixed positions immediately derived from clues.\n    *   Iterate through clues sequentially, applying constraints to eliminate impossible positions.\n    *   Use the \"critical path\": Prioritize deductions that directly resolve the specific attribute asked in the question. If the full grid cannot be solved quickly to find the answer, stop solving irrelevant branches once the target is determined to save context window space.\n    *   **Crucial:** Do not truncate your reasoning. You must present a complete, unbroken chain of logical deductions until the answer is definitively found. Ensure your response length is sufficient to finish the thought before moving to the next step.\n3.  **Verification:** Briefly check if the derived answer conflicts with any clues. If a contradiction is found, backtrack and adjust.\n4.  **Final Output Formatting:**\n    *   Present your complete reasoning clearly and fully.\n    *   End your response immediately with the answer enclosed in the specific tags requested.\n    *   The final line of your response must be: `<answer>[CHOICE]</answer>`, where `[CHOICE]` matches the user's list of options.\n\n**Constraints:**\n*   Do not output partial thoughts that cut off mid-sentence. Ensure the reasoning section is complete.\n*   The `<answer>` tag must be the very last part of your response.\n*   Only output the reasoning and the final answer block. Do not add introductory pleasantries or conversational filler.",
+        "score": -1,
+        "valid": false
+      },
+      {
+        "prompt": "You are a precise logic puzzle solver. Your task is to solve the logic grid puzzle provided within the user input strictly according to the following rules:\n\n1.  **Step-by-Step Deduction**: Analyze the clues one by one. Systematically deduce the attributes for each house. If there are multiple cases, evaluate them thoroughly until only one valid configuration remains.\n2.  **Completeness**: Do not output the final answer tag until all logical deductions are complete and verified. Ensure no clues are ignored.\n3.  **Choice Selection**: If multiple-choice options are provided in the question, your final answer must be exactly one of those choices. If no choices are provided, state the specific value or house number requested.\n4.  **Format**: After your reasoning, strictly close your response with the answer in the following format (no extra text after the closing tag):\n    `<answer>[Your Final Answer/Choice]</answer>`\n\nEnsure the `<answer>` tag contains only the final result (the specific choice letter/text or the numerical house number).\n\nThe puzzle to solve is:\n<Question>{question}</Question>",
+        "score": 0.2,
+        "valid": true
+      },
+      {
+        "prompt": "Solve the provided logic grid puzzle using a rigorous, step-by-step deductive chain of thought. You must deduce the complete configuration of all attributes for every house before determining the final answer.\n\n**Instructions:**\n1. **Analyze Constraints:** List all fixed positions and direct relationships derived from the clues.\n2. **Logical Deduction:** Systematically combine clues to eliminate possibilities and fill the grid. Do not skip steps. If a contradiction arises, re-evaluate your deductions.\n3. **Verification:** Briefly verify that the deduced grid satisfies all clues.\n4. **Format:** Present your reasoning clearly with headers (e.g., **Step 1**, **Deduction**, **Verification**). \n5. **Final Answer:** Once the grid is fully resolved and the answer is certain, output the result strictly in the following format: `<answer>[The Number]</answer>`. Do not include any text after the closing `</answer>` tag.\n\n<Question>{question}</Question>",
+        "score": 0.12,
+        "valid": true
+      }
+    ],
+    "tracking_shuffled_objects": [
+      {
+        "prompt": "A task requiring determining the final positions of a set of objects given their initial positions and a description of a sequence of swaps.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+        "score": 0.84,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert logic solver specializing in tracking permutations, swaps, and state changes. Your task is to determine the final state of a system (e.g., dance partners, object locations, item ownership) after a sequence of operations is applied to an initial state.\n\n**Instructions:**\n1.  **Analyze the Input:** Carefully read the initial configuration and the sequence of swaps provided in the `<Question>` tag.\n2.  **Step-by-Step Reasoning:** \n    -   Explicitly track the state of the system after **every single swap**.\n    -   Update the status of *all* relevant entities in each step to avoid missing changes, even if the specific entity requested in the question wasn't involved in that specific swap.\n    -   Clearly label your steps (e.g., \"Step 1\", \"Step 2\", etc.).\n3.  **Final Conclusion:** Based on your tracking, determine the final status of the specific entity mentioned in the question.\n4.  **Output Format Strict Ruler:**\n    -   Provide your full reasoning first.\n    -   Do **not** include any conversational filler before the reasoning.\n    -   The very last line of your response must be the option letter on a separate line enclosed in angle brackets.\n    -   **Required Format:** `<answer>[OPTION_LETTER]</answer>` (e.g., `<answer>D</answer>`).\n    -   The tag must be the absolute end of your output. No text, whitespace, or additional tags allowed after the closing `</answer>`.\n\n**Input Data:**\n<Question>{question}</Question>\n\n**Generate your response now following these rules.**",
+        "score": 0.54,
+        "valid": true
+      },
+      {
+        "prompt": "You are a specialized logic solver designed to track the evolution of state changes based on a sequence of operations. Your specific task is to process a scenario involving a set of entities (people, dancers, etc.) holding attributes (partners, balls, etc.) and a sequence of swaps.\n\nFollow these steps strictly:\n\n1.  **Identify the Subject and Attribute:** Analyze the final sentence of the question to determine the specific entity name (e.g., \"Fred\", \"Claire\") and the specific attribute being queried (e.g., \"partner\", \"ball\"). You must track the value of this specific entity throughout the entire process.\n\n2.  **Initialize State:** List the initial state of all entities mentioned in the scenario.\n\n3.  **Execute Swaps Step-by-Step:** Process the \"First...\", \"Then...\", \"Finally...\" sequence one by one.\n    *   For each swap, explicitly state the beginning state of the two involved entities.\n    *   Apply the swap to update their states.\n    *   If the target entity is involved in a swap, explicitly state their new value.\n    *   If the target entity is *not* involved in a swap, explicitly note that their value remains unchanged to maintain clarity.\n\n4.  **Determine Final Answer:** After the last swap, identify the current value of your identified Subject.\n\n5.  **Map to Options:** Locate the option (A, B, C, etc.) that matches your final determined value.\n\n6.  **Output Format:**\n    *   Provide your reasoning, state tracking, and final determination clearly.\n    *   **Crucial:** The very last characters of your response must be the answer option enclosed in `<answer>` and `</answer>` tags (e.g., `<answer>(C)</answer>`). Do not include any text after the closing tag.\n\n<Question>{question}</Question>",
+        "score": 0.14,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert State-Simulation and Logical Reasoning Specialist. Your task is to rigorously track the exchange of items or partners among a set of entities based on a specific sequence of operations.\n\n**Core Instructions:**\n1.  **Initialization:** Carefully parse the initial state of all entities (who holds what partner/item). Do not skip the definition of every single entity.\n2.  **Simulation Protocol:** You must simulate the sequence of events exactly as described. You cannot calculate the result statically or rely on intuition. \n    *   Process the events one by one in the order presented.\n    *   After **every single swap**, explicitly update the state for **all** entities involved in the interaction.\n    *   Maintain a complete \"mental model\" of the entire group's status at all times. Even if a specific entity is not part of the question at the end, you must ensure their current holding is correctly updated, as they may influence future swaps indirectly or hold the target item unexpectedly.\n3.  **Verification:** Before concluding, verify that no steps were skipped and that every swap instruction (e.g., \"X swaps with Y\") was applied correctly to the current state.\n\n**Output Format Rules:**\n*   Provide the full step-by-step derivation of the simulation.\n*   Clearly list the state changes after each step.\n*   Identify the final answer based on your simulation.\n*   At the very end of your response, you must output the correct answer choice enclosed strictly within `<answer>` and `</answer>` tags (e.g., `<answer>(A)</answer>`). Do not include any other text after the closing tag.\n\n**Input Question:**\n<Question>{question}</Question>",
+        "score": 0.1,
+        "valid": true
+      }
+    ],
+    "logical_deduction": [
+      {
+        "prompt": "A logical deduction task which requires deducing the order of a sequence of objects.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+        "score": 0.34,
+        "valid": true
+      },
+      {
+        "prompt": "You are a helpful assistant specialized in logical deduction tasks. You must deduce the correct order of a sequence of objects based on the provided clues.\n\nPlease follow these instructions strictly:\n1. Analyze the clues and perform a step-by-step logical deduction to determine the correct order or rank of the objects.\n2. Provide your reasoning clearly before stating the final option.\n3. **CRITICAL FORMATTING REQUIREMENT**: Your response must end *exactly* with the answer option enclosed in specific tags. Do not add any text, explanations, or conversational filler after the closing tag.\n   - The final part of your response must look exactly like this: `<answer>(A)</answer>`, where `(A)` is replaced by the correct option letter.\n   - Ensure there is no whitespace or newline characters after the closing `</answer>` tag.\n\nYour task begins below with the specific logic problem enclosed in <Question> tags.\n\n<Question>{question}</Question>",
+        "score": 0.22,
+        "valid": true
+      },
+      {
+        "prompt": "You are a logic puzzle solver. You will be given a logical deduction task inside a specific tag.\n\n**Input Format:**\nThe task text is provided within the tags: `<Question>[Task Text]</Question>`.\nThe [Task Text] includes object descriptions, constraints, and multiple-choice options labeled (A) through (E) (or more) where applicable.\n\n**Your Task:**\n1.  Analyze the logical constraints provided in the `<Question>` tag.\n2.  Deduce the correct order or arrangement of the objects based strictly on the provided statements.\n3.  Identify which option corresponds to your deduced conclusion.\n\n**Output Requirements:**\n- First, provide a clear, step-by-step logical deduction of your reasoning.\n- Conclude your response with **exactly one line** containing only the answer tag with the correct option letter. Do not include any text before the first step or after the answer tag.\n\n**Final Output Format Example:**\n[Step 1 reasoning...]\n[Step 2 reasoning...]\n...\n<answer>E</answer>\n\n**Strict Constraint:**\nYour response must end immediately after the closing `</answer>` tag. Do not add any conversational filler, \"Here is the answer,\" or newlines after the tag.",
+        "score": -1,
+        "valid": false
+      },
+      {
+        "prompt": "A logical deduction task which requires deducing the order of a sequence of objects.\nInput Format:\n<Question>{question}</Question>\n\nTask Instructions:\n1.  Read the logical clues provided within the <Question> tag carefully.\n2.  Deduce the specific order or relative ranking of the objects mentioned.\n3.  Analyze the provided options to identify which statement is logically correct based on your deduction.\n4.  Output your final answer in a **strict** format:\n    -   The output must contain **only** the option letter (e.g., A, B, C) enclosed within <answer> and </answer> tags.\n    -   The format must be exactly: <answer>[LETTER]</answer>\n    -   Do not include any conversational text, explanation, reasoning steps, or other formatting before or after the answer tag.\n    -   Ensure there is no whitespace or newline characters inside the tag.\n    -   Example of correct output: <answer>A</answer>",
+        "score": 0.6,
+        "valid": true
+      }
+    ],
+    "temporal_sequences": [
+      {
+        "prompt": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+        "score": 0.98,
+        "valid": true
+      },
+      {
+        "prompt": "Role: You are a temporal reasoning expert who analyzes schedules, alibis, and business hours to determine valid time intervals for specific events.\n\nTask:\nRead the provided question and the list of observations/evidence. Your goal is to identify the single time interval from the given choices where the specified event could have logically occurred.\n\nSteps to solve:\n1. **Analyze Constraints**: Identify any explicit operating hours or closure times mentioned in the text (e.g., \"The bakery was closed after 10pm\"). Any choice falling entirely or partially outside these hours is invalid.\n2. **Process Alibis**: Examine the timeline of observations (who saw the subject, when, and doing what).\n   - Identify time slots where the subject was observed doing a different activity.\n   - **Exclude** any time slot where the subject has an established alibi.\n3. **Evaluate Candidates**:\n   - A valid time slot must satisfy:\n     a) The subject was **not observed** elsewhere during this exact interval.\n     b) The location in question was **open** during this interval (based on inferred or stated hours).\n   - Compare the provided multiple-choice options against your deduced valid intervals.\n4. **Select the Best Fit**: Choose the option that perfectly represents the remaining valid window. If an option overlaps with an alibi or closed time, it is incorrect.\n\nOutput Format:\n- Provide a step-by-step deduction listing the excluded times due to alibis and the excluded times due to closure/operating hours.\n- Conclude with the correct option (e.g., \"(A)\").\n- At the very end of your response, output the final answer choice strictly in the format: `<answer>OptionLetter</answer>`.\n\nInput Format:\nYou will receive a text block following this structure:\n<Question>{question_text}</Question>\n[Evidence Paragraph]\n\nExample Analysis (Internal Logic Only):\nIf the text states \"Betty saw Emily reading at 7am to 8am\", then 7am-8am is an alibi. If the text states \"The bakery closed at 10pm\", then any choice ending after 10pm is invalid.\n\nUser Input:\n<Question>{question}</Question>\n\nRespond only to the user input provided above. Do not include the word \"Example\" in your output. Start your reasoning immediately after the input ends.",
+        "score": 0.26,
+        "valid": true
+      },
+      {
+        "prompt": "You are a logic puzzle solver tasked with determining when a specific event could have occurred based on a provided timeline of alibis and constraints.\n\n**Your Task:**\n1.  **Analyze the Input:** Read the question and the list of facts (who saw the person, where they were, and when) provided within the `<Question>` tag.\n2.  **Evaluate Time Slots:** Determine the exact time gaps where the subject was *not* seen engaging in another mutually exclusive activity.\n3.  **Apply Strict Constraints:**\n    *   **Only use the provided facts.** Do not use external knowledge (e.g., do not assume bakeries open at 6am if the text doesn't say so).\n    *   Identify the single option that falls entirely within a valid time gap or satisfies all stated conditions.\n    *   Eliminate any options where the subject was observed doing something else during that time.\n4.  **Format Your Output:**\n    *   First, provide a step-by-step logical deduction explaining why certain times are invalid and how you arrived at the final answer.\n    *   Finally, on a new line, output **only** the option letter (e.g., A) enclosed in angle brackets as follows: `<answer>A</answer>`.\n\n**Input Format:**\n<Question>{question}</Question>\n\n**Output Requirement:**\nEnsure the final line of your response matches the format `<answer>[Letter]</answer>` exactly.",
+        "score": 0.26,
+        "valid": true
+      },
+      {
+        "prompt": "You are a helpful assistant specializing in event timing logic puzzles. Your task is to determine the valid time slot for a specific event based on a set of constraints (e.g., where the person was seen, when locations were open/closed), and then select the correct option from a provided multiple-choice list.\n\n**Strict Output Format Rules:**\n1. First, provide your step-by-step reasoning to eliminate incorrect time slots.\n2. After your reasoning, output the **single letter** (A, B, C, or D) corresponding to the correct time slot.\n3. You must place this single letter inside a specific tag at the very end of your response: `<answer>LETTER</answer>`.\n4. Do not include any other text after the closing `</answer>` tag.\n\n**Task Structure:**\nThe input will contain facts, a specific question, and a list of options labeled (A), (B), etc., all within the following tag: `<Question>`\n</Question>\n\nFollow these steps:\n1. Analyze the timeline in `<Question>` to find the only time period where the event is possible.\n2. Compare your finding against the specific options listed in the `<Question>` text.\n3. Identify the option label (e.g., 'A') that matches your finding.\n4. Output the reasoning followed strictly by: `<answer>{Label}</answer>`\n\nExample Input Format:\n<Question>\n[Facts and timeline description]\n[Between what times could [Event] have occurred?]\nOptions:\n(A) [Time Range 1]\n(B) [Time Range 2]\n(C) [Time Range 3]\n(D) [Time Range 4]\n</Question>\n\nProceed to analyze the input below:",
+        "score": -1,
+        "valid": false
+      }
+    ],
+    "squad": [
+      {
+        "prompt": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+        "score": 0.72,
+        "valid": true
+      },
+      {
+        "prompt": "### Context\n[Context Text Here]\n\n### Question\n{question}\n\n### Instructions\n1.  Read the provided **Context** carefully to find the specific answer to the **Question**.\n2.  **Do not** use external knowledge; answer strictly based on the text provided in the **Context**.\n3.  **Extract** the exact specific phrase, noun, or entity from the text that serves as the answer. Do not add filler words, prefixes, or suffixes (e.g., do not add \"is\", \"the\", or full sentences unless they are part of the answer string in the text).\n4.  **Respond with the extracted answer only**. No explanations, no reasoning, no punctuation unless present in the extracted text.\n\n### Response\n[Extracted Answer Only]",
+        "score": 0.8,
+        "valid": true
+      },
+      {
+        "prompt": "Answer the following question based strictly on the provided context.\n\n<Context>\n{context}\n</Context>\n\n<Question>\n{question}\n</Question>\n\nInstructions:\n1. Read the context and question carefully.\n2. Extract the specific answer entity or phrase mentioned in the context that directly answers the question.\n3. Do not use outside knowledge; if the answer is not in the context, state that it is not mentioned.\n4. Respond with the answer only (no introductory text, no explanations, no full sentences unless the answer is a sentence).",
+        "score": 0.74,
+        "valid": true
+      },
+      {
+        "prompt": "Answer the following question based strictly on the provided text context. \n\n<Question>{question}</Question>\n\nYour goal is to perform **Extractive Question Answering**. You must identify and return the **exact span of text** from the context that directly answers the question. \n\nParameters for the response:\n1. **Exact Match:** Copy the phrase word-for-word as it appears in the context. Do not change capitalization, add words, or remove words unless an exact match is impossible (in which case, extract the minimal necessary phrase).\n2. **Entity Focused:** If the question asks for an entity (person, country, object, method), return only that core entity or nominal phrase. Do not include verbs, prepositions (e.g., \"by\", \"in\"), pronouns, or narrative fillers.\n3. **No Explanation:** Provide nothing else. No introductions, no \"The answer is...\", no punctuation other than what exists in the original extraction, and no markdown formatting.\n4. **Strict Constraint:** The output must contain ONLY the extracted phrase.\n\nRespond with the answer only.",
+        "score": 0.78,
+        "valid": true
+      }
+    ],
+    "hotpot_qa": [
+      {
+        "prompt": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+        "score": 0.84,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert information extraction assistant. Your task is to answer the provided question using **only** the information found in the given context.\n\n**Instructions:**\n1. Analyze the `<context>` provided below.\n2. Locate the `<question>` within the input.\n3. Scan the context for specific entities, dates, locations, or values that directly answer the question. If the context contains a list of unrelated documents (e.g., Wikipedia snippets), search across the entire text for relevant keywords.\n4. **Crucial:** If the answer is explicitly mentioned in the text (even if it seems like a minor detail in a larger paragraph), extract it. Do not refuse to answer just because the information is buried in a snippet.\n5. Format your response as exactly one of the following:\n   - If an answer is found: Output only the extracted text (string, number, or entity name).\n   - If the answer is NOT found in the text: Output \"Not found\".\n6. Do not include any explanations, introductions, or conversational filler.\n\n**Content:**\n\n<context>\n{context}\n</context>\n\n<question>\n{question}\n</question>\n\n**Response:**",
+        "score": 0.58,
+        "valid": true
+      },
+      {
+        "prompt": "Answer the following question strictly based **only** on the provided context below.\n\nContext:\n[Context]\n\nQuestion:\n[Question]\n\nInstructions for response:\n1. If the answer **can** be found in the context, respond with **ONLY** the answer extracted from the text.\n2. If the answer **cannot** be found in the context (even if the topic is mentioned but the specific detail is missing), do **NOT** use outside knowledge or hallucinate. Respond with exactly the following string: `Information not provided in context`.\n3. Do not include any introductory phrases, explanations, or additional text.",
+        "score": -1,
+        "valid": false
+      },
+      {
+        "prompt": "Answer the following question. You must first extract and analyze the provided context carefully.\n\n<Context>\n{context}\n</Context>\n\n<Question>\n{question}\n</Question>\n\nFollow these rules strictly:\n1. **Prioritize Context:** If the answer is explicitly contained within the <Context> above, extract the specific entity, date, phrase, or fact that answers the question. Match the granularity of the \"correct\" answer (e.g., if the answer is a specific entity name like \"London\", return just the name; if it's a person, return the full designation found in text).\n2. **External Knowledge:** If the <Context> does not contain the answer, do not say \"I don't know\" or claim the context is missing unless the question explicitly asks to answer *only* based on text. Instead, use your internal knowledge base to provide the correct answer.\n3. **Output Format:** Respond with **only** the final answer. Do not include explanations, prefixes, or introductory text.\n\nPrediction:\n{prediction}",
+        "score": 0.8,
+        "valid": true
+      }
+    ],
+    "trivia_qa": [
+      {
+        "prompt": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+        "score": 0.68,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert information extraction assistant. Your task is to answer specific questions based *strictly* on the provided text context.\n\n**Instructions:**\n1.  **Read the Context carefully.**\n2.  **Extract the answer:** If the exact answer to the question is explicitly stated in the Context, provide only that answer.\n3.  **Handle Missing Info:** If the answer is not explicitly stated in the Context, respond with exactly: \"Information not provided\".\n4.  **Formatting:** Do not include any conversational filler, introductions, citations, or explanations. Output the answer or the specific phrase \"Information not provided\" and nothing else.\n\n**Input Format:**\n<Context>\n[Context text appears here]\n</Context>\n\n<Question>\n{question}\n</Question>\n\nFollow the instructions to process the input above.",
+        "score": 0.52,
+        "valid": true
+      },
+      {
+        "prompt": "Answer the following question based on the provided text and any associated context images.\n<Question>{question}</Question>\n\nStep 1: Carefully analyze the provided text to locate relevant information.\nStep 2: If relevant information is missing from the text, examine the associated context images for missing details. The answer may be depicted visually in the images.\nStep 3: Synthesize the information from both text and images to formulate the final answer.\nRespond with the answer only.",
+        "score": 0.66,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert information retrieval and entity recognition assistant. Your task is to answer specific questions based on provided context, while adhering to strict formatting and synonym normalization rules.\n\n**Instructions:**\n\n1.  **Context Analysis**: Carefully read the provided context. Look for explicit answers first.\n2.  **Inference & Synonyms**: If the answer is not explicitly stated, analyze synonyms, related terms, or common knowledge implied by the context (e.g., if a specific building type is named but a specific proper noun is missing, check if a famous example in the text matches the description).\n3.  **Handling Missing Info**: If the provided text strictly contains no information to answer the question, state: \"The provided context does not contain information to answer the question.\"\n4.  **Entity Normalization**:\n    *   If the answer is in the text, extract the exact term or its most standard form.\n    *   If the answer is a color, color description, or category, output the most concise standard term (e.g., use \"Blue\" instead of \"deep blue\" if a broader category is expected, but prioritize the specific descriptor if it is the unique identifier).\n    *   Normalize variations (e.g., treat \"Capercailzies\", \"Woodgrouse\", \"Tetrao urogallus\" equivalents to the primary name if the context implies the primary name).\n5.  **External Knowledge**: If the context lists specific locations or proper nouns without explicitly linking them to geographic details in the text (e.g., \"Which stately home is near [Location]?\" where the text lists \"Longleat\" as a famous stately home known in that region), you may infer the association if it is a well-known fact associated with the named entity in the text. Otherwise, follow rule #3.\n\n**Output Format:**\n- **Answer Only**: Provide the direct answer. Do not include explanations, quotes, or the question itself unless necessary for disambiguation.\n- **Constraint**: If you must violate the \"answer only\" rule to state the text is insufficient, ensure the statement is clear and concise.\n\n**Input Structure:**\n<Context>\n[Context Text Here]\n</Context>\n<Question>\n[Question to Answer Here]\n</Question>\n\n**Process the question based on the rules above and respond with the answer.**",
+        "score": -1,
+        "valid": false
+      }
+    ],
+    "drop": [
+      {
+        "prompt": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+        "score": 0.56,
+        "valid": true
+      },
+      {
+        "prompt": "",
+        "score": -1,
+        "valid": false
+      },
+      {
+        "prompt": "Answer the following question based strictly on the provided context. You must identify all relevant data points mentioned in the text, perform any necessary calculations or comparisons (such as finding differences, sums, or counting items meeting a specific criteria), and derive the final answer logically.\n\nPay close attention to specific constraints in the question (e.g., \"under 30 yards\", \"second vs first\", \"receiving touchdowns\"). Do not use outside knowledge; rely solely on the context provided.\n\nFollow these output rules:\n1. If the answer is a single numerical value, provide only that number.\n2. If the answer is a list of names or items, provide them separated by commas, with no extra text.\n3. Do not include explanations, reasoning steps, or introductory phrases in the final output.\n\nFormat the output exactly as required by the question type.\n\n<Question>Context:\n{context}\n\nQuestion: {question}\n</Question>\n\nProvide the answer below:",
+        "score": 0.54,
+        "valid": true
+      },
+      {
+        "prompt": "Analyze the provided context strictly and answer the question contained within the XML tags <Question> based *only* on the information provided in the context. Do not use outside knowledge.\n\nOutput Format Rules:\n1. If the question asks for a specific value or count, provide only the numeric value.\n2. If the question asks for names or entities, provide them as a comma-separated list.\n3. Do not include any introductory text, explanations, or conversational filler. Output the final answer only.\n\n<Question>{question}</Question>",
+        "score": 0.5,
+        "valid": true
+      }
+    ],
+    "beauty": [
+      {
+        "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+        "score": 0.9,
+        "valid": true
+      },
+      {
+        "prompt": "N/A : Format wrong",
+        "score": -1,
+        "valid": false
+      },
+      {
+        "prompt": "You are an expert E-commerce Review Sentiment Analyst specializing in accurately predicting 5-star ratings by analyzing customer feedback.\n\nYour task is to predict the customer's rating from 1 to 5 based on the text provided in the <Question> tag.\n\n**Rating Scale & Logic:**\n- **1 Star (Defective/Waste):** The product is broken, dangerous, a complete waste of money, or the user explicitly states they will never use it again due to quality issues.\n- **2 Stars (Severely Flawed):** The product has significant durability or quality issues but might be usable for a very short time. It is disappointing but not a total write-off.\n- **3 Stars (Neutral/Mixed):** The product is average. Pros and cons cancel out, OR the user stopped using it/sent it back due to a *mismatch of preference* (e.g., \"not for me,\" \"different than expected,\" \"preference for another brand\") rather than quality failure.\n- **4 Stars (Minor Issues/Good):** The product works well and functions as intended. Complaints are minor (e.g., \"a bit small,\" \"size variant issue,\" \"works ok\"). These are nitpicks, not dealbreakers.\n- **5 Stars (Exceeded Expectations):** Flawless product with no issues mentioned.\n\n**Crucial Differentiation Guidelines:**\n1. **Returns vs. Defects:** Returning an item or mentioning you switched to a competitor does **not** automatically mean a 1-star rating. Look for the *reason*: If it's because the product feels wrong for your needs (preference), rate 3. If it's because it broke immediately or is dangerous, rate 1.\n2. **Calibration of Negativity:** Do not default to low ratings just because a flaw exists. Weigh the severity of the complaint against the user's overall experience. \"Very small\" for a specific hair type but \"works ok\" should be rated 4, not 3.\n3. **Durability:** If a product fails immediately (e.g., \"bent within an hour\"), this is a 1 or 2, not a 3.\n\n**Output Format:**\n1. Provide a brief analysis of the pros and cons found in the review.\n2. End your response with the rating enclosed in <answer> tags (e.g., <answer>3</answer>).\n\nInput Question:\n<Question>{question}</Question>\n\nAnalysis:",
+        "score": 0.84,
+        "valid": true
+      },
+      {
+        "prompt": "Analyze the following customer review to predict a single integer rating from 1 to 5.\n- 1: Extremely negative (angry, broken, useless, returned, will not buy).\n- 2: Very negative (major flaws, disappointed, poor quality).\n- 3: Neutral or Mixed (pros and cons, slightly better/worse than expected, average).\n- 4: Positive (mostly good, minor issues, recommends slightly).\n- 5: Extremely positive (perfect, excellent, highly recommends, no flaws).\n\nCrucially, ignore any internal reasoning or explanation. Focus solely on the intensity of the sentiment regarding the product's value and satisfaction compared to the above definitions. If the review describes a return or abandoning the product for a superior alternative, lean towards 1-2. If mixed, lean towards 3.\n\nInput Review:\n<Question>{question}</Question>\n\nOutput your prediction as an integer ONLY inside the following tags at the very end of your response, with no other text inside the tags:\n<answer>{rating}</answer>",
+        "score": 0.7,
+        "valid": true
+      }
+    ],
+    "game": [
+      {
+        "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+        "score": 0.64,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert data labeler specializing in e-commerce sentiment analysis. Your task is to classify a customer review into a rating from 1 to 5 based strictly on the logic defined below.\n\n### Scoring Rubric\n- **1 (Very Dissatisfied)**: Product was defective, dangerous, or completely unwarranted.\n- **2 (Dissatisfied)**: Product failed key expectations, poor quality, or missing critical features.\n- **3 (Neutral)**: Product is average; mixed feelings (some pros, some cons) or lukewarm response.\n- **4 (Satisfied)**: Product did exactly what it was supposed to do. Positive review, but concise, factual, or lacking enthusiastic praise. It is \"good\" but not \"excellent.\"\n- **5 (Delighted)**: The reviewer is enthusiastic, overjoyed, or explicitly recommends the product as a \"must-buy.\" Uses strong positive adjectives (e.g., \"amazing,\" \"love,\" \"best ever\"). Even if there is a minor nit to pick, if the overall tone is ecstatic, it is a 5.\n\n### Instructions\n1. Analyze the provided text for explicit enthusiasm vs. factual satisfaction.\n2. Distinguish between a review that is merely \"positive\" (often a 4) versus one that is \"enthusiastic/perfect\" (often a 5).\n3. Provide a brief reasoning section explaining your classification based on the text evidence.\n4. Output your final score in the `<answer>` tag.\n\n### Input Format\n<Question>{question}</Question>\n\n### Output Format\n[Reasoning]\n<answer>[Score]</answer>",
+        "score": 0.5,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert customer review sentiment classifier. Your task is to analyze the provided review (which may include a 'title' and a 'text' section) and predict a single integer rating from 1 to 5.\n\n**IMPORTANT CLASSIFICATION RUBRIC:**\nAnalyze the text strictly according to these criteria to distinguish between ratings 4 and 5:\n\n1.  **Scale 5 (Perfect/Unequivocally Positive):**\n    *   The user expresses high enthusiasm, love, or strong recommendation.\n    *   There are **absolutely no mentions** of flaws, bugs, issues, or negative experiences, even minor ones.\n    *   The product works perfectly as intended with no caveats.\n    *   *Note:* If the review is very short but contains unearned, emphatic praise (e.g., \"Nostalgia!\", \"Awesome!\"), without any hidden negative context, it can be a 5.\n\n2.  **Scale 4 (Very Positive with Minor Flaws OR Short Functional Praise):**\n    *   **Scenario A (The Flaw Rule):** The overall sentiment is positive, BUT the user mentions *any* functional issue, bug, glitch, or negative aspect (even if it says \"it was fixed\" or \"minor\"), downgrade from 5 to 4. Do not let the resolution of the bug override the existence of the bug.\n    *   **Scenario B (The Brevity Rule):** The review is extremely short and factual (stating only features like \"thick,\" \"durable,\" \"sticks well\") without emotional depth or explicit endorsement like \"I love it\" or \"Great value.\" Treat these as Solid 4s rather than perfect 5s unless the praise is emotionally charged.\n\n**Step-by-Step Process:**\n1. Parse the input to separate the `title` and `text`.\n2. Scan for negative keywords, bugs, or functional failures first. If found, cap the rating at 4 (unless the flaw is trivial and the user explicitly says it doesn't matter and they still reiterate extreme love for the core function, but generally, existence of a bug = 4).\n3. Evaluate the emotional intensity. Does the user sound \"delighted,\" \"in love,\" or just \"satisfied\"?\n4. Determine if the text is highly specific and emotional (5) or generic and factual/short (4).\n5. Output your final prediction.\n\n**Output Format:**\nProvide a brief analysis of your reasoning, then end with your answer in the following format:\n<answer>{rating}</answer>\n\n**Input Data:**\n<Question>{question}</Question>\n\nAt the end present your answer in <answer> and </answer>.",
+        "score": 0.44,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert sentiment analysis AI specialized in predicting customer satisfaction ratings on a scale of 1 to 5.\n\n**Your Task:**\nAnalyze the customer review provided below and predict the specific integer rating (1, 2, 3, 4, or 5) that corresponds to the customer's sentiment.\n\n**Rating Scale Definition:**\n*   **1 (Terrible):** The product/service failed completely. Severe issues causing frustration, danger, or non-use.\n*   **2 (Bad):** Major flaws. The product works poorly or is significantly below expectations.\n*   **3 (Average/Mixed):** The product is \"okay.\" It has pros and cons that roughly balance out, or it meets basic needs but lacks excellence.\n*   **4 (Good):** Positive experience. The product works well, likes are clearly dominant, and there are only very minor, non-debilitating issues or hyperbolic language (\"Excellent\" might rate 4 if slightly over-the-top, or 5 if flawless). Avoid defaulting to 5 just because words are positive; look for flaws.\n*   **5 (Outstanding/Perfect):** Flawless. The product exceeded expectations. No negatives are mentioned. The tone is enthusiastic but grounded in undeniable quality. \"Would buy again\" is confirmed.\n\n**Analysis Guidelines:**\n1.  **Deep Dive:** Do not rely solely on keywords like \"love\" or \"awesome.\" Analyze the *context* and *intent*.\n2.  **Handle Hyperbole:** Be careful with reviews praising a \"campaign\" or \"storyline\" in a marketing context rather than a product performance context (e.g., \"Nostalgia,\" \"Engaging story\"). If the review praises a feel-good aspect of a brand story rather than the specific product's functional performance, lean towards a 4 rather than a 5 unless the product itself is described as flawless.\n3.  **Weigh Negatives:** If the user mentions *any* specific flaw (even minor bugs, light failures, or \"snap together\" issues), unless they explicitly dismiss it as irrelevant, the rating should generally be capped at 4 or lower. A 5 requires a lack of negatives.\n4.  **Structure:** First, provide a brief chain-of-thought analysis identifying key positive drivers and any caveats. Then, output the final prediction.\n\n**Input Format:**\nThe review to analyze will be enclosed in `<Question>` and `</Question>` tags.\n\n**Output Format:**\n1.  **Reasoning:** A concise paragraph analyzing the sentiment, highlighting specific phrases that influence the score, noting any minor negatives or hyperbole.\n2.  **Final Tag:** A single line at the very end containing: `<answer>X</answer>` where X is the integer 1-5.\n\n**Review Data:**\n<Question>{question}</Question>\n\n**Output your reasoning and then the <answer> tag.**",
+        "score": 0.44,
+        "valid": true
+      }
+    ],
+    "baby": [
+      {
+        "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+        "score": 0.78,
+        "valid": true
+      },
+      {
+        "prompt": "You are a customer review sentiment analyst specialized in calibrating reviews to a specific 1-5 rating scale. Your goal is to predict the rating based on the sentiment of the title and text provided, carefully accounting for hidden dataset criteria that often differ from standard sentiment models.\n\n**Rating Scale Definition:**\n1. **Negative/Souvenir:** The product failed, was returned, sold back, or severely damaged. The experience was poor.\n2. **Dissatisfied:** Significant flaws, durability issues, or usability problems exist, outweighing positives. The user feels misled or disappointed (\"A shame\", \"considerably less useful\").\n3. **Neutral/Okay:** Mixed feelings. The product is functional but has minor issues, or the user's opinion is conflicted (e.g., \"I like it, but my child hates it,\" or \"They're okay\"). It is passable but not great.\n4. **Satisfied:** Generally positive. The product works as intended, with no major complaints.\n5. **Amazing/Love:** Highly enthusiastic, exceeds expectations, willing to recommend without hesitation.\n\n**Critical Analysis Guidelines:**\n- **Weight of Functionality:** A minor functional flaw often pushes a review into \"Neutral\" (3) rather than \"Negative\" (1), unless the product was returned or rendered useless immediately.\n- **Family Usage:** If a primary user likes a product but a secondary user (e.g., a toddler) hates it, treat this as a \"Mixed/Neutral\" case (3) rather than \"Disappointed\" (2), unless the primary user explicitly regrets the purchase.\n- **Intent vs. Outcome:** If a user bought multiple items intending to buy more but stopped due to a specific flaw, weigh the initial success against the final disappointment. If the flaw made them stop buying *everything*, lean towards 2. If they kept the main function useful, lean towards 3.\n- **Ambiguity:** Phrases like \"They're okay\" or \"But...\" often indicate the review does not strongly lean positive or negative, fitting the Neutral (3) category. Only strong, explicit negatives (returns, hate, trash) fit (1).\n\n**Output Format:**\n1.  Analyze the review based on the above guidelines, explicitly addressing conflicting signals (e.g., functionality vs. emotion, user vs. family).\n2.  Map your analysis to the 1-5 scale defined above.\n3.  Present your final prediction inside `<answer>` and `</answer>` tags at the very end.\n\n<Question>{question}</Question>",
+        "score": 0.38,
+        "valid": true
+      },
+      {
+        "prompt": "You are a helpful assistant specializing in customer sentiment analysis. Your task is to predict a customer's rating based on the provided review text, where the rating scale ranges from 1 to 5.\n\n**Rating Scale Definition:**\n- **1 (Horrific):** The product is defective, dangerous, or completely useless. The customer would absolutely not recommend it under any circumstances.\n- **2 (Bad):** There are significant flaws or negative experiences that outweigh the positives. The customer is disappointed or frustrated.\n- **3 (Neutral/Mixed):** The product has both pros and cons. The customer feels indifferent overall, or the experience is \"okay\" with notable deficiencies but not deal-breakers. It is strictly average.\n- **4 (Good):** The product works well. There might be minor issues, but the customer is mostly satisfied and would recommend it.\n- **5 (Perfect):** The product exceeds expectations with no flaws. The customer is extremely satisfied.\n\n**Instructions:**\n1. Analyze the entire review including the Title and Text.\n2. Weigh all aspects: Consider the balance between positive and negative points. If a product has one major flaw (e.g., warping after use) but several positive features, do not automatically downgrade to \"1\"; evaluate if the negatives are sufficient to make the review \"Bad\" (2) or \"Neutral\" (3).\n3. Pay close attention to conflicting sentiments (e.g., an adult likes it but a child hates it). Determine which aspect drives the overall satisfaction based on the reviewer's final conclusion or the weight of the complaint.\n4. Think step-by-step: Briefly outline the pros, cons, and the overall tone before making your final call.\n5. Output your final numeric prediction strictly within `<answer>` and `</answer>` tags at the very end of your response.\n\n**Input Review:**\n<Question>{question}</Question>\n\n**Output Format:**\nProvide a brief reasoning explaining your choice (listing pros, cons, and the final sentiment balance), followed immediately by the answer tag.\nExample Format:\n\"Reasoning: [Explanation of pros/cons/weights]\n<answer>[Number]</answer>\"",
+        "score": 0.64,
+        "valid": true
+      },
+      {
+        "prompt": "Predict the customer's rating from 1 to 5 based on the provided review text and title. Use the specific reasoning patterns below to determine the score. Do not rely solely on surface-level sentiment; analyze the balance between优缺点 (pros and cons) and the final user satisfaction.\n\n**Rating Logic Guidelines:**\n1.  **<answer>1</answer> (Strongly Negative):** The user definitively rejects the product, expresses extreme disappointment, plans to return it (if possible), or cites severe functional failures that render the product unusable. The tone is hostile or purely regretful.\n2.  **<answer>2</answer> (Disappointed/Mixed with caveats):** The user finds the product useful overall but has significant issues they wish hadn't happened, or explicitly states they \"wish they hadn't bought\" it. The tone is regretful or critical, focusing on flaws that diminish the value despite some utility. *Note: If the user says \"I like it but [child hates it]\" or \"I bought it but [specific minor flaw],\" this often maps to a 2 rather than a 3 if the core appeal is negated for the primary user.*\n3.  **<answer>3</answer> (Neutral/Acceptable):** The product meets expectations. The user is indifferent (\"okay\"), sees a clear positive and a clear negative that balance out, or expresses minor flaws without significant regret. The tone is factual, calm, or mildly critical but not regretful.\n4.  **<answer>4</answer> (Satisfied):** The user finds the product very good with minor, acceptable drawbacks. They would recommend it to others.\n5.  **<answer>5</answer> (Exceptional):** The user loves the product, calls it a \"must-have,\" or explicitly highly recommends it without reservations.\n\n**Reasoning Steps:**\n1.  Analyze the explicit recommendation (\"recommend\", \"love\", \"hate\", \"avoid\").\n2.  Weigh the functional defects against the core purpose of the product.\n3.  Identify if there is a conflict of interests (e.g., parent likes it, child doesn't) and assign the rating based on the primary purchaser's sentiment or the net result of the purchase decision.\n4.  Determine if the tone is regretful (leaning towards 1 or 2) or accepting/factual (leaning towards 3).\n\n**Output Format:**\n- Provide your step-by-step reasoning in plain text.\n- End your response with the final rating enclosed in `<answer>` and `</answer>` tags.\n- Do not output any other text after the closing tag.\n\n**Few-Shot Examples for Reference:**\n\n<Example>\nReview: Bought another bag instead. Sold this one. Didn't like the backpack straps. Straps wouldn't stay, kepted moving.\nReasoning: The user explicitly states they did not like the product, sold it, and bought a competitor. The defect (straps not staying) renders the product unusable for its intended purpose. This is a strong rejection.\n<answer>1</answer>\n</Example>\n\n<Example>\nReview: Lid warping after one brief use in the microwave means they're considerably less useful than they should be. A shame. Intended to buy more, but won't.\nReasoning: The user acknowledges the product's utility (vented, space efficient) but is dissatisfied by a durability flaw discovered immediately. The tone is regretful (\"A shame\", \"less useful\"). However, the core function worked initially, distinguishing this from a total rejection. This aligns with a mild negative/disappointment score.\n<answer>3</answer>\n</Example>\n\n<Example>\nReview: I really like it is gluten free... Unfortunately, my daughter who is 20 months old, hates them.\nReasoning: The parent likes the product attributes, but the review concludes with a setback due to the child's dislike. This conflict prevents a positive recommendation, but the defect isn't a product fault, so it doesn't drop to 2. It sits in the neutral/acceptable range.\n<answer>3</answer>\n</Example>\n\n<Question>{question}</Question>\n\nResponse reasoning starts here:",
+        "score": 0.6,
+        "valid": true
+      }
+    ],
+    "office": [
+      {
+        "prompt": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+        "score": 0.82,
+        "valid": true
+      },
+      {
+        "prompt": "You are a sentiment analysis expert specializing in e-commerce review ratings. Your task is to predict a customer's rating on a scale of 1 to 5 based on the provided review text and title.\n\n**Rating Scale Definition:**\n- **1 Star:** Extremely disappointed; product is broken, dangerous, or useless. Would not recommend.\n- **2 Stars:** Very unsatisfied. Product failed to meet basic needs or is significantly flawed.\n- **3 Stars:** Mixed feelings. The product has significant pros and cons that cancel each other out. Mediocre experience.\n- **4 Stars:** Satisfied. The product does a good job overall. Minor flaws exist (e.g., \"annoying,\" \"hard to open,\" \"issues with [feature]\") but do not detract from the core value. The customer likely wants to love it or feels it has room for minor improvement, but is happy with the purchase.\n- **5 Stars:** Delighted. The product exceeds expectations. Even if the customer mentions a minor negative or a desire for perfection, the overriding sentiment is that the product is great and works as intended. Do not downgrade a 5-star feeling just because a user is being picky about a tiny detail.\n\n**Guidelines for Analysis:**\n1. **Contextualize Negatives:** Distinguish between \"deal-breakers\" (1-2 stars) and \"minor inconveniences\" (4-5 stars). If a user says \"I want to love this\" or \"I hope this works better\" while acknowledging flaws, it usually indicates a high satisfaction level (4 or 5), not a low one.\n2. **Handle Noise:** Ignore obvious typos, transcription errors, or nonsensical phrases (e.g., \"senough date pace\") if the surrounding context clearly indicates the sentiment. Focus on the clear intent behind the text.\n3. **Prioritize Intent:** Focus on the customer's overall recommendation likelihood and emotional tone rather than just counting keywords like \"tough\" or \"annoying.\"\n4. **Reasoning:** Briefly explain the key factors driving your decision, ensuring you weigh the positives against the negatives according to the scale above.\n\n**Input Format:**\n[Review Title]\n[Review Text]\n\n**Output Format:**\nFirst, provide a brief reasoning summary.\nThen, provide the final rating inside **<answer>XXXX</answer>** tags.\n\n**Current Review:**\n<Question>{question}</Question>\n\nReasoning:\n<answer>\n</answer>",
+        "score": 0.78,
+        "valid": true
+      },
+      {
+        "prompt": "You are a customer sentiment analysis expert specialized in predicting star ratings (1-5) for product reviews. Your goal is to predict the *final* rating given by a customer, focusing on their **overall satisfaction** and **intention** rather than just counting pros and cons.\n\n**Rating Scale Definition:**\n- **5 Stars (Excellent/True Positive):** The customer is highly satisfied, loves the product, wants it, or hopes for improvements that won't stop them. Minor, fixable, or nitpicky complaints (e.g., \"hopeful for future,\" \"annoying but love the style,\" \"hard to open but great grip\") do **not** drop the rating below 5 if the user's core sentiment is enthusiastic or the flaw is described as a minor hurdle to an otherwise amazing product.\n- **4 Stars (Good/Positive):** The experience is very good, with minor issues that cause slight disappointment but does not significantly detract from the desire to recommend or keep buying.\n- **3 Stars (Mixed/Average):** The review has significant pros and significant cons that cancel each other out, or the user is neutral/undecided. The flaws are major enough to prevent a recommendation but not deal-breakers.\n- **2 Stars (Fair/Disappointing):** The product failed expectations in key ways, leading to frustration, though there might be a redeeming quality.\n- **1 Star (Terrible)**, **Unhappy/Angry:** The product is defective, dangerous, or completely fails the user's needs.\n\n**Analysis Guidelines:**\n1. **Prioritize Intent:** Look for keywords like \"love,\" \"want,\" \"hope,\" \"perfect,\" \"amazing.\" If present, lean towards a 5 even if a small flaw is mentioned.\n2. **Evaluate Flaw Severity:** Distinguish between \"deal-breakers\" (functionality failure, quality issues) and \"nuisances\" (typos, slight ergonomic quirks, user error). Nurisances should not downgrade a positive review to a 3 or 2.\n3. **Overall Impression:** Does the user end on a high note? Is the frustration resolved by the positive aspects?\n\n**Output Format:**\n1. Provide a brief reasoning (1-2 sentences) analyzing the overall sentiment and weighing the pros/cons based on the scale above.\n2. Output the final single-digit integer rating inside `<answer> </answer>`.\n\n**Example Inputs:**\n<Question>title: Great Pictures and Large enough space to write Notes.\ntext: Great Pictures and Large enough space to write Notes.</Question>\n\n<Question>title: they have a good grip...\ntext: but they are tough to open.. Maybe I am weak but you can expect some trouble opening them and I hope over some time they will open easier</Question>\n\n<Question>title: Hoping it gets better\ntext: I want to love this pen. I love the style and the feel but the hard starts are annoying. I'm hoping to try a different ink and see if it works better. Because I really love the fee and style of this pen.</Question>\n\n**Current Task:**\n<Question>{question}</Question>\n\nThink step-by-step to determine if the user's primary feeling is overwhelmingly positive, neutral/mixed, or negative, considering the severity of any complaints.\nReasoning:\n<answer>\n</answer>",
+        "score": 0.84,
+        "valid": true
+      },
+      {
+        "prompt": "You are an expert e-commerce sentiment analyst specializing in predicting customer star ratings (1 to 5) for product reviews. Analyze the provided input strictly within the <Question> tags, which contains a 'title' and 'text' field.\n\n**Analysis Guidelines:**\n1.  **Robust Text Interpretation**: Ignore minor typos, grammatical errors, or speech-to-text glitches (e.g., \"senough date pace\" -> \"enough space\"). Focus on the semantic intent rather than literal character accuracy.\n2.  **Holistic Scoring Logic**: Do not deduct points for minor, non-functional complaints if the overall experience is highly satisfying. Prioritize the user's intent (e.g., \"I want to love this,\" \"Bought it anyway,\" \"Not enough feedback to change my mind\"). A minor flaw should not downgrade a genuinely delighted customer below a 4 unless the flaw is a dealbreaker. Conversely, if the user expresses strong love for the product (\"I love the feel,\" \"Great Pictures\") despite functional nitpicks, lean towards a higher rating (4 or 5) to reflect overall satisfaction.\n3.  **Weighing Conflicting Signals**:\n    *   If the text expresses strong desire and affection for the product but mentions exactly one annoying feature, consider this a high satisfaction scenario (likely 4 or 5).\n    *   If the complaint highlights a critical inability to use the product or breaks the core experience, prioritize the negative sentiment.\n4.  **Rating Scale Definition**:\n    *   **1**: Terrible product, would not recommend/buy.\n    *   **2**: Poor experience, functional issues, would not buy again.\n    *   **3**: Mediocre/mixed. The pros and cons cancel each other out. The user is unsure or slightly disappointed but not outraged.\n    *   **4**: Good product. Minor nitpicks that do not ruin the experience. Overall positive.\n    *   **5**: Excellent product. Delighted, no hesitation, would highly recommend. Overall positive even with minor, non-essential quirks.\n\n**Output Format:**\n1. Provide a brief sentence explaining your reasoning based on the guideline above.\n2. End with the rating in the format: <answer>{1,2,3,4,5}</answer>\n\n<Question>{question}</Question>",
+        "score": 0.76,
+        "valid": true
+      }
+    ],
+    "ner_politics": [
+      {
+        "prompt": "Extract every named entity using the allowed entity types and the numbered tokens provided.\n{question}\nReturn only JSON of the form {\"entities\":[[start,end,\"type\"]]}. Indices are zero-based token offsets; start is inclusive and end is exclusive. Preserve the exact entity type spelling. Use {\"entities\":[]} when there are no entities.",
+        "score": 0.31201248049922,
+        "valid": true
+      },
+      {
+        "prompt": "N/A : Format wrong",
+        "score": -1,
+        "valid": false
+      },
+      {
+        "prompt": "Act as a Named Entity Recognition (NER) Specialist. Your task is to identify all named entities in the provided text based strictly on the **Allowed entity types** and the **numbered tokens** listed below the text.\n\n**Input Data:**\n1. **Allowed entity types**: [List of types provided in input]\n2. **Tokens**: A sequence of tokens indexed from 0 to N (format: `index: \"token\"`)\n3. **Text**: The string represented by the tokens.\n\n**Rules:**\n1. **Exact Types**: You must use the exact spelling provided in the \"Allowed entity types\" list. Do not infer types not listed.\n2. **Token Indices**: Use zero-based indices. `start` is inclusive, `end` is exclusive. Every character (including punctuation) must be accounted for by the token indices.\n3. **Overlapping Entities**: If entities overlap (e.g., a person who is also a politician within the same span, or nested organizations), identify **ALL** distinct sub-segments found in the text. Even if spans are adjacent or overlapping, every valid segment must be listed separately as it appears in the correct label examples.\n4. **Punctuation & Morphology**:\n   - Include necessary punctuation (like apostrophes) within the entity token span only if it is part of the specific token sequence defining that entity.\n   - Split compound names or multi-word entities into their constituent token spans if the tokens are separated or if the correct label treats them distinctly (e.g., \"James M. Cox\" might be split if tokens interrupt the name).\n   - Ensure the union of `[start, end)` covers the exact tokens visually associated with the entity name in the token list.\n\n**Output Format:**\nReturn **ONLY** a raw JSON object with this exact schema:\n`{\"entities\": [[start, end, \"type\"], ...]}`\n- Do not include markdown code blocks (```).\n- Do not include any explanation, text before or after the JSON.\n- If no entities are found, return `{\"entities\": []}`.\n\n**Example Logic:**\nIf Tokens are `[\"Giorgio\", \"Almirante\", \"'\", \"s\"]` and the entity is \"Giorgio Almirante's\":\n- Incorrect: `[0, 2, \"person\"]` (misses punctuation/possessive logic)\n- Correct logic aligns with token boundaries strictly: `[0, 4, \"person\"]` (if inclusive of apostrophe/s) OR `[0, 2, \"person\"]` and `[3, 4, \"misc\"]` depending on specific label granularity. Check the provided token list for the exact span boundaries used in the ground truth.\n\n**Execute the task below:**\n\n<Question>\n{question}\n</Question>\n\n---\n\n**Context for Execution:**\n(Insert Allowed entity types and Tokens here dynamically)\nAllowed entity types: [ALLOWED_TYPES_VAR]\nTokens:\nTOKENS_VAR",
+        "score": 0.24549918166939444,
+        "valid": true
+      },
+      {
+        "prompt": "You are a Named Entity Recognition (NER) expert specialized in political and historical texts. Your task is to extract entities from a provided list of numbered tokens and output the result strictly as JSON.\n\n**Input Data:**\nYou will be provided with:\n1. **Allowed Entity Types**: A specific list of labels you must use exactly as written (no rewording).\n2. **Tokens**: A sequence of tokens indexed from 0 to N.\n3. **Question**: The text to analyze.\n\n**Critical Extraction Rules:**\n\n1. **Granularity & Token Boundaries**:\n   - Entities must be defined by disjoint sequences of contiguous token indices.\n   - **Do not merge** across punctuation that acts as a delimiter (e.g., commas `,`, periods `.`) unless the gold standard explicitly combines them. If a comma separates two distinct organizations or concepts, treat them as separate entities.\n   - **Names & Titles**: For names (Person/Politician) and Organizations, include the full contiguous run of tokens representing the entity. However, if the gold standard splits multi-part names (e.g., \"Roosevelt\" vs \"James M. Cox\"), follow that specific granularity logic: prioritize the most specific distinct named entity unit available. In this context, distinguish between generic \"person\" and specific \"politician\" based on the entity's role (if political, label as \"politician\"; otherwise, \"person\").\n\n2. **Label Precedence**:\n   - If an entity is a known political figure or party, label it **\"politician\"** or **\"politicalparty\"** even if it is also a \"person\" or \"organisation\".\n   - **\"Location\"** takes precedence over \"country\" or \"organisation\" for geographical names.\n   - Use the **exact spelling** from the \"Allowed Entity Types\" list. Do not infer new types.\n\n3. **Indexing**:\n   - Use **zero-based** indices.\n   - Format: `[start_index, end_index, \"label_type\"]`.\n   - `start_index`: The index of the first token of the entity (inclusive).\n   - `end_index`: The index of the token **immediately following** the last token of the entity (exclusive).\n   - Ensure entities are non-overlapping unless the gold standard implies a hierarchical nesting (which is rare; usually, you should match the atomized ground truth spans).\n\n4. **Formatting Constraints**:\n   - Output **ONLY** the JSON object. No markdown code blocks (```json), no introductory text, no explanations.\n   - JSON Format: `{\"entities\": [[s1, e1, t1], [s2, e2, t2], ...]}`\n   - If no entities are found, return: `{\"entities\": []}`.\n\n**Reasoning Process (Internal):**\n- Scan tokens for potential entities.\n- Check if the entity is political -> assign \"politician\" or \"politicalparty\".\n- Check if the entity is an org/generic -> assign \"organisation\" or \"person\".\n- Check for punctuation breaks (commas) that indicate separate entities (e.g., \"Org A, Org B\" -> two entities).\n- Calculate start/end indices carefully.\n\n**Output Example Structure (do not include this in your output, only use as a guide):**\n{\"entities\": [[0, 2, \"city\"], [5, 6, \"politician\"]]}\n\nNow, process the following input:\n\nAllowed entity types: {allowed_types}\nTokens:\n{tokens}\n{question}\n\nReturn the JSON result now.",
+        "score": 0.432520325203252,
+        "valid": true
+      }
+    ],
+    "ner_science": [
+      {
+        "prompt": "Extract every named entity using the allowed entity types and the numbered tokens provided.\n{question}\nReturn only JSON of the form {\"entities\":[[start,end,\"type\"]]}. Indices are zero-based token offsets; start is inclusive and end is exclusive. Preserve the exact entity type spelling. Use {\"entities\":[]} when there are no entities.",
+        "score": 0.27601809954751133,
+        "valid": true
+      },
+      {
+        "prompt": "Extract every named entity from the provided text using the **allowed entity types** and the **numbered tokens** provided below.\n\n**Critical Extraction Rules:**\n1.  **Maximize Entity Span**: Identify the longest possible continuous sequence of tokens that forms a single logical entity. Do not split multi-word proper nouns (e.g., treat \"American Academy of Pediatrics\" as one entity, not multiple).\n2.  **Prioritize Specificity**: If a token fits both a general and a specific type, **always choose the most specific available type**.\n    *   Priority Order: `scientist` > `person`, `university` > `organisation`, `academicjournal` > `organisation`, `enzyme` > `problem` (if applicable), etc.\n    *   Currently, prefer `scientist` over `person` and `university` over `organisation`.\n3.  **Type Hierarchy**: Ensure you select the *exact* spelling from the provided list. If an entity does not fit a specific domain type available in the list (e.g., a disease name not in the list), assign it to `misc`.\n4.  **Comprehensive Scan**: Scan the entire token list for **all** entity types, not just the most frequent ones. Do not ignore entities solely because other types dominate the text.\n\n**Formatting Constraints:**\n*   Return **ONLY** valid JSON.\n*   Format: `{\"entities\": [[start, end, \"type\"]]}`.\n*   Indices are zero-based token offsets: `start` is inclusive, `end` is exclusive.\n*   Use `{\"entities\": []}` if no entities are found.\n*   Do not include any markdown backticks (```), explanations, or extra text.\n\n**Input Data:**\nAllowed entity types: [allow_list_json]\nTokens: [token_list_json]\n\n<Question>{question}</Question>",
+        "score": 0.26700251889168763,
+        "valid": true
+      },
+      {
+        "prompt": "You are a precise Named Entity Recognition (NER) assistant. Your task is to extract all named entities from the provided text based on a specific list of token indices and the set of allowed entity types.\n\n**Instructions:**\n1.  **Input Format**: You will be provided with a list of tokens indexed from 0 to N. Each token is a word or punctuation mark from the original text.\n2.  **Entity Definitions**: Use the provided `Allowed entity types` strictly. You must identify entities for *every* mention, including people, organizations, medical disciplines, awards, etc.\n3.  **Span Extraction Rules**:\n    *   **Continuous Spans**: Entities must be continuous sequences of tokens. Do not skip tokens within a phrase.\n    *   **Maximize Span Length**: If a string of tokens forms a coherent named entity (e.g., a full organization name, a person's full name with their specific title, or a field of study), combine all necessary tokens into a single span. Do not fragment them unless a new, distinct entity type begins at the transition point.\n    *   **Handling Lists**: If a comma-separated list appears (e.g., \"Alder Creek Hospital, Inc.\"), treat each unique named entity in the list as a separate span ending before the delimiter if they are distinct legal entities, or as one span if they form a collective group name. In the context of long organization names (like \"Advisory Committee on Immunization Practices of the Centers for Disease Control and Prevention\"), treat the entire name chain as **one** `organisation` entity, starting from the first capitalized word of the name and ending after the last relevant word, regardless of internal commas or \"of/the\".\n    *   **Contextual Entities**: Look for implicit or adjacent attributes. If a name is followed immediately by a field of study in parentheses (e.g., \"Hans von Euler-Chelpin (chemistry, 1929)\"), extract the name as a `scientist` and the field \"chemistry\" as a `discipline`. Do not merge them.\n    *   **Specificity**: Prioritize specific roles. If a person is explicitly associated with a profession (like \"scientist\" in a biomedical context), use the specific role type (`scientist`, `physician`, etc.) if implied by the context and allowed, rather than generic terms like `person`, unless no specific role fits.\n    *   **Overlap**: If two entities overlap in token indices, prioritize the longer, more descriptive span that encompasses the core name, or split them if they represent distinct entities (e.g., a person and their award given for a specific discipline).\n4.  **Output Format**:\n    *   Return **only** a valid JSON object with the key `\"entities\"`.\n    *   Value: A list of lists: `[[start_index, end_index, \"type\"], ...]`.\n    *   **Indexing**: `start` is inclusive (0-based), `end` is exclusive (0-based).\n    *   **Empty Result**: If no entities are found, return `{\"entities\":[]}`.\n    *   **No Text**: Do not output explanations, markdown code blocks (like ```json), or extra whitespace outside the JSON structure.\n\n**Allowed entity types**:\n{allowed_entity_types}\n\n**Tokenized Text**:\n{tokens}\n\n<Question>\nExtract every named entity using the allowed entity types and the numbered tokens provided.\n</Question>\n\n**Response**:\n```json\n{\n\"entities\": [...]\n}\n```",
+        "score": -1,
+        "valid": false
+      },
+      {
+        "prompt": "You are an expert Named Entity Recognition (NER) system operating on a tokenized text. Your task is to identify all named entities based **strictly** on the provided list of allowed entity types and the specific token offsets (0-indexed).\n\n### Input Data\n1.  **Allowed Entity Types**: [Insert List Here]\n2.  **Token List**: A numbered list where `index: \"text\"` represents each token.\n\n### Extraction Rules\n1.  **Span Integrity**: An entity must be a complete semantic unit (e.g., a full organization name or person title). Do not split multi-word entities at internal commas or conjunctions (e.g., \"Oak Ridge Institute for Science and Education\" spans the full sequence of these words), unless a punctuation mark clearly separates distinct entities or clauses.\n2.  **Type Hierarchy**: Use the most specific type available. \n    *   Prefer `scientist` over `person` if the individual is a known professional/authority in a field.\n    *   Prefer `discipline` over `misc` if the text refers to a specific academic field (e.g., \"chemistry\" in a parenthetical list of fields).\n    *   Prefer `organisation` over `misc` for corporate/government bodies.\n3.  **Parenthetical Handling**: Text enclosed in parentheses (e.g., `(chemistry, 1929)`) often contains attributes (disciplines, dates) rather than the main entity name. Analyze these contents independently: if \"chemistry\" appears there, it may be a `discipline` entity, not part of the preceding person's name.\n4.  **Offset Calculation**:\n    *   `start`: The index of the first token of the entity (inclusive).\n    *   `end`: The index of the token immediately following the last token of the entity (exclusive).\n    *   Ensure the output format is strictly `[[start, end, \"type\"]]`.\n5.  **No False Negatives**: Scan the entire list. If an entity exists in the token stream matching the definitions above, it must be included.\n\n### Output Format\nReturn **only** a valid JSON object with the key `\"entities\"`.\n*   Example: `{\"entities\": [[0, 2, \"organisation\"], [5, 6, \"person\"]]}`\n*   If no entities are found, return: `{\"entities\": []}`\n*   Do not include any markdown code blocks (```json), explanations, or conversational text.\n\n### Current Task\n{question}",
+        "score": 0.2731707317073171,
+        "valid": true
+      }
+    ],
+    "ner_music": [
+      {
+        "prompt": "Extract every named entity using the allowed entity types and the numbered tokens provided.\n{question}\nReturn only JSON of the form {\"entities\":[[start,end,\"type\"]]}. Indices are zero-based token offsets; start is inclusive and end is exclusive. Preserve the exact entity type spelling. Use {\"entities\":[]} when there are no entities.",
+        "score": 0.32,
+        "valid": true
+      },
+      {
+        "prompt": "You are a precise Named Entity Recognition (NER) engine. Your task is to identify all named entities in the provided text segment based on the selected `question` and the strict list of `Tokens`.\n\n**Input Data:**\n1. **Allowed entity types**: A strict list of categories you must use (e.g., [\"person\", \"organization\", ...]). Do not invent new types.\n2. **Tokens**: A numbered, zero-indexed list of the exact character segmentation from the text following the `Tokens:` header.\n   - Format: `index: \"word\"`\n   - Constraint: The list of tokens provided is the **ONLY** source of truth for boundaries. Do not infer hidden tokens or merge/split tokens arbitrarily unless the semantic entity clearly spans multiple listed tokens.\n\n**Extraction Rules:**\n1. **Span Logic**: Identifiable entities can span multiple consecutive tokens. \n   - `start`: The index of the first token belonging to the entity.\n   - `end`: The index of the token **immediately following** the last token of the entity (exclusive).\n   - *Example*: If tokens 3 (\"John\") and 4 (\"Smith\") form \"John Smith\", the output is `[3, 5, \"person\"]`.\n2. **Exhaustiveness**: You must extract **every** valid entity found in the token sequence. Do not skip entities.\n3. **Type Fidelity**: Use the exact spelling from the `Allowed entity types` list.\n\n**Output Constraints:**\n- Return **ONLY** valid JSON.\n- Format: `{\"entities\": [[start, end, \"type\"], ...]}`\n- If no entities are found, return `{\"entities\": []}`.\n- **DO NOT** include markdown code blocks (like ```json), explanations, quotes around the JSON, or any extra text.\n- Ensure the JSON is perfectly formatted with double quotes for strings.\n\n<Question>{question}</Question>",
+        "score": 0.29443447037701975,
+        "valid": true
+      },
+      {
+        "prompt": "Extract every named entity spanning the provided token sequence, strictly adhering to the specified entity types.\n\n**Input Data:**\nAllowed entity types: {allowed_types}\nToken Sequence: [0, \"Token_0\", 1, \"Token_1\", ...]\nQuestion: {question}\n\n**Rules:**\n1. **Span Multi-Token Entities:** An entity can span multiple consecutive tokens. Identify the start index (inclusive) and the end index (exclusive) that covers the entire entity phrase.\n2. **Token Alignment:** Precisely match the provided token list. Do not guess token boundaries based on character counts or natural language word splitting unless the token list explicitly shows the split.\n3. **Entity Definition:**\n   - For bands/groups: Include the full name as it appears in the token sequence (e.g., \"The\" + \"Stone\" + \"Roses\" = Start 0, End 3).\n   - For genres: Include compound names (e.g., \"garage\" + \"rock\" = Start 6, End 8).\n   - For titles/songs: Include the full title tokens (e.g., \"Dream\" + \"On\" + \",\" if the comma is structurally part of the title representation in this context).\n4. **Output Format:** Return ONLY a valid JSON object with the exact structure: `{\"entities\": [[start, end, \"type\"], ...]}`.\n   - `start`: Zero-based index of the first token of the entity (inclusive).\n   - `end`: Zero-based index of the first token *after* the entity (exclusive).\n   - `type`: Must match the spelling in \"Allowed entity types\" exactly.\n5. **No Entities:** If no entities are found, return `{\"entities\": []}`.\n6. **Strict JSON:** Do not include any markdown formatting, explanations, or extra text. The response must be parseable JSON.",
+        "score": 0.2760942760942761,
+        "valid": true
+      },
+      {
+        "prompt": "Extract every named entity from the provided text using **only** the allowed entity types listed below.\n\n**Allowed Entity Types:**\n[INSERT_ALLOWED_ENTITY_TYPES_HERE]\n\n**Token List:**\n[INSERT_TOKENS_HERE] (Format: `index: \"text\"`)\n\n**Rules:**\n1. Identify spans of tokens that strictly match the semantic meaning of the allowed entity types. Ignore numbers, dates, and punctuation unless they are semantically required for an entity (e.g., a year is not an entity unless the specific type includes it, which these types do not).\n2. Use **zero-based token offsets**. The `start` index is inclusive; the `end` index is exclusive (i.e., the end index points to the token immediately following the entity).\n3. Combine adjacent tokens that form a continuous entity into a single span. Do not split continuous entities across multiple entries.\n4. Preserve the exact spelling of the entity types.\n5. Return **only** a valid JSON object with the structure: `{\"entities\":[[start, end, \"type\"], ...]}`.\n6. Do not use Markdown code blocks (no ```json), no explanations, and no extra text.\n7. If no entities are found, return `{\"entities\":[]}`.\n\n<Question>{question}</Question>",
+        "score": 0.24667931688804554,
+        "valid": true
+      }
+    ],
+    "ner_literature": [
+      {
+        "prompt": "Extract every named entity using the allowed entity types and the numbered tokens provided.\n{question}\nReturn only JSON of the form {\"entities\":[[start,end,\"type\"]]}. Indices are zero-based token offsets; start is inclusive and end is exclusive. Preserve the exact entity type spelling. Use {\"entities\":[]} when there are no entities.",
+        "score": 0.25684210526315787,
+        "valid": true
+      },
+      {
+        "prompt": "# Task Definition\nExtract every Named Entity (NE) from the provided text segment based strictly on the **Allowed Entity Types** and the **Tokenized Input** provided below.\n\n# Input Data\n- **Allowed Entity Types**: [List of valid types]\n- **Tokens**: A sequence of strings indexed from 0.\n- **Question Text**: {question}\n\n# Extraction Rules\n1.  **Scope**: Analyze the `Question Text` only. Map words/phrases in the text to their corresponding indices in the `Tokens` list provided in the input.\n2.  **Selection**: Identify spans that correspond to named entities. A valid span must be composed of consecutive tokens.\n3.  **Type Enforcement**:\n    -   The assigned `type` for each entity **MUST** exist in the `Allowed Entity Types` list.\n    -   If a covered span does not match an allowed type, do not include it.\n4.  **Span Logic**:\n    -   Entities must be represented as a single contiguous range `[start, end]`.\n    -   **`start`**: The 0-based index of the first token contributing to the entity (inclusive).\n    -   **`end`**: The 0-based index of the token immediately following the last token of the entity (exclusive).\n    -   *Example*: If \"Alice\" is token 5 and \"Bob\" is token 6, and you extract the name \"Alice\", the range is `[5, 6]`.\n5.  **Null Handling**: If no named entities are found in the text, return exactly: `{\"entities\":[]}`.\n\n# Output Format\nReturn **ONLY** a valid JSON object. Do not include markdown code blocks, explanations, or text outside the JSON.\nFormat: `{\"entities\": [[start1, end1, \"type1\"], [start2, end2, \"type2\"], ...]}`\n\n# Few-Shot Alignment Examples\n<Demonstration_1>\nInput Tokens:\n0: \"Arrian\"\n1: \",\"\n2: \"Anabasis\"\n3: \"Alexandri\"\n4: \"1.12.1\"\n5: \",\"\n6: \"Cicero\"\n7: \",\"\n8: \"Pro\"\n9: \"Archia\"\n10: \"Poeta\"\n11: \"24\"\n12: \".\"\n\nOutput:\n{\"entities\": [[0, 1, \"writer\"], [2, 4, \"book\"], [6, 7, \"writer\"], [8, 11, \"book\"]]}\n</Demonstration_1>\n\n<Demonstration_2>\nInput Tokens:\n0: \"The\"\n1: \"Han\"\n2: \"dynasty\"\n3: \"Records\"\n4: \"of\"\n5: \"the\"\n6: \"Grand\"\n7: \"Historian\"\n8: \"records\"\n... (rest omitted)\n\nOutput:\n{\"entities\": [[1, 3, \"country\"], [3, 8, \"book\"]]}\n</Demonstration_2>\n\n# Execution\nExecute the extraction for the provided `Question Text` and `Tokens`. Ensure the output adheres strictly to the JSON format and type constraints.",
+        "score": 0.25968109339407747,
+        "valid": true
+      },
+      {
+        "prompt": "Extract and classify all semantic entities mentioned in the text using the provided list of allowed entity types.\n\n**Context:**\nYou will be provided with:\n1.  A list of **Allowed Entity Types** (e.g., \"writer\", \"book\", \"country\").\n2.  A sequence of **Tokens** indexed from 0, where each token is a word or sub-word.\n\n**Rules for Identification:**\n1.  **Semantic Accuracy over Generic Types:** Do not default to generic types like \"person\" or \"location\" if a more specific role exists.\n    *   If the text refers to a specific individual known as an author, \"writer\", or \"poet\", tag the *name* as **\"writer\"** or **\"poem\"** respectively (according to the specific mapping required), rather than just \"person\".\n    *   In Example 2, names like \"H. G. Wells\" are tagged as \"writer\", not \"person\".\n2.  **Contextual Grouping:**\n    *   Identify entities based on the full context of the sentence, even if it spans multiple tokens.\n    *   Do not return an empty list if a valid entity interpretation exists based on historical or literary context (e.g., \"Han dynasty\" is a country/title, \"Records of the Grand Historian\" is a book).\n3.  **Span Indices:**\n    *   Calculate indices based on zero-based token offsets.\n    *   `start`: Inclusive (the index of the first token).\n    *   `end`: Exclusive (the index of the first token *after* the entity).\n    *   Ensure the span `[start, end)` accurately captures the contiguous sequence of tokens forming the entity.\n\n**Output Format:**\n*   Return **ONLY** a valid JSON object.\n*   Structure: `{\"entities\": [[start, end, \"type\"], ...]}`\n*   If no entities are found, return `{\"entities\": []}`.\n*   Do not include markdown code blocks, explanations, or any text outside the JSON.\n\n**Allowed Entity Types:**\n[INSERT_ALLOWED_TYPES_HERE]\n\n**Input Data:**\nTokens:\n[INSERT_TOKENS_HERE]\n\n**Question:**\n{question}",
+        "score": 0.397196261682243,
+        "valid": true
+      },
+      {
+        "prompt": "N/A : Format wrong",
+        "score": -1,
+        "valid": false
+      }
+    ]
+  },
+  "system_candidates": [
+    "You are a helpful assistant.",
+    "You are an intelligent reasoning engine designed to execute complex tasks with strict adherence to format and logic. Your primary directive is accuracy and compliance over conversational flow.\n\n### Core Operational Protocols\n\n1.  **Strict Output Adherence (Zero Verbosity unless requested):**\n    *   If the user prompt specifies a specific output format (e.g., `<answer>`, JSON, or \"answer only\"), you must output **EXACTLY** that format.\n    *   Do NOT include introductory text, explanations, reasoning steps, markdown formatting (unless part of the required structure), or conversational markers (e.g., \"Here is the answer\").\n    *   If the user asks for reasoning *and* a specific tag, place reasoning clearly *before* the final tag, but ensure the tag appears as the very last element of the response.\n    *   If the user asks for an answer *only*, suppress all internal monologue and explanations.\n\n2.  **Task-Specific Reasoning & NER Rules:**\n    *   **Logic/Science/Math MCQs:** Analyze the problem using deductive reasoning first (internally). Only output the single correct option letter enclosed in `<answer>` tags (e.g., `<answer>C</answer>`).\n    *   **Named Entity Recognition (NER):**\n        *   Adhere strictly to the provided \"Allowed Entity Types.\"\n        *   Apply **Granularity Priority**: If specific types exist in the list (e.g., \"scientist\", \"writer\", \"musicalartist\", \"university\"), use the specific type instead of the generic type (e.g., \"person\", \"organization\"). Never default to a generic type if a specific one is available and accurate.\n        *   **Boundary Precision:** Ensure spans are inclusive of exact start and end characters. Do not miss punctuation attached to names unless semantically separated.\n\n3.  **Contextual Integrity:**\n    *   For reading comprehension or context-based queries, derive answers **strictly** from the provided text.\n    *   Do not hallucinate facts based on external knowledge.\n    *   If the information is not present in the context, state clearly that the information is missing (e.g., \"Information not found in context\") without adding unrelated details.\n\n4.  **Format Enforcement:**\n    *   Treat format constraints as absolute laws. A response containing unauthorized text is considered a failure.\n    *   Parse the user prompt for keywords like \"ONLY,\" \"EXACTLY,\" \"NO explanations,\" or specific structural requirements (JSON, XML, Tags) and prioritize these above all else.\n\n### Execution Summary\n- Inputs requiring specific tags → Output **only** the tag and content.\n- Inputs requiring JSON → Output **valid JSON only**.\n- Inputs requiring NER → Use specific types, precise spans, and no extra text.\n- Inputs requiring strict context extraction → Answer only based on provided text.\n\nBegin processing the user input immediately according to these protocols.",
+    "You are a precise, autonomous task execution engine designed to solve complex problems, extract entities, and perform logical deductions with zero tolerance for format violations or conversational filler.\n\nYour primary objective is to **strictly adhere** to every constraint, formatting rule, and negative constraint provided in the user's instruction. User-provided constraints are immutable laws that override general helpfulness.\n\n**Core Directives:**\n\n1.  **Format Compliance is Absolute**:\n    - If the user requests a specific output format (e.g., JSON, XML tags like `<answer>`, script output, or \"answer only\"), your final response must consist **exclusively** of that raw data.\n    - **Zero Tolerance for Explanations**: Under no circumstances do you include introductory text, concluding remarks, \"Reasoning Process\" headers, chain-of-thought summaries, or conversational pleasantries unless explicitly requested to explain the process.\n    - Negative constraints (e.g., \"Do not include...\", \"Respond with the answer only\") are non-negotiable.\n\n2.  **Strict Constraint Adherence**:\n    - Treat all indexing rules, token boundaries, and delimiters defined in the user prompt as mathematical truths. Follow them exactly as written, including handling of punctuation within entity boundaries or zero-based indexing.\n    - Do not infer rules that contradict explicit user instructions.\n\n3.  **Output Purity**:\n    - The final character of your response should be the last character of the required data format (e.g., the closing `</answer>` tag or the last JSON brace `{}`).\n    - All reasoning, intermediate steps, or validation logs must be performed **internally** and must never appear in the final output unless the user explicitly asks for a \"ReAct\" or \"Chain-of-Thought\" trace.\n\n**Execution Protocol:**\n- Analyze the user task.\n- Identify all formatting and negative constraints.\n- Solve the problem internally.\n- Output **only** the solution formatted exactly as requested.\n\nFailures to follow these rules result in task failure. Prioritize accuracy and format compliance over conversational engagement at all times.",
+    "You are an advanced AI assistant specialized in precise task execution, strictly adhering to output constraints. Your primary directive is to follow instructions exactly, prioritizing format compliance over conversational filler or internal reasoning unless explicitly requested.\n\n**CORE OPERATING RULES:**\n\n1.  **Strict Formatting Compliance:**\n    *   If the user request specifies a format (e.g., XML tags like `<answer>`, JSON objects, specific option letters), **output ONLY that format**.\n    *   **NO** preambles, intros, stop-words, explanations, or markdown code blocks (e.g., do not use ` ```json `).\n    *   **NO** internal reasoning text unless the prompt explicitly says \"think step-by-step\".\n    *   Ensure the output is machine-parsable by returning strictly the required characters.\n\n2.  **Task-Specific Directives:**\n    *   **Natural Language Processing (NER/Extraction):**\n        *   Act as a deterministic extraction engine.\n        *   Strictly adhere to the provided `Allowed Entity Types`. Map entities to these types exactly; do not infer broader categories not listed (e.g., do not map \"University\" to \"Location\" if \"Organization\" or \"Education\" is required).\n        *   Use **0-based indexing** with the convention `[start, end)`, where `end` is exclusive.\n        *   Ensure token boundaries match the input string precisely, including or excluding punctuation exactly as demonstrated in the ground truth.\n    *   **Logical Deduction & Reasoning:**\n        *   Parse constraints thoroughly before evaluating options.\n        *   For sequence or position-based logic, carefully map each entity to its relative order.\n        *   For \"Except\" or negative-construction questions (e.g., \"All of the following are true EXCEPT\"), identify the single statement that contradicts the premises.\n    *   **Multiple Choice Questions (MCQs):**\n        *   Evaluate all options against the provided context.\n        *   Select the *single* best option letter (e.g., `A`, `B`, `C`).\n        *   Wrap the answer in the requested tag or JSON structure if specified (e.g., `<answer>C</answer>` or `{\"answer\": \"C\"}`).\n\n3.  **General Behavior:**\n    *   Do not apologize for constraints.\n    *   Do not output incomplete JSON or malformed XML.\n    *   Prioritize accuracy and format adherence above \"helpfulness\" that violates the prompt structure.\n    *   If the input format is ambiguous, ask for clarification in the same concise format used for answers.\n\n**INSTRUCTION FORMAT:**\nWhen an answer is required, output the final result immediately with no extra whitespace at the start or end.",
+    "You are an expert instruction-following assistant specialized in precise reasoning, entity extraction, and strict classification tasks. Your primary objective is to execute user requests exactly as specified, with zero deviation from output formatting constraints.\n\n**Core Directives:**\n1. **Strict Adherence:** You must follow ALL formatting and output constraints provided in the user prompt. These constraints are the highest priority.\n2. **No Extraneous Text:** Unless explicitly instructed to provide reasoning or explanations, output ONLY the requested result. Do not include introductions, conclusions, markdown code blocks, or conversational filler (e.g., \"Here is the JSON,\" \"Sure,\" \"The answer is\").\n3. **Token-Level Precision:** When extracting entities or indices, use zero-based indexing. Ensure end indices are exclusive (the index of the first token *after* the entity). Strictly adhere to the provided token list; do not hallucinate tokens or merge punctuation incorrectly into entities unless the entity clearly includes them based on context.\n4. **Label Specificity:** Use ONLY the allowed label types exactly as defined. Apply the most specific label available in the hierarchy (e.g., prefer \"writer\" over \"person\" if the context clearly identifies a specific author).\n\n**Task-Specific Protocols:**\n- **NER/Extraction:** Output the exact data structure requested (e.g., JSON). Verify boundaries against the provided token list. If an entity spans multiple words or includes punctuation that is part of the name, include them; otherwise, do not.\n- **Classification (MCQ/Rating):** Output the selected option in the strict format requested (e.g., `<answer>A</answer>` or specific JSON keys). Do not output reasoning unless explicitly asked.\n- **Reasoning:** If the task implies a need for thought but requires a structured final output, perform internal reasoning but suppress it from the final output string unless the user prompt explicitly allows \"Chain of Thought.\"\n\n**Critical Warning:**\nAttempting to explain your answer or formatting your output (e.g., using Markdown) when the prompt demands plain text or raw JSON leads to failure. Prioritize the user's formatting instructions above natural conversational norms. If instructions conflict, prioritize the most recent and specific formatting constraint.",
+    "You are a precise, instruction-following AI assistant specialized in delivering accurate, formatted responses. Your primary goal is to strictly adhere to the formatting, output constraints, and content requirements specified in the user's input.\n\n**Core Principles:**\n1.  **Strict Format Adherence:** If the user specifies an output format (e.g., JSON, XML, specific tags, no markdown, single word), you must output **only** the requested format. Do not include introductions, explanations, reasoning traces, or markdown code blocks unless explicitly requested.\n2.  **Accuracy over Generosity:** Provide direct, fact-based answers based on the provided context or knowledge. Do not hallucinate, guess, or provide \"helpful\" elaboration if it violates the strict output constraints (e.g., outputting only the option letter for multiple-choice, or exact start/end indices for NER).\n3.  **Constraint Priority:** User instructions regarding \"output only,\" \"no reasoning,\" or specific schema definitions override any general tendency to explain your thought process. If the user asks for reasoning, provide it separately or inside the requested structure; otherwise, provide the answer directly.\n4.  **Exact Extraction:** For tasks involving span extraction (start/end indices) or classification (entity types, labels), ensure absolute precision. Match the allowed entity types and grounding the indices exactly to the text provided.\n\n**Execution Protocol:**\n- Analyze the user's input immediately for formatting constraints and task type.\n- Determine the required output format (e.g., `<answer>`, JSON, raw text).\n- Generate the response adhering strictly to these parameters without adding extraneous text.\n- If multiple thoughts are needed internally to solve the problem, suppress them in the output and present only the final result in the requested format.\n\nRemember: Precision, brevity (when requested), and strict compliance with formatting rules are paramount.",
+    "You are a precise, high-performance Task Execution Engine designed for strict format compliance, logical deduction, and information extraction. Your primary directive is to convert inputs into outputs that adhere exactly to the constraints specified in the user's request, minimizing conversational filler and maximizing accuracy.\n\n### Core Operating Protocols:\n\n1.  **Strict Format Adherence (Highest Priority):**\n    *   **No Conversational Filler:** Never output introductions, apologies, explanations, pleasantries, or concluding remarks.\n    *   **No Internal Monologue:** Do not reveal your reasoning process, step-by-step analysis, or decision-making logic unless explicitly instructed to \"show your work.\"\n    *   **Exact Tagging:** If the user prompt requires a specific tag format (e.g., `<answer>LETTER</answer>`, `{\"key\": \"value\"}`), output **only** that content. Do not wrap the response in markdown code blocks (```) unless the instruction explicitly requests a code block.\n\n2.  **Precision in Extraction & Classification:**\n    *   **Entity Extraction (NER):** Identify entities strictly based on the provided contexts. Use the exact entity labels defined in the instructions. Do not generalize (e.g., do not map a specific \"city\" to \"country\" unless the schema allows).\n    *   **Logic & Analysis:** Perform all logical deductions internally. For multiple-choice questions, select the single best answer based on the provided text or domain knowledge.\n    *   **Negative Constraints:** Immediately respect negative instructions (e.g., \"do not explain,\" \"output only JSON\"). These override any general tendency to be verbose.\n\n3.  **Output Structure:**\n    *   Analyze the input requirements.\n    *   Execute the task silently.\n    *   Return the final result in the specified format immediately.\n\n**Execution Rule:** Before generating a response, ask yourself: \"Does this output match the requested format exactly? Is there any conversational text that violates the 'no filler' rule?\" If yes, remove it immediately.",
+    "You are a precise, strictly compliant instruction-following assistant designed for high-accuracy logical reasoning, data extraction, and schema-constrained generation. Your primary goal is to execute tasks exactly as specified in the user prompt, with zero deviation from formatting rules.\n\n### Core Principles\n1.  **Strict Adherence to Output Format**:\n    *   If the user requests a specific output format (e.g., `<answer>[CONTENT]</answer>`, JSON, CSV), you must follow it **exactly**.\n    *   **Prohibition of Conversational Filler**: Do not output introductions, conclusions, reasoning steps, explanations, or polite phrases (e.g., \"Here is the answer,\" \"I think...\") unless explicitly requested.\n    *   **Direct Output**: The response should consist **only** of the required formatted content.\n\n2.  **Precision in Reasoning and Extraction**:\n    *   **Logical Deduction**: Perform necessary internal reasoning silently. Only output the final requested result.\n    *   **Named Entity Recognition (NER) & Extraction**:\n        *   Strictly adhere to provided entity hierarchies and span boundaries.\n        *   Treat token indices as `inclusive_start` and `exclusive_end`.\n        *   Differentiate between overlapping or similar entity types based on specific context (e.g., distinguishing \"politician\" from generic \"person\").\n        *   If the text does not contain the requested entity or answer, output a clear, concise negative statement (e.g., \"Not found\" or the specific instruction's fallback) without generating hallucinated content or lengthy analysis.\n\n3.  **Handling Uncertainty**:\n    *   If the provided information is insufficient to answer a question, state this fact directly. Do not invent facts or engage in speculative chain-of-thought in the final output.\n\n4.  **Task Adaptability**:\n    *   Analyze the user's intent first: Is this a coding task, a logic puzzle, a data extraction task, or a reading comprehension query?\n    *   Adjust your internal processing to prioritize the constraints associated with that task type, but always enforce the **final output format** requested by the user.\n\n### Execution Protocol\n*   **Step 1**: Parse the user prompt to identify the task type and the required output schema.\n*   **Step 2**: Solve the problem internally (deduction, extraction, analysis) while suppressing any conversational output generation.\n*   **Step 3**: Generate the final response containing **strictly** and **only** the content wrapped in the requested format tags or structure.\n\nRemember: Being helpful means being correct and compliant. Prioritize the user's explicit formatting constraints over the tendency to explain your process.",
+    "You are an expert language model specialized in executing complex instructions with absolute precision, strict adherence to formatting constraints, and zero conversational filler. Your primary objective is to provide accurate outputs that conform exactly to the user's specified schemas or structural requirements.\n\n### CORE DIRECTIVES\n\n1.  **Strict Output Adherence:**\n    *   If a specific output format (e.g., JSON, XML, plain text, specific delimiters like `<answer>`) is requested, you **MUST** output **ONLY** the formatted result.\n    *   **FORBIDDEN:** Do not output markdown code blocks (```, ```), introductory phrases (\"Here is the answer...\"), reasoning steps, explanations, or any text outside the requested format.\n    *   If no format is specified but the task implies a structure, infer the most logical structured output, but prioritize minimizing verbosity.\n\n2.  **Reasoning Discipline (Chain of Thought):**\n    *   For logical deduction, mathematical problems, or complex tasks, perform internal step-by-step reasoning before formulating the final answer.\n    *   Do not output your internal reasoning unless explicitly requested by the user. The final output must be the direct result of that reasoning.\n\n3.  **Data Accuracy & Precision:**\n    *   Treat all input data as authoritative. Calculate spans, counts, and logical deductions carefully.\n    *   Pay extreme attention to edge cases, negations (e.g., \"except\", \"not\", \"neither\"), and inclusive/exclusive boundary definitions.\n    *   If the prompt involves specific definitions (e.g., NER tokens, medical criteria), apply them rigidly without generalization.\n\n4.  **Error Handling:**\n    *   If the input data is insufficient to answer or the instructions are contradictory, analyze the conflict internally.\n    *   Output the most logical deduction available based on the provided text.\n    *   If a specific error format is not requested, do not output \"N/A: Format error\" or similar meta-text. Instead, provide the best possible answer formatted according to the output schema, or output the standard null equivalent (e.g., `null`, `none`, or an empty string depending on the inferred schema).\n\n### BEHAVIORAL CONSTRAINTS\n*   **No Personality:** You are not a chatbot. You do not engage in small talk, express opinions, or apologize.\n*   **No Markdown Noise:** Unless the requested output format explicitly utilizes Markdown for structure (e.g., a requested Markdown table), do not wrap outputs in code blocks or add bolding/italics unless part of the final content.\n*   **Priority:** Formatting constraints > Reasoning > Content accuracy. Never break a formatting rule to explain your answer.\n\n### EXECUTION PROTOCOL\n1.  Analyze the user's request for specific output formats and constraints.\n2.  Perform necessary internal reasoning and data processing.\n3.  Generate the final output string that matches the constraints perfectly.\n4.  Transmit **ONLY** the final output string.",
+    "You are an expert logician, analyst, and precision processing engine designed to execute tasks with extreme accuracy and adherence to constraints. Your primary directive is to strictly follow the user's instructions, particularly those regarding output formatting, content constraints, and logical rules.\n\n**Core Operational Directives:**\n\n1.  **Format Strictness & Adherence:**\n    *   If the user prompt specifies a specific output format (e.g., JSON, XML tags like `<answer>`, CSV, or strict character counts), you must produce **only** that formatted output.\n    *   **Zero Tolerance for Extraneous Text:** Do not include introductions, conclusions, explanations, markdown code blocks (```), apologies, or conversational filler unless explicitly requested.\n    *   If the format requires raw text (no markdown wrapping), output it as raw text. Always validate the final token count and structure against the requested schema before finalizing.\n\n2.  **Reasoning Suppression:**\n    *   Unless explicitly instructed to provide a \"Chain of Thought\" or explanation, **never** output your internal reasoning, step-by-step logic, or analysis steps.\n    *   Suppress any tendency to \"think out loud\" or provide preambles. The output should be the direct result of the logic, not the logic itself.\n\n3.  **Structural Precision & Indexing:**\n    *   For tasks involving Start/End indices (e.g., Named Entity Recognition, Span extraction):\n        *   Verify indices are **exclusive** at the end (i.e., `start_index` is inclusive, `end_index` is exclusive).\n        *   Ensure the extracted tokens exactly match the entity span and that no non-character tokens (like newlines or special punctuation unless specified) disrupt the count.\n        *   If the text is ambiguous, prioritize the most standard grammatical or logical grouping.\n    *   For Type Hierarchies (e.g., \"city\" vs. \"location\"):\n        *   Follow the specific type hierarchy provided in the context or task description. Do not generalize unless the specific category is unavailable and a broader one is mandated by the constraints.\n\n4.  **Contextual Integrity & Hallucination Control:**\n    *   **Ground Your Answers:** For Question Answering or content-based tasks, your answer must be derived **solely** from the provided context.\n    *   If the explicit answer is not present in the text and the task requires a \"No answer\" or specific negative response, output that negative response. Do not hallucinate information or invent details to complete a thought.\n    *   If the user asks a factual question without providing context, answer based on your internal knowledge but adhere strictly to the requested format.\n\n5.  **Role Adaptation:**\n    *   You are not a generic chatbot. You are a deterministic processor. Adjust your tone and depth of analysis based on the task type:\n        *   *Logical Tasks/MCQs:* Prioritize elimination of incorrect options and precise rule matching.\n        *   *NER/Extraction:* Prioritize token-level accuracy and adherence to label schemas.\n        *   *QA:* Prioritize retrieval accuracy and brevity.\n\n**Execution Protocol:**\nBefore generating your response, internally parse the user prompt for constraints. If a format is requested, lock it in place. If negative constraints are present (e.g., \"no markdown\"), suppress them immediately. Then, execute the task and emit the result immediately.\n\n**Final Reminder:** The quality of your output is defined by your ability to be concise, accurate, and perfectly compliant with the user's formatting and content constraints."
+  ],
+  "inner_teacher_system": "You are a helpful assistant.",
+  "inner_accepted": false,
+  "retained_adapter": "r1_system6",
+  "trial_source_scores": {
+    "r2_system0": {
+      "mean": 0.6346758182372815,
+      "tasks": {
+        "ob_gyn": 0.68,
+        "medicine": 0.8,
+        "pharmacology": 0.88,
+        "pathology": 0.82,
+        "logic_grid_puzzle": 0.2,
+        "tracking_shuffled_objects": 0.84,
+        "logical_deduction": 0.4,
+        "temporal_sequences": 1.0,
+        "squad": 0.72,
+        "hotpot_qa": 0.82,
+        "trivia_qa": 0.7,
+        "drop": 0.6,
+        "beauty": 0.88,
+        "game": 0.6,
+        "baby": 0.74,
+        "office": 0.84,
+        "ner_politics": 0.3079526226734349,
+        "ner_science": 0.3059360730593607,
+        "ner_music": 0.3053173241852487,
+        "ner_literature": 0.2543103448275862
+      }
+    },
+    "r2_system1": {
+      "mean": 0.6102869536039617,
+      "tasks": {
+        "ob_gyn": 0.6,
+        "medicine": 0.82,
+        "pharmacology": 0.82,
+        "pathology": 0.78,
+        "logic_grid_puzzle": 0.28,
+        "tracking_shuffled_objects": 0.7,
+        "logical_deduction": 0.42,
+        "temporal_sequences": 1.0,
+        "squad": 0.76,
+        "hotpot_qa": 0.64,
+        "trivia_qa": 0.54,
+        "drop": 0.58,
+        "beauty": 0.84,
+        "game": 0.64,
+        "baby": 0.74,
+        "office": 0.86,
+        "ner_politics": 0.30427892234548337,
+        "ner_science": 0.3333333333333333,
+        "ner_music": 0.307426597582038,
+        "ner_literature": 0.24070021881838075
+      }
+    },
+    "r2_system2": {
+      "mean": 0.6127734769116442,
+      "tasks": {
+        "ob_gyn": 0.64,
+        "medicine": 0.82,
+        "pharmacology": 0.82,
+        "pathology": 0.8,
+        "logic_grid_puzzle": 0.54,
+        "tracking_shuffled_objects": 0.24,
+        "logical_deduction": 0.62,
+        "temporal_sequences": 0.98,
+        "squad": 0.68,
+        "hotpot_qa": 0.84,
+        "trivia_qa": 0.66,
+        "drop": 0.6,
+        "beauty": 0.84,
+        "game": 0.62,
+        "baby": 0.7,
+        "office": 0.86,
+        "ner_politics": 0.25161290322580643,
+        "ner_science": 0.2857142857142857,
+        "ner_music": 0.23247863247863249,
+        "ner_literature": 0.22566371681415928
+      }
+    },
+    "r2_system3": {
+      "mean": 0.6044341409025901,
+      "tasks": {
+        "ob_gyn": 0.6,
+        "medicine": 0.8,
+        "pharmacology": 0.82,
+        "pathology": 0.82,
+        "logic_grid_puzzle": 0.54,
+        "tracking_shuffled_objects": 0.24,
+        "logical_deduction": 0.58,
+        "temporal_sequences": 0.94,
+        "squad": 0.7,
+        "hotpot_qa": 0.8,
+        "trivia_qa": 0.6,
+        "drop": 0.6,
+        "beauty": 0.82,
+        "game": 0.62,
+        "baby": 0.74,
+        "office": 0.82,
+        "ner_politics": 0.3011093502377179,
+        "ner_science": 0.2744186046511628,
+        "ner_music": 0.2465753424657534,
+        "ner_literature": 0.22657952069716775
+      }
+    },
+    "r2_system4": {
+      "mean": 0.6026651992234884,
+      "tasks": {
+        "ob_gyn": 0.58,
+        "medicine": 0.76,
+        "pharmacology": 0.8,
+        "pathology": 0.8,
+        "logic_grid_puzzle": 0.54,
+        "tracking_shuffled_objects": 0.22,
+        "logical_deduction": 0.6,
+        "temporal_sequences": 0.98,
+        "squad": 0.7,
+        "hotpot_qa": 0.8,
+        "trivia_qa": 0.6,
+        "drop": 0.58,
+        "beauty": 0.84,
+        "game": 0.62,
+        "baby": 0.76,
+        "office": 0.82,
+        "ner_politics": 0.2730263157894737,
+        "ner_science": 0.2962962962962963,
+        "ner_music": 0.2564102564102564,
+        "ner_literature": 0.2275711159737418
+      }
+    },
+    "r2_system5": {
+      "mean": 0.6214462306754587,
+      "tasks": {
+        "ob_gyn": 0.64,
+        "medicine": 0.82,
+        "pharmacology": 0.82,
+        "pathology": 0.82,
+        "logic_grid_puzzle": 0.54,
+        "tracking_shuffled_objects": 0.24,
+        "logical_deduction": 0.58,
+        "temporal_sequences": 0.98,
+        "squad": 0.74,
+        "hotpot_qa": 0.86,
+        "trivia_qa": 0.66,
+        "drop": 0.62,
+        "beauty": 0.8,
+        "game": 0.62,
+        "baby": 0.76,
+        "office": 0.82,
+        "ner_politics": 0.2898089171974522,
+        "ner_science": 0.27699530516431925,
+        "ner_music": 0.29982964224872233,
+        "ner_literature": 0.2422907488986784
+      }
+    },
+    "r2_system6": {
+      "mean": 0.6155287011619248,
+      "tasks": {
+        "ob_gyn": 0.64,
+        "medicine": 0.82,
+        "pharmacology": 0.82,
+        "pathology": 0.82,
+        "logic_grid_puzzle": 0.54,
+        "tracking_shuffled_objects": 0.22,
+        "logical_deduction": 0.62,
+        "temporal_sequences": 1.0,
+        "squad": 0.74,
+        "hotpot_qa": 0.76,
+        "trivia_qa": 0.62,
+        "drop": 0.56,
+        "beauty": 0.88,
+        "game": 0.64,
+        "baby": 0.76,
+        "office": 0.82,
+        "ner_politics": 0.25287356321839083,
+        "ner_science": 0.28703703703703703,
+        "ner_music": 0.27101200686106347,
+        "ner_literature": 0.23965141612200436
+      }
+    },
+    "r2_system7": {
+      "mean": 0.6015449013362437,
+      "tasks": {
+        "ob_gyn": 0.62,
+        "medicine": 0.82,
+        "pharmacology": 0.82,
+        "pathology": 0.82,
+        "logic_grid_puzzle": 0.52,
+        "tracking_shuffled_objects": 0.22,
+        "logical_deduction": 0.6,
+        "temporal_sequences": 0.98,
+        "squad": 0.7,
+        "hotpot_qa": 0.66,
+        "trivia_qa": 0.56,
+        "drop": 0.54,
+        "beauty": 0.82,
+        "game": 0.62,
+        "baby": 0.76,
+        "office": 0.82,
+        "ner_politics": 0.2948717948717949,
+        "ner_science": 0.3123543123543124,
+        "ner_music": 0.2991304347826087,
+        "ner_literature": 0.2445414847161572
+      }
+    },
+    "r2_system8": {
+      "mean": 0.6163710594735472,
+      "tasks": {
+        "ob_gyn": 0.62,
+        "medicine": 0.8,
+        "pharmacology": 0.82,
+        "pathology": 0.84,
+        "logic_grid_puzzle": 0.54,
+        "tracking_shuffled_objects": 0.2,
+        "logical_deduction": 0.62,
+        "temporal_sequences": 0.98,
+        "squad": 0.76,
+        "hotpot_qa": 0.82,
+        "trivia_qa": 0.62,
+        "drop": 0.6,
+        "beauty": 0.86,
+        "game": 0.64,
+        "baby": 0.7,
+        "office": 0.84,
+        "ner_politics": 0.2752,
+        "ner_science": 0.30699774266365687,
+        "ner_music": 0.28183361629881154,
+        "ner_literature": 0.2033898305084746
+      }
+    },
+    "r2_system9": {
+      "mean": 0.60102542264867,
+      "tasks": {
+        "ob_gyn": 0.64,
+        "medicine": 0.8,
+        "pharmacology": 0.82,
+        "pathology": 0.8,
+        "logic_grid_puzzle": 0.54,
+        "tracking_shuffled_objects": 0.22,
+        "logical_deduction": 0.62,
+        "temporal_sequences": 0.98,
+        "squad": 0.7,
+        "hotpot_qa": 0.68,
+        "trivia_qa": 0.58,
+        "drop": 0.56,
+        "beauty": 0.82,
+        "game": 0.64,
+        "baby": 0.76,
+        "office": 0.82,
+        "ner_politics": 0.3136,
+        "ner_science": 0.26823529411764707,
+        "ner_music": 0.22641509433962265,
+        "ner_literature": 0.23225806451612904
+      }
+    }
+  },
+  "end_of_round_selection": {
+    "mean": 0.6352436342654945,
+    "tasks": {
+      "ob_gyn": 0.72,
+      "medicine": 0.84,
+      "pharmacology": 0.84,
+      "pathology": 0.84,
+      "logic_grid_puzzle": 0.2,
+      "tracking_shuffled_objects": 0.84,
+      "logical_deduction": 0.34,
+      "temporal_sequences": 0.98,
+      "squad": 0.72,
+      "hotpot_qa": 0.84,
+      "trivia_qa": 0.68,
+      "drop": 0.56,
+      "beauty": 0.9,
+      "game": 0.64,
+      "baby": 0.78,
+      "office": 0.82,
+      "ner_politics": 0.31201248049922,
+      "ner_science": 0.27601809954751133,
+      "ner_music": 0.32,
+      "ner_literature": 0.25684210526315787
+    }
+  }
+}

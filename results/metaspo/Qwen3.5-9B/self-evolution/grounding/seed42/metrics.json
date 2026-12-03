@@ -1,0 +1,22 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "metaspo",
+  "domain": "grounding",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/metaspo-grounding",
+    "entry_point": "metaspo.py",
+    "file": "result.json",
+    "sha256": "0e6d9ab1ce98b265a08d84949131e131e7eb9e839b74e4aead34cd74db75342e"
+  },
+  "status": "complete",
+  "scores": {
+    "natural_questions": 0.25,
+    "web_qa": 0.19
+  },
+  "table2_percent": {
+    "natural_questions": 25.0,
+    "web_qa": 19.0
+  },
+  "avg_percent": 22.0
+}

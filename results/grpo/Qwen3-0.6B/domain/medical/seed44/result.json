@@ -1,0 +1,12 @@
+{
+  "domain": "medmcqa",
+  "seed": 44,
+  "steps": 20,
+  "scores": {
+    "dental": 35.0,
+    "anatomy": 35.47008547008547,
+    "surgery": 31.16531165311653,
+    "pediatrics": 26.06837606837607
+  },
+  "mean": 31.92594329789452
+}

@@ -1,0 +1,119 @@
+{
+    "task_name": "sports",
+    "system_prompt": "You are a helpful assistant.",
+    "test_metric_averaged": 0.38099999999999995,
+    "node_test_metrics": [
+        0.506,
+        0.498,
+        0.218,
+        0.008,
+        0.564,
+        0.44,
+        0.276,
+        0.508,
+        0.494,
+        0.298
+    ],
+    "node_data": [
+        {
+            "id": 20,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Evaluate the sentiment and quality of the product based on the title and text provided. Assign a rating from 1 to 5, where 1 is extremely negative and 5 is extremely positive. Consider the following factors:\n\n- Positive or negative sentiment expressed in the title and text\n- Specific praise or criticism about the product's features, durability, performance, or value\n- Overall satisfaction with the product\n- Any specific mention of usage, durability, or intended purpose\n\nRate the product on a scale from 1 to 5, with 5 being the highest rating.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.506
+        },
+        {
+            "id": 21,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Evaluate the sentiment of the product review based on the text provided. Assign a score from 1 to 5, where 1 is the most negative and 5 is the most positive. Consider both the overall sentiment and the specific details mentioned in the text. If the review expresses strong satisfaction or enthusiasm, assign a higher score. If the review expresses dissatisfaction or criticism, assign a lower score. If the review is neutral or mixed, assign a score that reflects the overall tone.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.498
+        },
+        {
+            "id": 22,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Read the title and text of a product review. Determine the star rating based on the sentiment and content of the review. Assign a rating from 1 to 5 as follows:\n\n- 5 stars: The review is overwhelmingly positive, with no significant criticisms. The reviewer is happy with the product and recommends it.\n- 4 stars: The review is mostly positive, with minor criticisms or caveats. The reviewer still recommends the product.\n- 3 stars: The review is mixed. The reviewer has both positive and negative points, and may be neutral overall.\n- 2 stars: The review is mostly negative, with significant criticisms. The reviewer is dissatisfied and may not recommend the product.\n- 1 star: The review is extremely negative, with severe criticisms. The reviewer is very dissatisfied and does not recommend the product.\n\nUse the title and text to understand the reviewer's experience and sentiment. Do not assign a rating based on the title alone; consider the full text of the review.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.218
+        },
+        {
+            "id": 23,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "N/A : Format wrong<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.008
+        },
+        {
+            "id": 24,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Read the input text and title carefully. Determine the overall sentiment or rating based on the content. If the text expresses a positive sentiment, assign the output as 5. If the sentiment is neutral or moderately positive, assign 4. If the sentiment is negative or the product has clear issues, assign a lower rating (e.g., 3, 2, or 1). Consider the specific complaints, praise, and overall satisfaction expressed in the text.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.564
+        },
+        {
+            "id": 25,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a product title and text review, determine a rating from 1 to 5 based on the sentiment and content of the review. Positive sentiment and strong praise for the product should result in a higher rating (e.g., 5), while negative sentiment or dissatisfaction should result in a lower rating (e.g., 1). Consider the overall tone, specific praises or criticisms, and the reviewer's experience with the product. If the review is neutral or mixed, assign an appropriate rating that reflects the balance of positive and negative aspects.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.44
+        },
+        {
+            "id": 26,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Read the product title and text review carefully. Determine the overall sentiment of the review, focusing on the reviewer's satisfaction with the product's quality, value, functionality, and durability. Assign a numerical rating from 1 to 5, where 1 is extremely negative and 5 is extremely positive. Use the following guidelines:\n\n- If the review is overwhelmingly positive with no significant negative aspects, assign a rating of 5.\n- If the review is mostly positive with a few minor criticisms, assign a rating of 4.\n- If the review is mixed with both positive and negative aspects, assign a rating of 3.\n- If the review is mostly negative with some minor positives, assign a rating of 2.\n- If the review is overwhelmingly negative with no significant positives, assign a rating of 1.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.276
+        },
+        {
+            "id": 27,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the sentiment of the product review on a scale from 1 to 5, where 1 is extremely negative and 5 is extremely positive. Focus on the overall tone and content of the review, and assign a score based on the customer's satisfaction and the positive or negative sentiment expressed towards the product. Ignore any neutral or mixed sentiments and provide a clear, consistent rating based on the dominant sentiment.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.508
+        },
+        {
+            "id": 28,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a product review with a title and text, determine a numerical rating from 1 to 5 based on the sentiment and content of the review. The rating should reflect the overall satisfaction of the customer with the product. Positive sentiments, praise for features, and satisfaction with performance indicate a higher rating, while negative sentiments, complaints, or dissatisfaction indicate a lower rating. If the review is neutral or only slightly positive, assign a rating of 3. If the review is strongly positive, assign a rating of 5. If the review is strongly negative, assign a rating of 1.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.494
+        },
+        {
+            "id": 29,
+            "task": "sports",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the product based on the sentiment and quality of the review. Assign a score from 1 to 5, where 5 is the highest rating. Focus on positive aspects, product functionality, and overall satisfaction expressed in the text.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.298
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+  "eval_batch": 50,
+  "padded_input_token_budget": 16384,
+  "context": 16384,
+  "answer_tokens": 64,
+  "greedy_evaluation": true,
+  "thinking": false,
+  "writer_tokens": 1024,
+  "seed": 42,
+  "batching": "consecutive task rows in blocks of 50; recursively halve oversized padded inputs"
+}

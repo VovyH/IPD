@@ -1,0 +1,27 @@
+{
+  "domain": "grounding",
+  "seed": 44,
+  "K": 40,
+  "ipd_search_updates": 310,
+  "lr": 5e-06,
+  "batch_size": 16,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "thinking": false,
+  "endpoints": {
+    "direct_k": {
+      "tasks": {
+        "natural_questions": 19.0,
+        "web_qa": 14.2
+      },
+      "avg": 16.6
+    },
+    "direct_2k": {
+      "tasks": {
+        "natural_questions": 18.6,
+        "web_qa": 13.8
+      },
+      "avg": 16.200000000000003
+    }
+  }
+}

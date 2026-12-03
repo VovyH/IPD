@@ -1,0 +1,24 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "default",
+  "domain": "reasoning",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/default-bigbench",
+    "entry_point": "default_eval.py",
+    "file": "result.json",
+    "sha256": "7dea05cbb57074f268870f178574dd18df26d9f3d55671f84e6292d82243b80f"
+  },
+  "status": "complete",
+  "scores": {
+    "object_counting": 0.98,
+    "reasoning_colored_objects": 0.99,
+    "epistemic": 0.7925
+  },
+  "table2_percent": {
+    "object_counting": 98.0,
+    "reasoning_colored_objects": 99.0,
+    "epistemic": 79.25
+  },
+  "avg_percent": 92.08333333333333
+}

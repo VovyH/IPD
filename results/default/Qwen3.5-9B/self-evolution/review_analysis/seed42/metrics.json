@@ -1,0 +1,24 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "default",
+  "domain": "review_analysis",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/default-review",
+    "entry_point": "default_eval.py",
+    "file": "result.json",
+    "sha256": "2e91cec16ad8a3c9c79644996adf0328d31bb06273856824d3caeebfd806c4de"
+  },
+  "status": "complete",
+  "scores": {
+    "electronics": 0.304,
+    "pet": 0.294,
+    "sports": 0.25
+  },
+  "table2_percent": {
+    "electronics": 30.4,
+    "pet": 29.4,
+    "sports": 25.0
+  },
+  "avg_percent": 28.266666666666666
+}

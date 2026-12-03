@@ -6,6 +6,6 @@
 
 提示改写、默认模板、评分、vLLM 调用和早停规则与原版实现一致，这些文件通过相对符号链接复用根目录 [prompt_distill/](../../prompt_distill/README.md)。`datasets/` 与 `evaluation_prompts/` 同样复用根目录的 Review 数据和测试模板。
 
-在配置好的环境中执行 `python train.py --help` 查看训练参数。四簇主结果位于仓库根目录 `runs/review_analysis/seed42/result.json`，随机版位于其 `random/result.json`。指标见 [Review Analysis](../../results/ipd/review_analysis/metrics.md)。
+在配置好的环境中执行 `python train.py --help` 查看训练参数。四簇主结果位于仓库根目录 `runs/review_analysis/seed42/result.json`，随机版位于其 `random/result.json`。指标见 [Review Analysis](../../results/ipd/Qwen3-0.6B/review_analysis/metrics.md)。
 
 [返回实验目录](../README.md)

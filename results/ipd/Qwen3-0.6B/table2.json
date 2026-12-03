@@ -1,0 +1,255 @@
+{
+  "units": "percent",
+  "prompt": "default user prompt (U0)",
+  "domains": {
+    "medical": [
+      "anatomy",
+      "pediatrics",
+      "dental",
+      "surgery"
+    ],
+    "review_analysis": [
+      "electronics",
+      "pet",
+      "sports"
+    ],
+    "reasoning": [
+      "object_counting",
+      "epistemic",
+      "reasoning_colored_objects"
+    ],
+    "grounding": [
+      "natural_questions",
+      "web_qa"
+    ]
+  },
+  "average": "Unweighted mean of the 12 displayed targets within each seed; sample standard deviation across seed means.",
+  "remote_root": "~/projects/project-2",
+  "runs": [
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/benchmark/runs/medmcqa/ipd_seed42/result.json",
+      "row": "Domain IPD",
+      "domain": "medical",
+      "seed": 42,
+      "sha256": "dda7704c8a21922380e396c9ea301c73efa8fa1c20005c3f452da844bb6e4f97",
+      "u0_percent": {
+        "dental": 36.6,
+        "anatomy": 38.034188034188,
+        "surgery": 31.165311653117,
+        "pediatrics": 29.059829059829
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/benchmark/runs/bigbench/ipd_seed42/result.json",
+      "row": "Domain IPD",
+      "domain": "reasoning",
+      "seed": 42,
+      "sha256": "c8bfa9204dab4984904b4ad9531c5db28b929b5ee607139987c714f5b7ce8d71",
+      "u0_percent": {
+        "object_counting": 31.5,
+        "reasoning_colored_objects": 47.0,
+        "epistemic": 51.5
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/benchmark/runs/grounding/ipd_seed42/result.json",
+      "row": "Domain IPD",
+      "domain": "grounding",
+      "seed": 42,
+      "sha256": "cae02b098e748805115f7a4a52ad89c1939de1e9d34d307d022b25cfcf45a848",
+      "u0_percent": {
+        "natural_questions": 16.4,
+        "web_qa": 12.6
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/iterative-prompt-distillation/runs/matched_seed42/result.json",
+      "row": "Domain IPD",
+      "domain": "review_analysis",
+      "seed": 42,
+      "sha256": "22aadd930517c018ef1e1acb79fb584b14e27df1f57e761103f10deedb33de67",
+      "u0_percent": {
+        "electronics": 79.4,
+        "pet": 69.0,
+        "sports": 76.4
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/followup/runs/global/cluster_seed42/result.json",
+      "row": "Global IPD",
+      "domain": "global",
+      "seed": 42,
+      "sha256": "d51f143b9a1f049eaaca94cd818527339cf790a5faf076923f4e6521f715abdb",
+      "u0_percent": {
+        "dental": 35.4,
+        "anatomy": 36.752136752137,
+        "surgery": 32.520325203252,
+        "pediatrics": 28.632478632479,
+        "object_counting": 32.5,
+        "reasoning_colored_objects": 50.0,
+        "epistemic": 53.0,
+        "natural_questions": 13.0,
+        "web_qa": 7.8,
+        "electronics": 77.0,
+        "pet": 70.2,
+        "sports": 75.4,
+        "ner_ai": 0.0
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/benchmark/runs/medmcqa/ipd_seed43/result.json",
+      "row": "Domain IPD",
+      "domain": "medical",
+      "seed": 43,
+      "sha256": "e2fac7ad26b7e2657f0cd4282e793707f34f512cc6fd410ec7d49a769bfb5ace",
+      "u0_percent": {
+        "dental": 31.8,
+        "anatomy": 31.196581196581,
+        "surgery": 31.978319783198,
+        "pediatrics": 28.205128205128
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/benchmark/runs/bigbench/ipd_seed43/result.json",
+      "row": "Domain IPD",
+      "domain": "reasoning",
+      "seed": 43,
+      "sha256": "00387fabdc40681ad0ec7d226cc29aa99240ccaef9b2c5023b66d3d36f241fab",
+      "u0_percent": {
+        "object_counting": 31.5,
+        "reasoning_colored_objects": 49.25,
+        "epistemic": 56.25
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/benchmark/runs/grounding/ipd_seed43/result.json",
+      "row": "Domain IPD",
+      "domain": "grounding",
+      "seed": 43,
+      "sha256": "176ed2b6bb7160b6843b0420483d7c53728bf15c51029a3fa107e610deb6be21",
+      "u0_percent": {
+        "natural_questions": 14.8,
+        "web_qa": 9.4
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/iterative-prompt-distillation/runs/matched_seed43/result.json",
+      "row": "Domain IPD",
+      "domain": "review_analysis",
+      "seed": 43,
+      "sha256": "61a43f8c186a601719c41170684cf60e2c674af9ccab4aacee02088e08b051ac",
+      "u0_percent": {
+        "electronics": 78.6,
+        "pet": 70.4,
+        "sports": 76.4
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/followup/runs/global/cluster_seed43/result.json",
+      "row": "Global IPD",
+      "domain": "global",
+      "seed": 43,
+      "sha256": "2d9bc7d4c5e83c42d431655169d1558337bb7bcd1cb3674d3bbadf3a39c13f60",
+      "u0_percent": {
+        "dental": 32.0,
+        "anatomy": 35.897435897436,
+        "surgery": 28.455284552846,
+        "pediatrics": 29.059829059829,
+        "object_counting": 30.5,
+        "reasoning_colored_objects": 49.25,
+        "epistemic": 54.0,
+        "natural_questions": 10.8,
+        "web_qa": 6.4,
+        "electronics": 77.2,
+        "pet": 69.8,
+        "sports": 75.4,
+        "ner_ai": 0.0
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/benchmark/runs/medmcqa/ipd_seed44/result.json",
+      "row": "Domain IPD",
+      "domain": "medical",
+      "seed": 44,
+      "sha256": "aa26da7f92857ec73e2a684961bf1b43d9678e7d79a87dc0e7b8fc891b8d63b3",
+      "u0_percent": {
+        "dental": 29.2,
+        "anatomy": 35.897435897436,
+        "surgery": 29.539295392954,
+        "pediatrics": 28.632478632479
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/benchmark/runs/bigbench/ipd_seed44/result.json",
+      "row": "Domain IPD",
+      "domain": "reasoning",
+      "seed": 44,
+      "sha256": "f7a0a3f46fa8fae28e4a02f520236cff74d8b1e09834c3f8f35f291cbb907309",
+      "u0_percent": {
+        "object_counting": 32.5,
+        "reasoning_colored_objects": 47.75,
+        "epistemic": 56.5
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/benchmark/runs/grounding/ipd_seed44/result.json",
+      "row": "Domain IPD",
+      "domain": "grounding",
+      "seed": 44,
+      "sha256": "818a405b2979f6a88ecb3a039846b4bd9d8f80d22092218f0a8f723ed46997f0",
+      "u0_percent": {
+        "natural_questions": 16.0,
+        "web_qa": 12.0
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/iterative-prompt-distillation/runs/matched_seed44/result.json",
+      "row": "Domain IPD",
+      "domain": "review_analysis",
+      "seed": 44,
+      "sha256": "5f9af50cbc92abe114d247297612f5056540184126fc70466a730819fd833a5f",
+      "u0_percent": {
+        "electronics": 77.4,
+        "pet": 69.4,
+        "sports": 75.4
+      }
+    },
+    {
+      "host": "baidu03",
+      "source": "ipd-cluster-batch-20261128/followup/runs/global/cluster_seed44/result.json",
+      "row": "Global IPD",
+      "domain": "global",
+      "seed": 44,
+      "sha256": "146e76b27120b0d855fd9f0d1c87b71d49be10591aa4a4f25747c6811026eb86",
+      "u0_percent": {
+        "dental": 28.4,
+        "anatomy": 29.91452991453,
+        "surgery": 30.081300813008,
+        "pediatrics": 31.623931623932,
+        "object_counting": 30.0,
+        "reasoning_colored_objects": 46.75,
+        "epistemic": 54.25,
+        "natural_questions": 12.2,
+        "web_qa": 8.0,
+        "electronics": 72.2,
+        "pet": 66.4,
+        "sports": 70.0,
+        "ner_ai": 0.0
+      }
+    }
+  ]
+}

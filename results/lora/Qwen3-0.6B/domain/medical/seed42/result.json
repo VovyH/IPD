@@ -1,0 +1,31 @@
+{
+  "domain": "medical",
+  "seed": 42,
+  "K": 40,
+  "ipd_search_updates": 330,
+  "lr": 5e-06,
+  "batch_size": 16,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "thinking": false,
+  "endpoints": {
+    "direct_k": {
+      "tasks": {
+        "dental": 32.4,
+        "anatomy": 29.059829059829063,
+        "surgery": 33.33333333333333,
+        "pediatrics": 32.05128205128205
+      },
+      "avg": 31.71111111111111
+    },
+    "direct_2k": {
+      "tasks": {
+        "dental": 32.4,
+        "anatomy": 31.62393162393162,
+        "surgery": 33.60433604336043,
+        "pediatrics": 30.76923076923077
+      },
+      "avg": 32.099374609130706
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "gepa",
+  "domain": "review_analysis",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/gepa-review",
+    "entry_point": "gepa_job.py",
+    "file": "result.json",
+    "sha256": "654c9291e88b0023e7bac78d63219119ca5bdad1b69f37956b49f998e630c996"
+  },
+  "status": "complete",
+  "targets": {
+    "original_U0": {
+      "electronics": {
+        "accuracy": 0.84,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 500
+      },
+      "pet": {
+        "accuracy": 0.804,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 500
+      },
+      "sports": {
+        "accuracy": 0.79,
+        "metric": "accuracy",
+        "invalid": 0,
+        "n": 500
+      }
+    },
+    "fixed_10UP": {
+      "electronics": {
+        "accuracy": 0.8333999999999999,
+        "details": [
+          {
+            "accuracy": 0.836,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.842,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.826,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.826,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.836,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.846,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.832,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.826,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.826,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.838,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          }
+        ]
+      },
+      "pet": {
+        "accuracy": 0.8008000000000001,
+        "details": [
+          {
+            "accuracy": 0.798,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.802,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.798,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.804,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.8,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.804,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.806,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.798,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.802,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.796,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          }
+        ]
+      },
+      "sports": {
+        "accuracy": 0.7724,
+        "details": [
+          {
+            "accuracy": 0.764,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.752,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.774,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.782,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.8,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.768,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.762,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.774,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.772,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          },
+          {
+            "accuracy": 0.776,
+            "metric": "accuracy",
+            "invalid": 0,
+            "n": 500
+          }
+        ]
+      }
+    }
+  },
+  "table2_percent": {
+    "electronics": 84.0,
+    "pet": 80.4,
+    "sports": 79.0
+  },
+  "avg_percent": 81.13333333333334,
+  "optimization_seconds": 8692.067558765411,
+  "target_eval_seconds": 5804.38069319725,
+  "total_seconds": 14501.619406700134,
+  "selection": {
+    "source_score": 0.805,
+    "candidate_index": 4,
+    "num_candidates": 7,
+    "target_used_for_selection": false,
+    "seed": 42,
+    "optimization_seconds": 8692.067558765411,
+    "metric_calls_actual": 3512,
+    "reflection_calls_actual": 126,
+    "answerer_usage_optimization": {
+      "calls": 271,
+      "sequences": 3512,
+      "input_tokens": 3796141,
+      "output_tokens": 96494
+    },
+    "writer_usage": {
+      "calls": 126,
+      "sequences": 126,
+      "input_tokens": 340167,
+      "output_tokens": 128422
+    }
+  }
+}

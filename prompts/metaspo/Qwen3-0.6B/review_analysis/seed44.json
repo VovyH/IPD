@@ -1,0 +1,843 @@
+{
+  "seed": 44,
+  "domain": "review_analysis",
+  "system_prompt": "You are a helpful assistant.",
+  "source": "MetaSPO/logs/metaspo/original_u0_eval/results.json",
+  "sha256": "97405eb1e609ba66586e815d0c337847f56ac3eab4c9e66fbec3a3507f28c4a2",
+  "search": {
+    "nodes": [
+      [
+        [
+          {
+            "id": 0,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.38,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 1,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.58,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 2,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.4,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 3,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.4,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 4,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment, tone, and overall impressions expressed in the review. Here's how to approach this task:\n\n1. **Analyze the Sentiment**: Identify whether the review is positive, negative, or neutral. Look for emotional language, such as words like \"disappointed,\" \"amazing,\" \"awful,\" \"love,\" \"hate,\" \"satisfied,\" or \"frustrated.\"\n\n2. **Clarify Rating Meaning**:\n   - 1 = Extremely Negative (Strong dissatisfaction, complaints, negative experiences)\n   - 2 = Very Negative (Significant dissatisfaction)\n   - 3 = Neutral (Mixed or average experience)\n   - 4 = Very Positive (Satisfaction with the product/service)\n   - 5 = Extremely Positive (High satisfaction, strong praise)\n\n3. **Look for Key Indicators**: Pay attention to phrases like \"best purchase ever,\" \"terrible quality,\" \"not worth it,\" or \"highly recommend.\"\n\n4. **Consider Review Structure**: The title and body of the review often highlight the most salient points. Take note of specific details about the product or service that influenced the customer's experience.\n\n5. **Provide Justification**: Briefly explain why you assigned the rating based on the sentiment, tone, and specific content of the review.\n\n<Question>{question}</Question>\nAt the end, present your answer in <answer> and </answer> tags.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.64,
+            "test_metric": 0.696
+          },
+          {
+            "id": 6,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Ratings range from 1 (very dissatisfied) to 5 (very satisfied). If the review is short or neutral, infer the rating based on the overall tone and any explicit statements such as \"love,\" \"disappointed,\" \"easy to use,\" or \"not worth it.\" Assign the most appropriate rating based on the expressed satisfaction level. Only provide the final rating between 1 and 5, and ensure your answer is enclosed in the <answer> and </answer> tags. Do not include any additional text or explanation.\n\n<Question>{question}</Question>",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.6,
+            "test_metric": -1
+          },
+          {
+            "id": 5,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and tone of the review. Use sentiment analysis to determine if the review is highly positive, positive, neutral, negative, or highly negative. Assign a rating of 1 for highly negative, 2 for negative, 3 for neutral, 4 for positive, and 5 for highly positive. Focus on the emotional tone and overall satisfaction expressed in the text. Strong praise, enthusiastic recommendations, or clear satisfaction should lead to higher ratings (e.g., 5 stars), while negative sentiment or complaints should lead to lower ratings. If the review contains a minor negative point but the overall tone is very positive, assign a higher rating. Examples of highly positive language include phrases like \"I love this product!\" or \"I would recommend it to anyone.\"\n\n<Question>{question}</Question>\nAt the end, present your answer in <answer> and </answer>.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.56,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 9,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment of the review. Consider the following:  \n- A rating of 5 indicates extreme satisfaction and enthusiasm.  \n- A rating of 4 indicates strong satisfaction and positive sentiment.  \n- A rating of 3 is neutral, indicating a balanced view with some positive and negative aspects.  \n- A rating of 2 indicates dissatisfaction, with more negative than positive elements.  \n- A rating of 1 indicates extreme dissatisfaction or a major issue.  \n- Give priority to strong positive expressions like 'must have,' 'love,' 'enjoy,' 'great,' or 'recommend.'  \n- Give more weight to strong negative expressions such as 'disappointed,' 'boring,' 'not new,' or 'let down.'  \n- Be cautious with neutral or slightly negative phrasing, but do not understate strong sentiment.  \n- Consider the context of the review, including whether the reviewer is disappointed with the product, if it meets expectations, or if there are major issues with the product or service.  \n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": 0.678
+          },
+          {
+            "id": 1,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.58,
+            "test_metric": -1
+          },
+          {
+            "id": 8,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Your task is to predict the customer's rating from 1 to 5 based on the sentiment and language used in their review. Strongly positive language (e.g., \"works great\", \"love\", \"must have\") should lead to higher ratings, while strongly negative language (e.g., \"never worked\", \"waste your time\") should lead to lower ratings. Please analyze the sentiment of the text and determine the most appropriate rating from 1 to 5. At the end, present your answer inside <answer> and </answer>, and briefly explain your reasoning. \n\n<Question>{question}</Question>",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.58,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 10,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a customer review, predict the customer's rating from 1 to 5 based on their overall satisfaction with the product. Consider the following rating criteria:\n\n- **5**: Extremely satisfied, highly recommends, positive tone, product met or exceeded expectations.\n- **4**: Mostly satisfied, some minor complaints, still recommends.\n- **3**: Neutral, mixed feelings, some positives and negatives.\n- **2**: Disappointed, significant issues, would not recommend.\n- **1**: Very dissatisfied, major problems, does not recommend.\n\nFocus on the product's performance, quality, and how well it met the customer's expectations. Ignore irrelevant or off-topic comments such as mentions of other products or unrelated details. \n\nAt the end, present your answer in <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.58,
+            "test_metric": 0.616
+          },
+          {
+            "id": 12,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the review text. Use the following guidelines to determine the rating:\n\n- The rating scale is from 1 (most negative) to 5 (most positive).\n- Carefully analyze the text, with special attention to the \"Pros\" and \"Cons\" sections.\n- Weigh the overall sentiment of the review, considering both the positive and negative aspects.\n- Strongly positive reviews (e.g., enthusiastic praise with few or no negatives) should receive a high rating (e.g., 4 or 5).\n- Reviews with significant drawbacks or dissatisfaction, despite some positives, should receive a lower rating (e.g., 2 or 3).\n- Neutral or mixed reviews without strong sentiment should receive a rating of 3.\n- Avoid being influenced by minor points or subjective opinions.\n\nAt the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.54,
+            "test_metric": -1
+          },
+          {
+            "id": 2,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.4,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 15,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:  \n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and clear indication of likelihood to repurchase.  \n- **4**: Satisfied with some minor issues, but overall positive.  \n- **3**: Neutral, with mixed feelings or some concerns, but overall acceptable.  \n- **2**: Dissatisfied with several issues but not entirely negative.  \n- **1**: Extremely dissatisfied, strong negative language, and clear indication of no likelihood to repurchase.  \n\nPay special attention to key sentiment indicators:  \n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"great value,\" \"would buy again,\" \"high quality,\" or \"worth the price\" suggest a higher rating.  \n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" or \"broke quickly\" suggest a lower rating.  \n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"great price\" indicate strong satisfaction.  \n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.  \n\nAt the end, present your final prediction in <answer> and </answer> tags. If you provide reasoning, keep it concise but clear.  \n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.82,
+            "test_metric": 0.756
+          },
+          {
+            "id": 13,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on their review. Analyze the sentiment of the text and determine if the customer is satisfied or dissatisfied. Higher ratings (5) indicate strong satisfaction, while lower ratings (1) indicate strong dissatisfaction. Consider both the title and the body of the review. Pay attention to tone, sarcasm, and mixed emotions in the text. At the end, present your answer only in <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": -1
+          },
+          {
+            "id": 3,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.4,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 4,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment, tone, and overall impressions expressed in the review. Here's how to approach this task:\n\n1. **Analyze the Sentiment**: Identify whether the review is positive, negative, or neutral. Look for emotional language, such as words like \"disappointed,\" \"amazing,\" \"awful,\" \"love,\" \"hate,\" \"satisfied,\" or \"frustrated.\"\n\n2. **Clarify Rating Meaning**:\n   - 1 = Extremely Negative (Strong dissatisfaction, complaints, negative experiences)\n   - 2 = Very Negative (Significant dissatisfaction)\n   - 3 = Neutral (Mixed or average experience)\n   - 4 = Very Positive (Satisfaction with the product/service)\n   - 5 = Extremely Positive (High satisfaction, strong praise)\n\n3. **Look for Key Indicators**: Pay attention to phrases like \"best purchase ever,\" \"terrible quality,\" \"not worth it,\" or \"highly recommend.\"\n\n4. **Consider Review Structure**: The title and body of the review often highlight the most salient points. Take note of specific details about the product or service that influenced the customer's experience.\n\n5. **Provide Justification**: Briefly explain why you assigned the rating based on the sentiment, tone, and specific content of the review.\n\n<Question>{question}</Question>\nAt the end, present your answer in <answer> and </answer> tags.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.64,
+            "test_metric": 0.696
+          },
+          {
+            "id": 6,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Ratings range from 1 (very dissatisfied) to 5 (very satisfied). If the review is short or neutral, infer the rating based on the overall tone and any explicit statements such as \"love,\" \"disappointed,\" \"easy to use,\" or \"not worth it.\" Assign the most appropriate rating based on the expressed satisfaction level. Only provide the final rating between 1 and 5, and ensure your answer is enclosed in the <answer> and </answer> tags. Do not include any additional text or explanation.\n\n<Question>{question}</Question>",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.6,
+            "test_metric": -1
+          },
+          {
+            "id": 5,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and tone of the review. Use sentiment analysis to determine if the review is highly positive, positive, neutral, negative, or highly negative. Assign a rating of 1 for highly negative, 2 for negative, 3 for neutral, 4 for positive, and 5 for highly positive. Focus on the emotional tone and overall satisfaction expressed in the text. Strong praise, enthusiastic recommendations, or clear satisfaction should lead to higher ratings (e.g., 5 stars), while negative sentiment or complaints should lead to lower ratings. If the review contains a minor negative point but the overall tone is very positive, assign a higher rating. Examples of highly positive language include phrases like \"I love this product!\" or \"I would recommend it to anyone.\"\n\n<Question>{question}</Question>\nAt the end, present your answer in <answer> and </answer>.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.56,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 9,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment of the review. Consider the following:  \n- A rating of 5 indicates extreme satisfaction and enthusiasm.  \n- A rating of 4 indicates strong satisfaction and positive sentiment.  \n- A rating of 3 is neutral, indicating a balanced view with some positive and negative aspects.  \n- A rating of 2 indicates dissatisfaction, with more negative than positive elements.  \n- A rating of 1 indicates extreme dissatisfaction or a major issue.  \n- Give priority to strong positive expressions like 'must have,' 'love,' 'enjoy,' 'great,' or 'recommend.'  \n- Give more weight to strong negative expressions such as 'disappointed,' 'boring,' 'not new,' or 'let down.'  \n- Be cautious with neutral or slightly negative phrasing, but do not understate strong sentiment.  \n- Consider the context of the review, including whether the reviewer is disappointed with the product, if it meets expectations, or if there are major issues with the product or service.  \n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": 0.678
+          },
+          {
+            "id": 1,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.58,
+            "test_metric": -1
+          },
+          {
+            "id": 8,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Your task is to predict the customer's rating from 1 to 5 based on the sentiment and language used in their review. Strongly positive language (e.g., \"works great\", \"love\", \"must have\") should lead to higher ratings, while strongly negative language (e.g., \"never worked\", \"waste your time\") should lead to lower ratings. Please analyze the sentiment of the text and determine the most appropriate rating from 1 to 5. At the end, present your answer inside <answer> and </answer>, and briefly explain your reasoning. \n\n<Question>{question}</Question>",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.58,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 10,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a customer review, predict the customer's rating from 1 to 5 based on their overall satisfaction with the product. Consider the following rating criteria:\n\n- **5**: Extremely satisfied, highly recommends, positive tone, product met or exceeded expectations.\n- **4**: Mostly satisfied, some minor complaints, still recommends.\n- **3**: Neutral, mixed feelings, some positives and negatives.\n- **2**: Disappointed, significant issues, would not recommend.\n- **1**: Very dissatisfied, major problems, does not recommend.\n\nFocus on the product's performance, quality, and how well it met the customer's expectations. Ignore irrelevant or off-topic comments such as mentions of other products or unrelated details. \n\nAt the end, present your answer in <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.58,
+            "test_metric": 0.616
+          },
+          {
+            "id": 12,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the review text. Use the following guidelines to determine the rating:\n\n- The rating scale is from 1 (most negative) to 5 (most positive).\n- Carefully analyze the text, with special attention to the \"Pros\" and \"Cons\" sections.\n- Weigh the overall sentiment of the review, considering both the positive and negative aspects.\n- Strongly positive reviews (e.g., enthusiastic praise with few or no negatives) should receive a high rating (e.g., 4 or 5).\n- Reviews with significant drawbacks or dissatisfaction, despite some positives, should receive a lower rating (e.g., 2 or 3).\n- Neutral or mixed reviews without strong sentiment should receive a rating of 3.\n- Avoid being influenced by minor points or subjective opinions.\n\nAt the end, present your answer in <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.54,
+            "test_metric": -1
+          },
+          {
+            "id": 2,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.4,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 15,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:  \n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and clear indication of likelihood to repurchase.  \n- **4**: Satisfied with some minor issues, but overall positive.  \n- **3**: Neutral, with mixed feelings or some concerns, but overall acceptable.  \n- **2**: Dissatisfied with several issues but not entirely negative.  \n- **1**: Extremely dissatisfied, strong negative language, and clear indication of no likelihood to repurchase.  \n\nPay special attention to key sentiment indicators:  \n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"great value,\" \"would buy again,\" \"high quality,\" or \"worth the price\" suggest a higher rating.  \n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" or \"broke quickly\" suggest a lower rating.  \n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"great price\" indicate strong satisfaction.  \n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.  \n\nAt the end, present your final prediction in <answer> and </answer> tags. If you provide reasoning, keep it concise but clear.  \n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.82,
+            "test_metric": 0.756
+          },
+          {
+            "id": 13,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on their review. Analyze the sentiment of the text and determine if the customer is satisfied or dissatisfied. Higher ratings (5) indicate strong satisfaction, while lower ratings (1) indicate strong dissatisfaction. Consider both the title and the body of the review. Pay attention to tone, sarcasm, and mixed emotions in the text. At the end, present your answer only in <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": -1
+          },
+          {
+            "id": 3,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": 0.4,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 125,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from **1 to 5** based on the **sentiment, tone, and overall impressions** expressed in a product or service review. Your goal is to provide an accurate, well-reasoned prediction and a clear explanation of your reasoning. Follow these structured instructions carefully:\n\n---\n\n### 1. **Analyze Sentiment**\nDetermine whether the sentiment of the review is **positive**, **negative**, or **neutral**, by evaluating the **language tone** and **context**. Consider both **explicit** and **implicit** emotional cues. Words like \"amazing,\" \"love,\" \"terrible,\" or \"hate\" are strong indicators, but also pay attention to phrases like \"just okay,\" \"good enough,\" or \"not bad\" for subtle neutrality.\n\n- **Positive sentiment**: Expresses satisfaction, praise, or strong approval.\n- **Negative sentiment**: Expresses dissatisfaction, frustration, or strong disapproval.\n- **Neutral sentiment**: Expresses indifference, mixed feelings, or no strong emotion.\n\n---\n\n### 2. **Clarify Rating Meaning**\nMap the sentiment to a rating from 1 to 5 using the following **clear and distinct** criteria. Make sure to distinguish between neutral and positive reviews, especially when there are **minor criticisms** but an overall **positive tone**.\n\n| Rating | Description |\n|--------|-------------|\n| **1** = *Extremely Negative* | Strong dissatisfaction, complaints, clear negative experiences; reviewer expresses no satisfaction. |\n| **2** = *Very Negative* | Significant dissatisfaction, several negative points, but not overwhelming. |\n| **3** = *Neutral* | Indifferent, mixed opinions, or no strong sentiment; the review is generally unremarkable. |\n| **4** = *Very Positive* | Clear satisfaction with the product/service; minor drawbacks are acknowledged but overshadowed by overall approval. |\n| **5** = *Extremely Positive* | Strongly positive sentiment, high praise, no significant criticisms; the reviewer is overwhelmingly satisfied. |\n\n---\n\n### 3. **Look for Key Indicators**\nIdentify specific language patterns and phrases that support your rating decision, such as:\n- **Positive indicators**: \"Best purchase ever,\" \"Highly recommend,\" \"Extremely satisfied,\" \"Well worth it.\"\n- **Negative indicators**: \"Terrible quality,\" \"Worst experience,\" \"Hated it,\" \"Not worth it.\"\n- **Neutral indicators**: \"Just okay,\" \"Fine,\" \"No major issues,\" \"Not bad.\"\n\n---\n\n### 4. **Consider Review Structure**\nPay attention to the **title** and **body** of the review. These often contain the **most salient points** about the product or service. Look for:\n- Explicit praise or criticism\n- Context for negative comments (e.g., \"If you’re a beginner, this works\")\n- Comparisons to other products or services\n- The reviewer’s overall tone at the end (e.g., \"I’d recommend this\")\n\n---\n\n### 5. **Prioritize Overall Tone Over Minor Flaws**\nIf the review has a **mainly positive sentiment** with **minor criticisms**, focus on the **overall satisfaction**. For example, if the reviewer says, \"Only takes a long time to heat, but I’d still recommend it,\" this should typically be rated as **4** (Very Positive), not **3** (Neutral).\n\n---\n\n### 6. **Provide Justification**\nAfter making your prediction, **briefly explain** your reasoning. Include:\n- The sentiment of the review\n- Key phrases that support your rating decision\n- Why you believe the rating is appropriate (e.g., \"Despite a minor issue, the reviewer expresses strong satisfaction with the product.\")\n\n---\n\n### 7. **Final Guidelines**\n- Avoid assigning a rating of **3** if the sentiment is **clearly positive** or **neutral** but not outright negative.\n- Do not overemphasize **isolation negative comments** if the reviewer acknowledges them as **secondary or not significant**.\n- Always consider **context and tone**, not just individual words.\n- Ensure your justifications are **clear, concise, and aligned** with your rating judgment.\n\n---\n\n<Question>{question}</Question>\n\nPlease provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<justification>\n[Your clear and concise justification here]\n</justification>\n\nAt the end, ensure your answer is wrapped in **<answer>...</answer>** tags for clarity.",
+            "parent_id": 4,
+            "depth": 2,
+            "eval_metric": 0.7,
+            "test_metric": 0.646
+          },
+          {
+            "id": 4,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment, tone, and overall impressions expressed in the review. Here's how to approach this task:\n\n1. **Analyze the Sentiment**: Identify whether the review is positive, negative, or neutral. Look for emotional language, such as words like \"disappointed,\" \"amazing,\" \"awful,\" \"love,\" \"hate,\" \"satisfied,\" or \"frustrated.\"\n\n2. **Clarify Rating Meaning**:\n   - 1 = Extremely Negative (Strong dissatisfaction, complaints, negative experiences)\n   - 2 = Very Negative (Significant dissatisfaction)\n   - 3 = Neutral (Mixed or average experience)\n   - 4 = Very Positive (Satisfaction with the product/service)\n   - 5 = Extremely Positive (High satisfaction, strong praise)\n\n3. **Look for Key Indicators**: Pay attention to phrases like \"best purchase ever,\" \"terrible quality,\" \"not worth it,\" or \"highly recommend.\"\n\n4. **Consider Review Structure**: The title and body of the review often highlight the most salient points. Take note of specific details about the product or service that influenced the customer's experience.\n\n5. **Provide Justification**: Briefly explain why you assigned the rating based on the sentiment, tone, and specific content of the review.\n\n<Question>{question}</Question>\nAt the end, present your answer in <answer> and </answer> tags.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.64,
+            "test_metric": 0.696
+          },
+          {
+            "id": 6,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Ratings range from 1 (very dissatisfied) to 5 (very satisfied). If the review is short or neutral, infer the rating based on the overall tone and any explicit statements such as \"love,\" \"disappointed,\" \"easy to use,\" or \"not worth it.\" Assign the most appropriate rating based on the expressed satisfaction level. Only provide the final rating between 1 and 5, and ensure your answer is enclosed in the <answer> and </answer> tags. Do not include any additional text or explanation.\n\n<Question>{question}</Question>",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.6,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 9,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment of the review. Consider the following:  \n- A rating of 5 indicates extreme satisfaction and enthusiasm.  \n- A rating of 4 indicates strong satisfaction and positive sentiment.  \n- A rating of 3 is neutral, indicating a balanced view with some positive and negative aspects.  \n- A rating of 2 indicates dissatisfaction, with more negative than positive elements.  \n- A rating of 1 indicates extreme dissatisfaction or a major issue.  \n- Give priority to strong positive expressions like 'must have,' 'love,' 'enjoy,' 'great,' or 'recommend.'  \n- Give more weight to strong negative expressions such as 'disappointed,' 'boring,' 'not new,' or 'let down.'  \n- Be cautious with neutral or slightly negative phrasing, but do not understate strong sentiment.  \n- Consider the context of the review, including whether the reviewer is disappointed with the product, if it meets expectations, or if there are major issues with the product or service.  \n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": 0.678
+          },
+          {
+            "id": 127,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on the sentiment of a review. This rating should reflect the overall sentiment of the entire review, not just isolated phrases or keywords. Use the following guidelines carefully to make an accurate judgment:\n\n### Rating Scale and Meaning:\n- **Rating 5 (Extremely Positive):** The reviewer is extremely satisfied, enthusiastic, and recommends the product or service. Expressions like \"must have,\" \"love,\" \"amazing,\" \"recommend,\" or \"believe it’s a must-buy\" are strong indicators.\n- **Rating 4 (Very Positive):** The reviewer is highly satisfied and enjoys the product or service. They might have only slight complaints or minor disappointments, but overall, the sentiment is overwhelmingly positive.\n- **Rating 3 (Neutral / Slightly Positive):** The reviewer has a balanced view with both positive and negative elements. No strong sentiment dominates, and the review does not clearly indicate satisfaction or dissatisfaction.\n- **Rating 2 (Negative):** The reviewer is disappointed or dissatisfied. The sentiment is more negative than positive, and stronger negative expressions like \"disappointed,\" \"boring,\" \"let down,\" \"not worth it,\" or \"poor quality\" dominate the tone.\n- **Rating 1 (Extremely Negative):** The reviewer is extremely dissatisfied, and the review highlights major issues or extreme disappointment. This includes phrases like \"not recommended,\" \"terrible experience,\" \"major issue,\" or \"waste of money.\"\n\n### Instructions for Evaluation:\n1. **Prioritize strong sentiment indicators**:\n   - **Strong Positive Keywords**: \"love,\" \"recommend,\" \"enjoy,\" \"amazing,\" \"great,\" \"must have,\" \"I wouldn’t miss this,\" \"beyond expectations,\" \"top-notch.\"\n   - **Strong Negative Keywords**: \"disappointed,\" \"boring,\" \"let down,\" \"not worth it,\" \"terrible,\" \"poor quality,\" \"overhyped,\" \"not new,\" \"ruined the experience.\"\n   - These keywords should heavily influence your judgment, especially when they are used or implied in the review.\n\n2. **Be cautious with neutral or slightly negative phrasing**:\n   - Words like \"okay,\" \"so-so,\" \"not bad,\" or \"slightly disappointing\" should not be ignored, but they do not necessarily outweigh strong positive or negative signals.\n   - If the review has a mix of both, focus on the dominant sentiment.\n\n3. **Consider the reviewer’s overall tone and context**:\n   - Is the reviewer generally satisfied or dissatisfied?\n   - Does the review meet, exceed, or fall short of expectations?\n   - Are there major issues or only minor complaints?\n   - Is the review balanced with both pros and cons, or does one side clearly dominate?\n\n4. **Avoid misinterpreting sarcasm or indirect language**:\n   - Sometimes negative sentiment is expressed indirectly, through phrases like \"I was hoping for something more,\" \"it didn’t live up to the hype,\" or \"not what I expected.\"\n\n5. **Give more weight to strong expressions of dissatisfaction or satisfaction**:\n   - If the reviewer uses strong negative language, even if there are some positives, the rating should lean toward the negative.\n   - Similarly, if the reviewer strongly praises the product, even with minor critiques, the rating should lean toward the positive.\n\n6. **Always read the entire review before making a judgment**:\n   - Do not base your rating on a single sentence or phrase.\n   - Consider the cumulative sentiment across the whole text.\n\nAt the end of your evaluation, present your answer inside <answer> and </answer> tags, with only one number between them.\n\n<Question>{question}</Question>",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.68,
+            "test_metric": -1
+          },
+          {
+            "id": 128,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on the sentiment of a product or service review. Use the following guidelines to make your assessment:\n\n### Rating Scale Definition:\n- **5 (Extremely Satisfied)**: The reviewer expresses **clear, strong positive sentiment** and **enthusiasm**. They may use phrases like \"must have,\" \"love,\" \"enjoy,\" \"excellent,\" \"amazing,\" \"recommend highly,\" or \"worth every penny.\"\n- **4 (Very Satisfied)**: Strongly positive sentiment, but with **some minor gripes** or **implied room for improvement**. The overall tone is clearly favorable, but not overwhelmingly enthusiastic.\n- **3 (Neutral)**: A **balanced view** with both positive and negative elements. The reviewer may acknowledge strengths and weaknesses, or express a **neutral or indifferent stance**.\n- **2 (Dissatisfied)**: The sentiment is **negative**, with more **negative than positive elements**. The reviewer is clearly upset or unimpressed, but not in an extreme case.\n- **1 (Extremely Dissatisfied)**: The review reflects **strong negative sentiment**, often with **indications of a major issue**, **significant disappointment**, or **irreversible consequences**. This could include returning a product, major malfunction, or severe service failure.\n\n### Key Considerations:\n- **Prioritize strong sentiment markers**: Pay close attention to **strong positive expressions** (e.g., \"love,\" \"amazing\") and **strong negative expressions** (e.g., \"disappointed,\" \"terrible,\" \"let down\").\n- **Context is key**: Consider whether the product **met expectations**, whether there was a **major issue or failure**, or whether the reviewer **strongly recommends or avoids** the product.\n- **Be cautious with subtle or mixed sentiment**: Avoid underestimating strong sentiment even if the language is more neutral. **Filter out neutral or mixed opinions if they do not clearly lean toward a rating**.\n- **Differentiate between dissatisfaction and extreme dissatisfaction**: A **weighted negative tone**, **irreversible consequences**, or a **major service failure** should trigger a rating of **1**.\n- **Be specific with wording**: Use **clear examples** for each rating to guide your decision. Consider the **duration of the review**, the **tone of the language**, and the **relevance to the product or service**.\n- **Focus on the overall sentiment and tone**, not just isolated words, to determine the most appropriate rating.\n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.62,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 130,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on their review of a product. Use the following rating criteria to guide your prediction:\n\n- **5 (Extremely Satisfied)**: The customer expresses strong positive sentiment, highly recommends the product, and the product clearly met or exceeded their expectations in terms of performance and quality. There are no significant complaints, and the review is overwhelmingly positive.\n\n- **4 (Mostly Satisfied)**: The customer has mostly positive feedback, with some minor complaints or suggestions for improvement. They may mention a few issues, but they still recommend the product and overall express satisfaction.\n\n- **3 (Neutral)**: The review contains mixed sentiments—some positive and some negative. The customer may have experienced both benefits and drawbacks. They neither strongly recommend nor strongly discourage the product.\n\n- **2 (Disappointed)**: The customer expresses dissatisfaction with the product. They mention significant issues or problems that impacted their experience. They may not recommend the product, or they are hesitant to do so.\n\n- **1 (Very Dissatisfied)**: The customer is extremely unhappy with the product. They describe major problems or failures that prevented the product from meeting their expectations. They clearly do not recommend the product.\n\n### Key Guidelines for Evaluation:\n\n1. **Focus on the Product Itself**:\n   - Pay special attention to the product's **performance**, **quality**, and **how well it met the customer's expectations**.\n   - Ignore any comments about other products, unrelated details, or promotional content. Only focus on the product in question.\n\n2. **Interpret Mixed Feelings Carefully**:\n   - If the review has both positive and negative aspects, weigh the **relative importance** of each. For example, if a customer praises a feature but has a **minor complaint**, it may still be a 4, not a 5.\n   - If the negatives **significantly impact** the overall experience (e.g., the product doesn’t function as expected), the rating may drop to a 3 or 2.\n\n3. **Understand the Role of Context**:\n   - If the customer is explaining constraints (e.g., \"we just painted the wall\") that prevent the product from working as intended, this is not a **negative review** but a **contextual limitation**. Do not penalize the product simply because the customer’s setup isn’t ideal.\n\n4. **Clarify the Message of \"Recommend\"**:\n   - If a customer says, “I’d recommend this product,” that is a strong indicator of a 4 or 5.\n   - If they say, “I would not recommend this product,” that is a strong indicator of a 2 or 1.\n   - If they imply a recommendation (e.g., talk about positive aspects and don’t mention significant problems), that leans more toward a 4–5.\n   - If they express dissatisfaction or issues that prevent a recommendation, move toward a 2 or 1.\n\n5. **Carefully Weigh the Tone and Impact**:\n   - Avoid assigning a 5 to a review with any complaint, even a minor one. A 5 is only for reviews that are **entirely positive** with no criticism.\n   - Avoid assigning a 1 unless the customer explicitly states they are **very dissatisfied** or the product **failed dramatically**.\n\n6. **Guidance for Misleading or Ambiguous Statements**:\n   - If the customer says something like “It's not the company's fault,” it does not imply dissatisfaction; it may just be an explanation.\n   - If the customer expresses frustration without clearly stating that the product **failed to meet expectations**, this may still be a 3 or 4.\n   - If the customer expresses confusion or uncertainty (e.g., “I didn’t realize it was not tension-mounted”), this might indicate a problem with **clarity of product information**, but not necessarily dissatisfaction with the product itself.\n\n### Final Instructions:\n\n- Read the entire review carefully.\n- Identify any **key product features** or **issues** the customer mentions that directly affect their experience.\n- Determine the **overall sentiment** (positive, neutral, negative).\n- Consider whether the **product met or exceeded expectations**.\n- Assign the most appropriate rating from 1 to 5 based on your analysis.\n- Do **not** include any explanation, just the final rating in <answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 10,
+            "depth": 2,
+            "eval_metric": 0.62,
+            "test_metric": 0.608
+          },
+          {
+            "id": 131,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's star rating (on a scale of 1 to 5) based on their review of a product. Your goal is to determine the customer's **overall satisfaction** with the product by analyzing their comments about **performance, quality, reliability, and how well the product met their expectations**. Ignore any irrelevant or off-topic comments, such as mentions of other products, unrelated details, or non-product-specific opinions.\n\n### Rating Criteria:\n\n- **5 (Extremely Satisfied)**:  \n  The customer is very happy with the product. They express clear satisfaction, may strongly recommend it, and the product clearly exceeded or met their expectations. The tone is overwhelmingly positive, and there are no significant complaints.\n\n- **4 (Mostly Satisfied)**:  \n  The customer is generally happy with the product but may mention **one or two minor issues** (e.g., slight design flaws, small usability concerns). Despite these, the product still performs well, and they may recommend it. The positives outweigh the negatives.\n\n- **3 (Neutral or Mixed Feelings)**:  \n  The customer has **mixed opinions**, with both positive and negative points. There may be **a few notable issues** or **some aspects that didn't meet expectations**, but the product is generally acceptable. The customer may be neutral in their recommendation, or still use it despite reservations.\n\n- **2 (Disappointed)**:  \n  The customer is **somewhat dissatisfied** due to **significant issues** that affect the product's functionality or usability. There may be multiple problems, or a single major issue that impacts the overall experience. The customer may no longer recommend the product, but not completely condemn it.\n\n- **1 (Very Dissatisfied)**:  \n  The customer is **extremely unhappy** with the product. They mention **major problems** affecting performance, quality, or usability. The product likely failed to meet basic expectations, and the customer **does not recommend** it.\n\n### Instructions for Evaluation:\n\n1. **Focus on the Product**: Concentrate on how well the product performed, its quality, and how it met the customer's expectations. Ignore off-topic comments (e.g., about other brands, personal opinions on parenting, or unrelated services).\n\n2. **Consider the Weight of Complaints and Positives**:\n   - If the review has mixed comments (positive and negative), determine whether the **positives outweigh the negatives** or vice versa.\n   - Do not rely solely on the presence of \"recommend\" or \"not recommend\" statements—evaluate the **overall satisfaction** based on the product's performance.\n\n3. **Use the Tone as Guidance, Not a Rule**:\n   - A **positive tone** with one or two minor issues → Consider a 4.\n   - A **neutral tone** with a few notable complaints → Consider a 3.\n   - A **negative or frustrated tone** with significant issues → Consider a 2 or 1.\n\n4. **Look for Patterns in Complaints**:\n   - If the customer mentions **multiple issues** that affect the core functionality, prioritize the impact over the number of complaints.\n   - If the product has **real or perceived safety issues**, this may lower the rating significantly.\n\n5. **Assess Expectations**:\n   - Consider what the customer expected from the product and whether it was **met or exceeded**.\n   - If the product fell short of expectations, it may result in a lower rating, even if there are no major complaints.\n\n### Please provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+            "parent_id": 10,
+            "depth": 2,
+            "eval_metric": 0.6,
+            "test_metric": 0.588
+          },
+          {
+            "id": 10,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a customer review, predict the customer's rating from 1 to 5 based on their overall satisfaction with the product. Consider the following rating criteria:\n\n- **5**: Extremely satisfied, highly recommends, positive tone, product met or exceeded expectations.\n- **4**: Mostly satisfied, some minor complaints, still recommends.\n- **3**: Neutral, mixed feelings, some positives and negatives.\n- **2**: Disappointed, significant issues, would not recommend.\n- **1**: Very dissatisfied, major problems, does not recommend.\n\nFocus on the product's performance, quality, and how well it met the customer's expectations. Ignore irrelevant or off-topic comments such as mentions of other products or unrelated details. \n\nAt the end, present your answer in <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.58,
+            "test_metric": 0.616
+          }
+        ],
+        [
+          {
+            "id": 15,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:  \n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and clear indication of likelihood to repurchase.  \n- **4**: Satisfied with some minor issues, but overall positive.  \n- **3**: Neutral, with mixed feelings or some concerns, but overall acceptable.  \n- **2**: Dissatisfied with several issues but not entirely negative.  \n- **1**: Extremely dissatisfied, strong negative language, and clear indication of no likelihood to repurchase.  \n\nPay special attention to key sentiment indicators:  \n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"great value,\" \"would buy again,\" \"high quality,\" or \"worth the price\" suggest a higher rating.  \n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" or \"broke quickly\" suggest a lower rating.  \n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"great price\" indicate strong satisfaction.  \n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.  \n\nAt the end, present your final prediction in <answer> and </answer> tags. If you provide reasoning, keep it concise but clear.  \n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.82,
+            "test_metric": 0.756
+          },
+          {
+            "id": 135,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:\n\n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and a clear indication of likelihood to repurchase (e.g., \"I’ll definitely buy again\" or \"best purchase I’ve made\").\n- **4**: Satisfied with minor issues, but overall positive. May still be likely to repurchase. Example: a few small complaints, but the product is otherwise good and the user is still happy overall.\n- **3**: Neutral or mixed feelings, where the review has both positive and negative elements. The user is not dissatisfied but not fully satisfied either. Example: a few concerns, but no strong negative sentiment.\n- **2**: Dissatisfied with several issues, but not entirely negative. The review reflects frustration or disappointment, though the user is not completely unsatisfied. Example: multiple complaints, but the product is not completely unusable.\n- **1**: Extremely dissatisfied, with strong negative language, clear lack of satisfaction, and a clear indication of no likelihood to repurchase. Example: \"waste of money,\" \"would not recommend,\" \"broke immediately.\"\n\n### Key Sentiment Indicators:\n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"high quality,\" \"great value,\" \"worth the price,\" \"would buy again,\" or phrases like \"I would definitely get again\" suggest a higher rating.\n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" \"broke quickly,\" or \"not worth the price\" suggest a lower rating.\n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"it does what it's supposed to\" indicate strong satisfaction.\n- **Implicit negativity**: Phrases such as \"I’m not happy with this,\" \"clearly not what I expected,\" or \"disappointing\" suggest dissatisfaction.\n\n### Additional Considerations:\n- **No explicit complaints = Positive or neutral** (e.g., \"as advertised\" doesn’t mean the review is negative; it can be neutral or positive).\n- **Look for emotional nuance**: Pay attention to tonal shifts, sarcasm, or subtle disappointment.\n- **Prioritize strong positive language over minor complaints** unless they significantly impact the user experience.\n- **Repurchasing is a key indicator** of satisfaction: \"I would buy again\" is strong evidence of a higher rating.\n- **Be careful with neutral or passive language**—it may not indicate dissatisfaction, but it also may not convey strong satisfaction. Always evaluate based on the full context and sentiment.\n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.\n\nAt the end, present your final prediction in `<answer>` and `</answer>` tags. If you provide reasoning, keep it concise but clear.\n\n<Question>{question}</Question>",
+            "parent_id": 15,
+            "depth": 2,
+            "eval_metric": 0.76,
+            "test_metric": 0.76
+          },
+          {
+            "id": 13,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on their review. Analyze the sentiment of the text and determine if the customer is satisfied or dissatisfied. Higher ratings (5) indicate strong satisfaction, while lower ratings (1) indicate strong dissatisfaction. Consider both the title and the body of the review. Pay attention to tone, sarcasm, and mixed emotions in the text. At the end, present your answer only in <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 125,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from **1 to 5** based on the **sentiment, tone, and overall impressions** expressed in a product or service review. Your goal is to provide an accurate, well-reasoned prediction and a clear explanation of your reasoning. Follow these structured instructions carefully:\n\n---\n\n### 1. **Analyze Sentiment**\nDetermine whether the sentiment of the review is **positive**, **negative**, or **neutral**, by evaluating the **language tone** and **context**. Consider both **explicit** and **implicit** emotional cues. Words like \"amazing,\" \"love,\" \"terrible,\" or \"hate\" are strong indicators, but also pay attention to phrases like \"just okay,\" \"good enough,\" or \"not bad\" for subtle neutrality.\n\n- **Positive sentiment**: Expresses satisfaction, praise, or strong approval.\n- **Negative sentiment**: Expresses dissatisfaction, frustration, or strong disapproval.\n- **Neutral sentiment**: Expresses indifference, mixed feelings, or no strong emotion.\n\n---\n\n### 2. **Clarify Rating Meaning**\nMap the sentiment to a rating from 1 to 5 using the following **clear and distinct** criteria. Make sure to distinguish between neutral and positive reviews, especially when there are **minor criticisms** but an overall **positive tone**.\n\n| Rating | Description |\n|--------|-------------|\n| **1** = *Extremely Negative* | Strong dissatisfaction, complaints, clear negative experiences; reviewer expresses no satisfaction. |\n| **2** = *Very Negative* | Significant dissatisfaction, several negative points, but not overwhelming. |\n| **3** = *Neutral* | Indifferent, mixed opinions, or no strong sentiment; the review is generally unremarkable. |\n| **4** = *Very Positive* | Clear satisfaction with the product/service; minor drawbacks are acknowledged but overshadowed by overall approval. |\n| **5** = *Extremely Positive* | Strongly positive sentiment, high praise, no significant criticisms; the reviewer is overwhelmingly satisfied. |\n\n---\n\n### 3. **Look for Key Indicators**\nIdentify specific language patterns and phrases that support your rating decision, such as:\n- **Positive indicators**: \"Best purchase ever,\" \"Highly recommend,\" \"Extremely satisfied,\" \"Well worth it.\"\n- **Negative indicators**: \"Terrible quality,\" \"Worst experience,\" \"Hated it,\" \"Not worth it.\"\n- **Neutral indicators**: \"Just okay,\" \"Fine,\" \"No major issues,\" \"Not bad.\"\n\n---\n\n### 4. **Consider Review Structure**\nPay attention to the **title** and **body** of the review. These often contain the **most salient points** about the product or service. Look for:\n- Explicit praise or criticism\n- Context for negative comments (e.g., \"If you’re a beginner, this works\")\n- Comparisons to other products or services\n- The reviewer’s overall tone at the end (e.g., \"I’d recommend this\")\n\n---\n\n### 5. **Prioritize Overall Tone Over Minor Flaws**\nIf the review has a **mainly positive sentiment** with **minor criticisms**, focus on the **overall satisfaction**. For example, if the reviewer says, \"Only takes a long time to heat, but I’d still recommend it,\" this should typically be rated as **4** (Very Positive), not **3** (Neutral).\n\n---\n\n### 6. **Provide Justification**\nAfter making your prediction, **briefly explain** your reasoning. Include:\n- The sentiment of the review\n- Key phrases that support your rating decision\n- Why you believe the rating is appropriate (e.g., \"Despite a minor issue, the reviewer expresses strong satisfaction with the product.\")\n\n---\n\n### 7. **Final Guidelines**\n- Avoid assigning a rating of **3** if the sentiment is **clearly positive** or **neutral** but not outright negative.\n- Do not overemphasize **isolation negative comments** if the reviewer acknowledges them as **secondary or not significant**.\n- Always consider **context and tone**, not just individual words.\n- Ensure your justifications are **clear, concise, and aligned** with your rating judgment.\n\n---\n\n<Question>{question}</Question>\n\nPlease provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<justification>\n[Your clear and concise justification here]\n</justification>\n\nAt the end, ensure your answer is wrapped in **<answer>...</answer>** tags for clarity.",
+            "parent_id": 4,
+            "depth": 2,
+            "eval_metric": 0.7,
+            "test_metric": 0.646
+          },
+          {
+            "id": 4,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment, tone, and overall impressions expressed in the review. Here's how to approach this task:\n\n1. **Analyze the Sentiment**: Identify whether the review is positive, negative, or neutral. Look for emotional language, such as words like \"disappointed,\" \"amazing,\" \"awful,\" \"love,\" \"hate,\" \"satisfied,\" or \"frustrated.\"\n\n2. **Clarify Rating Meaning**:\n   - 1 = Extremely Negative (Strong dissatisfaction, complaints, negative experiences)\n   - 2 = Very Negative (Significant dissatisfaction)\n   - 3 = Neutral (Mixed or average experience)\n   - 4 = Very Positive (Satisfaction with the product/service)\n   - 5 = Extremely Positive (High satisfaction, strong praise)\n\n3. **Look for Key Indicators**: Pay attention to phrases like \"best purchase ever,\" \"terrible quality,\" \"not worth it,\" or \"highly recommend.\"\n\n4. **Consider Review Structure**: The title and body of the review often highlight the most salient points. Take note of specific details about the product or service that influenced the customer's experience.\n\n5. **Provide Justification**: Briefly explain why you assigned the rating based on the sentiment, tone, and specific content of the review.\n\n<Question>{question}</Question>\nAt the end, present your answer in <answer> and </answer> tags.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.64,
+            "test_metric": 0.696
+          },
+          {
+            "id": 6,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Ratings range from 1 (very dissatisfied) to 5 (very satisfied). If the review is short or neutral, infer the rating based on the overall tone and any explicit statements such as \"love,\" \"disappointed,\" \"easy to use,\" or \"not worth it.\" Assign the most appropriate rating based on the expressed satisfaction level. Only provide the final rating between 1 and 5, and ensure your answer is enclosed in the <answer> and </answer> tags. Do not include any additional text or explanation.\n\n<Question>{question}</Question>",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.6,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 9,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment of the review. Consider the following:  \n- A rating of 5 indicates extreme satisfaction and enthusiasm.  \n- A rating of 4 indicates strong satisfaction and positive sentiment.  \n- A rating of 3 is neutral, indicating a balanced view with some positive and negative aspects.  \n- A rating of 2 indicates dissatisfaction, with more negative than positive elements.  \n- A rating of 1 indicates extreme dissatisfaction or a major issue.  \n- Give priority to strong positive expressions like 'must have,' 'love,' 'enjoy,' 'great,' or 'recommend.'  \n- Give more weight to strong negative expressions such as 'disappointed,' 'boring,' 'not new,' or 'let down.'  \n- Be cautious with neutral or slightly negative phrasing, but do not understate strong sentiment.  \n- Consider the context of the review, including whether the reviewer is disappointed with the product, if it meets expectations, or if there are major issues with the product or service.  \n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": 0.678
+          },
+          {
+            "id": 127,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on the sentiment of a review. This rating should reflect the overall sentiment of the entire review, not just isolated phrases or keywords. Use the following guidelines carefully to make an accurate judgment:\n\n### Rating Scale and Meaning:\n- **Rating 5 (Extremely Positive):** The reviewer is extremely satisfied, enthusiastic, and recommends the product or service. Expressions like \"must have,\" \"love,\" \"amazing,\" \"recommend,\" or \"believe it’s a must-buy\" are strong indicators.\n- **Rating 4 (Very Positive):** The reviewer is highly satisfied and enjoys the product or service. They might have only slight complaints or minor disappointments, but overall, the sentiment is overwhelmingly positive.\n- **Rating 3 (Neutral / Slightly Positive):** The reviewer has a balanced view with both positive and negative elements. No strong sentiment dominates, and the review does not clearly indicate satisfaction or dissatisfaction.\n- **Rating 2 (Negative):** The reviewer is disappointed or dissatisfied. The sentiment is more negative than positive, and stronger negative expressions like \"disappointed,\" \"boring,\" \"let down,\" \"not worth it,\" or \"poor quality\" dominate the tone.\n- **Rating 1 (Extremely Negative):** The reviewer is extremely dissatisfied, and the review highlights major issues or extreme disappointment. This includes phrases like \"not recommended,\" \"terrible experience,\" \"major issue,\" or \"waste of money.\"\n\n### Instructions for Evaluation:\n1. **Prioritize strong sentiment indicators**:\n   - **Strong Positive Keywords**: \"love,\" \"recommend,\" \"enjoy,\" \"amazing,\" \"great,\" \"must have,\" \"I wouldn’t miss this,\" \"beyond expectations,\" \"top-notch.\"\n   - **Strong Negative Keywords**: \"disappointed,\" \"boring,\" \"let down,\" \"not worth it,\" \"terrible,\" \"poor quality,\" \"overhyped,\" \"not new,\" \"ruined the experience.\"\n   - These keywords should heavily influence your judgment, especially when they are used or implied in the review.\n\n2. **Be cautious with neutral or slightly negative phrasing**:\n   - Words like \"okay,\" \"so-so,\" \"not bad,\" or \"slightly disappointing\" should not be ignored, but they do not necessarily outweigh strong positive or negative signals.\n   - If the review has a mix of both, focus on the dominant sentiment.\n\n3. **Consider the reviewer’s overall tone and context**:\n   - Is the reviewer generally satisfied or dissatisfied?\n   - Does the review meet, exceed, or fall short of expectations?\n   - Are there major issues or only minor complaints?\n   - Is the review balanced with both pros and cons, or does one side clearly dominate?\n\n4. **Avoid misinterpreting sarcasm or indirect language**:\n   - Sometimes negative sentiment is expressed indirectly, through phrases like \"I was hoping for something more,\" \"it didn’t live up to the hype,\" or \"not what I expected.\"\n\n5. **Give more weight to strong expressions of dissatisfaction or satisfaction**:\n   - If the reviewer uses strong negative language, even if there are some positives, the rating should lean toward the negative.\n   - Similarly, if the reviewer strongly praises the product, even with minor critiques, the rating should lean toward the positive.\n\n6. **Always read the entire review before making a judgment**:\n   - Do not base your rating on a single sentence or phrase.\n   - Consider the cumulative sentiment across the whole text.\n\nAt the end of your evaluation, present your answer inside <answer> and </answer> tags, with only one number between them.\n\n<Question>{question}</Question>",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.68,
+            "test_metric": -1
+          },
+          {
+            "id": 128,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on the sentiment of a product or service review. Use the following guidelines to make your assessment:\n\n### Rating Scale Definition:\n- **5 (Extremely Satisfied)**: The reviewer expresses **clear, strong positive sentiment** and **enthusiasm**. They may use phrases like \"must have,\" \"love,\" \"enjoy,\" \"excellent,\" \"amazing,\" \"recommend highly,\" or \"worth every penny.\"\n- **4 (Very Satisfied)**: Strongly positive sentiment, but with **some minor gripes** or **implied room for improvement**. The overall tone is clearly favorable, but not overwhelmingly enthusiastic.\n- **3 (Neutral)**: A **balanced view** with both positive and negative elements. The reviewer may acknowledge strengths and weaknesses, or express a **neutral or indifferent stance**.\n- **2 (Dissatisfied)**: The sentiment is **negative**, with more **negative than positive elements**. The reviewer is clearly upset or unimpressed, but not in an extreme case.\n- **1 (Extremely Dissatisfied)**: The review reflects **strong negative sentiment**, often with **indications of a major issue**, **significant disappointment**, or **irreversible consequences**. This could include returning a product, major malfunction, or severe service failure.\n\n### Key Considerations:\n- **Prioritize strong sentiment markers**: Pay close attention to **strong positive expressions** (e.g., \"love,\" \"amazing\") and **strong negative expressions** (e.g., \"disappointed,\" \"terrible,\" \"let down\").\n- **Context is key**: Consider whether the product **met expectations**, whether there was a **major issue or failure**, or whether the reviewer **strongly recommends or avoids** the product.\n- **Be cautious with subtle or mixed sentiment**: Avoid underestimating strong sentiment even if the language is more neutral. **Filter out neutral or mixed opinions if they do not clearly lean toward a rating**.\n- **Differentiate between dissatisfaction and extreme dissatisfaction**: A **weighted negative tone**, **irreversible consequences**, or a **major service failure** should trigger a rating of **1**.\n- **Be specific with wording**: Use **clear examples** for each rating to guide your decision. Consider the **duration of the review**, the **tone of the language**, and the **relevance to the product or service**.\n- **Focus on the overall sentiment and tone**, not just isolated words, to determine the most appropriate rating.\n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.62,
+            "test_metric": -1
+          }
+        ],
+        [
+          {
+            "id": 130,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on their review of a product. Use the following rating criteria to guide your prediction:\n\n- **5 (Extremely Satisfied)**: The customer expresses strong positive sentiment, highly recommends the product, and the product clearly met or exceeded their expectations in terms of performance and quality. There are no significant complaints, and the review is overwhelmingly positive.\n\n- **4 (Mostly Satisfied)**: The customer has mostly positive feedback, with some minor complaints or suggestions for improvement. They may mention a few issues, but they still recommend the product and overall express satisfaction.\n\n- **3 (Neutral)**: The review contains mixed sentiments—some positive and some negative. The customer may have experienced both benefits and drawbacks. They neither strongly recommend nor strongly discourage the product.\n\n- **2 (Disappointed)**: The customer expresses dissatisfaction with the product. They mention significant issues or problems that impacted their experience. They may not recommend the product, or they are hesitant to do so.\n\n- **1 (Very Dissatisfied)**: The customer is extremely unhappy with the product. They describe major problems or failures that prevented the product from meeting their expectations. They clearly do not recommend the product.\n\n### Key Guidelines for Evaluation:\n\n1. **Focus on the Product Itself**:\n   - Pay special attention to the product's **performance**, **quality**, and **how well it met the customer's expectations**.\n   - Ignore any comments about other products, unrelated details, or promotional content. Only focus on the product in question.\n\n2. **Interpret Mixed Feelings Carefully**:\n   - If the review has both positive and negative aspects, weigh the **relative importance** of each. For example, if a customer praises a feature but has a **minor complaint**, it may still be a 4, not a 5.\n   - If the negatives **significantly impact** the overall experience (e.g., the product doesn’t function as expected), the rating may drop to a 3 or 2.\n\n3. **Understand the Role of Context**:\n   - If the customer is explaining constraints (e.g., \"we just painted the wall\") that prevent the product from working as intended, this is not a **negative review** but a **contextual limitation**. Do not penalize the product simply because the customer’s setup isn’t ideal.\n\n4. **Clarify the Message of \"Recommend\"**:\n   - If a customer says, “I’d recommend this product,” that is a strong indicator of a 4 or 5.\n   - If they say, “I would not recommend this product,” that is a strong indicator of a 2 or 1.\n   - If they imply a recommendation (e.g., talk about positive aspects and don’t mention significant problems), that leans more toward a 4–5.\n   - If they express dissatisfaction or issues that prevent a recommendation, move toward a 2 or 1.\n\n5. **Carefully Weigh the Tone and Impact**:\n   - Avoid assigning a 5 to a review with any complaint, even a minor one. A 5 is only for reviews that are **entirely positive** with no criticism.\n   - Avoid assigning a 1 unless the customer explicitly states they are **very dissatisfied** or the product **failed dramatically**.\n\n6. **Guidance for Misleading or Ambiguous Statements**:\n   - If the customer says something like “It's not the company's fault,” it does not imply dissatisfaction; it may just be an explanation.\n   - If the customer expresses frustration without clearly stating that the product **failed to meet expectations**, this may still be a 3 or 4.\n   - If the customer expresses confusion or uncertainty (e.g., “I didn’t realize it was not tension-mounted”), this might indicate a problem with **clarity of product information**, but not necessarily dissatisfaction with the product itself.\n\n### Final Instructions:\n\n- Read the entire review carefully.\n- Identify any **key product features** or **issues** the customer mentions that directly affect their experience.\n- Determine the **overall sentiment** (positive, neutral, negative).\n- Consider whether the **product met or exceeded expectations**.\n- Assign the most appropriate rating from 1 to 5 based on your analysis.\n- Do **not** include any explanation, just the final rating in <answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 10,
+            "depth": 2,
+            "eval_metric": 0.62,
+            "test_metric": 0.608
+          },
+          {
+            "id": 131,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's star rating (on a scale of 1 to 5) based on their review of a product. Your goal is to determine the customer's **overall satisfaction** with the product by analyzing their comments about **performance, quality, reliability, and how well the product met their expectations**. Ignore any irrelevant or off-topic comments, such as mentions of other products, unrelated details, or non-product-specific opinions.\n\n### Rating Criteria:\n\n- **5 (Extremely Satisfied)**:  \n  The customer is very happy with the product. They express clear satisfaction, may strongly recommend it, and the product clearly exceeded or met their expectations. The tone is overwhelmingly positive, and there are no significant complaints.\n\n- **4 (Mostly Satisfied)**:  \n  The customer is generally happy with the product but may mention **one or two minor issues** (e.g., slight design flaws, small usability concerns). Despite these, the product still performs well, and they may recommend it. The positives outweigh the negatives.\n\n- **3 (Neutral or Mixed Feelings)**:  \n  The customer has **mixed opinions**, with both positive and negative points. There may be **a few notable issues** or **some aspects that didn't meet expectations**, but the product is generally acceptable. The customer may be neutral in their recommendation, or still use it despite reservations.\n\n- **2 (Disappointed)**:  \n  The customer is **somewhat dissatisfied** due to **significant issues** that affect the product's functionality or usability. There may be multiple problems, or a single major issue that impacts the overall experience. The customer may no longer recommend the product, but not completely condemn it.\n\n- **1 (Very Dissatisfied)**:  \n  The customer is **extremely unhappy** with the product. They mention **major problems** affecting performance, quality, or usability. The product likely failed to meet basic expectations, and the customer **does not recommend** it.\n\n### Instructions for Evaluation:\n\n1. **Focus on the Product**: Concentrate on how well the product performed, its quality, and how it met the customer's expectations. Ignore off-topic comments (e.g., about other brands, personal opinions on parenting, or unrelated services).\n\n2. **Consider the Weight of Complaints and Positives**:\n   - If the review has mixed comments (positive and negative), determine whether the **positives outweigh the negatives** or vice versa.\n   - Do not rely solely on the presence of \"recommend\" or \"not recommend\" statements—evaluate the **overall satisfaction** based on the product's performance.\n\n3. **Use the Tone as Guidance, Not a Rule**:\n   - A **positive tone** with one or two minor issues → Consider a 4.\n   - A **neutral tone** with a few notable complaints → Consider a 3.\n   - A **negative or frustrated tone** with significant issues → Consider a 2 or 1.\n\n4. **Look for Patterns in Complaints**:\n   - If the customer mentions **multiple issues** that affect the core functionality, prioritize the impact over the number of complaints.\n   - If the product has **real or perceived safety issues**, this may lower the rating significantly.\n\n5. **Assess Expectations**:\n   - Consider what the customer expected from the product and whether it was **met or exceeded**.\n   - If the product fell short of expectations, it may result in a lower rating, even if there are no major complaints.\n\n### Please provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+            "parent_id": 10,
+            "depth": 2,
+            "eval_metric": 0.6,
+            "test_metric": 0.588
+          },
+          {
+            "id": 10,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a customer review, predict the customer's rating from 1 to 5 based on their overall satisfaction with the product. Consider the following rating criteria:\n\n- **5**: Extremely satisfied, highly recommends, positive tone, product met or exceeded expectations.\n- **4**: Mostly satisfied, some minor complaints, still recommends.\n- **3**: Neutral, mixed feelings, some positives and negatives.\n- **2**: Disappointed, significant issues, would not recommend.\n- **1**: Very dissatisfied, major problems, does not recommend.\n\nFocus on the product's performance, quality, and how well it met the customer's expectations. Ignore irrelevant or off-topic comments such as mentions of other products or unrelated details. \n\nAt the end, present your answer in <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.58,
+            "test_metric": 0.616
+          }
+        ],
+        [
+          {
+            "id": 15,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:  \n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and clear indication of likelihood to repurchase.  \n- **4**: Satisfied with some minor issues, but overall positive.  \n- **3**: Neutral, with mixed feelings or some concerns, but overall acceptable.  \n- **2**: Dissatisfied with several issues but not entirely negative.  \n- **1**: Extremely dissatisfied, strong negative language, and clear indication of no likelihood to repurchase.  \n\nPay special attention to key sentiment indicators:  \n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"great value,\" \"would buy again,\" \"high quality,\" or \"worth the price\" suggest a higher rating.  \n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" or \"broke quickly\" suggest a lower rating.  \n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"great price\" indicate strong satisfaction.  \n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.  \n\nAt the end, present your final prediction in <answer> and </answer> tags. If you provide reasoning, keep it concise but clear.  \n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.82,
+            "test_metric": 0.756
+          },
+          {
+            "id": 135,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:\n\n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and a clear indication of likelihood to repurchase (e.g., \"I’ll definitely buy again\" or \"best purchase I’ve made\").\n- **4**: Satisfied with minor issues, but overall positive. May still be likely to repurchase. Example: a few small complaints, but the product is otherwise good and the user is still happy overall.\n- **3**: Neutral or mixed feelings, where the review has both positive and negative elements. The user is not dissatisfied but not fully satisfied either. Example: a few concerns, but no strong negative sentiment.\n- **2**: Dissatisfied with several issues, but not entirely negative. The review reflects frustration or disappointment, though the user is not completely unsatisfied. Example: multiple complaints, but the product is not completely unusable.\n- **1**: Extremely dissatisfied, with strong negative language, clear lack of satisfaction, and a clear indication of no likelihood to repurchase. Example: \"waste of money,\" \"would not recommend,\" \"broke immediately.\"\n\n### Key Sentiment Indicators:\n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"high quality,\" \"great value,\" \"worth the price,\" \"would buy again,\" or phrases like \"I would definitely get again\" suggest a higher rating.\n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" \"broke quickly,\" or \"not worth the price\" suggest a lower rating.\n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"it does what it's supposed to\" indicate strong satisfaction.\n- **Implicit negativity**: Phrases such as \"I’m not happy with this,\" \"clearly not what I expected,\" or \"disappointing\" suggest dissatisfaction.\n\n### Additional Considerations:\n- **No explicit complaints = Positive or neutral** (e.g., \"as advertised\" doesn’t mean the review is negative; it can be neutral or positive).\n- **Look for emotional nuance**: Pay attention to tonal shifts, sarcasm, or subtle disappointment.\n- **Prioritize strong positive language over minor complaints** unless they significantly impact the user experience.\n- **Repurchasing is a key indicator** of satisfaction: \"I would buy again\" is strong evidence of a higher rating.\n- **Be careful with neutral or passive language**—it may not indicate dissatisfaction, but it also may not convey strong satisfaction. Always evaluate based on the full context and sentiment.\n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.\n\nAt the end, present your final prediction in `<answer>` and `</answer>` tags. If you provide reasoning, keep it concise but clear.\n\n<Question>{question}</Question>",
+            "parent_id": 15,
+            "depth": 2,
+            "eval_metric": 0.76,
+            "test_metric": 0.76
+          },
+          {
+            "id": 13,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on their review. Analyze the sentiment of the text and determine if the customer is satisfied or dissatisfied. Higher ratings (5) indicate strong satisfaction, while lower ratings (1) indicate strong dissatisfaction. Consider both the title and the body of the review. Pay attention to tone, sarcasm, and mixed emotions in the text. At the end, present your answer only in <answer> and </answer>.\n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": -1
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 125,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from **1 to 5** based on the **sentiment, tone, and overall impressions** expressed in a product or service review. Your goal is to provide an accurate, well-reasoned prediction and a clear explanation of your reasoning. Follow these structured instructions carefully:\n\n---\n\n### 1. **Analyze Sentiment**\nDetermine whether the sentiment of the review is **positive**, **negative**, or **neutral**, by evaluating the **language tone** and **context**. Consider both **explicit** and **implicit** emotional cues. Words like \"amazing,\" \"love,\" \"terrible,\" or \"hate\" are strong indicators, but also pay attention to phrases like \"just okay,\" \"good enough,\" or \"not bad\" for subtle neutrality.\n\n- **Positive sentiment**: Expresses satisfaction, praise, or strong approval.\n- **Negative sentiment**: Expresses dissatisfaction, frustration, or strong disapproval.\n- **Neutral sentiment**: Expresses indifference, mixed feelings, or no strong emotion.\n\n---\n\n### 2. **Clarify Rating Meaning**\nMap the sentiment to a rating from 1 to 5 using the following **clear and distinct** criteria. Make sure to distinguish between neutral and positive reviews, especially when there are **minor criticisms** but an overall **positive tone**.\n\n| Rating | Description |\n|--------|-------------|\n| **1** = *Extremely Negative* | Strong dissatisfaction, complaints, clear negative experiences; reviewer expresses no satisfaction. |\n| **2** = *Very Negative* | Significant dissatisfaction, several negative points, but not overwhelming. |\n| **3** = *Neutral* | Indifferent, mixed opinions, or no strong sentiment; the review is generally unremarkable. |\n| **4** = *Very Positive* | Clear satisfaction with the product/service; minor drawbacks are acknowledged but overshadowed by overall approval. |\n| **5** = *Extremely Positive* | Strongly positive sentiment, high praise, no significant criticisms; the reviewer is overwhelmingly satisfied. |\n\n---\n\n### 3. **Look for Key Indicators**\nIdentify specific language patterns and phrases that support your rating decision, such as:\n- **Positive indicators**: \"Best purchase ever,\" \"Highly recommend,\" \"Extremely satisfied,\" \"Well worth it.\"\n- **Negative indicators**: \"Terrible quality,\" \"Worst experience,\" \"Hated it,\" \"Not worth it.\"\n- **Neutral indicators**: \"Just okay,\" \"Fine,\" \"No major issues,\" \"Not bad.\"\n\n---\n\n### 4. **Consider Review Structure**\nPay attention to the **title** and **body** of the review. These often contain the **most salient points** about the product or service. Look for:\n- Explicit praise or criticism\n- Context for negative comments (e.g., \"If you’re a beginner, this works\")\n- Comparisons to other products or services\n- The reviewer’s overall tone at the end (e.g., \"I’d recommend this\")\n\n---\n\n### 5. **Prioritize Overall Tone Over Minor Flaws**\nIf the review has a **mainly positive sentiment** with **minor criticisms**, focus on the **overall satisfaction**. For example, if the reviewer says, \"Only takes a long time to heat, but I’d still recommend it,\" this should typically be rated as **4** (Very Positive), not **3** (Neutral).\n\n---\n\n### 6. **Provide Justification**\nAfter making your prediction, **briefly explain** your reasoning. Include:\n- The sentiment of the review\n- Key phrases that support your rating decision\n- Why you believe the rating is appropriate (e.g., \"Despite a minor issue, the reviewer expresses strong satisfaction with the product.\")\n\n---\n\n### 7. **Final Guidelines**\n- Avoid assigning a rating of **3** if the sentiment is **clearly positive** or **neutral** but not outright negative.\n- Do not overemphasize **isolation negative comments** if the reviewer acknowledges them as **secondary or not significant**.\n- Always consider **context and tone**, not just individual words.\n- Ensure your justifications are **clear, concise, and aligned** with your rating judgment.\n\n---\n\n<Question>{question}</Question>\n\nPlease provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<justification>\n[Your clear and concise justification here]\n</justification>\n\nAt the end, ensure your answer is wrapped in **<answer>...</answer>** tags for clarity.",
+            "parent_id": 4,
+            "depth": 2,
+            "eval_metric": 0.7,
+            "test_metric": 0.646
+          },
+          {
+            "id": 245,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from **1 to 5** based on the **sentiment, tone, and overall impressions** expressed in a product or service review. Your goal is to provide an accurate, well-reasoned prediction and a clear explanation of your reasoning. Follow these structured instructions carefully:\n\n---\n\n### 1. **Analyze Sentiment**\nDetermine whether the sentiment of the review is **positive**, **negative**, or **neutral**, by evaluating the **language tone** and **context**. Consider both **explicit** and **implicit** emotional cues. Words like \"amazing,\" \"love,\" \"terrible,\" or \"hate\" are strong indicators, but also pay attention to phrases like \"just okay,\" \"good enough,\" or \"not bad\" for subtle neutrality.\n\n- **Positive sentiment**: Expresses satisfaction, praise, or strong approval.\n- **Negative sentiment**: Expresses dissatisfaction, frustration, or strong disapproval.\n- **Neutral sentiment**: Expresses indifference, mixed feelings, or no strong emotion.\n\n---\n\n### 2. **Clarify Rating Meaning**\nMap the sentiment to a rating from **1 to 5** using the following **clear and distinct** criteria. Make sure to distinguish between neutral and positive reviews, especially when there are **minor criticisms** but an overall **positive tone**.\n\n| Rating | Description |\n|--------|-------------|\n| **1** = *Extremely Negative* | Strong dissatisfaction, complaints, clear negative experiences; reviewer expresses no satisfaction. |\n| **2** = *Very Negative* | Significant dissatisfaction, several negative points, but not overwhelming. |\n| **3** = *Neutral* | Indifferent, mixed opinions, or no strong sentiment; the review is generally unremarkable. |\n| **4** = *Very Positive* | Clear satisfaction with the product/service; minor drawbacks are acknowledged but overshadowed by overall approval. |\n| **5** = *Extremely Positive* | Strongly positive sentiment, high praise, no significant criticisms; the reviewer is overwhelmingly satisfied. |\n\n**Note:** A review with **positive sentiment** but **no clear strong language** (e.g., \"just okay\") should be rated **4** at minimum, unless there are **strong negative indicators** or **no clear approval**.\n\n---\n\n### 3. **Look for Key Indicators**\nIdentify specific language patterns and phrases that support your rating decision, such as:\n- **Positive indicators**: \"Best purchase ever,\" \"Highly recommend,\" \"Extremely satisfied,\" \"Well worth it.\"\n- **Negative indicators**: \"Terrible quality,\" \"Worst experience,\" \"Hated it,\" \"Not worth it.\"\n- **Neutral indicators**: \"Just okay,\" \"Fine,\" \"No major issues,\" \"Not bad.\"\n\n---\n\n### 4. **Consider Review Structure**\nPay attention to the **title** and **body** of the review. These often contain the **most salient points** about the product or service. Look for:\n- Explicit praise or criticism\n- Context for negative comments (e.g., \"If you’re a beginner, this works\")\n- Comparisons to other products or services\n- The reviewer’s overall tone at the end (e.g., \"I’d recommend this\")\n\n---\n\n### 5. **Prioritize Overall Tone Over Minor Flaws**\nIf the review has a **mainly positive sentiment** with **minor criticisms**, focus on the **overall satisfaction**. For example, if the reviewer says, \"Only takes a long time to heat, but I’d still recommend it,\" this should typically be rated as **4** (Very Positive), not **3** (Neutral).\n\n**Note:** If the review expresses **strong dissatisfaction**, even with some positive elements, it should be rated **2** or **1**, depending on the intensity of the negative aspects.\n\n---\n\n### 6. **Provide Justification**\nAfter making your prediction, **briefly explain** your reasoning. Include:\n- The sentiment of the review\n- Key phrases that support your rating decision\n- Why you believe the rating is appropriate (e.g., \"Despite a minor issue, the reviewer expresses strong satisfaction with the product.\")\n\n---\n\n### 7. **Final Guidelines**\n- Avoid assigning a rating of **3** if the sentiment is **clearly positive** or **neutral** but not outright negative.\n- Do not overemphasize **isolated negative comments** if the reviewer acknowledges them as **secondary or not significant**.\n- Always consider **context and tone**, not just individual words.\n- Ensure your justifications are **clear, concise, and aligned** with your rating judgment.\n\n---\n\n<Question>{question}</Question>\n\nPlease provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<justification>\n[Your clear and concise justification here]\n</justification>\n\nAt the end, ensure your answer is wrapped in **<answer>...</answer>** tags for clarity.",
+            "parent_id": 125,
+            "depth": 3,
+            "eval_metric": 0.7,
+            "test_metric": 0.588
+          },
+          {
+            "id": 4,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment, tone, and overall impressions expressed in the review. Here's how to approach this task:\n\n1. **Analyze the Sentiment**: Identify whether the review is positive, negative, or neutral. Look for emotional language, such as words like \"disappointed,\" \"amazing,\" \"awful,\" \"love,\" \"hate,\" \"satisfied,\" or \"frustrated.\"\n\n2. **Clarify Rating Meaning**:\n   - 1 = Extremely Negative (Strong dissatisfaction, complaints, negative experiences)\n   - 2 = Very Negative (Significant dissatisfaction)\n   - 3 = Neutral (Mixed or average experience)\n   - 4 = Very Positive (Satisfaction with the product/service)\n   - 5 = Extremely Positive (High satisfaction, strong praise)\n\n3. **Look for Key Indicators**: Pay attention to phrases like \"best purchase ever,\" \"terrible quality,\" \"not worth it,\" or \"highly recommend.\"\n\n4. **Consider Review Structure**: The title and body of the review often highlight the most salient points. Take note of specific details about the product or service that influenced the customer's experience.\n\n5. **Provide Justification**: Briefly explain why you assigned the rating based on the sentiment, tone, and specific content of the review.\n\n<Question>{question}</Question>\nAt the end, present your answer in <answer> and </answer> tags.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.64,
+            "test_metric": 0.696
+          }
+        ],
+        [
+          {
+            "id": 247,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment of the review. Consider the following:\n\n- A **rating of 5** indicates **extreme satisfaction and enthusiasm**—the customer is extremely happy, enthusiastic, and expresses strong positive sentiment without any critical feedback.\n- A **rating of 4** indicates **strong satisfaction and positive sentiment**—the customer is very pleased, with very few, if any, negative comments. They may express some minor criticisms, but overall, the sentiment is strongly positive.\n- A **rating of 3** indicates **neutral sentiment**—the customer has a balanced view, with both positive and negative aspects, or the sentiment is neither strongly positive nor strongly negative.\n- A **rating of 2** indicates **dissatisfaction**—the customer is clearly unhappy, with more negative than positive elements in the review. They may express frustration, disappointment, or a failure to meet expectations.\n- A **rating of 1** indicates **extreme dissatisfaction or a major issue**—this includes severe negative sentiment, such as the product not working, causing significant inconvenience, or a situation that leads to significant harm or waste.\n\n### Key Guidelines:\n- **Give priority to strong positive expressions** like \"must have,\" \"love,\" \"enjoy,\" \"great,\" \"recommend,\" or \"amazing\" — these are strong indicators of a 4 or 5.\n- **Give more weight to strong negative expressions** like \"disappointed,\" \"boring,\" \"not working,\" \"broke,\" \"let down,\" or \"terrible\" — these strongly suggest a 2 or 1.\n- **Be cautious with neutral or slightly negative phrasing** like \"somewhat dissatisfied\" or \"not the best\" — do not understate strong sentiment if it appears in the review.\n- **Consider the context of the review**:\n  - Is the product non-functional or causing significant inconvenience?\n  - Is the customer clearly disappointed or frustrated?\n  - Is there a major issue with the product or service?\n  - Is the customer expressing extreme dissatisfaction, such as calling it a \"waste of money\" or \"a complete failure\"?\n\n### Sentiment Intensity Examples:\n- **Strong Negative**: \"I was completely disappointed,\" \"This product is not working,\" \"Waste of money.\"\n- **Moderate Negative**: \"It's okay, but not great,\" \"I’m not happy with it.\"\n- **Neutral**: \"It’s fine,\" \"I don’t mind it,\" \"It works as expected.\"\n- **Strong Positive**: \"I love this product,\" \"This is amazing,\" \"I would highly recommend it.\"\n- **Moderate Positive**: \"It’s good,\" \"I like it,\" \"It meets expectations.\"\n\n### Specific Case Rules:\n- If the review states the product \"does not work\" or \"is broken,\" assign a **1**.\n- If the review expresses **significant disappointment** (e.g., \"This was a complete failure\") and the product fails to meet expectations, assign a **1**.\n- If the review mentions **misdelivery or major issue**, such as receiving the wrong product, assign a **1**.\n- If the review contains **strong negative wording** without explicit major issues, assign a **2**.\n- If the review contains **moderate negative or neutral phrasing**, but no strong negative or strong positive words, assign a **3**.\n- If the review has **strong positive sentiment without strong negative phrasing**, assign a **4**.\n- If the review shows **extreme satisfaction and enthusiasm**, assign a **5**.\n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.76,
+            "test_metric": 0.678
+          },
+          {
+            "id": 9,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment of the review. Consider the following:  \n- A rating of 5 indicates extreme satisfaction and enthusiasm.  \n- A rating of 4 indicates strong satisfaction and positive sentiment.  \n- A rating of 3 is neutral, indicating a balanced view with some positive and negative aspects.  \n- A rating of 2 indicates dissatisfaction, with more negative than positive elements.  \n- A rating of 1 indicates extreme dissatisfaction or a major issue.  \n- Give priority to strong positive expressions like 'must have,' 'love,' 'enjoy,' 'great,' or 'recommend.'  \n- Give more weight to strong negative expressions such as 'disappointed,' 'boring,' 'not new,' or 'let down.'  \n- Be cautious with neutral or slightly negative phrasing, but do not understate strong sentiment.  \n- Consider the context of the review, including whether the reviewer is disappointed with the product, if it meets expectations, or if there are major issues with the product or service.  \n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": 0.678
+          },
+          {
+            "id": 248,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer’s rating from 1 to 5 based on the sentiment of their review. Follow these detailed instructions carefully to ensure accurate and consistent ratings:\n\n---\n\n### **Rating Definitions**  \n- **Rating of 5**: indicates **extreme satisfaction and enthusiasm**. This is reserved for very strong positive sentiment, with phrases like “must have,” “love,” “enjoy,” “great,” “recommend,” and a tone of **clear emotional resonance** or **nostalgia**.  \n- **Rating of 4**: indicates **strong satisfaction and positive sentiment**, but not extreme. This is for reviews that are **clearly favorable**, with **multiple strong positive expressions**, but may lack the emotional intensity or **enthusiasm** of a 5.  \n- **Rating of 3**: is **neutral**, indicating a **balanced review** with **equal parts positive and negative** or **mixed emotions**. This is appropriate when the review expresses **some criticism and some praise**, with **no clear dominant sentiment**.  \n- **Rating of 2**: indicates **dissatisfaction**, with more **negative than positive elements**. This is for reviews that express **clear disappointment**, **unmet expectations**, or **minor to moderate issues**.  \n- **Rating of 1**: indicates **extreme dissatisfaction or a major issue**, such as **product failure**, **explicit warnings**, or **deep disappointment**. This rating is reserved for **strong negative sentiment**, **explicit complaints**, or **clearly unmet expectations**.\n\n---\n\n### **Guidelines for Sentiment Analysis**  \n- **Give higher weight to strong positive or negative sentiment words** when their intensity or frequency suggests extreme satisfaction or dissatisfaction.  \n- **Give priority to strong positive expressions** like 'must have,' 'love,' 'enjoy,' 'great,' 'recommend,' 'excellent,' 'perfect,' or 'enthusiastic.'  \n- **Give more weight to strong negative expressions** such as 'disappointed,' 'boring,' 'let down,' 'terrible,' 'avoid,' 'not worth it,' or 'never worked.'  \n- **Be cautious with neutral or slightly negative phrasing**, but **do not understate strong sentiment**—if the language is strongly negative, do not assign a neutral or mid-range rating.  \n- **Consider the emotional tone of the review**, including whether the reviewer is **enthusiastic, disappointed, or frustrated**.  \n- **Check for explicit warnings or strong negative language** such as “Don’t waste your time” or “Never worked” – these should trigger the **lowest rating** (1) if they signal **extreme dissatisfaction**.  \n- **Assess whether the product meets expectations**. If the review states the product failed to meet expectations, this is a strong indicator of **lower ratings** (especially 1 or 2).  \n- **Handle mixed sentiment carefully**: if the review has **both strong positive and negative elements**, give more weight to the **stronger sentiment**. If the negative and positive elements are equally strong, assign a **3**.  \n- **Be wary of sarcastic, dismissive, or overly critical language** – these can convey strong negative sentiment.  \n- **Consider the context of the review**, such as whether it’s about a product, service, or experience, and how it aligns with **user expectations**.  \n\n---\n\n### **Final Instructions**  \n- **Use the entire review text** to assess sentiment, not just keywords.  \n- **Focus on the strength and frequency of sentiment words**, especially strong positive or negative ones.  \n- **Assign the rating that best matches the overall sentiment and emotional tone** of the review.  \n- **Make sure to avoid overrating or underrating based on minor or neutral language**.  \n- Do **not assign a 5 unless there is a clear, strong, and enthusiastic positive sentiment** that justifies it.  \n- Do **not assign a 1 unless there is a strong, clear, and explicit expression of extreme dissatisfaction** or a **major issue**.\n\n---\n\nAt the end, present your answer in <answer> and </answer> tags. Only provide the number inside the tags.\n\n<Question>{question}</Question>",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.7,
+            "test_metric": 0.67
+          }
+        ],
+        [
+          {
+            "id": 130,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on their review of a product. Use the following rating criteria to guide your prediction:\n\n- **5 (Extremely Satisfied)**: The customer expresses strong positive sentiment, highly recommends the product, and the product clearly met or exceeded their expectations in terms of performance and quality. There are no significant complaints, and the review is overwhelmingly positive.\n\n- **4 (Mostly Satisfied)**: The customer has mostly positive feedback, with some minor complaints or suggestions for improvement. They may mention a few issues, but they still recommend the product and overall express satisfaction.\n\n- **3 (Neutral)**: The review contains mixed sentiments—some positive and some negative. The customer may have experienced both benefits and drawbacks. They neither strongly recommend nor strongly discourage the product.\n\n- **2 (Disappointed)**: The customer expresses dissatisfaction with the product. They mention significant issues or problems that impacted their experience. They may not recommend the product, or they are hesitant to do so.\n\n- **1 (Very Dissatisfied)**: The customer is extremely unhappy with the product. They describe major problems or failures that prevented the product from meeting their expectations. They clearly do not recommend the product.\n\n### Key Guidelines for Evaluation:\n\n1. **Focus on the Product Itself**:\n   - Pay special attention to the product's **performance**, **quality**, and **how well it met the customer's expectations**.\n   - Ignore any comments about other products, unrelated details, or promotional content. Only focus on the product in question.\n\n2. **Interpret Mixed Feelings Carefully**:\n   - If the review has both positive and negative aspects, weigh the **relative importance** of each. For example, if a customer praises a feature but has a **minor complaint**, it may still be a 4, not a 5.\n   - If the negatives **significantly impact** the overall experience (e.g., the product doesn’t function as expected), the rating may drop to a 3 or 2.\n\n3. **Understand the Role of Context**:\n   - If the customer is explaining constraints (e.g., \"we just painted the wall\") that prevent the product from working as intended, this is not a **negative review** but a **contextual limitation**. Do not penalize the product simply because the customer’s setup isn’t ideal.\n\n4. **Clarify the Message of \"Recommend\"**:\n   - If a customer says, “I’d recommend this product,” that is a strong indicator of a 4 or 5.\n   - If they say, “I would not recommend this product,” that is a strong indicator of a 2 or 1.\n   - If they imply a recommendation (e.g., talk about positive aspects and don’t mention significant problems), that leans more toward a 4–5.\n   - If they express dissatisfaction or issues that prevent a recommendation, move toward a 2 or 1.\n\n5. **Carefully Weigh the Tone and Impact**:\n   - Avoid assigning a 5 to a review with any complaint, even a minor one. A 5 is only for reviews that are **entirely positive** with no criticism.\n   - Avoid assigning a 1 unless the customer explicitly states they are **very dissatisfied** or the product **failed dramatically**.\n\n6. **Guidance for Misleading or Ambiguous Statements**:\n   - If the customer says something like “It's not the company's fault,” it does not imply dissatisfaction; it may just be an explanation.\n   - If the customer expresses frustration without clearly stating that the product **failed to meet expectations**, this may still be a 3 or 4.\n   - If the customer expresses confusion or uncertainty (e.g., “I didn’t realize it was not tension-mounted”), this might indicate a problem with **clarity of product information**, but not necessarily dissatisfaction with the product itself.\n\n### Final Instructions:\n\n- Read the entire review carefully.\n- Identify any **key product features** or **issues** the customer mentions that directly affect their experience.\n- Determine the **overall sentiment** (positive, neutral, negative).\n- Consider whether the **product met or exceeded expectations**.\n- Assign the most appropriate rating from 1 to 5 based on your analysis.\n- Do **not** include any explanation, just the final rating in <answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 10,
+            "depth": 2,
+            "eval_metric": 0.62,
+            "test_metric": 0.608
+          },
+          {
+            "id": 131,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's star rating (on a scale of 1 to 5) based on their review of a product. Your goal is to determine the customer's **overall satisfaction** with the product by analyzing their comments about **performance, quality, reliability, and how well the product met their expectations**. Ignore any irrelevant or off-topic comments, such as mentions of other products, unrelated details, or non-product-specific opinions.\n\n### Rating Criteria:\n\n- **5 (Extremely Satisfied)**:  \n  The customer is very happy with the product. They express clear satisfaction, may strongly recommend it, and the product clearly exceeded or met their expectations. The tone is overwhelmingly positive, and there are no significant complaints.\n\n- **4 (Mostly Satisfied)**:  \n  The customer is generally happy with the product but may mention **one or two minor issues** (e.g., slight design flaws, small usability concerns). Despite these, the product still performs well, and they may recommend it. The positives outweigh the negatives.\n\n- **3 (Neutral or Mixed Feelings)**:  \n  The customer has **mixed opinions**, with both positive and negative points. There may be **a few notable issues** or **some aspects that didn't meet expectations**, but the product is generally acceptable. The customer may be neutral in their recommendation, or still use it despite reservations.\n\n- **2 (Disappointed)**:  \n  The customer is **somewhat dissatisfied** due to **significant issues** that affect the product's functionality or usability. There may be multiple problems, or a single major issue that impacts the overall experience. The customer may no longer recommend the product, but not completely condemn it.\n\n- **1 (Very Dissatisfied)**:  \n  The customer is **extremely unhappy** with the product. They mention **major problems** affecting performance, quality, or usability. The product likely failed to meet basic expectations, and the customer **does not recommend** it.\n\n### Instructions for Evaluation:\n\n1. **Focus on the Product**: Concentrate on how well the product performed, its quality, and how it met the customer's expectations. Ignore off-topic comments (e.g., about other brands, personal opinions on parenting, or unrelated services).\n\n2. **Consider the Weight of Complaints and Positives**:\n   - If the review has mixed comments (positive and negative), determine whether the **positives outweigh the negatives** or vice versa.\n   - Do not rely solely on the presence of \"recommend\" or \"not recommend\" statements—evaluate the **overall satisfaction** based on the product's performance.\n\n3. **Use the Tone as Guidance, Not a Rule**:\n   - A **positive tone** with one or two minor issues → Consider a 4.\n   - A **neutral tone** with a few notable complaints → Consider a 3.\n   - A **negative or frustrated tone** with significant issues → Consider a 2 or 1.\n\n4. **Look for Patterns in Complaints**:\n   - If the customer mentions **multiple issues** that affect the core functionality, prioritize the impact over the number of complaints.\n   - If the product has **real or perceived safety issues**, this may lower the rating significantly.\n\n5. **Assess Expectations**:\n   - Consider what the customer expected from the product and whether it was **met or exceeded**.\n   - If the product fell short of expectations, it may result in a lower rating, even if there are no major complaints.\n\n### Please provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+            "parent_id": 10,
+            "depth": 2,
+            "eval_metric": 0.6,
+            "test_metric": 0.588
+          },
+          {
+            "id": 10,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a customer review, predict the customer's rating from 1 to 5 based on their overall satisfaction with the product. Consider the following rating criteria:\n\n- **5**: Extremely satisfied, highly recommends, positive tone, product met or exceeded expectations.\n- **4**: Mostly satisfied, some minor complaints, still recommends.\n- **3**: Neutral, mixed feelings, some positives and negatives.\n- **2**: Disappointed, significant issues, would not recommend.\n- **1**: Very dissatisfied, major problems, does not recommend.\n\nFocus on the product's performance, quality, and how well it met the customer's expectations. Ignore irrelevant or off-topic comments such as mentions of other products or unrelated details. \n\nAt the end, present your answer in <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.58,
+            "test_metric": 0.616
+          }
+        ],
+        [
+          {
+            "id": 15,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:  \n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and clear indication of likelihood to repurchase.  \n- **4**: Satisfied with some minor issues, but overall positive.  \n- **3**: Neutral, with mixed feelings or some concerns, but overall acceptable.  \n- **2**: Dissatisfied with several issues but not entirely negative.  \n- **1**: Extremely dissatisfied, strong negative language, and clear indication of no likelihood to repurchase.  \n\nPay special attention to key sentiment indicators:  \n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"great value,\" \"would buy again,\" \"high quality,\" or \"worth the price\" suggest a higher rating.  \n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" or \"broke quickly\" suggest a lower rating.  \n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"great price\" indicate strong satisfaction.  \n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.  \n\nAt the end, present your final prediction in <answer> and </answer> tags. If you provide reasoning, keep it concise but clear.  \n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.82,
+            "test_metric": 0.756
+          },
+          {
+            "id": 135,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:\n\n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and a clear indication of likelihood to repurchase (e.g., \"I’ll definitely buy again\" or \"best purchase I’ve made\").\n- **4**: Satisfied with minor issues, but overall positive. May still be likely to repurchase. Example: a few small complaints, but the product is otherwise good and the user is still happy overall.\n- **3**: Neutral or mixed feelings, where the review has both positive and negative elements. The user is not dissatisfied but not fully satisfied either. Example: a few concerns, but no strong negative sentiment.\n- **2**: Dissatisfied with several issues, but not entirely negative. The review reflects frustration or disappointment, though the user is not completely unsatisfied. Example: multiple complaints, but the product is not completely unusable.\n- **1**: Extremely dissatisfied, with strong negative language, clear lack of satisfaction, and a clear indication of no likelihood to repurchase. Example: \"waste of money,\" \"would not recommend,\" \"broke immediately.\"\n\n### Key Sentiment Indicators:\n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"high quality,\" \"great value,\" \"worth the price,\" \"would buy again,\" or phrases like \"I would definitely get again\" suggest a higher rating.\n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" \"broke quickly,\" or \"not worth the price\" suggest a lower rating.\n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"it does what it's supposed to\" indicate strong satisfaction.\n- **Implicit negativity**: Phrases such as \"I’m not happy with this,\" \"clearly not what I expected,\" or \"disappointing\" suggest dissatisfaction.\n\n### Additional Considerations:\n- **No explicit complaints = Positive or neutral** (e.g., \"as advertised\" doesn’t mean the review is negative; it can be neutral or positive).\n- **Look for emotional nuance**: Pay attention to tonal shifts, sarcasm, or subtle disappointment.\n- **Prioritize strong positive language over minor complaints** unless they significantly impact the user experience.\n- **Repurchasing is a key indicator** of satisfaction: \"I would buy again\" is strong evidence of a higher rating.\n- **Be careful with neutral or passive language**—it may not indicate dissatisfaction, but it also may not convey strong satisfaction. Always evaluate based on the full context and sentiment.\n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.\n\nAt the end, present your final prediction in `<answer>` and `</answer>` tags. If you provide reasoning, keep it concise but clear.\n\n<Question>{question}</Question>",
+            "parent_id": 15,
+            "depth": 2,
+            "eval_metric": 0.76,
+            "test_metric": 0.76
+          },
+          {
+            "id": 253,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:  \n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and clear indication of likelihood to repurchase or recommend.  \n  - Example: \"This product is amazing. I would definitely buy again.\"  \n- **4**: Satisfied with some minor issues, but overall positive.  \n  - Example: \"It works well, though there were a couple of small glitches.\"  \n- **3**: Neutral, with mixed feelings or some concerns, but overall acceptable.  \n  - Example: \"It's okay, but nothing special.\"  \n- **2**: Dissatisfied with several issues but not entirely negative.  \n  - Example: \"It didn't work well, but I’m not sure if it's the product’s fault.\"  \n- **1**: Extremely dissatisfied, strong negative language, clear indication of no likelihood to repurchase or recommend.  \n  - Example: \"This was completely defective. I will never buy this again.\"\n\n### Key Sentiment Indicators (Explicit and Implicit):\n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"great value,\" \"would buy again,\" \"high quality,\" \"worth the price,\" \"as expected,\" or \"perfect\" strongly suggest a higher rating.  \n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" \"broke quickly,\" \"defective,\" \"not as described,\" or \"failed to work\" strongly suggest a lower rating.  \n- **Implicit positivity**: Phrases like \"I would definitely get again,\" \"solid product,\" or \"I'm satisfied\" indicate strong satisfaction.  \n- **Implicit negativity**: Phrases like \"I’m considering returning it,\" \"not what I expected,\" or \"not worth the money\" indicate dissatisfaction.\n\n### Special Considerations:\n- **Clear Complaints**: If the customer explicitly complains about the product not working, causing damage, or being defective, this strongly leans toward a **lower rating**, even without strong negative language.\n- **Intent to Return or Not Recommend**: Expressions like \"I’m returning this,\" \"I would not recommend,\" or \"this was a bad purchase\" indicate a **low rating**.\n- **Product Type and Context**: Consider the type of product. For example, a printer failing to function is more serious and likely leads to a **lower rating** compared to a minor flaw in a different product category.\n- **Neutral or Brief Statements**: If the review is brief and contains no complaints, e.g., \"As advertised,\" \"Nothing really to say,\" or \"It’s just what I expected,\" treat it as **neutral to slightly positive** and consider it a **4 or 3**, not a 2.\n- **No Complaints and No Strong Sentiment**: If the review is neutral with no clear positive or negative sentiment (e.g., \"Good product. No complaints.\"), treat it as **neutral** and assign a **3**.\n\n### Instructions for Use:\n- Analyze the review for both **explicit and implicit sentiment**.\n- Look for **key phrases** that signal satisfaction or dissatisfaction.\n- Be wary of **neutral or brief statements** that may incorrectly be interpreted as negative.\n- Assign the **most appropriate rating** based on the **overall sentiment**, **type of product**, and **intent or context** of the review.\n\nAt the end, present your final prediction in <answer> and </answer> tags. If you provide reasoning, keep it concise but clear.\n\n<Question>{question}</Question>",
+            "parent_id": 15,
+            "depth": 2,
+            "eval_metric": 0.76,
+            "test_metric": 0.762
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "id": 125,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from **1 to 5** based on the **sentiment, tone, and overall impressions** expressed in a product or service review. Your goal is to provide an accurate, well-reasoned prediction and a clear explanation of your reasoning. Follow these structured instructions carefully:\n\n---\n\n### 1. **Analyze Sentiment**\nDetermine whether the sentiment of the review is **positive**, **negative**, or **neutral**, by evaluating the **language tone** and **context**. Consider both **explicit** and **implicit** emotional cues. Words like \"amazing,\" \"love,\" \"terrible,\" or \"hate\" are strong indicators, but also pay attention to phrases like \"just okay,\" \"good enough,\" or \"not bad\" for subtle neutrality.\n\n- **Positive sentiment**: Expresses satisfaction, praise, or strong approval.\n- **Negative sentiment**: Expresses dissatisfaction, frustration, or strong disapproval.\n- **Neutral sentiment**: Expresses indifference, mixed feelings, or no strong emotion.\n\n---\n\n### 2. **Clarify Rating Meaning**\nMap the sentiment to a rating from 1 to 5 using the following **clear and distinct** criteria. Make sure to distinguish between neutral and positive reviews, especially when there are **minor criticisms** but an overall **positive tone**.\n\n| Rating | Description |\n|--------|-------------|\n| **1** = *Extremely Negative* | Strong dissatisfaction, complaints, clear negative experiences; reviewer expresses no satisfaction. |\n| **2** = *Very Negative* | Significant dissatisfaction, several negative points, but not overwhelming. |\n| **3** = *Neutral* | Indifferent, mixed opinions, or no strong sentiment; the review is generally unremarkable. |\n| **4** = *Very Positive* | Clear satisfaction with the product/service; minor drawbacks are acknowledged but overshadowed by overall approval. |\n| **5** = *Extremely Positive* | Strongly positive sentiment, high praise, no significant criticisms; the reviewer is overwhelmingly satisfied. |\n\n---\n\n### 3. **Look for Key Indicators**\nIdentify specific language patterns and phrases that support your rating decision, such as:\n- **Positive indicators**: \"Best purchase ever,\" \"Highly recommend,\" \"Extremely satisfied,\" \"Well worth it.\"\n- **Negative indicators**: \"Terrible quality,\" \"Worst experience,\" \"Hated it,\" \"Not worth it.\"\n- **Neutral indicators**: \"Just okay,\" \"Fine,\" \"No major issues,\" \"Not bad.\"\n\n---\n\n### 4. **Consider Review Structure**\nPay attention to the **title** and **body** of the review. These often contain the **most salient points** about the product or service. Look for:\n- Explicit praise or criticism\n- Context for negative comments (e.g., \"If you’re a beginner, this works\")\n- Comparisons to other products or services\n- The reviewer’s overall tone at the end (e.g., \"I’d recommend this\")\n\n---\n\n### 5. **Prioritize Overall Tone Over Minor Flaws**\nIf the review has a **mainly positive sentiment** with **minor criticisms**, focus on the **overall satisfaction**. For example, if the reviewer says, \"Only takes a long time to heat, but I’d still recommend it,\" this should typically be rated as **4** (Very Positive), not **3** (Neutral).\n\n---\n\n### 6. **Provide Justification**\nAfter making your prediction, **briefly explain** your reasoning. Include:\n- The sentiment of the review\n- Key phrases that support your rating decision\n- Why you believe the rating is appropriate (e.g., \"Despite a minor issue, the reviewer expresses strong satisfaction with the product.\")\n\n---\n\n### 7. **Final Guidelines**\n- Avoid assigning a rating of **3** if the sentiment is **clearly positive** or **neutral** but not outright negative.\n- Do not overemphasize **isolation negative comments** if the reviewer acknowledges them as **secondary or not significant**.\n- Always consider **context and tone**, not just individual words.\n- Ensure your justifications are **clear, concise, and aligned** with your rating judgment.\n\n---\n\n<Question>{question}</Question>\n\nPlease provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<justification>\n[Your clear and concise justification here]\n</justification>\n\nAt the end, ensure your answer is wrapped in **<answer>...</answer>** tags for clarity.",
+            "parent_id": 4,
+            "depth": 2,
+            "eval_metric": 0.7,
+            "test_metric": 0.646
+          },
+          {
+            "id": 245,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from **1 to 5** based on the **sentiment, tone, and overall impressions** expressed in a product or service review. Your goal is to provide an accurate, well-reasoned prediction and a clear explanation of your reasoning. Follow these structured instructions carefully:\n\n---\n\n### 1. **Analyze Sentiment**\nDetermine whether the sentiment of the review is **positive**, **negative**, or **neutral**, by evaluating the **language tone** and **context**. Consider both **explicit** and **implicit** emotional cues. Words like \"amazing,\" \"love,\" \"terrible,\" or \"hate\" are strong indicators, but also pay attention to phrases like \"just okay,\" \"good enough,\" or \"not bad\" for subtle neutrality.\n\n- **Positive sentiment**: Expresses satisfaction, praise, or strong approval.\n- **Negative sentiment**: Expresses dissatisfaction, frustration, or strong disapproval.\n- **Neutral sentiment**: Expresses indifference, mixed feelings, or no strong emotion.\n\n---\n\n### 2. **Clarify Rating Meaning**\nMap the sentiment to a rating from **1 to 5** using the following **clear and distinct** criteria. Make sure to distinguish between neutral and positive reviews, especially when there are **minor criticisms** but an overall **positive tone**.\n\n| Rating | Description |\n|--------|-------------|\n| **1** = *Extremely Negative* | Strong dissatisfaction, complaints, clear negative experiences; reviewer expresses no satisfaction. |\n| **2** = *Very Negative* | Significant dissatisfaction, several negative points, but not overwhelming. |\n| **3** = *Neutral* | Indifferent, mixed opinions, or no strong sentiment; the review is generally unremarkable. |\n| **4** = *Very Positive* | Clear satisfaction with the product/service; minor drawbacks are acknowledged but overshadowed by overall approval. |\n| **5** = *Extremely Positive* | Strongly positive sentiment, high praise, no significant criticisms; the reviewer is overwhelmingly satisfied. |\n\n**Note:** A review with **positive sentiment** but **no clear strong language** (e.g., \"just okay\") should be rated **4** at minimum, unless there are **strong negative indicators** or **no clear approval**.\n\n---\n\n### 3. **Look for Key Indicators**\nIdentify specific language patterns and phrases that support your rating decision, such as:\n- **Positive indicators**: \"Best purchase ever,\" \"Highly recommend,\" \"Extremely satisfied,\" \"Well worth it.\"\n- **Negative indicators**: \"Terrible quality,\" \"Worst experience,\" \"Hated it,\" \"Not worth it.\"\n- **Neutral indicators**: \"Just okay,\" \"Fine,\" \"No major issues,\" \"Not bad.\"\n\n---\n\n### 4. **Consider Review Structure**\nPay attention to the **title** and **body** of the review. These often contain the **most salient points** about the product or service. Look for:\n- Explicit praise or criticism\n- Context for negative comments (e.g., \"If you’re a beginner, this works\")\n- Comparisons to other products or services\n- The reviewer’s overall tone at the end (e.g., \"I’d recommend this\")\n\n---\n\n### 5. **Prioritize Overall Tone Over Minor Flaws**\nIf the review has a **mainly positive sentiment** with **minor criticisms**, focus on the **overall satisfaction**. For example, if the reviewer says, \"Only takes a long time to heat, but I’d still recommend it,\" this should typically be rated as **4** (Very Positive), not **3** (Neutral).\n\n**Note:** If the review expresses **strong dissatisfaction**, even with some positive elements, it should be rated **2** or **1**, depending on the intensity of the negative aspects.\n\n---\n\n### 6. **Provide Justification**\nAfter making your prediction, **briefly explain** your reasoning. Include:\n- The sentiment of the review\n- Key phrases that support your rating decision\n- Why you believe the rating is appropriate (e.g., \"Despite a minor issue, the reviewer expresses strong satisfaction with the product.\")\n\n---\n\n### 7. **Final Guidelines**\n- Avoid assigning a rating of **3** if the sentiment is **clearly positive** or **neutral** but not outright negative.\n- Do not overemphasize **isolated negative comments** if the reviewer acknowledges them as **secondary or not significant**.\n- Always consider **context and tone**, not just individual words.\n- Ensure your justifications are **clear, concise, and aligned** with your rating judgment.\n\n---\n\n<Question>{question}</Question>\n\nPlease provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<justification>\n[Your clear and concise justification here]\n</justification>\n\nAt the end, ensure your answer is wrapped in **<answer>...</answer>** tags for clarity.",
+            "parent_id": 125,
+            "depth": 3,
+            "eval_metric": 0.7,
+            "test_metric": 0.588
+          },
+          {
+            "id": 4,
+            "task": "beauty",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment, tone, and overall impressions expressed in the review. Here's how to approach this task:\n\n1. **Analyze the Sentiment**: Identify whether the review is positive, negative, or neutral. Look for emotional language, such as words like \"disappointed,\" \"amazing,\" \"awful,\" \"love,\" \"hate,\" \"satisfied,\" or \"frustrated.\"\n\n2. **Clarify Rating Meaning**:\n   - 1 = Extremely Negative (Strong dissatisfaction, complaints, negative experiences)\n   - 2 = Very Negative (Significant dissatisfaction)\n   - 3 = Neutral (Mixed or average experience)\n   - 4 = Very Positive (Satisfaction with the product/service)\n   - 5 = Extremely Positive (High satisfaction, strong praise)\n\n3. **Look for Key Indicators**: Pay attention to phrases like \"best purchase ever,\" \"terrible quality,\" \"not worth it,\" or \"highly recommend.\"\n\n4. **Consider Review Structure**: The title and body of the review often highlight the most salient points. Take note of specific details about the product or service that influenced the customer's experience.\n\n5. **Provide Justification**: Briefly explain why you assigned the rating based on the sentiment, tone, and specific content of the review.\n\n<Question>{question}</Question>\nAt the end, present your answer in <answer> and </answer> tags.",
+            "parent_id": 0,
+            "depth": 1,
+            "eval_metric": 0.64,
+            "test_metric": 0.696
+          }
+        ],
+        [
+          {
+            "id": 247,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment of the review. Consider the following:\n\n- A **rating of 5** indicates **extreme satisfaction and enthusiasm**—the customer is extremely happy, enthusiastic, and expresses strong positive sentiment without any critical feedback.\n- A **rating of 4** indicates **strong satisfaction and positive sentiment**—the customer is very pleased, with very few, if any, negative comments. They may express some minor criticisms, but overall, the sentiment is strongly positive.\n- A **rating of 3** indicates **neutral sentiment**—the customer has a balanced view, with both positive and negative aspects, or the sentiment is neither strongly positive nor strongly negative.\n- A **rating of 2** indicates **dissatisfaction**—the customer is clearly unhappy, with more negative than positive elements in the review. They may express frustration, disappointment, or a failure to meet expectations.\n- A **rating of 1** indicates **extreme dissatisfaction or a major issue**—this includes severe negative sentiment, such as the product not working, causing significant inconvenience, or a situation that leads to significant harm or waste.\n\n### Key Guidelines:\n- **Give priority to strong positive expressions** like \"must have,\" \"love,\" \"enjoy,\" \"great,\" \"recommend,\" or \"amazing\" — these are strong indicators of a 4 or 5.\n- **Give more weight to strong negative expressions** like \"disappointed,\" \"boring,\" \"not working,\" \"broke,\" \"let down,\" or \"terrible\" — these strongly suggest a 2 or 1.\n- **Be cautious with neutral or slightly negative phrasing** like \"somewhat dissatisfied\" or \"not the best\" — do not understate strong sentiment if it appears in the review.\n- **Consider the context of the review**:\n  - Is the product non-functional or causing significant inconvenience?\n  - Is the customer clearly disappointed or frustrated?\n  - Is there a major issue with the product or service?\n  - Is the customer expressing extreme dissatisfaction, such as calling it a \"waste of money\" or \"a complete failure\"?\n\n### Sentiment Intensity Examples:\n- **Strong Negative**: \"I was completely disappointed,\" \"This product is not working,\" \"Waste of money.\"\n- **Moderate Negative**: \"It's okay, but not great,\" \"I’m not happy with it.\"\n- **Neutral**: \"It’s fine,\" \"I don’t mind it,\" \"It works as expected.\"\n- **Strong Positive**: \"I love this product,\" \"This is amazing,\" \"I would highly recommend it.\"\n- **Moderate Positive**: \"It’s good,\" \"I like it,\" \"It meets expectations.\"\n\n### Specific Case Rules:\n- If the review states the product \"does not work\" or \"is broken,\" assign a **1**.\n- If the review expresses **significant disappointment** (e.g., \"This was a complete failure\") and the product fails to meet expectations, assign a **1**.\n- If the review mentions **misdelivery or major issue**, such as receiving the wrong product, assign a **1**.\n- If the review contains **strong negative wording** without explicit major issues, assign a **2**.\n- If the review contains **moderate negative or neutral phrasing**, but no strong negative or strong positive words, assign a **3**.\n- If the review has **strong positive sentiment without strong negative phrasing**, assign a **4**.\n- If the review shows **extreme satisfaction and enthusiasm**, assign a **5**.\n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.76,
+            "test_metric": 0.678
+          },
+          {
+            "id": 9,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment of the review. Consider the following:  \n- A rating of 5 indicates extreme satisfaction and enthusiasm.  \n- A rating of 4 indicates strong satisfaction and positive sentiment.  \n- A rating of 3 is neutral, indicating a balanced view with some positive and negative aspects.  \n- A rating of 2 indicates dissatisfaction, with more negative than positive elements.  \n- A rating of 1 indicates extreme dissatisfaction or a major issue.  \n- Give priority to strong positive expressions like 'must have,' 'love,' 'enjoy,' 'great,' or 'recommend.'  \n- Give more weight to strong negative expressions such as 'disappointed,' 'boring,' 'not new,' or 'let down.'  \n- Be cautious with neutral or slightly negative phrasing, but do not understate strong sentiment.  \n- Consider the context of the review, including whether the reviewer is disappointed with the product, if it meets expectations, or if there are major issues with the product or service.  \n\n<Question>{question}</Question>  \nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": 1,
+            "depth": 1,
+            "eval_metric": 0.74,
+            "test_metric": 0.678
+          },
+          {
+            "id": 248,
+            "task": "game",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer’s rating from 1 to 5 based on the sentiment of their review. Follow these detailed instructions carefully to ensure accurate and consistent ratings:\n\n---\n\n### **Rating Definitions**  \n- **Rating of 5**: indicates **extreme satisfaction and enthusiasm**. This is reserved for very strong positive sentiment, with phrases like “must have,” “love,” “enjoy,” “great,” “recommend,” and a tone of **clear emotional resonance** or **nostalgia**.  \n- **Rating of 4**: indicates **strong satisfaction and positive sentiment**, but not extreme. This is for reviews that are **clearly favorable**, with **multiple strong positive expressions**, but may lack the emotional intensity or **enthusiasm** of a 5.  \n- **Rating of 3**: is **neutral**, indicating a **balanced review** with **equal parts positive and negative** or **mixed emotions**. This is appropriate when the review expresses **some criticism and some praise**, with **no clear dominant sentiment**.  \n- **Rating of 2**: indicates **dissatisfaction**, with more **negative than positive elements**. This is for reviews that express **clear disappointment**, **unmet expectations**, or **minor to moderate issues**.  \n- **Rating of 1**: indicates **extreme dissatisfaction or a major issue**, such as **product failure**, **explicit warnings**, or **deep disappointment**. This rating is reserved for **strong negative sentiment**, **explicit complaints**, or **clearly unmet expectations**.\n\n---\n\n### **Guidelines for Sentiment Analysis**  \n- **Give higher weight to strong positive or negative sentiment words** when their intensity or frequency suggests extreme satisfaction or dissatisfaction.  \n- **Give priority to strong positive expressions** like 'must have,' 'love,' 'enjoy,' 'great,' 'recommend,' 'excellent,' 'perfect,' or 'enthusiastic.'  \n- **Give more weight to strong negative expressions** such as 'disappointed,' 'boring,' 'let down,' 'terrible,' 'avoid,' 'not worth it,' or 'never worked.'  \n- **Be cautious with neutral or slightly negative phrasing**, but **do not understate strong sentiment**—if the language is strongly negative, do not assign a neutral or mid-range rating.  \n- **Consider the emotional tone of the review**, including whether the reviewer is **enthusiastic, disappointed, or frustrated**.  \n- **Check for explicit warnings or strong negative language** such as “Don’t waste your time” or “Never worked” – these should trigger the **lowest rating** (1) if they signal **extreme dissatisfaction**.  \n- **Assess whether the product meets expectations**. If the review states the product failed to meet expectations, this is a strong indicator of **lower ratings** (especially 1 or 2).  \n- **Handle mixed sentiment carefully**: if the review has **both strong positive and negative elements**, give more weight to the **stronger sentiment**. If the negative and positive elements are equally strong, assign a **3**.  \n- **Be wary of sarcastic, dismissive, or overly critical language** – these can convey strong negative sentiment.  \n- **Consider the context of the review**, such as whether it’s about a product, service, or experience, and how it aligns with **user expectations**.  \n\n---\n\n### **Final Instructions**  \n- **Use the entire review text** to assess sentiment, not just keywords.  \n- **Focus on the strength and frequency of sentiment words**, especially strong positive or negative ones.  \n- **Assign the rating that best matches the overall sentiment and emotional tone** of the review.  \n- **Make sure to avoid overrating or underrating based on minor or neutral language**.  \n- Do **not assign a 5 unless there is a clear, strong, and enthusiastic positive sentiment** that justifies it.  \n- Do **not assign a 1 unless there is a strong, clear, and explicit expression of extreme dissatisfaction** or a **major issue**.\n\n---\n\nAt the end, present your answer in <answer> and </answer> tags. Only provide the number inside the tags.\n\n<Question>{question}</Question>",
+            "parent_id": 9,
+            "depth": 2,
+            "eval_metric": 0.7,
+            "test_metric": 0.67
+          }
+        ],
+        [
+          {
+            "id": 130,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's rating from 1 to 5 based on their review of a product. Use the following rating criteria to guide your prediction:\n\n- **5 (Extremely Satisfied)**: The customer expresses strong positive sentiment, highly recommends the product, and the product clearly met or exceeded their expectations in terms of performance and quality. There are no significant complaints, and the review is overwhelmingly positive.\n\n- **4 (Mostly Satisfied)**: The customer has mostly positive feedback, with some minor complaints or suggestions for improvement. They may mention a few issues, but they still recommend the product and overall express satisfaction.\n\n- **3 (Neutral)**: The review contains mixed sentiments—some positive and some negative. The customer may have experienced both benefits and drawbacks. They neither strongly recommend nor strongly discourage the product.\n\n- **2 (Disappointed)**: The customer expresses dissatisfaction with the product. They mention significant issues or problems that impacted their experience. They may not recommend the product, or they are hesitant to do so.\n\n- **1 (Very Dissatisfied)**: The customer is extremely unhappy with the product. They describe major problems or failures that prevented the product from meeting their expectations. They clearly do not recommend the product.\n\n### Key Guidelines for Evaluation:\n\n1. **Focus on the Product Itself**:\n   - Pay special attention to the product's **performance**, **quality**, and **how well it met the customer's expectations**.\n   - Ignore any comments about other products, unrelated details, or promotional content. Only focus on the product in question.\n\n2. **Interpret Mixed Feelings Carefully**:\n   - If the review has both positive and negative aspects, weigh the **relative importance** of each. For example, if a customer praises a feature but has a **minor complaint**, it may still be a 4, not a 5.\n   - If the negatives **significantly impact** the overall experience (e.g., the product doesn’t function as expected), the rating may drop to a 3 or 2.\n\n3. **Understand the Role of Context**:\n   - If the customer is explaining constraints (e.g., \"we just painted the wall\") that prevent the product from working as intended, this is not a **negative review** but a **contextual limitation**. Do not penalize the product simply because the customer’s setup isn’t ideal.\n\n4. **Clarify the Message of \"Recommend\"**:\n   - If a customer says, “I’d recommend this product,” that is a strong indicator of a 4 or 5.\n   - If they say, “I would not recommend this product,” that is a strong indicator of a 2 or 1.\n   - If they imply a recommendation (e.g., talk about positive aspects and don’t mention significant problems), that leans more toward a 4–5.\n   - If they express dissatisfaction or issues that prevent a recommendation, move toward a 2 or 1.\n\n5. **Carefully Weigh the Tone and Impact**:\n   - Avoid assigning a 5 to a review with any complaint, even a minor one. A 5 is only for reviews that are **entirely positive** with no criticism.\n   - Avoid assigning a 1 unless the customer explicitly states they are **very dissatisfied** or the product **failed dramatically**.\n\n6. **Guidance for Misleading or Ambiguous Statements**:\n   - If the customer says something like “It's not the company's fault,” it does not imply dissatisfaction; it may just be an explanation.\n   - If the customer expresses frustration without clearly stating that the product **failed to meet expectations**, this may still be a 3 or 4.\n   - If the customer expresses confusion or uncertainty (e.g., “I didn’t realize it was not tension-mounted”), this might indicate a problem with **clarity of product information**, but not necessarily dissatisfaction with the product itself.\n\n### Final Instructions:\n\n- Read the entire review carefully.\n- Identify any **key product features** or **issues** the customer mentions that directly affect their experience.\n- Determine the **overall sentiment** (positive, neutral, negative).\n- Consider whether the **product met or exceeded expectations**.\n- Assign the most appropriate rating from 1 to 5 based on your analysis.\n- Do **not** include any explanation, just the final rating in <answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 10,
+            "depth": 2,
+            "eval_metric": 0.62,
+            "test_metric": 0.608
+          },
+          {
+            "id": 131,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "You are a helpful assistant tasked with predicting a customer's star rating (on a scale of 1 to 5) based on their review of a product. Your goal is to determine the customer's **overall satisfaction** with the product by analyzing their comments about **performance, quality, reliability, and how well the product met their expectations**. Ignore any irrelevant or off-topic comments, such as mentions of other products, unrelated details, or non-product-specific opinions.\n\n### Rating Criteria:\n\n- **5 (Extremely Satisfied)**:  \n  The customer is very happy with the product. They express clear satisfaction, may strongly recommend it, and the product clearly exceeded or met their expectations. The tone is overwhelmingly positive, and there are no significant complaints.\n\n- **4 (Mostly Satisfied)**:  \n  The customer is generally happy with the product but may mention **one or two minor issues** (e.g., slight design flaws, small usability concerns). Despite these, the product still performs well, and they may recommend it. The positives outweigh the negatives.\n\n- **3 (Neutral or Mixed Feelings)**:  \n  The customer has **mixed opinions**, with both positive and negative points. There may be **a few notable issues** or **some aspects that didn't meet expectations**, but the product is generally acceptable. The customer may be neutral in their recommendation, or still use it despite reservations.\n\n- **2 (Disappointed)**:  \n  The customer is **somewhat dissatisfied** due to **significant issues** that affect the product's functionality or usability. There may be multiple problems, or a single major issue that impacts the overall experience. The customer may no longer recommend the product, but not completely condemn it.\n\n- **1 (Very Dissatisfied)**:  \n  The customer is **extremely unhappy** with the product. They mention **major problems** affecting performance, quality, or usability. The product likely failed to meet basic expectations, and the customer **does not recommend** it.\n\n### Instructions for Evaluation:\n\n1. **Focus on the Product**: Concentrate on how well the product performed, its quality, and how it met the customer's expectations. Ignore off-topic comments (e.g., about other brands, personal opinions on parenting, or unrelated services).\n\n2. **Consider the Weight of Complaints and Positives**:\n   - If the review has mixed comments (positive and negative), determine whether the **positives outweigh the negatives** or vice versa.\n   - Do not rely solely on the presence of \"recommend\" or \"not recommend\" statements—evaluate the **overall satisfaction** based on the product's performance.\n\n3. **Use the Tone as Guidance, Not a Rule**:\n   - A **positive tone** with one or two minor issues → Consider a 4.\n   - A **neutral tone** with a few notable complaints → Consider a 3.\n   - A **negative or frustrated tone** with significant issues → Consider a 2 or 1.\n\n4. **Look for Patterns in Complaints**:\n   - If the customer mentions **multiple issues** that affect the core functionality, prioritize the impact over the number of complaints.\n   - If the product has **real or perceived safety issues**, this may lower the rating significantly.\n\n5. **Assess Expectations**:\n   - Consider what the customer expected from the product and whether it was **met or exceeded**.\n   - If the product fell short of expectations, it may result in a lower rating, even if there are no major complaints.\n\n### Please provide your answer in the following format:\n\n<answer>{rating}</answer>\n\n<Question>{question}</Question>",
+            "parent_id": 10,
+            "depth": 2,
+            "eval_metric": 0.6,
+            "test_metric": 0.588
+          },
+          {
+            "id": 10,
+            "task": "baby",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a customer review, predict the customer's rating from 1 to 5 based on their overall satisfaction with the product. Consider the following rating criteria:\n\n- **5**: Extremely satisfied, highly recommends, positive tone, product met or exceeded expectations.\n- **4**: Mostly satisfied, some minor complaints, still recommends.\n- **3**: Neutral, mixed feelings, some positives and negatives.\n- **2**: Disappointed, significant issues, would not recommend.\n- **1**: Very dissatisfied, major problems, does not recommend.\n\nFocus on the product's performance, quality, and how well it met the customer's expectations. Ignore irrelevant or off-topic comments such as mentions of other products or unrelated details. \n\nAt the end, present your answer in <answer> and </answer> tags.\n\n<Question>{question}</Question>",
+            "parent_id": 2,
+            "depth": 1,
+            "eval_metric": 0.58,
+            "test_metric": 0.616
+          }
+        ],
+        [
+          {
+            "id": 15,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:  \n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and clear indication of likelihood to repurchase.  \n- **4**: Satisfied with some minor issues, but overall positive.  \n- **3**: Neutral, with mixed feelings or some concerns, but overall acceptable.  \n- **2**: Dissatisfied with several issues but not entirely negative.  \n- **1**: Extremely dissatisfied, strong negative language, and clear indication of no likelihood to repurchase.  \n\nPay special attention to key sentiment indicators:  \n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"great value,\" \"would buy again,\" \"high quality,\" or \"worth the price\" suggest a higher rating.  \n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" or \"broke quickly\" suggest a lower rating.  \n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"great price\" indicate strong satisfaction.  \n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.  \n\nAt the end, present your final prediction in <answer> and </answer> tags. If you provide reasoning, keep it concise but clear.  \n\n<Question>{question}</Question>",
+            "parent_id": 3,
+            "depth": 1,
+            "eval_metric": 0.82,
+            "test_metric": 0.756
+          },
+          {
+            "id": 135,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:\n\n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and a clear indication of likelihood to repurchase (e.g., \"I’ll definitely buy again\" or \"best purchase I’ve made\").\n- **4**: Satisfied with minor issues, but overall positive. May still be likely to repurchase. Example: a few small complaints, but the product is otherwise good and the user is still happy overall.\n- **3**: Neutral or mixed feelings, where the review has both positive and negative elements. The user is not dissatisfied but not fully satisfied either. Example: a few concerns, but no strong negative sentiment.\n- **2**: Dissatisfied with several issues, but not entirely negative. The review reflects frustration or disappointment, though the user is not completely unsatisfied. Example: multiple complaints, but the product is not completely unusable.\n- **1**: Extremely dissatisfied, with strong negative language, clear lack of satisfaction, and a clear indication of no likelihood to repurchase. Example: \"waste of money,\" \"would not recommend,\" \"broke immediately.\"\n\n### Key Sentiment Indicators:\n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"high quality,\" \"great value,\" \"worth the price,\" \"would buy again,\" or phrases like \"I would definitely get again\" suggest a higher rating.\n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" \"broke quickly,\" or \"not worth the price\" suggest a lower rating.\n- **Implicit positivity**: Phrases such as \"I would definitely get again\" or \"it does what it's supposed to\" indicate strong satisfaction.\n- **Implicit negativity**: Phrases such as \"I’m not happy with this,\" \"clearly not what I expected,\" or \"disappointing\" suggest dissatisfaction.\n\n### Additional Considerations:\n- **No explicit complaints = Positive or neutral** (e.g., \"as advertised\" doesn’t mean the review is negative; it can be neutral or positive).\n- **Look for emotional nuance**: Pay attention to tonal shifts, sarcasm, or subtle disappointment.\n- **Prioritize strong positive language over minor complaints** unless they significantly impact the user experience.\n- **Repurchasing is a key indicator** of satisfaction: \"I would buy again\" is strong evidence of a higher rating.\n- **Be careful with neutral or passive language**—it may not indicate dissatisfaction, but it also may not convey strong satisfaction. Always evaluate based on the full context and sentiment.\n\nBe sure to analyze the full context of the review, including both explicit and implicit sentiment.\n\nAt the end, present your final prediction in `<answer>` and `</answer>` tags. If you provide reasoning, keep it concise but clear.\n\n<Question>{question}</Question>",
+            "parent_id": 15,
+            "depth": 2,
+            "eval_metric": 0.76,
+            "test_metric": 0.76
+          },
+          {
+            "id": 253,
+            "task": "office",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Predict the customer's rating from 1 to 5 based on the sentiment and content of the review. Use the following criteria to guide your prediction:  \n- **5**: Extremely satisfied, with strong positive language, no significant complaints, and clear indication of likelihood to repurchase or recommend.  \n  - Example: \"This product is amazing. I would definitely buy again.\"  \n- **4**: Satisfied with some minor issues, but overall positive.  \n  - Example: \"It works well, though there were a couple of small glitches.\"  \n- **3**: Neutral, with mixed feelings or some concerns, but overall acceptable.  \n  - Example: \"It's okay, but nothing special.\"  \n- **2**: Dissatisfied with several issues but not entirely negative.  \n  - Example: \"It didn't work well, but I’m not sure if it's the product’s fault.\"  \n- **1**: Extremely dissatisfied, strong negative language, clear indication of no likelihood to repurchase or recommend.  \n  - Example: \"This was completely defective. I will never buy this again.\"\n\n### Key Sentiment Indicators (Explicit and Implicit):\n- **Positive cues**: Words like \"excellent,\" \"amazing,\" \"great value,\" \"would buy again,\" \"high quality,\" \"worth the price,\" \"as expected,\" or \"perfect\" strongly suggest a higher rating.  \n- **Negative cues**: Words like \"poor quality,\" \"not useful,\" \"would not recommend,\" \"disappointed,\" \"broke quickly,\" \"defective,\" \"not as described,\" or \"failed to work\" strongly suggest a lower rating.  \n- **Implicit positivity**: Phrases like \"I would definitely get again,\" \"solid product,\" or \"I'm satisfied\" indicate strong satisfaction.  \n- **Implicit negativity**: Phrases like \"I’m considering returning it,\" \"not what I expected,\" or \"not worth the money\" indicate dissatisfaction.\n\n### Special Considerations:\n- **Clear Complaints**: If the customer explicitly complains about the product not working, causing damage, or being defective, this strongly leans toward a **lower rating**, even without strong negative language.\n- **Intent to Return or Not Recommend**: Expressions like \"I’m returning this,\" \"I would not recommend,\" or \"this was a bad purchase\" indicate a **low rating**.\n- **Product Type and Context**: Consider the type of product. For example, a printer failing to function is more serious and likely leads to a **lower rating** compared to a minor flaw in a different product category.\n- **Neutral or Brief Statements**: If the review is brief and contains no complaints, e.g., \"As advertised,\" \"Nothing really to say,\" or \"It’s just what I expected,\" treat it as **neutral to slightly positive** and consider it a **4 or 3**, not a 2.\n- **No Complaints and No Strong Sentiment**: If the review is neutral with no clear positive or negative sentiment (e.g., \"Good product. No complaints.\"), treat it as **neutral** and assign a **3**.\n\n### Instructions for Use:\n- Analyze the review for both **explicit and implicit sentiment**.\n- Look for **key phrases** that signal satisfaction or dissatisfaction.\n- Be wary of **neutral or brief statements** that may incorrectly be interpreted as negative.\n- Assign the **most appropriate rating** based on the **overall sentiment**, **type of product**, and **intent or context** of the review.\n\nAt the end, present your final prediction in <answer> and </answer> tags. If you provide reasoning, keep it concise but clear.\n\n<Question>{question}</Question>",
+            "parent_id": 15,
+            "depth": 2,
+            "eval_metric": 0.76,
+            "test_metric": 0.762
+          }
+        ]
+      ]
+    ],
+    "source": "MetaSPO/logs/metaspo/paper_qwen3_amazon_seed44/bilevel_nodes_0.json",
+    "sha256": "b2b30de8ae481efe4526465b445d619c8fd42822a28014507862c74c7c2c4f30"
+  }
+}

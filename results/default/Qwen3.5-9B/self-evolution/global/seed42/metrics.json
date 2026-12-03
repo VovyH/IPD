@@ -1,0 +1,43 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "default",
+  "domain": "global",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/default-global",
+    "entry_point": "default_eval.py",
+    "file": "result.json",
+    "sha256": "4cc5372d5ffe37e424e64866c3d808b6427c7cdcc8c06ba0e19da64b8d815cb0"
+  },
+  "status": "complete",
+  "scores": {
+    "dental": 0.504,
+    "anatomy": 0.6538461538461539,
+    "surgery": 0.5718157181571816,
+    "pediatrics": 0.5299145299145299,
+    "object_counting": 0.98,
+    "reasoning_colored_objects": 0.99,
+    "epistemic": 0.7925,
+    "natural_questions": 0.25,
+    "web_qa": 0.19,
+    "electronics": 0.838,
+    "pet": 0.776,
+    "sports": 0.772,
+    "ner_ai": 0.280806078625702
+  },
+  "table2_percent": {
+    "dental": 50.4,
+    "anatomy": 65.38461538461539,
+    "surgery": 57.18157181571816,
+    "pediatrics": 52.991452991452995,
+    "object_counting": 98.0,
+    "reasoning_colored_objects": 99.0,
+    "epistemic": 79.25,
+    "natural_questions": 25.0,
+    "web_qa": 19.0,
+    "electronics": 83.8,
+    "pet": 77.60000000000001,
+    "sports": 77.2
+  },
+  "avg_percent": 65.40063668264888
+}

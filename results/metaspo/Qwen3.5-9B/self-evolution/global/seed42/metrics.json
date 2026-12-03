@@ -1,0 +1,11 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "metaspo",
+  "domain": "global",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/metaspo-global",
+    "entry_point": "metaspo.py"
+  },
+  "status": "no_final_result"
+}

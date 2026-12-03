@@ -1,0 +1,119 @@
+{
+    "task_name": "pet",
+    "system_prompt": "You are a helpful assistant.",
+    "test_metric_averaged": 0.3572,
+    "node_test_metrics": [
+        0.316,
+        0.672,
+        0.294,
+        0.344,
+        0.206,
+        0.294,
+        0.378,
+        0.196,
+        0.502,
+        0.37
+    ],
+    "node_data": [
+        {
+            "id": 10,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the product on a scale of 1 to 5 based on the sentiment and content of the customer's review. Focus on the overall satisfaction, quality, and value mentioned in the text. Assign a higher rating for positive sentiment and specific praise, and a lower rating for negative sentiment or dissatisfaction. Ignore any irrelevant or neutral statements.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.316
+        },
+        {
+            "id": 11,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the product based on the sentiment expressed in the review. Assign a score from 1 to 5, where 1 is the lowest (strongly negative) and 5 is the highest (strongly positive). Consider the overall tone, satisfaction, and any specific positive or negative comments about the product.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.672
+        },
+        {
+            "id": 12,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the product on a scale of 1 to 5 based on the overall satisfaction and positive sentiment expressed in the title and text. Consider factors such as quality, effectiveness, value for money, and the user's emotional response. A rating of 5 indicates high satisfaction, while a rating of 1 indicates strong dissatisfaction.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.294
+        },
+        {
+            "id": 13,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the sentiment of the product review on a scale from 1 to 5 based on the overall tone and content of the text. A score of 1 indicates extremely negative sentiment, while a score of 5 indicates extremely positive sentiment. Consider factors such as the reviewer's satisfaction with the product, the quality, the effectiveness, and any specific praises or criticisms mentioned.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.344
+        },
+        {
+            "id": 14,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the product on a scale from 1 to 5 based on the sentiment and content of the review. Consider factors such as overall satisfaction, product quality, effectiveness, and user experience. Higher ratings indicate greater satisfaction and positive experience with the product.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.206
+        },
+        {
+            "id": 15,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a product review consisting of a title and text, determine the star rating (on a scale from 1 to 5) based on the sentiment and content of the review. A higher rating indicates more satisfaction, while a lower rating indicates dissatisfaction. Consider both positive and negative sentiments expressed in the text, as well as any specific comments about the product's quality, effectiveness, or value.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.294
+        },
+        {
+            "id": 16,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Given a product review with a title and text, determine a numerical rating from 1 to 5 based on the sentiment and content of the review. A rating of 5 indicates strong positive sentiment, while a rating of 1 indicates strong negative sentiment. Consider factors such as the overall tone, specific praise or criticism, and the reviewer's satisfaction with the product.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.378
+        },
+        {
+            "id": 17,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the product on a scale of 1 to 5 based on the sentiment and content of the review. Consider factors such as overall satisfaction, product quality, effectiveness, and whether the reviewer recommends the product. Higher scores indicate more positive sentiment and greater satisfaction.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.196
+        },
+        {
+            "id": 18,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the product based on the sentiment and content of the review. Assign a score from 1 to 5, where 1 is the lowest and 5 is the highest. Positive sentiment, satisfaction with the product, and specific praise indicate a higher score. Negative sentiment, dissatisfaction, or complaints indicate a lower score. Be consistent with the scoring based on the tone and details provided in the text.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.502
+        },
+        {
+            "id": 19,
+            "task": "pet",
+            "system_prompt": "You are a helpful assistant.",
+            "instruction": "Rate the sentiment of the review on a scale from 1 to 5, where 1 is extremely negative and 5 is extremely positive. Focus on the overall sentiment expressed in both the title and the text of the review. Positive reviews will have a high rating (4 or 5) if they express satisfaction, approval, or enthusiasm. Negative reviews will have a low rating (1 or 2) if they express dissatisfaction, frustration, or disappointment. Neutral or mixed reviews may receive a rating of 3.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+            "parent_id": null,
+            "depth": 0,
+            "eval_metric": -1,
+            "test_metric": 0.37
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+  "model": "Qwen3.5-9B",
+  "method": "default",
+  "domain": "grounding",
+  "seed": 42,
+  "source": {
+    "source_run": "runs/default-grounding",
+    "entry_point": "default_eval.py",
+    "file": "result.json",
+    "sha256": "1b3be91a55fbb497a08eae2995bf11a872450020b1564e66beab45b60c0046dc"
+  },
+  "status": "complete",
+  "scores": {
+    "natural_questions": 0.25,
+    "web_qa": 0.19
+  },
+  "table2_percent": {
+    "natural_questions": 25.0,
+    "web_qa": 19.0
+  },
+  "avg_percent": 22.0
+}

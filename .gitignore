@@ -16,3 +16,10 @@ models/
 experiments/single_domain/datasets/
 experiments/transfer/datasets/
 examples/predictions_new*.jsonl
+/control-runs/
+**/checkpoint-*/
+*.ggml
+pytorch_model*.bin
+optimizer.bin
+training_args.bin
+/experiments/self_evolution/work/

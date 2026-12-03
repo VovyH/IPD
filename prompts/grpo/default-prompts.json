@@ -1,0 +1,41 @@
+{
+  "system": "You are a helpful assistant.",
+  "users": {
+    "review_analysis": {
+      "electronics": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "pet": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "sports": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "beauty": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "game": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "baby": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "office": "Predict the customer's rating from 1 to 5.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+    },
+    "medical": {
+      "ob_gyn": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "medicine": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "pharmacology": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "pathology": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "dental": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "anatomy": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "surgery": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>.",
+      "pediatrics": "Given the following question and candidate answers, choose the best answer.<Question>{question}</Question>\nAt the end present your answer in <answer> and </answer>."
+    },
+    "reasoning": {
+      "logic_grid_puzzle": "Solve logic grid puzzles<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+      "tracking_shuffled_objects": "A task requiring determining the final positions of a set of objects given their initial positions and a description of a sequence of swaps.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+      "logical_deduction": "A logical deduction task which requires deducing the order of a sequence of objects.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+      "temporal_sequences": "Answer questions about which times certain events could have occurred.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>.",
+      "object_counting": "Questions that involve enumerating objects and asking the model to count them.<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+      "reasoning_colored_objects": "Answer extremely simple questions about the colors of objects on a surface.<Question>{question}</Question>\nAt the end show the answer bracketed between <answer> and </answer>.",
+      "epistemic": "Determine whether one sentence entails the next.<Question>{question}</Question>\nAt the end show the answer option bracketed between <answer> and </answer>."
+    },
+    "grounding": {
+      "squad": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+      "hotpot_qa": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+      "trivia_qa": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+      "drop": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+      "natural_questions": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only",
+      "web_qa": "Answer the following question based on the given context.<Question>{question}</Question>\nRespond with the answer only"
+    }
+  }
+}

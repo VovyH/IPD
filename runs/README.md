@@ -1,4 +1,6 @@
-# 怎样读 runs
+# 历史运行路径
+
+新的结果入口是 [results/](../results/README.md)，按方法和模型查找。此处的领域目录为兼容链接，历史脚本仍可通过原路径读取同一份结果。
 
 先选 benchmark，再选随机种子。`seed42`、`seed43`、`seed44` 是三次使用不同随机初始化和采样的重复实验。相同种子下的不同子目录表示实验条件。
 
@@ -11,7 +13,7 @@ runs/medical/seed42/
     └── result.json      随机选题 IPD 对照
 ```
 
-先打开 [Medical 指标表](../results/ipd/medical/metrics.md) 看三个种子的表现，再查 [seed42/result.json](medical/seed42/result.json) 中的模型回答。一个 `result.json` 可能有数十 MiB，因为它记录逐题回答、解析结果和错题。
+先打开 [Medical 指标表](../results/ipd/Qwen3-0.6B/medical/metrics.md) 看三个种子的表现，再查 [seed42/result.json](medical/seed42/result.json) 中的模型回答。一个 `result.json` 可能有数十 MiB，因为它记录逐题回答、解析结果和错题。
 
 ## 各 benchmark 的含义
 

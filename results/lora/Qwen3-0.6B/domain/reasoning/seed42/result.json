@@ -1,0 +1,29 @@
+{
+  "domain": "reasoning",
+  "seed": 42,
+  "K": 20,
+  "ipd_search_updates": 220,
+  "lr": 5e-06,
+  "batch_size": 16,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "thinking": false,
+  "endpoints": {
+    "direct_k": {
+      "tasks": {
+        "object_counting": 32.5,
+        "reasoning_colored_objects": 46.25,
+        "epistemic": 56.75
+      },
+      "avg": 45.166666666666664
+    },
+    "direct_2k": {
+      "tasks": {
+        "object_counting": 33.5,
+        "reasoning_colored_objects": 46.0,
+        "epistemic": 63.74999999999999
+      },
+      "avg": 47.75
+    }
+  }
+}

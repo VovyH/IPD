@@ -1,0 +1,158 @@
+[
+  {
+    "method": "metaspo",
+    "benchmark": "review_analysis",
+    "seed": 42,
+    "targets": {
+      "original_U0": {
+        "electronics": {
+          "accuracy": 0.41,
+          "metric": "accuracy"
+        },
+        "pet": {
+          "accuracy": 0.36,
+          "metric": "accuracy"
+        },
+        "sports": {
+          "accuracy": 0.324,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "pet": {
+          "accuracy": 0.35760000000000003
+        },
+        "electronics": {
+          "accuracy": 0.3878
+        },
+        "sports": {
+          "accuracy": 0.38099999999999995
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "MetaSPO/logs/metaspo/original_u0_eval/results.json",
+      "sha256": "97405eb1e609ba66586e815d0c337847f56ac3eab4c9e66fbec3a3507f28c4a2",
+      "arm": "default_system_seeds_42_44",
+      "fixed_10UP": {
+        "pet": {
+          "path": "MetaSPO/logs/metaspo/paper_qwen3_amazon_qwenup_baseline/20261126_145956/result_unseen_gen_pet.json",
+          "sha256": "d6ac10bee060bf174b09ec370e18be2eddfed0d6a49c335236328646761f3899"
+        },
+        "electronics": {
+          "path": "MetaSPO/logs/metaspo/paper_qwen3_amazon_qwenup_baseline/20261126_145956/result_unseen_gen_electronics.json",
+          "sha256": "99a2b88ab633de8167f01f9c1d8854400e87858ab6cb1f5a5881a4291f65172d"
+        },
+        "sports": {
+          "path": "MetaSPO/logs/metaspo/paper_qwen3_amazon_qwenup_baseline/20261126_145956/result_unseen_gen_sports.json",
+          "sha256": "9bbc5a1562cedd921216324f4d370ad5fe97e08ec10daac53a68d0b2fe228f54"
+        }
+      }
+    }
+  },
+  {
+    "method": "metaspo",
+    "benchmark": "review_analysis",
+    "seed": 43,
+    "targets": {
+      "original_U0": {
+        "electronics": {
+          "accuracy": 0.624,
+          "metric": "accuracy"
+        },
+        "pet": {
+          "accuracy": 0.522,
+          "metric": "accuracy"
+        },
+        "sports": {
+          "accuracy": 0.564,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "pet": {
+          "accuracy": 0.5284000000000001
+        },
+        "electronics": {
+          "accuracy": 0.5608
+        },
+        "sports": {
+          "accuracy": 0.5214000000000001
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "MetaSPO/logs/metaspo/original_u0_eval/results.json",
+      "sha256": "97405eb1e609ba66586e815d0c337847f56ac3eab4c9e66fbec3a3507f28c4a2",
+      "arm": "learned_system_seed43",
+      "fixed_10UP": {
+        "pet": {
+          "path": "MetaSPO/logs/metaspo/review_rerun_20261128/test_43/20261128_023850/result_unseen_gen_pet.json",
+          "sha256": "ac7441ca0f71afe1e118c392994078eb94c0bda0e98455af6852654a1b0cd501"
+        },
+        "electronics": {
+          "path": "MetaSPO/logs/metaspo/review_rerun_20261128/test_43/20261128_023850/result_unseen_gen_electronics.json",
+          "sha256": "9505f6e87f4472a10d4514517025d054f3a01a13e9d6a46e44e8ab75a3c0e639"
+        },
+        "sports": {
+          "path": "MetaSPO/logs/metaspo/review_rerun_20261128/test_43/20261128_023850/result_unseen_gen_sports.json",
+          "sha256": "7f4e0a7baaff9e0d90cf8c7ea7f346a42735afb33fd36c532f0e4a53b310f75c"
+        }
+      }
+    }
+  },
+  {
+    "method": "metaspo",
+    "benchmark": "review_analysis",
+    "seed": 44,
+    "targets": {
+      "original_U0": {
+        "electronics": {
+          "accuracy": 0.41,
+          "metric": "accuracy"
+        },
+        "pet": {
+          "accuracy": 0.36,
+          "metric": "accuracy"
+        },
+        "sports": {
+          "accuracy": 0.324,
+          "metric": "accuracy"
+        }
+      },
+      "fixed_10UP": {
+        "pet": {
+          "accuracy": 0.3572
+        },
+        "electronics": {
+          "accuracy": 0.388
+        },
+        "sports": {
+          "accuracy": 0.3804
+        }
+      }
+    },
+    "source": {
+      "host": "39",
+      "path": "MetaSPO/logs/metaspo/original_u0_eval/results.json",
+      "sha256": "97405eb1e609ba66586e815d0c337847f56ac3eab4c9e66fbec3a3507f28c4a2",
+      "arm": "default_system_seeds_42_44",
+      "fixed_10UP": {
+        "pet": {
+          "path": "MetaSPO/logs/metaspo/review_rerun_20261128/test_44/20261128_030428/result_unseen_gen_pet.json",
+          "sha256": "11515bd8a146bcef8ab00f6498fc8383cb65376f091d24ac4f9945d0544d020d"
+        },
+        "electronics": {
+          "path": "MetaSPO/logs/metaspo/review_rerun_20261128/test_44/20261128_030428/result_unseen_gen_electronics.json",
+          "sha256": "9f43ab2feffaad2435e86fbc360399fd4796592c14c98f0e3f9e4e55ca9d65bd"
+        },
+        "sports": {
+          "path": "MetaSPO/logs/metaspo/review_rerun_20261128/test_44/20261128_030428/result_unseen_gen_sports.json",
+          "sha256": "4f9f6b666bf4d768f723dce09dfa7a8ea8d45b203c923a0b4c0832af94a7e6d4"
+        }
+      }
+    }
+  }
+]
