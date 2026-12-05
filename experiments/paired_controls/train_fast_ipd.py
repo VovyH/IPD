@@ -213,6 +213,8 @@ class Playbook:
             "rules": [dict(r) for r in self.rules],
             "task_hints": dict(self.task_hints),
             "solved_counts": {k: len(v) for k, v in self.solved_pool.items()},
+            "solved_pool": {k: [{"question": q, "answer": a} for q, a in v] for k, v in self.solved_pool.items()},
+            "rendered_system_prompts": {t: self.render_system(t) for t in self.task_names},
         }
 
 

@@ -34,6 +34,12 @@
       "game": 2,
       "baby": 2,
       "office": 2
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Positive sentiment with specific examples of quality or satisfaction indicates higher ratings.\n- Negative sentiment with clear product failure or dissatisfaction indicates lower ratings.\n\nTask-specific rule (beauty): Focus on specific positive attributes or clear dissatisfaction in product performance.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Positive sentiment with specific examples of quality or satisfaction indicates higher ratings.\n- Negative sentiment with clear product failure or dissatisfaction indicates lower ratings.\n\nTask-specific rule (game): Prioritize explicit feedback on comfort, durability, and functional aspects of the product.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Positive sentiment with specific examples of quality or satisfaction indicates higher ratings.\n- Negative sentiment with clear product failure or dissatisfaction indicates lower ratings.\n\nTask-specific rule (baby): Highlight softness, print quality, and relevance to specific use cases like business or personal use.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Positive sentiment with specific examples of quality or satisfaction indicates higher ratings.\n- Negative sentiment with clear product failure or dissatisfaction indicates lower ratings.\n\nTask-specific rule (office): Emphasize performance in real-world tasks, ease of use, and reliability in professional settings."
     }
   }
 }

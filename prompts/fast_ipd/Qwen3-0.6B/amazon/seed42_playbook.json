@@ -34,6 +34,12 @@
       "game": 2,
       "baby": 2,
       "office": 2
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n\nTask-specific rule (beauty): Focus on product performance and user satisfaction in skincare reviews.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n\nTask-specific rule (game): Highlight gameplay experience and personal preference in gaming reviews.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n\nTask-specific rule (baby): Prioritize product functionality and safety in baby product reviews.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n\nTask-specific rule (office): Emphasize usability and reliability in office supply reviews."
     }
   }
 }

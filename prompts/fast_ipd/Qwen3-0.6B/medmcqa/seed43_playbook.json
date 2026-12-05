@@ -35,6 +35,12 @@
       "medicine": 2,
       "pharmacology": 2,
       "pathology": 2
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- Avoid selecting answers that are not explicitly stated in the question text.\n- Check for common side effects and drug interactions in pharmacology questions.\n\nTask-specific rule (ob_gyn): Ensure answers match standard medical guidelines for postpartum contraceptive use.",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- Avoid selecting answers that are not explicitly stated in the question text.\n- Check for common side effects and drug interactions in pharmacology questions.\n\nTask-specific rule (medicine): Identify stroke types based on clinical presentation and anatomical involvement.",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- Avoid selecting answers that are not explicitly stated in the question text.\n- Check for common side effects and drug interactions in pharmacology questions.\n\nTask-specific rule (pharmacology): Consider drug interactions and common side effects when selecting answers.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- Avoid selecting answers that are not explicitly stated in the question text.\n- Check for common side effects and drug interactions in pharmacology questions.\n\nTask-specific rule (pathology): Recognize mutation types and their implications in genetic disorders."
     }
   }
 }

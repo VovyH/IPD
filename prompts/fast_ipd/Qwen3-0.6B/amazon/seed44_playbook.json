@@ -34,6 +34,12 @@
       "game": 2,
       "baby": 2,
       "office": 2
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Use positive sentiment words and specific details to determine high ratings (5 stars).\n- Focus on clear, concise, and actionable feedback for lower ratings (1-4 stars).\n\nTask-specific rule (beauty): Identify positive sentiment and specific product details for high ratings. Use negative feedback for lower ratings.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Use positive sentiment words and specific details to determine high ratings (5 stars).\n- Focus on clear, concise, and actionable feedback for lower ratings (1-4 stars).\n\nTask-specific rule (game): Look for enthusiastic language and specific game features for high ratings. Use general praise for lower ratings.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Use positive sentiment words and specific details to determine high ratings (5 stars).\n- Focus on clear, concise, and actionable feedback for lower ratings (1-4 stars).\n\nTask-specific rule (baby): Focus on product usability and specific benefits for high ratings. Use general praise for lower ratings.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Use positive sentiment words and specific details to determine high ratings (5 stars).\n- Focus on clear, concise, and actionable feedback for lower ratings (1-4 stars).\n\nTask-specific rule (office): Identify clear, actionable feedback and specific product features for high ratings. Use general praise for lower ratings."
     }
   }
 }

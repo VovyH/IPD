@@ -35,6 +35,12 @@
       "medicine": 2,
       "pharmacology": 2,
       "pathology": 2
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- For obstetrics and gynecology, prioritize fetal biometry measurements like crown-rump length for gestational age estimation.\n- In pharmacology, focus on drug mechanisms and side effects, particularly those related to receptor affinity and cardiac risks.\n\nTask-specific rule (ob_gyn): Use fetal biometry measurements like crown-rump length for gestational age. Avoid overreliance on gestational sac diameter.",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- For obstetrics and gynecology, prioritize fetal biometry measurements like crown-rump length for gestational age estimation.\n- In pharmacology, focus on drug mechanisms and side effects, particularly those related to receptor affinity and cardiac risks.\n\nTask-specific rule (medicine): Prioritize hemodynamic management in critical conditions. Thrombolytic therapy is first-line in massive pulmonary embolism.",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- For obstetrics and gynecology, prioritize fetal biometry measurements like crown-rump length for gestational age estimation.\n- In pharmacology, focus on drug mechanisms and side effects, particularly those related to receptor affinity and cardiac risks.\n\nTask-specific rule (pharmacology): Focus on drug mechanisms, receptor affinities, and side effects. Be cautious of QT prolongation risks with certain antipsychotics.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- For obstetrics and gynecology, prioritize fetal biometry measurements like crown-rump length for gestational age estimation.\n- In pharmacology, focus on drug mechanisms and side effects, particularly those related to receptor affinity and cardiac risks.\n\nTask-specific rule (pathology): Understand the stages of hemostasis and clot formation. Petechiae are small, pinpoint hemorrhages."
     }
   }
 }

@@ -45,6 +45,12 @@
       "hotpot_qa": 2,
       "trivia_qa": 2,
       "drop": 2
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- Ensure predictions match exact phrases in context, avoiding added information.\n- Prioritize precise numerical or named entities over inferred or generalized answers.\n- 1-2: Prioritize exact named entities and avoid inferred or generalized answers.\n- 1-2: Match exact phrases from context; avoid adding or inferring information.\n\nTask-specific rule (squad): Match exact phrases from context; avoid adding or inferring information.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Ensure predictions match exact phrases in context, avoiding added information.\n- Prioritize precise numerical or named entities over inferred or generalized answers.\n- 1-2: Prioritize exact named entities and avoid inferred or generalized answers.\n- 1-2: Match exact phrases from context; avoid adding or inferring information.\n\nTask-specific rule (hotpot_qa): Extract precise named entities or figures; avoid generalized conclusions.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Ensure predictions match exact phrases in context, avoiding added information.\n- Prioritize precise numerical or named entities over inferred or generalized answers.\n- 1-2: Prioritize exact named entities and avoid inferred or generalized answers.\n- 1-2: Match exact phrases from context; avoid adding or inferring information.\n\nTask-specific rule (trivia_qa): Focus on specific named entities or exact figures from context.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- Ensure predictions match exact phrases in context, avoiding added information.\n- Prioritize precise numerical or named entities over inferred or generalized answers.\n- 1-2: Prioritize exact named entities and avoid inferred or generalized answers.\n- 1-2: Match exact phrases from context; avoid adding or inferring information.\n\nTask-specific rule (drop): Identify exact entities mentioned; avoid inferred or generalized answers."
     }
   }
 }

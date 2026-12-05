@@ -45,6 +45,12 @@
       "hotpot_qa": 2,
       "trivia_qa": 2,
       "drop": 2
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- Ensure predictions align with the most specific and accurate entity in the context.\n- Prioritize exact matches over broader categories when the context explicitly names entities.\n- 1-2: Prefer explicit named entities over inferred or generalized terms in the context.\n- 1-2: When exact names are present, avoid partial matches or inferred categories.\n\nTask-specific rule (squad): Identify the exact named entity or term explicitly mentioned in the context.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Ensure predictions align with the most specific and accurate entity in the context.\n- Prioritize exact matches over broader categories when the context explicitly names entities.\n- 1-2: Prefer explicit named entities over inferred or generalized terms in the context.\n- 1-2: When exact names are present, avoid partial matches or inferred categories.\n\nTask-specific rule (hotpot_qa): Select the precise name or title directly stated in the context, avoiding inferred or partial matches.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Ensure predictions align with the most specific and accurate entity in the context.\n- Prioritize exact matches over broader categories when the context explicitly names entities.\n- 1-2: Prefer explicit named entities over inferred or generalized terms in the context.\n- 1-2: When exact names are present, avoid partial matches or inferred categories.\n\nTask-specific rule (trivia_qa): Choose the most directly mentioned or implied answer based on explicit details in the context.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- Ensure predictions align with the most specific and accurate entity in the context.\n- Prioritize exact matches over broader categories when the context explicitly names entities.\n- 1-2: Prefer explicit named entities over inferred or generalized terms in the context.\n- 1-2: When exact names are present, avoid partial matches or inferred categories.\n\nTask-specific rule (drop): Pick the exact numerical value or specific term explicitly stated in the context."
     }
   }
 }
