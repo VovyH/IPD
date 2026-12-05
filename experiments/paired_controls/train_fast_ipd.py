@@ -13,6 +13,8 @@ import argparse
 import collections
 import hashlib
 import json
+import os
+import urllib.request
 import random
 import re
 import sys
@@ -215,7 +217,28 @@ class Playbook:
 
 
 @torch.no_grad()
-def ace_delta_evolve(writer, writer_tok, playbook: Playbook, errors_by_task: dict[str, list[dict]]) -> dict:
+def _call_api_optimizer(api_base: str, api_key: str, api_model: str, sys_msg: str, user_msg: str) -> str:
+    url = api_base.rstrip("/") + "/chat/completions"
+    payload = json.dumps({
+        "model": api_model,
+        "messages": [
+            {"role": "system", "content": sys_msg},
+            {"role": "user", "content": user_msg},
+        ],
+        "temperature": 0.6,
+        "max_tokens": 400,
+    }).encode("utf-8")
+    headers = {"Content-Type": "application/json"}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+    req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    return data["choices"][0]["message"]["content"].strip()
+
+
+def ace_delta_evolve(writer, writer_tok, playbook: Playbook, errors_by_task: dict[str, list[dict]],
+                     api_cfg: dict | None = None, student_self=None) -> dict:
     """Single 8B call: GEPA balanced per-task errors -> ACE Reflector+Curator JSON delta."""
     t0 = time.monotonic()
     err_lines = []
@@ -243,33 +266,39 @@ def ace_delta_evolve(writer, writer_tok, playbook: Playbook, errors_by_task: dic
         '"task_hints": {"<task_name>": "concise exact-format & reasoning hint (<=25 words)"}}\n'
         "Focus strictly on fixing both reasoning mistakes AND exact output format so the parser always succeeds."
     )
-    prompt_ids = writer_tok.apply_chat_template(
-        [
-            {"role": "system", "content": "You output strict JSON delta edits for an Agentic Playbook."},
-            {"role": "user", "content": meta_user},
-        ],
-        tokenize=True,
-        add_generation_prompt=True,
-        enable_thinking=False,
-    )
-    torch.cuda.empty_cache()
-    writer.to("cuda")
-    inp = torch.tensor([prompt_ids], dtype=torch.long, device="cuda")
-    gen = writer.generate(
-        input_ids=inp,
-        attention_mask=torch.ones_like(inp),
-        max_new_tokens=320,
-        do_sample=True,
-        temperature=0.6,
-        top_p=0.9,
-        pad_token_id=writer_tok.pad_token_id,
-        eos_token_id=writer_tok.eos_token_id,
-        use_cache=True,
-    )
-    txt = writer_tok.decode(gen[0, len(prompt_ids) :], skip_special_tokens=True).strip()
-    del inp, gen
-    writer.to("cpu")
-    torch.cuda.empty_cache()
+    sys_msg = "You output strict JSON delta edits for an Agentic Playbook."
+    if api_cfg is not None:
+        txt = _call_api_optimizer(api_cfg["base"], api_cfg["key"], api_cfg["model"], sys_msg, meta_user)
+    else:
+        use_model = student_self if writer is None else writer
+        prompt_ids = writer_tok.apply_chat_template(
+            [{"role": "system", "content": sys_msg}, {"role": "user", "content": meta_user}],
+            tokenize=True, add_generation_prompt=True, enable_thinking=False,
+        )
+        if isinstance(prompt_ids, dict) or hasattr(prompt_ids, "input_ids"):
+            prompt_ids = list(prompt_ids["input_ids"])
+        torch.cuda.empty_cache()
+        if writer is not None:
+            writer.to("cuda")
+        inp = torch.tensor([prompt_ids], dtype=torch.long, device="cuda")
+        if writer is None and hasattr(use_model, "disable_adapter"):
+            with use_model.disable_adapter():
+                gen = use_model.generate(
+                    input_ids=inp, attention_mask=torch.ones_like(inp), max_new_tokens=320,
+                    do_sample=True, temperature=0.6, top_p=0.9,
+                    pad_token_id=writer_tok.pad_token_id, eos_token_id=writer_tok.eos_token_id, use_cache=True,
+                )
+        else:
+            gen = use_model.generate(
+                input_ids=inp, attention_mask=torch.ones_like(inp), max_new_tokens=320,
+                do_sample=True, temperature=0.6, top_p=0.9,
+                pad_token_id=writer_tok.pad_token_id, eos_token_id=writer_tok.eos_token_id, use_cache=True,
+            )
+        txt = writer_tok.decode(gen[0, len(prompt_ids) :], skip_special_tokens=True).strip()
+        del inp, gen
+        if writer is not None:
+            writer.to("cpu")
+        torch.cuda.empty_cache()
     delta = {}
     m = re.search(r"\{.*\}", txt, flags=re.S)
     if m:
@@ -365,7 +394,7 @@ def batched_kl_chunk(model_a, model_b, pad_id: int, seqs_a: list[list[int]], seq
     return [float(x.item()) for x in losses]
 
 
-def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM):
+def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, api_cfg: dict | None = None):
     out = OUT_ROOT / domain / f"seed{seed}"
     if (out / "result.json").is_file():
         print(f"[ACE-IPD {domain} s{seed}] already complete, skipping.", flush=True)
@@ -506,7 +535,7 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM):
             )
 
             cand_pb = playbook.clone()
-            ev_info = ace_delta_evolve(writer, writer_tok, cand_pb, errors_by_task)
+            ev_info = ace_delta_evolve(writer, writer_tok, cand_pb, errors_by_task, api_cfg=api_cfg, student_self=student)
 
             new_pb_prefixes = [
                 encode_chat(
@@ -728,22 +757,43 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM):
 
 def main():
     global OUT_ROOT
+    global BASE_06B, WRITER_8B
     p = argparse.ArgumentParser()
     p.add_argument("domain", choices=DOMAINS)
     p.add_argument("--seeds", type=int, nargs="+", default=[42])
     p.add_argument("--out-dir", type=str, default=str(OUT_ROOT))
+    p.add_argument("--student-model", type=str, default=str(BASE_06B), help="Student/teacher backbone path")
+    p.add_argument("--optimizer-model", type=str, default=str(WRITER_8B), help="Local optimizer path (set equal to --student-model for self-evolution)")
+    p.add_argument("--api-model", type=str, default=None, help="Closed-source/API optimizer model name (e.g. gpt-4o, claude-3-5-sonnet, deepseek-chat)")
+    p.add_argument("--api-base", type=str, default=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"))
+    p.add_argument("--api-key", type=str, default=os.environ.get("OPENAI_API_KEY", ""))
     args = p.parse_args()
 
+    BASE_06B = Path(args.student_model)
+    WRITER_8B = Path(args.optimizer_model)
     OUT_ROOT = Path(args.out_dir)
-    print(f"=== Starting ACE-IPD on domain={args.domain}, seeds={args.seeds}, out={OUT_ROOT} ===", flush=True)
-    writer_tok = AutoTokenizer.from_pretrained(WRITER_8B)
-    if writer_tok.pad_token_id is None:
-        writer_tok.pad_token = writer_tok.eos_token
-    writer = AutoModelForCausalLM.from_pretrained(WRITER_8B, dtype=torch.bfloat16, attn_implementation="sdpa")
-    writer.eval()
-    for param in writer.parameters():
-        param.requires_grad_(False)
 
+    api_cfg = None
+    writer, writer_tok = None, None
+    if args.api_model:
+        api_cfg = {"model": args.api_model, "base": args.api_base, "key": args.api_key}
+        opt_desc = f"API({args.api_model})"
+    elif str(BASE_06B.resolve()) == str(WRITER_8B.resolve()):
+        writer_tok = AutoTokenizer.from_pretrained(BASE_06B)
+        if writer_tok.pad_token_id is None:
+            writer_tok.pad_token = writer_tok.eos_token
+        opt_desc = f"Self({BASE_06B.name})"
+    else:
+        writer_tok = AutoTokenizer.from_pretrained(WRITER_8B)
+        if writer_tok.pad_token_id is None:
+            writer_tok.pad_token = writer_tok.eos_token
+        writer = AutoModelForCausalLM.from_pretrained(WRITER_8B, dtype=torch.bfloat16, attn_implementation="sdpa")
+        writer.eval()
+        for param in writer.parameters():
+            param.requires_grad_(False)
+        opt_desc = f"Local({WRITER_8B.name})"
+
+    print(f"=== Starting Fast-IPD on domain={args.domain}, seeds={args.seeds}, student={BASE_06B.name}, optimizer={opt_desc}, out={OUT_ROOT} ===", flush=True)
     stu_tok = AutoTokenizer.from_pretrained(BASE_06B)
     if stu_tok.pad_token_id is None:
         stu_tok.pad_token = stu_tok.eos_token
@@ -765,7 +815,7 @@ def main():
         seed=args.seeds[0],
     )
 
-    results = [run_seed(args.domain, s, writer, writer_tok, stu_tok, engine) for s in args.seeds]
+    results = [run_seed(args.domain, s, writer, writer_tok, stu_tok, engine, api_cfg=api_cfg) for s in args.seeds]
     scores = [r["domain_mean_percent"] for r in results]
     times = [r["timing"]["end_to_end_train_sec"] / 60.0 for r in results]
     summary = {

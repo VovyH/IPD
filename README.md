@@ -19,18 +19,21 @@
 
 ## 二、 如何运行
 
-### 1. Fast-IPD（推荐，0.6B 学生 + 8B 优化器）
+### 1. Fast-IPD（推荐，支持本地 8B / 自进化 / 闭源 API 优化器）
 
 ```bash
 pip install -r requirements.txt
 
-# 单领域运行（amazon / medmcqa / bigbench / grounding）
-CUDA_VISIBLE_DEVICES=0 python3 -u experiments/paired_controls/train_fast_ipd.py \
-  --domain medmcqa --seed 44 --gated
+# 1) 默认本地 8B 优化器 + 0.6B 学生（支持 amazon / medmcqa / bigbench / grounding）
+CUDA_VISIBLE_DEVICES=0 python3 -u experiments/paired_controls/train_fast_ipd.py medmcqa --seeds 42 43 44
 
-# 全领域 3 种子批量运行（42, 43, 44）
-CUDA_VISIBLE_DEVICES=0 python3 -u experiments/paired_controls/train_fast_ipd.py \
-  --domain all --seed all --gated
+# 2) 自进化模式（优化器填模型本身，自动复用冻结基座权重，零额外显存）
+CUDA_VISIBLE_DEVICES=0 python3 -u experiments/paired_controls/train_fast_ipd.py medmcqa --seeds 42 \
+  --student-model /path/to/model --optimizer-model /path/to/model
+
+# 3) 闭源 / API 前沿模型作为提示词优化器（GPT-4o / Claude / DeepSeek / Gemini 等 OpenAI 兼容接口）
+CUDA_VISIBLE_DEVICES=0 python3 -u experiments/paired_controls/train_fast_ipd.py medmcqa --seeds 42 \
+  --api-model gpt-4o --api-base https://api.openai.com/v1 --api-key $OPENAI_API_KEY
 ```
 
 ### 2. 原生 IPD（`train_ipd.py` 与统一调度入口 `run.py`）
