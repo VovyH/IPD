@@ -1,0 +1,64 @@
+{
+  "method": "fast_ipd",
+  "domain": "medmcqa",
+  "seed": 42,
+  "domain_mean_percent": 31.91046487387951,
+  "task_scores": {
+    "dental": 0.34,
+    "anatomy": 0.36752136752136755,
+    "surgery": 0.2953929539295393,
+    "pediatrics": 0.27350427350427353
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 5,
+        "text": "Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.",
+        "helpful": 29,
+        "harmful": 1
+      },
+      {
+        "id": 6,
+        "text": "Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.",
+        "helpful": 29,
+        "harmful": 1
+      },
+      {
+        "id": 7,
+        "text": "Ovulation timing in PCOD is diagnosed via sonographic criteria including enlarged ovaries and multiple small cysts.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 8,
+        "text": "Pericarditis pain sensitivity involves visceral and parietal layers, while fibrous pericardium is insensitive.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 9,
+        "text": "PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small follicles.",
+        "helpful": 9,
+        "harmful": 1
+      },
+      {
+        "id": 10,
+        "text": "Pericarditis pain is mediated by visceral and parietal layers, while fibrous pericardium is insensitive.",
+        "helpful": 9,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "PCOD diagnosis via sonography includes enlarged ovaries and multiple small follicles; answer based on standard criteria.",
+      "medicine": "Pericarditis pain sensitivity: visceral and parietal layers are sensitive, fibrous pericardium is not.",
+      "pharmacology": "D-tubocurarine acts as a competitive, nondepolarizing neuromuscular blocker.",
+      "pathology": "Myxoma is the most common heart tumor; lipoma and rhabdomyoma are less common."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    }
+  }
+}

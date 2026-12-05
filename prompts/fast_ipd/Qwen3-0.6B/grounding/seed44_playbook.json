@@ -1,0 +1,62 @@
+{
+  "method": "fast_ipd",
+  "domain": "grounding",
+  "seed": 44,
+  "domain_mean_percent": 9.700000000000001,
+  "task_scores": {
+    "natural_questions": 0.122,
+    "web_qa": 0.072
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 4,
+        "text": "2: Verify dates and specific facts before generalizing answers.",
+        "helpful": 21,
+        "harmful": 14
+      },
+      {
+        "id": 3,
+        "text": "1: Prioritize exact names and titles over inferred terms in context.",
+        "helpful": 21,
+        "harmful": 14
+      },
+      {
+        "id": 2,
+        "text": "Prioritize factual accuracy over general knowledge when resolving ambiguous answers.",
+        "helpful": 23,
+        "harmful": 17
+      },
+      {
+        "id": 1,
+        "text": "Ensure predictions match the most specific and directly supported answer in the context.",
+        "helpful": 23,
+        "harmful": 17
+      },
+      {
+        "id": 15,
+        "text": "5: Use exact numerical values from context; avoid inferred or assumed numbers.",
+        "helpful": 3,
+        "harmful": 2
+      },
+      {
+        "id": 16,
+        "text": "6: Prioritize fully stated names and titles; avoid common or assumed aliases.",
+        "helpful": 3,
+        "harmful": 2
+      }
+    ],
+    "task_hints": {
+      "squad": "Select exact term from context; avoid inferred or assumed terms.",
+      "hotpot_qa": "Use explicitly stated names and dates; avoid inferred or assumed connections.",
+      "trivia_qa": "Identify exact name or term from context; avoid common or assumed aliases.",
+      "drop": "Choose most directly supported answer; avoid assumptions or generalizations."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    }
+  }
+}

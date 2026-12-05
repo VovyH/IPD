@@ -1,0 +1,39 @@
+{
+  "method": "fast_ipd",
+  "domain": "amazon",
+  "seed": 44,
+  "domain_mean_percent": 72.39999999999999,
+  "task_scores": {
+    "electronics": 0.746,
+    "pet": 0.698,
+    "sports": 0.728
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Use positive sentiment words and specific details to determine high ratings (5 stars).",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Focus on clear, concise, and actionable feedback for lower ratings (1-4 stars).",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Identify positive sentiment and specific product details for high ratings. Use negative feedback for lower ratings.",
+      "game": "Look for enthusiastic language and specific game features for high ratings. Use general praise for lower ratings.",
+      "baby": "Focus on product usability and specific benefits for high ratings. Use general praise for lower ratings.",
+      "office": "Identify clear, actionable feedback and specific product features for high ratings. Use general praise for lower ratings."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    }
+  }
+}

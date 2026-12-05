@@ -1,0 +1,40 @@
+{
+  "method": "fast_ipd",
+  "domain": "medmcqa",
+  "seed": 43,
+  "domain_mean_percent": 33.05881801125704,
+  "task_scores": {
+    "dental": 0.358,
+    "anatomy": 0.37606837606837606,
+    "surgery": 0.3062330623306233,
+    "pediatrics": 0.28205128205128205
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Avoid selecting answers that are not explicitly stated in the question text.",
+        "helpful": 16,
+        "harmful": 4
+      },
+      {
+        "id": 2,
+        "text": "Check for common side effects and drug interactions in pharmacology questions.",
+        "helpful": 16,
+        "harmful": 4
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "Ensure answers match standard medical guidelines for postpartum contraceptive use.",
+      "medicine": "Identify stroke types based on clinical presentation and anatomical involvement.",
+      "pharmacology": "Consider drug interactions and common side effects when selecting answers.",
+      "pathology": "Recognize mutation types and their implications in genetic disorders."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    }
+  }
+}

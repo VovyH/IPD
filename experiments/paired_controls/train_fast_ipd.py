@@ -1,0 +1,789 @@
+#!/usr/bin/env python3
+"""ACE-IPD: Agentic Playbook-to-Weight Online Distillation (G <= 2, vLLM-accelerated).
+
+Standalone script — does NOT touch or interfere with original IPD.
+Combines:
+  - Original IPD: Dual-level (shared system + per-task user format hint) -> zero-overhead default deployment
+  - ACE: Incremental structured Playbook (Reflector + Curator JSON delta edits, helpful/harmful tracking)
+  - GEPA: Per-task balanced error reflection across all source tasks
+  - Streaming IPD v2: G <= 2 vLLM rollouts, Dynamic 1-2 shot teacher scaffold,
+    Monotonic teacher lock, Bidirectional Verified Distillation (FKL + 0.25*RKL + 0.04*Anchor).
+"""
+import argparse
+import collections
+import hashlib
+import json
+import random
+import re
+import sys
+import time
+from pathlib import Path
+from statistics import mean, stdev
+
+import torch
+import torch.nn.functional as F
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from vllm import LLM, SamplingParams
+from vllm.lora.request import LoRARequest
+
+PROJECT2 = Path("/data/wuyuhang/projects/project-2")
+REPO = PROJECT2 / "IPD"
+sys.path[:0] = [str(REPO), str(REPO / "experiments/vendor/reference")]
+
+DOMAINS = ("amazon", "medmcqa", "bigbench", "grounding")
+DOMAIN_DIRS = dict(zip(DOMAINS, ("review_analysis", "medical", "reasoning", "grounding")))
+DEFAULT_PROMPTS = json.loads((REPO / "prompts/grpo/default-prompts.json").read_text())
+S0 = DEFAULT_PROMPTS["system"]
+BASE_06B = Path("/data/wuyuhang/projects/models/backbone/Qwen3-0.6B")
+WRITER_8B = Path("/data/wuyuhang/projects/models/backbone/Qwen3-8B")
+OUT_ROOT = REPO / "runs" / "ace-ipd-0.6b"
+
+QUESTIONS = 16
+LR = 5e-6
+LAMBDA_RKL = 0.25
+BETA_ANCHOR = 0.04
+MAX_BULLETS = 6
+
+
+def read_json(p: Path):
+    return json.loads(p.read_bytes())
+
+
+def save_json(p: Path, obj):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2))
+    tmp.replace(p)
+
+
+def digest(q: str) -> str:
+    return hashlib.sha256(q.encode()).hexdigest()
+
+
+def runpath(domain: str, seed: int) -> Path:
+    if domain == "amazon":
+        return REPO / "runs/ipd-0.6b-cluster/review_analysis" / f"matched_seed{seed}"
+    return REPO / "runs/ipd-0.6b-cluster" / domain / f"ipd_seed{seed}"
+
+
+def dataset_dir(domain: str) -> Path:
+    if domain == "amazon":
+        return REPO / "datasets/amazon"
+    return PROJECT2 / "backup/in-domain-benchmark/datasets" / domain
+
+
+def get_k_steps(domain: str, seed: int) -> int:
+    p = runpath(domain, seed)
+    if domain != "amazon":
+        return read_json(p / "training_budget.json")["retained_steps"]
+    return 20
+
+
+def load_rows(domain: str, seed: int, mode: str):
+    from src.tasks import get_task
+
+    src_dir = dataset_dir(domain)
+    manifest = read_json(runpath(domain, seed) / "data_manifest.json")
+    key, split = ("train_and_selection", "train") if mode == "train" else ("test", "test")
+    result = {}
+    for task, fields in manifest.items():
+        if key not in fields:
+            continue
+        hashes = fields[key]
+        wanted = set(hashes)
+        rows = read_json(src_dir / f"{task}.json")[split]
+        random.Random(seed if mode == "train" else 42).shuffle(rows)
+        found = collections.defaultdict(list)
+        for row in rows:
+            h = digest(row["question"])
+            if h in wanted:
+                found[h].append(row)
+        chosen = [found[h].pop(0) for h in hashes]
+        cls = get_task(task)
+
+        class LoadedTask(cls):
+            def _get_dataset(self, selected_rows=chosen):
+                self.train_dataset = selected_rows if mode == "train" else []
+                self.test_dataset = selected_rows if mode == "test" else []
+
+        impl = LoadedTask(task_name=task, train_size=50, test_size=500, seed=seed)
+        result[task] = (impl, chosen)
+    return result
+
+
+def encode_chat(tok, system_prompt: str, user_content: str) -> list[int]:
+    return tok.apply_chat_template(
+        [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_content},
+        ],
+        tokenize=True,
+        add_generation_prompt=True,
+        enable_thinking=False,
+    )
+
+
+def gold_text(label) -> str:
+    if isinstance(label, list):
+        for x in label:
+            if str(x).strip():
+                return str(x).strip()
+        return str(label[0]) if label else ""
+    return str(label).strip()
+
+
+class Playbook:
+    """ACE-style structured incremental Playbook (shared rules + per-task hints + few-shot pool)."""
+
+    def __init__(self, domain: str, task_names: list[str]):
+        self.domain = domain
+        self.task_names = task_names
+        self.next_id = 1
+        self.rules: list[dict] = []  # {id, text, helpful, harmful}
+        self.task_hints: dict[str, str] = {t: "" for t in task_names}
+        self.solved_pool: dict[str, list[tuple[str, str]]] = {t: [] for t in task_names}
+
+    def add_solved(self, task: str, question: str, answer_text: str):
+        pool = self.solved_pool[task]
+        q_short = question[:220].replace("\n", " ").strip()
+        a_short = answer_text[:120].strip()
+        if any(q_short == existing[0] for existing in pool):
+            return
+        pool.append((q_short, a_short))
+        if len(pool) > 2:
+            pool.pop(0)
+
+    def render_system(self, task: str) -> str:
+        parts = [S0]
+        if self.rules:
+            parts.append("Guidelines:\n" + "\n".join(f"- {r['text']}" for r in self.rules))
+        hint = self.task_hints.get(task, "").strip()
+        if hint:
+            parts.append(f"Task-specific rule ({task}): {hint}")
+        return "\n\n".join(parts)
+
+    def render_user(self, task: str, base_user_prompt: str, question: str, include_shots: bool = True) -> str:
+        body = base_user_prompt.replace("{question}", question)
+        shots = self.solved_pool.get(task, []) if include_shots else []
+        if not shots:
+            return body
+        demo_lines = ["Solved examples for reference (follow the exact answer format):"]
+        for idx, (q_ex, a_ex) in enumerate(shots, 1):
+            demo_lines.append(f"Example {idx} Input: {q_ex}\nExample {idx} Output: {a_ex}")
+        return "\n".join(demo_lines) + "\n\nNow solve:\n" + body
+
+    def apply_delta(self, delta: dict):
+        prune_ids = set(delta.get("prune_ids", []) or [])
+        if prune_ids:
+            self.rules = [r for r in self.rules if r["id"] not in prune_ids]
+        for txt in (delta.get("add_rules", []) or [])[:2]:
+            txt = str(txt).strip()
+            if 10 <= len(txt) <= 220 and not any(r["text"].lower() == txt.lower() for r in self.rules):
+                self.rules.append({"id": self.next_id, "text": txt, "helpful": 0, "harmful": 0})
+                self.next_id += 1
+        for t, h in (delta.get("task_hints", {}) or {}).items():
+            if t in self.task_hints and isinstance(h, str) and 8 <= len(h.strip()) <= 220:
+                self.task_hints[t] = h.strip()
+        # Prune harmful or overflow bullets
+        self.rules = [r for r in self.rules if r["harmful"] <= r["helpful"] + 3]
+        if len(self.rules) > MAX_BULLETS:
+            self.rules.sort(key=lambda r: (r["helpful"] - r["harmful"], r["id"]), reverse=True)
+            self.rules = self.rules[:MAX_BULLETS]
+
+    def record_outcome(self, helpful_fixes: int, unfixed: int):
+        for r in self.rules:
+            if helpful_fixes > 0:
+                r["helpful"] += 1
+            elif unfixed > 0:
+                r["harmful"] += 1
+
+    def clone(self) -> "Playbook":
+        cp = Playbook(self.domain, list(self.task_names))
+        cp.next_id = self.next_id
+        cp.rules = [dict(r) for r in self.rules]
+        cp.task_hints = dict(self.task_hints)
+        cp.solved_pool = {k: list(v) for k, v in self.solved_pool.items()}
+        return cp
+
+    def snapshot(self) -> dict:
+        return {
+            "rules": [dict(r) for r in self.rules],
+            "task_hints": dict(self.task_hints),
+            "solved_counts": {k: len(v) for k, v in self.solved_pool.items()},
+        }
+
+
+@torch.no_grad()
+def ace_delta_evolve(writer, writer_tok, playbook: Playbook, errors_by_task: dict[str, list[dict]]) -> dict:
+    """Single 8B call: GEPA balanced per-task errors -> ACE Reflector+Curator JSON delta."""
+    t0 = time.monotonic()
+    err_lines = []
+    for t in playbook.task_names:
+        for e in errors_by_task.get(t, [])[:2]:
+            q_s = e["question"][:220].replace("\n", " ")
+            p_s = e["pred"][:100].replace("\n", " ")
+            err_lines.append(f"[{t}] Q: {q_s} | Pred: {p_s} | Gold: {e['gold']}")
+    err_block = "\n".join(err_lines) if err_lines else "No failures recorded yet; add concise format and accuracy rules."
+
+    cur_rules = "\n".join(
+        f"id={r['id']} (helpful={r['helpful']}, harmful={r['harmful']}): {r['text']}"
+        for r in playbook.rules
+    ) or "(empty)"
+    cur_hints = json.dumps(playbook.task_hints, ensure_ascii=False)
+
+    meta_user = (
+        f"You are the ACE Reflector+Curator improving a Playbook for domain '{playbook.domain}'.\n"
+        f"Current shared rules:\n{cur_rules}\n\n"
+        f"Current per-task format/strategy hints:\n{cur_hints}\n\n"
+        f"Balanced recent failure cases across tasks:\n{err_block}\n\n"
+        "Emit ONLY a valid JSON object with incremental delta edits (do NOT rewrite everything):\n"
+        '{"add_rules": ["1-2 concise new domain rules (<=30 words each)"], '
+        '"prune_ids": [list of harmful rule ids to delete, or []], '
+        '"task_hints": {"<task_name>": "concise exact-format & reasoning hint (<=25 words)"}}\n'
+        "Focus strictly on fixing both reasoning mistakes AND exact output format so the parser always succeeds."
+    )
+    prompt_ids = writer_tok.apply_chat_template(
+        [
+            {"role": "system", "content": "You output strict JSON delta edits for an Agentic Playbook."},
+            {"role": "user", "content": meta_user},
+        ],
+        tokenize=True,
+        add_generation_prompt=True,
+        enable_thinking=False,
+    )
+    torch.cuda.empty_cache()
+    writer.to("cuda")
+    inp = torch.tensor([prompt_ids], dtype=torch.long, device="cuda")
+    gen = writer.generate(
+        input_ids=inp,
+        attention_mask=torch.ones_like(inp),
+        max_new_tokens=320,
+        do_sample=True,
+        temperature=0.6,
+        top_p=0.9,
+        pad_token_id=writer_tok.pad_token_id,
+        eos_token_id=writer_tok.eos_token_id,
+        use_cache=True,
+    )
+    txt = writer_tok.decode(gen[0, len(prompt_ids) :], skip_special_tokens=True).strip()
+    del inp, gen
+    writer.to("cpu")
+    torch.cuda.empty_cache()
+    delta = {}
+    m = re.search(r"\{.*\}", txt, flags=re.S)
+    if m:
+        try:
+            delta = json.loads(m.group(0))
+        except Exception:
+            delta = {}
+    playbook.apply_delta(delta)
+    return {"elapsed_sec": time.monotonic() - t0, "raw_delta": delta, "playbook": playbook.snapshot()}
+
+
+def vllm_generate(engine: LLM, prefixes: list[list[int]], adapter_path: str, adapter_id: int,
+                  max_tokens: int, temperature: float, seed: int) -> tuple[list[list[int]], list[str]]:
+    if not prefixes:
+        return [], []
+    req = LoRARequest(f"lora-{adapter_id}", adapter_id, adapter_path)
+    params = [
+        SamplingParams(
+            n=1,
+            temperature=temperature,
+            top_p=1.0,
+            max_tokens=max_tokens,
+            seed=seed + j,
+        )
+        for j in range(len(prefixes))
+    ]
+    outs = engine.generate(
+        [{"prompt_token_ids": p} for p in prefixes],
+        params,
+        lora_request=req,
+        use_tqdm=False,
+    )
+    engine.llm_engine.remove_lora(adapter_id)
+    ids_list, texts_list = [], []
+    for o in outs:
+        c = o.outputs[0]
+        ids_list.append(list(c.token_ids) if c.token_ids else [151645])
+        texts_list.append(c.text)
+    return ids_list, texts_list
+
+
+def copy_lora_weights(src_model, dst_model):
+    src_sd = {k: v.detach().clone() for k, v in src_model.state_dict().items() if "lora_" in k}
+    dst_model.load_state_dict(src_sd, strict=False)
+
+
+def batched_kl_chunk(model_a, model_b, pad_id: int, seqs_a: list[list[int]], seqs_b: list[list[int]],
+                     ans_lens: list[int], mode: str, weight_scale: float, disable_b_adapter: bool = False):
+    """Compute FKL (teacher||student) or RKL (student||teacher) in one padded GPU forward."""
+    max_a = max(len(s) for s in seqs_a)
+    max_b = max(len(s) for s in seqs_b)
+    max_L = max(ans_lens)
+
+    def pack(seqs, max_len):
+        inp = torch.full((len(seqs), max_len), pad_id, dtype=torch.long, device="cuda")
+        mask = torch.zeros((len(seqs), max_len), dtype=torch.long, device="cuda")
+        for r, s in enumerate(seqs):
+            left = max_len - len(s)
+            inp[r, left:] = torch.tensor(s, dtype=torch.long, device="cuda")
+            mask[r, left:] = 1
+        pos = mask.cumsum(1).sub(1).clamp_min(0)
+        return inp, mask, pos
+
+    inp_a, mask_a, pos_a = pack(seqs_a, max_a)
+    inp_b, mask_b, pos_b = pack(seqs_b, max_b)
+
+    with torch.no_grad():
+        if disable_b_adapter:
+            with model_b.disable_adapter():
+                logits_b = model_b(input_ids=inp_b, attention_mask=mask_b, position_ids=pos_b,
+                                   use_cache=False, logits_to_keep=max_L + 1).logits[:, :-1].float()
+        else:
+            logits_b = model_b(input_ids=inp_b, attention_mask=mask_b, position_ids=pos_b,
+                               use_cache=False, logits_to_keep=max_L + 1).logits[:, :-1].float()
+        log_q = F.log_softmax(logits_b, dim=-1)
+
+    logits_a = model_a(input_ids=inp_a, attention_mask=mask_a, position_ids=pos_a,
+                       use_cache=False, logits_to_keep=max_L + 1).logits[:, :-1].float()
+    log_p = F.log_softmax(logits_a, dim=-1)
+
+    losses = []
+    for r, L in enumerate(ans_lens):
+        lp = log_p[r, -L:, :]
+        lq = log_q[r, -L:, :]
+        if mode == "fkl":  # KL(q || p) -> teacher q in numerator, student p in denominator
+            kl = (lq.exp() * (lq - lp)).sum(dim=-1).mean()
+        else:  # KL(p || q) -> student p in numerator, teacher/ref q in denominator
+            kl = (lp.exp() * (lp - lq)).sum(dim=-1).mean()
+        losses.append(kl)
+    total = torch.stack(losses).sum() * weight_scale
+    assert torch.isfinite(total)
+    total.backward()
+    return [float(x.item()) for x in losses]
+
+
+def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM):
+    out = OUT_ROOT / domain / f"seed{seed}"
+    if (out / "result.json").is_file():
+        print(f"[ACE-IPD {domain} s{seed}] already complete, skipping.", flush=True)
+        return read_json(out / "result.json")
+    out.mkdir(parents=True, exist_ok=True)
+    torch.manual_seed(seed)
+    random.seed(seed)
+
+    k = get_k_steps(domain, seed)
+    cap = 64 if domain == "amazon" else 512
+    initial_adapter = runpath(domain, seed) / "adapters/initial"
+    tasks = load_rows(domain, seed, "train")
+    task_names = list(tasks.keys())
+
+    lookup = {}
+    all_train_items = []
+    for task, (impl, rows) in tasks.items():
+        for r in rows:
+            h = digest(r["question"])
+            item = {
+                "task": task,
+                "hash": h,
+                "impl": impl,
+                "user_prompt": impl.initial_prompt,
+                "question": r["question"],
+                "label": r.get("answer", r.get("answers")),
+                "gold_str": gold_text(r.get("answer", r.get("answers"))),
+                "default_prefix": encode_chat(stu_tok, S0, impl.initial_prompt.replace("{question}", r["question"])),
+            }
+            lookup[(task, h)] = item
+            all_train_items.append(item)
+
+    raw_batches = read_json(
+        REPO / "results/lora/Qwen3-0.6B/domain" / DOMAIN_DIRS[domain] / f"seed{seed}" / "source_batches.json"
+    )[:k]
+    paired = [[(t, h) for i, t in enumerate(task_names) for h in b[4 * i : 4 * i + 4]] for b in raw_batches]
+
+    # Balanced 16-question monitor slice (4 per task) for monotonic teacher lock
+    mon_slice = []
+    by_task = collections.defaultdict(list)
+    for it in all_train_items:
+        by_task[it["task"]].append(it)
+    for t in task_names:
+        mon_slice.extend(by_task[t][:4])
+
+    base_stu = AutoModelForCausalLM.from_pretrained(BASE_06B, dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
+    student = PeftModel.from_pretrained(base_stu, str(initial_adapter), is_trainable=True)
+    student.eval()
+
+    base_tea = AutoModelForCausalLM.from_pretrained(BASE_06B, dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
+    teacher = PeftModel.from_pretrained(base_tea, str(initial_adapter), is_trainable=False)
+    teacher.eval()
+    for p in teacher.parameters():
+        p.requires_grad_(False)
+
+    params = [p for p in student.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(params, lr=LR, weight_decay=0.0)
+
+    stu_ckpt = out / "live_stu"
+    tea_ckpt = out / "live_tea"
+    student.save_pretrained(str(stu_ckpt))
+    teacher.save_pretrained(str(tea_ckpt))
+    lora_counter = seed * 10000
+
+    playbook = Playbook(domain, task_names)
+    errors_by_task = collections.defaultdict(list)
+    playbook_history = []
+    trace = []
+    prompt_total_sec = 0.0
+    distill_total_sec = 0.0
+    t_e2e_start = time.monotonic()
+
+    # Warm-start: 16-question greedy pass on batch 0 to populate initial errors & solved exemplars
+    warm_batch = [lookup[x] for x in paired[0]]
+    lora_counter += 1
+    _, warm_texts = vllm_generate(
+        engine, [x["default_prefix"] for x in warm_batch], str(stu_ckpt), lora_counter, cap, 0.0, seed * 100
+    )
+    mon_tea_acc = 0.0
+    for item, txt in zip(warm_batch, warm_texts):
+        ok = int(item["impl"].cal_correct(item["impl"].batch_clean_responses([txt]), [item["label"]])[0])
+        if ok:
+            playbook.add_solved(item["task"], item["question"], txt)
+            mon_tea_acc += 1
+        else:
+            errors_by_task[item["task"]].append({
+                "task": item["task"], "question": item["question"], "pred": txt, "gold": item["gold_str"]
+            })
+    mon_tea_acc /= len(warm_batch)
+
+    low_fix_streak = 0
+    last_evolve_step = -999
+
+    for step in range(k):
+        should_evolve = (
+            step == 0
+            or (step % 10 == 0)
+            or (low_fix_streak >= 2 and (step - last_evolve_step) >= 5)
+        )
+        if should_evolve:
+            # Monotonic teacher snapshot check (after step 0)
+            if step > 0:
+                lora_counter += 1
+                _, mon_texts = vllm_generate(
+                    engine, [x["default_prefix"] for x in mon_slice], str(stu_ckpt), lora_counter, cap, 0.0, seed * 100 + step
+                )
+                stu_mon_acc = mean(
+                    int(it["impl"].cal_correct(it["impl"].batch_clean_responses([tx]), [it["label"]])[0])
+                    for it, tx in zip(mon_slice, mon_texts)
+                )
+                if stu_mon_acc >= mon_tea_acc:
+                    copy_lora_weights(student, teacher)
+                    teacher.save_pretrained(str(tea_ckpt))
+                    mon_tea_acc = stu_mon_acc
+                    tea_updated = True
+                else:
+                    tea_updated = False
+            else:
+                tea_updated = True
+
+            # Evaluate old Playbook on 16-question monitor slice with frozen teacher
+            t_gate0 = time.monotonic()
+            old_pb_prefixes = [
+                encode_chat(
+                    stu_tok,
+                    playbook.render_system(it["task"]),
+                    playbook.render_user(it["task"], it["user_prompt"], it["question"], include_shots=True),
+                )
+                for it in mon_slice
+            ]
+            lora_counter += 1
+            _, old_pb_texts = vllm_generate(
+                engine, old_pb_prefixes, str(tea_ckpt), lora_counter, cap, 0.0, seed * 100 + step * 7
+            )
+            old_pb_acc = mean(
+                int(it["impl"].cal_correct(it["impl"].batch_clean_responses([tx]), [it["label"]])[0])
+                for it, tx in zip(mon_slice, old_pb_texts)
+            )
+
+            cand_pb = playbook.clone()
+            ev_info = ace_delta_evolve(writer, writer_tok, cand_pb, errors_by_task)
+
+            new_pb_prefixes = [
+                encode_chat(
+                    stu_tok,
+                    cand_pb.render_system(it["task"]),
+                    cand_pb.render_user(it["task"], it["user_prompt"], it["question"], include_shots=True),
+                )
+                for it in mon_slice
+            ]
+            lora_counter += 1
+            _, new_pb_texts = vllm_generate(
+                engine, new_pb_prefixes, str(tea_ckpt), lora_counter, cap, 0.0, seed * 100 + step * 7 + 1
+            )
+            new_pb_acc = mean(
+                int(it["impl"].cal_correct(it["impl"].batch_clean_responses([tx]), [it["label"]])[0])
+                for it, tx in zip(mon_slice, new_pb_texts)
+            )
+            pb_accepted = new_pb_acc >= old_pb_acc
+            if pb_accepted:
+                playbook = cand_pb
+            gate_sec = time.monotonic() - t_gate0
+            ev_info["step"] = step + 1
+            ev_info["teacher_updated"] = tea_updated
+            ev_info["mon_tea_acc"] = mon_tea_acc
+            ev_info["old_pb_acc"] = old_pb_acc
+            ev_info["new_pb_acc"] = new_pb_acc
+            ev_info["playbook_accepted"] = pb_accepted
+            ev_info["total_evolve_sec"] = gate_sec
+            playbook_history.append(ev_info)
+            prompt_total_sec += gate_sec
+            errors_by_task.clear()
+            low_fix_streak = 0
+            last_evolve_step = step
+            print(
+                f"[ACE-IPD {domain} s{seed}] step {step+1}/{k} pb_gate={pb_accepted} "
+                f"({old_pb_acc*100:.1f}%->{new_pb_acc*100:.1f}%, {gate_sec:.1f}s, "
+                f"rules={len(playbook.rules)}, tea_upd={tea_updated})",
+                flush=True,
+            )
+
+        t_step = time.monotonic()
+        batch = [lookup[x] for x in paired[step]]
+        stu_prefixes = [x["default_prefix"] for x in batch]
+
+        # 1. Student G=1 on-policy rollout via vLLM
+        lora_counter += 1
+        stu_ans_ids, stu_ans_texts = vllm_generate(
+            engine, stu_prefixes, str(stu_ckpt), lora_counter, cap, 1.0, seed * 10000 + step * 32
+        )
+        stu_rewards = []
+        wrong_indices = []
+        for i, (item, txt) in enumerate(zip(batch, stu_ans_texts)):
+            ok = int(item["impl"].cal_correct(item["impl"].batch_clean_responses([txt]), [item["label"]])[0])
+            stu_rewards.append(ok)
+            if ok:
+                playbook.add_solved(item["task"], item["question"], txt)
+            else:
+                wrong_indices.append(i)
+                errors_by_task[item["task"]].append({
+                    "task": item["task"], "question": item["question"], "pred": txt, "gold": item["gold_str"]
+                })
+
+        # 2. Strong Teacher (Playbook + 1-2 dynamic few-shot) greedy verification on wrong questions only
+        tea_prefixes_wrong = [
+            encode_chat(
+                stu_tok,
+                playbook.render_system(batch[i]["task"]),
+                playbook.render_user(batch[i]["task"], batch[i]["user_prompt"], batch[i]["question"], include_shots=True),
+            )
+            for i in wrong_indices
+        ]
+        lora_counter += 1
+        tea_ans_ids_wrong, tea_ans_texts_wrong = vllm_generate(
+            engine, tea_prefixes_wrong, str(tea_ckpt), lora_counter, cap, 0.0, seed * 10000 + step * 32 + 16
+        )
+
+        verified = []  # (batch_idx, tea_prefix, tea_ans_ids)
+        for pos, bi in enumerate(wrong_indices):
+            item = batch[bi]
+            t_txt = tea_ans_texts_wrong[pos]
+            t_ok = int(item["impl"].cal_correct(item["impl"].batch_clean_responses([t_txt]), [item["label"]])[0])
+            if t_ok:
+                verified.append((bi, tea_prefixes_wrong[pos], tea_ans_ids_wrong[pos]))
+                playbook.add_solved(item["task"], item["question"], t_txt)
+
+        n_ver = len(verified)
+        playbook.record_outcome(n_ver, len(wrong_indices) - n_ver)
+        low_fix_streak = low_fix_streak + 1 if n_ver < 2 else 0
+
+        # 3. Bidirectional Verified Distillation + Trust-Region Anchor (microbatch=4)
+        opt.zero_grad(set_to_none=True)
+        fkl_vals, rkl_vals, anc_vals = [], [], []
+        grad_norm = 0.0
+        pad_id = stu_tok.pad_token_id
+
+        if n_ver > 0:
+            # 3a. Forward KL on verified teacher trajectories y_tea
+            for s_i in range(0, n_ver, 4):
+                sub = verified[s_i : s_i + 4]
+                if max(len(tp) + len(ta) for _, tp, ta in sub) > 1600:
+                    sub_chunks = [[x] for x in sub]
+                else:
+                    sub_chunks = [sub]
+                for ch in sub_chunks:
+                    fkl_vals.extend(
+                        batched_kl_chunk(
+                            student, teacher, pad_id,
+                            [stu_prefixes[bi] + ta for bi, _, ta in ch],
+                            [tp + ta for _, tp, ta in ch],
+                            [len(ta) for _, _, ta in ch],
+                            mode="fkl", weight_scale=1.0 / n_ver,
+                        )
+                    )
+            # 3b. Reverse KL on student wrong trajectories y_stu
+            for s_i in range(0, n_ver, 4):
+                sub = verified[s_i : s_i + 4]
+                if max(len(tp) + len(stu_ans_ids[bi]) for bi, tp, _ in sub) > 1600:
+                    sub_chunks = [[x] for x in sub]
+                else:
+                    sub_chunks = [sub]
+                for ch in sub_chunks:
+                    rkl_vals.extend(
+                        batched_kl_chunk(
+                            student, teacher, pad_id,
+                            [stu_prefixes[bi] + stu_ans_ids[bi] for bi, _, _ in ch],
+                            [tp + stu_ans_ids[bi] for bi, tp, _ in ch],
+                            [len(stu_ans_ids[bi]) for bi, _, _ in ch],
+                            mode="rkl", weight_scale=LAMBDA_RKL / n_ver,
+                        )
+                    )
+            # 3c. Trust-Region Anchor on student-correct trajectories
+            anc_idx = [i for i, r in enumerate(stu_rewards) if r == 1] or list(range(min(4, len(batch))))
+            n_anc = len(anc_idx)
+            for s_i in range(0, n_anc, 4):
+                ch = anc_idx[s_i : s_i + 4]
+                if max(len(stu_prefixes[bi]) + len(stu_ans_ids[bi]) for bi in ch) > 1600:
+                    ch_list = [[x] for x in ch]
+                else:
+                    ch_list = [ch]
+                for sub_c in ch_list:
+                    seqs = [stu_prefixes[bi] + stu_ans_ids[bi] for bi in sub_c]
+                    anc_vals.extend(
+                        batched_kl_chunk(
+                            student, student, pad_id, seqs, seqs,
+                            [len(stu_ans_ids[bi]) for bi in sub_c],
+                            mode="rkl", weight_scale=BETA_ANCHOR / n_anc, disable_b_adapter=True,
+                        )
+                    )
+            grad_norm = float(torch.nn.utils.clip_grad_norm_(params, 1.0))
+            if torch.isfinite(torch.tensor(grad_norm)):
+                opt.step()
+                student.save_pretrained(str(stu_ckpt))
+
+        step_sec = time.monotonic() - t_step
+        distill_total_sec += step_sec
+        trace.append({
+            "step": step + 1,
+            "K": k,
+            "student_reward": mean(stu_rewards),
+            "wrong_count": len(wrong_indices),
+            "verified_teacher_fixes": n_ver,
+            "mean_fkl": mean(fkl_vals) if fkl_vals else 0.0,
+            "mean_rkl": mean(rkl_vals) if rkl_vals else 0.0,
+            "mean_anchor_kl": mean(anc_vals) if anc_vals else 0.0,
+            "grad_norm": grad_norm,
+            "elapsed_sec": step_sec,
+        })
+
+    e2e_train_sec = time.monotonic() - t_e2e_start
+    final_dir = out / "adapters/final"
+    final_dir.mkdir(parents=True, exist_ok=True)
+    student.save_pretrained(str(final_dir))
+    save_json(out / "playbook_history.json", playbook_history)
+    save_json(out / "training_trace.json", trace)
+
+    # Held-out test evaluation via vLLM under default (S0, U0), greedy
+    t_eval = time.monotonic()
+    test_tasks = load_rows(domain, seed, "test")
+    task_scores = {}
+    for tname, (impl, rows) in test_tasks.items():
+        prefixes = [encode_chat(stu_tok, S0, impl.initial_prompt.replace("{question}", r["question"])) for r in rows]
+        lora_counter += 1
+        _, preds = vllm_generate(engine, prefixes, str(final_dir), lora_counter, cap, 0.0, 42)
+        golds = [r.get("answer", r.get("answers")) for r in rows]
+        correct = list(map(int, impl.cal_correct(impl.batch_clean_responses(preds), golds)))
+        task_scores[tname] = sum(correct) / len(correct)
+    eval_sec = time.monotonic() - t_eval
+    domain_mean = mean(task_scores.values())
+
+    res = {
+        "domain": domain,
+        "seed": seed,
+        "K": k,
+        "method": "ace_ipd",
+        "lr": LR,
+        "lambda_rkl": LAMBDA_RKL,
+        "beta_anchor": BETA_ANCHOR,
+        "task_scores": task_scores,
+        "domain_mean_percent": domain_mean * 100.0,
+        "timing": {
+            "prompt_evolution_sec": prompt_total_sec,
+            "distill_sec": distill_total_sec,
+            "end_to_end_train_sec": e2e_train_sec,
+            "eval_sec": eval_sec,
+        },
+        "final_playbook": playbook.snapshot(),
+    }
+    save_json(out / "result.json", res)
+    print(
+        f"[ACE-IPD {domain} s{seed}] DONE! score={domain_mean*100:.2f}% | "
+        f"e2e_train={e2e_train_sec/60:.2f}m (prompt={prompt_total_sec/60:.2f}m + distill={distill_total_sec/60:.2f}m) | "
+        f"eval={eval_sec/60:.2f}m | tasks={ {k: round(v*100,2) for k,v in task_scores.items()} }",
+        flush=True,
+    )
+    del student, base_stu, teacher, base_tea, opt
+    torch.cuda.empty_cache()
+    return res
+
+
+def main():
+    global OUT_ROOT
+    p = argparse.ArgumentParser()
+    p.add_argument("domain", choices=DOMAINS)
+    p.add_argument("--seeds", type=int, nargs="+", default=[42])
+    p.add_argument("--out-dir", type=str, default=str(OUT_ROOT))
+    args = p.parse_args()
+
+    OUT_ROOT = Path(args.out_dir)
+    print(f"=== Starting ACE-IPD on domain={args.domain}, seeds={args.seeds}, out={OUT_ROOT} ===", flush=True)
+    writer_tok = AutoTokenizer.from_pretrained(WRITER_8B)
+    if writer_tok.pad_token_id is None:
+        writer_tok.pad_token = writer_tok.eos_token
+    writer = AutoModelForCausalLM.from_pretrained(WRITER_8B, dtype=torch.bfloat16, attn_implementation="sdpa")
+    writer.eval()
+    for param in writer.parameters():
+        param.requires_grad_(False)
+
+    stu_tok = AutoTokenizer.from_pretrained(BASE_06B)
+    if stu_tok.pad_token_id is None:
+        stu_tok.pad_token = stu_tok.eos_token
+
+    engine = LLM(
+        model=str(BASE_06B),
+        dtype="bfloat16",
+        enable_lora=True,
+        max_lora_rank=16,
+        max_loras=2,
+        max_cpu_loras=4,
+        gpu_memory_utilization=0.06,
+        max_model_len=16384,
+        max_num_seqs=32,
+        max_num_batched_tokens=4096,
+        enable_prefix_caching=False,
+        enforce_eager=True,
+        generation_config="vllm",
+        seed=args.seeds[0],
+    )
+
+    results = [run_seed(args.domain, s, writer, writer_tok, stu_tok, engine) for s in args.seeds]
+    scores = [r["domain_mean_percent"] for r in results]
+    times = [r["timing"]["end_to_end_train_sec"] / 60.0 for r in results]
+    summary = {
+        "domain": args.domain,
+        "method": "ace_ipd",
+        "seeds": args.seeds,
+        "mean_percent": mean(scores),
+        "std_percent": stdev(scores) if len(scores) > 1 else 0.0,
+        "mean_e2e_train_min": mean(times),
+        "per_seed": results,
+    }
+    save_json(OUT_ROOT / args.domain / "summary.json", summary)
+    print(
+        f"=== [ACE-IPD {args.domain}] COMPLETE: mean={summary['mean_percent']:.2f}%, "
+        f"mean_e2e_train={summary['mean_e2e_train_min']:.2f} min ===",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

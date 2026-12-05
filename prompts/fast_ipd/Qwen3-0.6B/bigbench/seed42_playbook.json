@@ -1,0 +1,51 @@
+{
+  "method": "fast_ipd",
+  "domain": "bigbench",
+  "seed": 42,
+  "domain_mean_percent": 45.833333333333336,
+  "task_scores": {
+    "object_counting": 0.33,
+    "reasoning_colored_objects": 0.485,
+    "epistemic": 0.56
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Ensure the answer is the position of the object as per the question's exact wording.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Verify that all constraints are satisfied before finalizing the answer.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 3,
+        "text": "Ensure the answer matches the exact format required by the question, even if it contradicts initial assumptions.",
+        "helpful": 3,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "Verify all constraints are explicitly addressed in the reasoning process to avoid partial or incorrect deductions.",
+        "helpful": 3,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "logic_grid_puzzle": "Identify the correct position based on all constraints and match the exact format.",
+      "tracking_shuffled_objects": "Track the sequence of objects and match the exact format for the answer.",
+      "logical_deduction": "Deduce the correct position based on all clues and match the exact format.",
+      "temporal_sequences": "Determine the time range based on all events and match the exact format."
+    },
+    "solved_counts": {
+      "logic_grid_puzzle": 2,
+      "tracking_shuffled_objects": 2,
+      "logical_deduction": 2,
+      "temporal_sequences": 2
+    }
+  }
+}

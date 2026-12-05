@@ -1,0 +1,39 @@
+{
+  "method": "fast_ipd",
+  "domain": "amazon",
+  "seed": 42,
+  "domain_mean_percent": 72.0,
+  "task_scores": {
+    "electronics": 0.756,
+    "pet": 0.68,
+    "sports": 0.724
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Reward positive sentiment with higher scores for clear, specific praise.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Penalize negative sentiment with lower scores for vague, general complaints.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Focus on product performance and user satisfaction in skincare reviews.",
+      "game": "Highlight gameplay experience and personal preference in gaming reviews.",
+      "baby": "Prioritize product functionality and safety in baby product reviews.",
+      "office": "Emphasize usability and reliability in office supply reviews."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    }
+  }
+}
