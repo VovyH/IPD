@@ -222,7 +222,7 @@ class Playbook:
 @torch.no_grad()
 def _call_api_optimizer(api_base: str, api_key: str, api_model: str, sys_msg: str, user_msg: str,
                         reasoning_effort: str | None = None,
-                        max_retries: int = 4, retry_sleep: float = 10.0) -> str:
+                        max_retries: int = 1, retry_sleep: float = 10.0) -> str:
     url = api_base.rstrip("/") + "/chat/completions"
     body = {
         "model": api_model,
@@ -243,7 +243,7 @@ def _call_api_optimizer(api_base: str, api_key: str, api_model: str, sys_msg: st
     for attempt in range(1, max_retries + 1):
         try:
             req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=300) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             return data["choices"][0]["message"]["content"].strip()
         except Exception as exc:
@@ -411,7 +411,7 @@ def batched_kl_chunk(model_a, model_b, pad_id: int, seqs_a: list[list[int]], seq
     return [float(x.item()) for x in losses]
 
 
-def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, api_cfg: dict | None = None, hard_replay: bool = False):
+def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, api_cfg: dict | None = None, hard_replay: bool = False, steps_override: int | None = 20, paired_budget: bool = False):
     out = OUT_ROOT / domain / f"seed{seed}"
     if (out / "result.json").is_file():
         print(f"[ACE-IPD {domain} s{seed}] already complete, skipping.", flush=True)
@@ -420,7 +420,7 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
     torch.manual_seed(seed)
     random.seed(seed)
 
-    k = get_k_steps(domain, seed)
+    k = get_k_steps(domain, seed) if paired_budget else (steps_override if steps_override is not None else 20)
     cap = 64 if domain == "amazon" else 512
     initial_adapter = runpath(domain, seed) / "adapters/initial"
     tasks = load_rows(domain, seed, "train")
@@ -612,10 +612,10 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
                     extra = [it["hash"] for it in by_task[t] if it["hash"] not in chosen_h][: 4 - len(chosen_h)]
                     chosen_h.extend(extra)
                 else:
-                    chosen_h = [h for tt, h in paired[step] if tt == t]
+                    chosen_h = [h for tt, h in paired[step % len(paired)] if tt == t]
                 batch.extend(lookup[(t, h)] for h in chosen_h)
         else:
-            batch = [lookup[x] for x in paired[step]]
+            batch = [lookup[x] for x in paired[step % len(paired)]]
         stu_prefixes = [x["default_prefix"] for x in batch]
 
         # 1. Student G=1 on-policy rollout via vLLM
@@ -812,6 +812,8 @@ def main():
     p.add_argument("--api-key", type=str, default=os.environ.get("OPENAI_API_KEY", ""))
     p.add_argument("--reasoning-effort", type=str, default=None, help="Optional API reasoning_effort (e.g. low, medium, high)")
     p.add_argument("--hard-replay", action="store_true", help="After covering all 50 questions/task, replay 100% unresolved student errors")
+    p.add_argument("--steps", type=int, default=20, help="Fixed distillation steps per seed across all domains (default: 20, ~1.6 epochs over 50-question/task train set)")
+    p.add_argument("--paired-budget", action="store_true", help="Legacy: match Original IPD v1 per-seed retained_steps instead of fixed --steps")
     args = p.parse_args()
 
     BASE_06B = Path(args.student_model)
@@ -860,7 +862,7 @@ def main():
         seed=args.seeds[0],
     )
 
-    results = [run_seed(args.domain, s, writer, writer_tok, stu_tok, engine, api_cfg=api_cfg, hard_replay=args.hard_replay) for s in args.seeds]
+    results = [run_seed(args.domain, s, writer, writer_tok, stu_tok, engine, api_cfg=api_cfg, hard_replay=args.hard_replay, steps_override=args.steps, paired_budget=args.paired_budget) for s in args.seeds]
     scores = [r["domain_mean_percent"] for r in results]
     times = [r["timing"]["end_to_end_train_sec"] / 60.0 for r in results]
     summary = {

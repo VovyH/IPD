@@ -14,6 +14,7 @@
 - [docs/experiment_configs.md](docs/experiment_configs.md)：实验配置、步数 $K$ 与采样预算协议
 - [docs/analysis.md](docs/analysis.md)：速度与涨点原因、二阶泰勒展开梯度分析与科研图表
 - [docs/lora_comparison.md](docs/lora_comparison.md)：与直接监督 LoRA（$K$ 与 $2K$ 步）对比
+- [docs/operations_guide.md](docs/operations_guide.md)：项目实验操作规范（单卡串行、零静默重试、步数统一与隧道配置）
 
 ---
 
@@ -33,8 +34,14 @@ CUDA_VISIBLE_DEVICES=0 python3 -u experiments/paired_controls/train_fast_ipd.py 
 
 # 3) 闭源 / API 前沿模型作为提示词优化器（GPT-4o / Claude / DeepSeek / Gemini 等 OpenAI 兼容接口）
 CUDA_VISIBLE_DEVICES=0 python3 -u experiments/paired_controls/train_fast_ipd.py medmcqa --seeds 42 \
-  --api-model gpt-4o --api-base https://api.openai.com/v1 --api-key $OPENAI_API_KEY
+  --steps 20 --api-model gpt-4o --api-base https://api.openai.com/v1 --api-key $OPENAI_API_KEY
 ```
+
+> [!IMPORTANT]
+> **关于训练步数（`--steps`）必须统一的说明**：
+> - `train_fast_ipd.py` / `train_fast_ipd_4b.py` 默认使用**所有领域、所有随机种子统一的固定步数**（默认 `--steps 20`，可通过 `--steps K` 显式指定），不再继承原生 IPD（`train_ipd.py`）因门控回档而各 seed 不同的 `retained_steps`。
+> - **为什么 `step` 数必须统一**：每个源子任务训练集固定为 50 题、每步每子任务采样 4 题，`--steps` 直接决定了**训练集的覆盖率、遍历轮数（epochs）与梯度更新预算**——例如 `13` 步刚好遍历 1 轮（52 次样本访问），默认 `20` 步约为 `1.6` 轮（既完整覆盖全集又避免小样本跨任务过拟合），`30–40` 步约 `2.4–3.2` 轮。若不同 seed 使用不同步数，会导致各 seed 的数据曝光量与更新步数不对等、引入额外方差。
+> - 仅在需要严格复现历史原生 IPD 同预算对照表（paired control）时，才显式传入 `--paired-budget`。
 
 ### 2. 原生 IPD（`train_ipd.py` 与统一调度入口 `run.py`）
 
