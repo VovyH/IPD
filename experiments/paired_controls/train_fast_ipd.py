@@ -43,6 +43,7 @@ OUT_ROOT = REPO / "runs" / "ace-ipd-0.6b"
 
 QUESTIONS = 16
 LR = 5e-6
+MICRO = int(os.environ.get("FASTIPD_MICRO", "4"))
 LAMBDA_RKL = 0.25
 BETA_ANCHOR = 0.04
 MAX_BULLETS = 6
@@ -219,24 +220,38 @@ class Playbook:
 
 
 @torch.no_grad()
-def _call_api_optimizer(api_base: str, api_key: str, api_model: str, sys_msg: str, user_msg: str) -> str:
+def _call_api_optimizer(api_base: str, api_key: str, api_model: str, sys_msg: str, user_msg: str,
+                        reasoning_effort: str | None = None,
+                        max_retries: int = 4, retry_sleep: float = 10.0) -> str:
     url = api_base.rstrip("/") + "/chat/completions"
-    payload = json.dumps({
+    body = {
         "model": api_model,
         "messages": [
             {"role": "system", "content": sys_msg},
             {"role": "user", "content": user_msg},
         ],
         "temperature": 0.6,
-        "max_tokens": 400,
-    }).encode("utf-8")
+        "max_tokens": 1200,
+    }
+    if reasoning_effort:
+        body["reasoning_effort"] = reasoning_effort
+    payload = json.dumps(body).encode("utf-8")
     headers = {"Content-Type": "application/json"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
-    req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data["choices"][0]["message"]["content"].strip()
+    last_err = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            req = urllib.request.Request(url, data=payload, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"].strip()
+        except Exception as exc:
+            last_err = exc
+            print(f"[API Optimizer] attempt {attempt}/{max_retries} failed: {exc}", flush=True)
+            if attempt < max_retries:
+                time.sleep(retry_sleep)
+    raise RuntimeError(f"API optimizer failed after {max_retries} attempts: {last_err}")
 
 
 def ace_delta_evolve(writer, writer_tok, playbook: Playbook, errors_by_task: dict[str, list[dict]],
@@ -270,7 +285,7 @@ def ace_delta_evolve(writer, writer_tok, playbook: Playbook, errors_by_task: dic
     )
     sys_msg = "You output strict JSON delta edits for an Agentic Playbook."
     if api_cfg is not None:
-        txt = _call_api_optimizer(api_cfg["base"], api_cfg["key"], api_cfg["model"], sys_msg, meta_user)
+        txt = _call_api_optimizer(api_cfg["base"], api_cfg["key"], api_cfg["model"], sys_msg, meta_user, reasoning_effort=api_cfg.get("reasoning_effort"))
     else:
         use_model = student_self if writer is None else writer
         prompt_ids = writer_tok.apply_chat_template(
@@ -367,24 +382,24 @@ def batched_kl_chunk(model_a, model_b, pad_id: int, seqs_a: list[list[int]], seq
     inp_a, mask_a, pos_a = pack(seqs_a, max_a)
     inp_b, mask_b, pos_b = pack(seqs_b, max_b)
 
+    # Keep logits in bf16 and only upcast the per-row answer slice: materialising the
+    # full (B, max_L, vocab) tensor in fp32 costs ~200MB each and blows up the graph.
     with torch.no_grad():
         if disable_b_adapter:
             with model_b.disable_adapter():
                 logits_b = model_b(input_ids=inp_b, attention_mask=mask_b, position_ids=pos_b,
-                                   use_cache=False, logits_to_keep=max_L + 1).logits[:, :-1].float()
+                                   use_cache=False, logits_to_keep=max_L + 1).logits[:, :-1]
         else:
             logits_b = model_b(input_ids=inp_b, attention_mask=mask_b, position_ids=pos_b,
-                               use_cache=False, logits_to_keep=max_L + 1).logits[:, :-1].float()
-        log_q = F.log_softmax(logits_b, dim=-1)
+                               use_cache=False, logits_to_keep=max_L + 1).logits[:, :-1]
 
     logits_a = model_a(input_ids=inp_a, attention_mask=mask_a, position_ids=pos_a,
-                       use_cache=False, logits_to_keep=max_L + 1).logits[:, :-1].float()
-    log_p = F.log_softmax(logits_a, dim=-1)
+                       use_cache=False, logits_to_keep=max_L + 1).logits[:, :-1]
 
     losses = []
     for r, L in enumerate(ans_lens):
-        lp = log_p[r, -L:, :]
-        lq = log_q[r, -L:, :]
+        lp = F.log_softmax(logits_a[r, -L:, :].float(), dim=-1)
+        lq = F.log_softmax(logits_b[r, -L:, :].float(), dim=-1)
         if mode == "fkl":  # KL(q || p) -> teacher q in numerator, student p in denominator
             kl = (lq.exp() * (lq - lp)).sum(dim=-1).mean()
         else:  # KL(p || q) -> student p in numerator, teacher/ref q in denominator
@@ -396,7 +411,7 @@ def batched_kl_chunk(model_a, model_b, pad_id: int, seqs_a: list[list[int]], seq
     return [float(x.item()) for x in losses]
 
 
-def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, api_cfg: dict | None = None):
+def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, api_cfg: dict | None = None, hard_replay: bool = False):
     out = OUT_ROOT / domain / f"seed{seed}"
     if (out / "result.json").is_file():
         print(f"[ACE-IPD {domain} s{seed}] already complete, skipping.", flush=True)
@@ -463,6 +478,9 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
 
     playbook = Playbook(domain, task_names)
     errors_by_task = collections.defaultdict(list)
+    seen_hashes = {t: set() for t in task_names}
+    hard_pool = {t: [] for t in task_names}
+    hard_cursor = {t: 0 for t in task_names}
     playbook_history = []
     trace = []
     prompt_total_sec = 0.0
@@ -478,6 +496,7 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
     mon_tea_acc = 0.0
     for item, txt in zip(warm_batch, warm_texts):
         ok = int(item["impl"].cal_correct(item["impl"].batch_clean_responses([txt]), [item["label"]])[0])
+        seen_hashes[item["task"]].add(item["hash"])
         if ok:
             playbook.add_solved(item["task"], item["question"], txt)
             mon_tea_acc += 1
@@ -485,6 +504,8 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
             errors_by_task[item["task"]].append({
                 "task": item["task"], "question": item["question"], "pred": txt, "gold": item["gold_str"]
             })
+            if item["hash"] not in hard_pool[item["task"]]:
+                hard_pool[item["task"]].append(item["hash"])
     mon_tea_acc /= len(warm_batch)
 
     low_fix_streak = 0
@@ -579,7 +600,22 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
             )
 
         t_step = time.monotonic()
-        batch = [lookup[x] for x in paired[step]]
+        if hard_replay and all(len(seen_hashes[t]) >= len(by_task[t]) for t in task_names):
+            batch = []
+            for t in task_names:
+                pool = hard_pool[t]
+                if len(pool) >= 4:
+                    chosen_h = [pool[(hard_cursor[t] + j) % len(pool)] for j in range(4)]
+                    hard_cursor[t] = (hard_cursor[t] + 4) % len(pool)
+                elif pool:
+                    chosen_h = [pool[(hard_cursor[t] + j) % len(pool)] for j in range(len(pool))]
+                    extra = [it["hash"] for it in by_task[t] if it["hash"] not in chosen_h][: 4 - len(chosen_h)]
+                    chosen_h.extend(extra)
+                else:
+                    chosen_h = [h for tt, h in paired[step] if tt == t]
+                batch.extend(lookup[(t, h)] for h in chosen_h)
+        else:
+            batch = [lookup[x] for x in paired[step]]
         stu_prefixes = [x["default_prefix"] for x in batch]
 
         # 1. Student G=1 on-policy rollout via vLLM
@@ -592,13 +628,18 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
         for i, (item, txt) in enumerate(zip(batch, stu_ans_texts)):
             ok = int(item["impl"].cal_correct(item["impl"].batch_clean_responses([txt]), [item["label"]])[0])
             stu_rewards.append(ok)
+            seen_hashes[item["task"]].add(item["hash"])
             if ok:
                 playbook.add_solved(item["task"], item["question"], txt)
+                if item["hash"] in hard_pool[item["task"]]:
+                    hard_pool[item["task"]].remove(item["hash"])
             else:
                 wrong_indices.append(i)
                 errors_by_task[item["task"]].append({
                     "task": item["task"], "question": item["question"], "pred": txt, "gold": item["gold_str"]
                 })
+                if item["hash"] not in hard_pool[item["task"]]:
+                    hard_pool[item["task"]].append(item["hash"])
 
         # 2. Strong Teacher (Playbook + 1-2 dynamic few-shot) greedy verification on wrong questions only
         tea_prefixes_wrong = [
@@ -635,7 +676,7 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
 
         if n_ver > 0:
             # 3a. Forward KL on verified teacher trajectories y_tea
-            for s_i in range(0, n_ver, 4):
+            for s_i in range(0, n_ver, MICRO):
                 sub = verified[s_i : s_i + 4]
                 if max(len(tp) + len(ta) for _, tp, ta in sub) > 1600:
                     sub_chunks = [[x] for x in sub]
@@ -652,7 +693,7 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
                         )
                     )
             # 3b. Reverse KL on student wrong trajectories y_stu
-            for s_i in range(0, n_ver, 4):
+            for s_i in range(0, n_ver, MICRO):
                 sub = verified[s_i : s_i + 4]
                 if max(len(tp) + len(stu_ans_ids[bi]) for bi, tp, _ in sub) > 1600:
                     sub_chunks = [[x] for x in sub]
@@ -671,7 +712,7 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, engine: LLM, a
             # 3c. Trust-Region Anchor on student-correct trajectories
             anc_idx = [i for i, r in enumerate(stu_rewards) if r == 1] or list(range(min(4, len(batch))))
             n_anc = len(anc_idx)
-            for s_i in range(0, n_anc, 4):
+            for s_i in range(0, n_anc, MICRO):
                 ch = anc_idx[s_i : s_i + 4]
                 if max(len(stu_prefixes[bi]) + len(stu_ans_ids[bi]) for bi in ch) > 1600:
                     ch_list = [[x] for x in ch]
@@ -769,6 +810,8 @@ def main():
     p.add_argument("--api-model", type=str, default=None, help="Closed-source/API optimizer model name (e.g. gpt-4o, claude-3-5-sonnet, deepseek-chat)")
     p.add_argument("--api-base", type=str, default=os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1"))
     p.add_argument("--api-key", type=str, default=os.environ.get("OPENAI_API_KEY", ""))
+    p.add_argument("--reasoning-effort", type=str, default=None, help="Optional API reasoning_effort (e.g. low, medium, high)")
+    p.add_argument("--hard-replay", action="store_true", help="After covering all 50 questions/task, replay 100% unresolved student errors")
     args = p.parse_args()
 
     BASE_06B = Path(args.student_model)
@@ -778,7 +821,7 @@ def main():
     api_cfg = None
     writer, writer_tok = None, None
     if args.api_model:
-        api_cfg = {"model": args.api_model, "base": args.api_base, "key": args.api_key}
+        api_cfg = {"model": args.api_model, "base": args.api_base, "key": args.api_key, "reasoning_effort": args.reasoning_effort}
         opt_desc = f"API({args.api_model})"
     elif str(BASE_06B.resolve()) == str(WRITER_8B.resolve()):
         writer_tok = AutoTokenizer.from_pretrained(BASE_06B)
@@ -807,17 +850,17 @@ def main():
         max_lora_rank=16,
         max_loras=2,
         max_cpu_loras=4,
-        gpu_memory_utilization=0.06,
-        max_model_len=16384,
-        max_num_seqs=32,
-        max_num_batched_tokens=4096,
+        gpu_memory_utilization=float(os.environ.get("FASTIPD_VLLM_UTIL", "0.06")),
+        max_model_len=int(os.environ.get("FASTIPD_MAX_LEN", "16384")),
+        max_num_seqs=int(os.environ.get("FASTIPD_MAX_SEQS", "32")),
+        max_num_batched_tokens=int(os.environ.get("FASTIPD_MAX_BATCHED", "4096")),
         enable_prefix_caching=False,
         enforce_eager=True,
         generation_config="vllm",
         seed=args.seeds[0],
     )
 
-    results = [run_seed(args.domain, s, writer, writer_tok, stu_tok, engine, api_cfg=api_cfg) for s in args.seeds]
+    results = [run_seed(args.domain, s, writer, writer_tok, stu_tok, engine, api_cfg=api_cfg, hard_replay=args.hard_replay) for s in args.seeds]
     scores = [r["domain_mean_percent"] for r in results]
     times = [r["timing"]["end_to_end_train_sec"] / 60.0 for r in results]
     summary = {
