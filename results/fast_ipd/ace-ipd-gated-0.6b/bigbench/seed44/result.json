@@ -1,0 +1,61 @@
+{
+  "domain": "bigbench",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "object_counting": 0.35,
+    "reasoning_colored_objects": 0.48,
+    "epistemic": 0.5625
+  },
+  "domain_mean_percent": 46.416666666666664,
+  "timing": {
+    "prompt_evolution_sec": 70.31987341493368,
+    "distill_sec": 328.0819087456912,
+    "end_to_end_train_sec": 402.86772511992604,
+    "eval_sec": 18.340126883704215
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Ensure the correct house number is determined by cross-referencing all attributes in logic grid puzzles.",
+        "helpful": 17,
+        "harmful": 3
+      },
+      {
+        "id": 2,
+        "text": "Track all object movements and updates in shuffled object tasks to avoid misattribution.",
+        "helpful": 17,
+        "harmful": 3
+      },
+      {
+        "id": 3,
+        "text": "1-2 concise new domain rules (<=30 words each): Ensure all attributes are cross-referenced for accurate house number deduction. Track object movements precisely to avoid misattribution.",
+        "helpful": 14,
+        "harmful": 1
+      },
+      {
+        "id": 4,
+        "text": "1-2 concise new domain rules (<=30 words each): Verify all constraints are satisfied before finalizing deductions. Maintain a consistent tracking system for shuffled objects.",
+        "helpful": 14,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "logic_grid_puzzle": "Cross-reference all attributes to determine the correct house number. Ensure all constraints are satisfied.",
+      "tracking_shuffled_objects": "Track all object movements precisely. Maintain a consistent tracking system to avoid misattribution.",
+      "logical_deduction": "Use the given statements to deduce the correct order of objects. Verify all constraints are satisfied.",
+      "temporal_sequences": "Analyze time intervals and events to determine the correct time frame. Ensure all constraints are satisfied."
+    },
+    "solved_counts": {
+      "logic_grid_puzzle": 2,
+      "tracking_shuffled_objects": 2,
+      "logical_deduction": 2,
+      "temporal_sequences": 2
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "domain": "amazon",
+  "method": "default",
+  "student": "Qwen3.5-4B",
+  "task_scores": {
+    "electronics": 0.406,
+    "pet": 0.408,
+    "sports": 0.364
+  },
+  "domain_mean_percent": 39.266666666666666,
+  "eval_sec": 136.62719037011266
+}

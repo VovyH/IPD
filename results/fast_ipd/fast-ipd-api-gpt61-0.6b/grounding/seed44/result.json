@@ -1,0 +1,120 @@
+{
+  "domain": "grounding",
+  "seed": 44,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.132,
+    "web_qa": 0.082
+  },
+  "domain_mean_percent": 10.700000000000001,
+  "timing": {
+    "prompt_evolution_sec": 254.42827252484858,
+    "distill_sec": 228.10453322855756,
+    "end_to_end_train_sec": 498.0113566839136,
+    "eval_sec": 38.95925030298531
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 10,
+        "text": "For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.",
+        "helpful": 12,
+        "harmful": 8
+      },
+      {
+        "id": 9,
+        "text": "Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.",
+        "helpful": 12,
+        "harmful": 8
+      },
+      {
+        "id": 2,
+        "text": "Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).",
+        "helpful": 22,
+        "harmful": 18
+      },
+      {
+        "id": 1,
+        "text": "Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.",
+        "helpful": 22,
+        "harmful": 18
+      },
+      {
+        "id": 8,
+        "text": "For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.",
+        "helpful": 14,
+        "harmful": 11
+      },
+      {
+        "id": 7,
+        "text": "Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.",
+        "helpful": 14,
+        "harmful": 11
+      }
+    ],
+    "task_hints": {
+      "squad": "Return the exact requested span with requested units only; distinguish event dates from later dates and omit conversions or context.",
+      "hotpot_qa": "Follow both hops using the specified relation, reject distractors, and output only the final canonical entity or value.",
+      "trivia_qa": "Identify the requested person or name form from context; distinguish aliases and roles, then output only the canonical answer.",
+      "drop": "Use only explicitly referenced values, compute when required, remove currency or explanatory text unless requested, and output the target alone."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    },
+    "solved_pool": {
+      "squad": [
+        {
+          "question": "Context: The Ottoman Navy vastly contributed to the expansion of the Empire's territories on the European continent. It initiated the conquest of North Africa, with the addition of Algeria and Egypt to the Ottoman Empire",
+          "answer": "European continent"
+        },
+        {
+          "question": "Context: Innocent gave some dispensations as the crisis progressed. Monastic communities were allowed to celebrate Mass in private from 1209 onwards, and late in 1212 the Holy Viaticum for the dying was authorised. The r",
+          "answer": "French invasion"
+        }
+      ],
+      "hotpot_qa": [
+        {
+          "question": "Context: How to Save a Life: \"How to Save a Life\" is a song by American pop rock band The Fray. It was released as the second single from their debut studio album of the same name. The song is one of the band's most popu",
+          "answer": "4.7 million"
+        },
+        {
+          "question": "Context: Lois McMaster Bujold: Lois McMaster Bujold ( ; born November 2, 1949) is an American speculative fiction writer. She is one of the most acclaimed writers in her field, having won the Hugo Award for best novel fo",
+          "answer": "Lavie Tidhar."
+        }
+      ],
+      "trivia_qa": [
+        {
+          "question": "Context: Patrick David Newell (27 March 1932 – 22 July 1988)  was a British actor known for his large size.  He was educated at Taunton School and completed his National Service, where a fellow recruit was Michael Caine,",
+          "answer": "Mother"
+        },
+        {
+          "question": "Context: RoboCop is a 1987 American cyberpunk  action film directed by Paul Verhoeven and written by Edward Neumeier and Michael Miner. The film stars Peter Weller, Nancy Allen, Dan O'Herlihy, Kurtwood Smith, Miguel Ferr",
+          "answer": "Detroit, Michigan."
+        }
+      ],
+      "drop": [
+        {
+          "question": "Context: As of the 2010 United States Census, there were 1,339,532 people, 448,528 households, and 340,523 families residing in the county. The population of Nassau County was estimated by the U.S. Census to have increas",
+          "answer": "Indian"
+        },
+        {
+          "question": "Context: After the Bills punted on their opening drive, the Patriots drove 48 yards to the Bills 25 and Gostkowski was good on a 43-yard field goal. On the second play of the Bills next drive, Fitzpatrick was strip-sacke",
+          "answer": "1"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.\n- Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.\n- Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).\n- Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.\n- For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.\n- Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.\n\nTask-specific rule (squad): Return the exact requested span with requested units only; distinguish event dates from later dates and omit conversions or context.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.\n- Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.\n- Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).\n- Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.\n- For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.\n- Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.\n\nTask-specific rule (hotpot_qa): Follow both hops using the specified relation, reject distractors, and output only the final canonical entity or value.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.\n- Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.\n- Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).\n- Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.\n- For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.\n- Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.\n\nTask-specific rule (trivia_qa): Identify the requested person or name form from context; distinguish aliases and roles, then output only the canonical answer.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.\n- Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.\n- Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).\n- Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.\n- For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.\n- Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.\n\nTask-specific rule (drop): Use only explicitly referenced values, compute when required, remove currency or explanatory text unless requested, and output the target alone."
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "domain": "medmcqa",
+  "seed": 43,
+  "K": 30,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.5,
+    "anatomy": 0.594017094017094,
+    "surgery": 0.5853658536585366,
+    "pediatrics": 0.6709401709401709
+  },
+  "domain_mean_percent": 58.75807796539504,
+  "timing": {
+    "prompt_evolution_sec": 208.25124371564016,
+    "distill_sec": 1770.2471405942924,
+    "end_to_end_train_sec": 2096.9364701500162,
+    "eval_sec": 636.9422436412424
+  },
+  "final_playbook": {
+    "rules": [],
+    "task_hints": {
+      "ob_gyn": "",
+      "medicine": "",
+      "pharmacology": "",
+      "pathology": ""
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    },
+    "solved_pool": {
+      "ob_gyn": [
+        {
+          "question": "A baby is born with a large defect in the occipital bone through which the posterior poion of the brain has herniated. Which of the following terms best describes this lesion? (A) Encephalocele (B) Meningocele (C) Myeloc",
+          "answer": "<answer>(A)</answer>"
+        },
+        {
+          "question": "Which of the following cells predominate on vaginal cytology in menopausal women (A) Intermediate cells (B) Superficial cells (C) Parabasal cells (D) Superficial cells and intermediate cells",
+          "answer": "<answer>(C) Parabasal cells</answer>"
+        }
+      ],
+      "medicine": [
+        {
+          "question": "Which of the following is hepatotoxic (A) Transdermal testosterone patch (B) 17 alpha methyl testosterone (C) Intranasal testosterone (D) Injectible testosterone undeconate",
+          "answer": "The best answer is (B) 17 alpha methyl testosterone.\n\n17-alpha alkylated testosterone esters (such as methyl and chlorom"
+        },
+        {
+          "question": "Arsenic is used in treatment of: (A) Acute promyelocytic leukemia (B) A.L.L (C) CML (D) Transient myeloproliferative disorder",
+          "answer": "<answer>(A)</answer>"
+        }
+      ],
+      "pharmacology": [
+        {
+          "question": "Mechanism of action of statins is by: (A) Competitive inhibition (B) Noncompetitive inhibition (C) Uncompetitive (D) Irreversible inhibition",
+          "answer": "The mechanism of action of statins involves the blocking of an enzyme called **HMG-CoA reductase**, which is the rate-li"
+        },
+        {
+          "question": "Hoffmann's elimination is ? (A) Inactivation of drug by metabolizing enzyme (B) Unchanged excretion by kidney (C) Excretion in feces (D) Inactivation by molecular rearrangement",
+          "answer": "<answer>(D)</answer>"
+        }
+      ],
+      "pathology": [
+        {
+          "question": "Which among the following is the hallmark of acute inflammation? (A) Vasoconstriction (B) Stasis (C) Vasodilation and increase in permeability (D) Leukocyte margination",
+          "answer": "<answer>(C)</answer>"
+        },
+        {
+          "question": "100/0/0 maturation index indicates (A) Atrophic smear (B) Pregnancy (C) Reproductive age female (D) None",
+          "answer": "<answer>(A)</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.",
+      "medicine": "You are a helpful assistant.",
+      "pharmacology": "You are a helpful assistant.",
+      "pathology": "You are a helpful assistant."
+    }
+  }
+}

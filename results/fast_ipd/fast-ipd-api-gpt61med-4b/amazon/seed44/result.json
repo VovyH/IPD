@@ -1,0 +1,109 @@
+{
+  "domain": "amazon",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.774,
+    "pet": 0.724,
+    "sports": 0.764
+  },
+  "domain_mean_percent": 75.4,
+  "timing": {
+    "prompt_evolution_sec": 72.34766302304342,
+    "distill_sec": 101.77751857461408,
+    "end_to_end_train_sec": 180.4033374628052,
+    "eval_sec": 40.40251091867685
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 3,
+        "text": "Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).",
+        "helpful": 1,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.",
+        "helpful": 1,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Honor explicit stars; enthusiastic successful use is 5 unless concrete dissatisfaction appears. Output one bare integer only.",
+      "game": "Honor explicit title ratings first; strong enjoyment or praise is 5. Output one bare integer, never tags or explanations.",
+      "baby": "Separate incidental safety/context concerns from product performance; mixed approval and criticism usually indicates 3–4. Output one bare integer.",
+      "office": "Honor explicit star titles; enthusiastic satisfaction is 5, while merely adequate performance is 4. Output one bare integer only."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: Causes Irritation, dryness, and redness on my skin text: At first, I though the combination with my primer  and this product caused the irritation, So, I started using it without any other product, to see what tri",
+          "answer": "<answer>1</answer>"
+        },
+        {
+          "question": "title: Don't waste your money......not worth it. text: Not overly impressed with this shampoo.  Would not purchase it again.  I would like to return, but not sure since there were 2-3 applications used if it can be retur",
+          "answer": "<answer>2</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: Ah...Nostalgia.... text: This is the title that started it all.  Very engaging campaign and story line.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: yeah...it's okay text: If you have a child that is really super interested in polar bears and other arctic animals, this might be a good choice. I actually thought the game was kind of repetitive and boring. After",
+          "answer": "<answer>3</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Sleep saver text: This is a lifesaver with twins! Helps keep hands and feet swaddled so they are waking themselves up and then waking up their sibling.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Not as described, it’s tiny text: Seller is impossible to work with, the quality and description is off. The paper the sticker is on maybe what I ordered but the actual decal is much smaller.",
+          "answer": "<answer>1</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: nice plastic, cute design text: With the kids finally doing in-person instruction at school this year, it was time for some belated school shopping.  Tape, staplers, pencil lead, etc.<br /><br />The deli mini stap",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: works great! text: I picked this up for a classroom and got colored chalk, kids love it and so easy to clean.",
+          "answer": "<answer>5</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.\n- Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.\n- Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).\n- Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.\n\nTask-specific rule (beauty): Honor explicit stars; enthusiastic successful use is 5 unless concrete dissatisfaction appears. Output one bare integer only.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.\n- Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.\n- Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).\n- Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.\n\nTask-specific rule (game): Honor explicit title ratings first; strong enjoyment or praise is 5. Output one bare integer, never tags or explanations.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.\n- Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.\n- Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).\n- Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.\n\nTask-specific rule (baby): Separate incidental safety/context concerns from product performance; mixed approval and criticism usually indicates 3–4. Output one bare integer.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.\n- Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.\n- Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).\n- Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.\n\nTask-specific rule (office): Honor explicit star titles; enthusiastic satisfaction is 5, while merely adequate performance is 4. Output one bare integer only."
+    }
+  }
+}

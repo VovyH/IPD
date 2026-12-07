@@ -1,0 +1,109 @@
+{
+  "domain": "amazon",
+  "seed": 43,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.752,
+    "pet": 0.69,
+    "sports": 0.716
+  },
+  "domain_mean_percent": 71.93333333333332,
+  "timing": {
+    "prompt_evolution_sec": 41.092172532808036,
+    "distill_sec": 50.8428251799196,
+    "end_to_end_train_sec": 93.80076244287193,
+    "eval_sec": 19.445075972937047
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Use 5 for brief unequivocal praise; prioritize negative experience text over positive titles. Output exactly <answer>N</answer>.",
+      "game": "Use 5 for clear praise even with minor caveats; use 1 for failures or rejection. Output exactly <answer>N</answer>.",
+      "baby": "Brief explicit praise or love is 5; qualified comfort is 4. Output exactly <answer>N</answer>.",
+      "office": "Successful performance and clear value praise are 5; explicit failure or rejection is 1. Output exactly <answer>N</answer>."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: Versatile and easy to use text: The wands are very easy to use. The different shapes are excellent for use on different parts of the face and neck in my practice.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Very Hydrating text: This serum is a milky looking, thin serum that goes on easily and absorbs quickly.  After applying, my skin looks hydrated but a bit shiny, probably a result of the squalane.<br /><br />The se",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: Havit RGB Wired Gaming Keyboard text: Love the keyboard, night website browsing great 👍🏽after awhile it stops lighting up and typing keys isn't good.",
+          "answer": "<answer>3</answer>"
+        },
+        {
+          "question": "title: Wireless controller text: Great buy for my boys! They love having an extra wireless  controller.",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Do not buy text: These are not strong adhesives. Every time I tried to open it without the key (like a toddler would) the cabinet opened easily every time. Do not waste your money, it’s not worth it. I returned th",
+          "answer": "<answer>1</answer>"
+        },
+        {
+          "question": "title: Well made in America. A good value. text: Going on it's second year of guarding the entry to my front porch year around, still working and still looking good. It is a little tricky to get used to latching and unla",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: Love Wraping with These! text: I love these!  Using a wrist dispenser makes wrapping lots of presents so much easier.  At Christmas or for birthdays this dispenser is indispensable!  LOL.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Perfect for small spaces! text: I was looking for a storage shelf for my bathroom in a very slim area between the toilet and the wall, and this fit the bill.  It fit perfectly in the spot I was intending it for.<b",
+          "answer": "<answer>5</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.\n- Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.\n- Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.\n- When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.\n\nTask-specific rule (beauty): Use 5 for brief unequivocal praise; prioritize negative experience text over positive titles. Output exactly <answer>N</answer>.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.\n- Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.\n- Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.\n- When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.\n\nTask-specific rule (game): Use 5 for clear praise even with minor caveats; use 1 for failures or rejection. Output exactly <answer>N</answer>.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.\n- Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.\n- Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.\n- When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.\n\nTask-specific rule (baby): Brief explicit praise or love is 5; qualified comfort is 4. Output exactly <answer>N</answer>.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.\n- Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.\n- Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.\n- When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.\n\nTask-specific rule (office): Successful performance and clear value praise are 5; explicit failure or rejection is 1. Output exactly <answer>N</answer>."
+    }
+  }
+}

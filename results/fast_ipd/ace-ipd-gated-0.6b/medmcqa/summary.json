@@ -1,0 +1,188 @@
+{
+  "domain": "medmcqa",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 32.69454172746856,
+  "std_percent": 0.679597764000784,
+  "mean_e2e_train_min": 3.3388371253670712,
+  "per_seed": [
+    {
+      "domain": "medmcqa",
+      "seed": 42,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "dental": 0.34,
+        "anatomy": 0.36752136752136755,
+        "surgery": 0.2953929539295393,
+        "pediatrics": 0.27350427350427353
+      },
+      "domain_mean_percent": 31.91046487387951,
+      "timing": {
+        "prompt_evolution_sec": 114.53277877345681,
+        "distill_sec": 149.7157515026629,
+        "end_to_end_train_sec": 272.9061568919569,
+        "eval_sec": 41.307606326881796
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 5,
+            "text": "Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.",
+            "helpful": 29,
+            "harmful": 1
+          },
+          {
+            "id": 6,
+            "text": "Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.",
+            "helpful": 29,
+            "harmful": 1
+          },
+          {
+            "id": 7,
+            "text": "Ovulation timing in PCOD is diagnosed via sonographic criteria including enlarged ovaries and multiple small cysts.",
+            "helpful": 19,
+            "harmful": 1
+          },
+          {
+            "id": 8,
+            "text": "Pericarditis pain sensitivity involves visceral and parietal layers, while fibrous pericardium is insensitive.",
+            "helpful": 19,
+            "harmful": 1
+          },
+          {
+            "id": 9,
+            "text": "PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small follicles.",
+            "helpful": 9,
+            "harmful": 1
+          },
+          {
+            "id": 10,
+            "text": "Pericarditis pain is mediated by visceral and parietal layers, while fibrous pericardium is insensitive.",
+            "helpful": 9,
+            "harmful": 1
+          }
+        ],
+        "task_hints": {
+          "ob_gyn": "PCOD diagnosis via sonography includes enlarged ovaries and multiple small follicles; answer based on standard criteria.",
+          "medicine": "Pericarditis pain sensitivity: visceral and parietal layers are sensitive, fibrous pericardium is not.",
+          "pharmacology": "D-tubocurarine acts as a competitive, nondepolarizing neuromuscular blocker.",
+          "pathology": "Myxoma is the most common heart tumor; lipoma and rhabdomyoma are less common."
+        },
+        "solved_counts": {
+          "ob_gyn": 2,
+          "medicine": 2,
+          "pharmacology": 2,
+          "pathology": 2
+        }
+      }
+    },
+    {
+      "domain": "medmcqa",
+      "seed": 43,
+      "K": 30,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "dental": 0.358,
+        "anatomy": 0.37606837606837606,
+        "surgery": 0.3062330623306233,
+        "pediatrics": 0.28205128205128205
+      },
+      "domain_mean_percent": 33.05881801125704,
+      "timing": {
+        "prompt_evolution_sec": 80.04507278650999,
+        "distill_sec": 113.59868525713682,
+        "end_to_end_train_sec": 199.83806591201574,
+        "eval_sec": 28.594756798353046
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Avoid selecting answers that are not explicitly stated in the question text.",
+            "helpful": 16,
+            "harmful": 4
+          },
+          {
+            "id": 2,
+            "text": "Check for common side effects and drug interactions in pharmacology questions.",
+            "helpful": 16,
+            "harmful": 4
+          }
+        ],
+        "task_hints": {
+          "ob_gyn": "Ensure answers match standard medical guidelines for postpartum contraceptive use.",
+          "medicine": "Identify stroke types based on clinical presentation and anatomical involvement.",
+          "pharmacology": "Consider drug interactions and common side effects when selecting answers.",
+          "pathology": "Recognize mutation types and their implications in genetic disorders."
+        },
+        "solved_counts": {
+          "ob_gyn": 2,
+          "medicine": 2,
+          "pharmacology": 2,
+          "pathology": 2
+        }
+      }
+    },
+    {
+      "domain": "medmcqa",
+      "seed": 44,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "dental": 0.34,
+        "anatomy": 0.39316239316239315,
+        "surgery": 0.3008130081300813,
+        "pediatrics": 0.2905982905982906
+      },
+      "domain_mean_percent": 33.114342297269125,
+      "timing": {
+        "prompt_evolution_sec": 43.46241695387289,
+        "distill_sec": 81.65463303634897,
+        "end_to_end_train_sec": 128.24645976210013,
+        "eval_sec": 40.633509651292115
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "For obstetrics and gynecology, prioritize fetal biometry measurements like crown-rump length for gestational age estimation.",
+            "helpful": 9,
+            "harmful": 1
+          },
+          {
+            "id": 2,
+            "text": "In pharmacology, focus on drug mechanisms and side effects, particularly those related to receptor affinity and cardiac risks.",
+            "helpful": 9,
+            "harmful": 1
+          }
+        ],
+        "task_hints": {
+          "ob_gyn": "Use fetal biometry measurements like crown-rump length for gestational age. Avoid overreliance on gestational sac diameter.",
+          "medicine": "Prioritize hemodynamic management in critical conditions. Thrombolytic therapy is first-line in massive pulmonary embolism.",
+          "pharmacology": "Focus on drug mechanisms, receptor affinities, and side effects. Be cautious of QT prolongation risks with certain antipsychotics.",
+          "pathology": "Understand the stages of hemostasis and clot formation. Petechiae are small, pinpoint hemorrhages."
+        },
+        "solved_counts": {
+          "ob_gyn": 2,
+          "medicine": 2,
+          "pharmacology": 2,
+          "pathology": 2
+        }
+      }
+    }
+  ]
+}

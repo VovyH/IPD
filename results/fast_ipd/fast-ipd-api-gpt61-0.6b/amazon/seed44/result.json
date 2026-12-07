@@ -1,0 +1,109 @@
+{
+  "domain": "amazon",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.75,
+    "pet": 0.696,
+    "sports": 0.728
+  },
+  "domain_mean_percent": 72.46666666666667,
+  "timing": {
+    "prompt_evolution_sec": 66.29258291004226,
+    "distill_sec": 42.096738094929606,
+    "end_to_end_train_sec": 110.17549877474084,
+    "eval_sec": 19.573078311048448
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.",
+        "helpful": 9,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.",
+        "helpful": 9,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.",
+        "helpful": 2,
+        "harmful": 1
+      },
+      {
+        "id": 4,
+        "text": "When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.",
+        "helpful": 2,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "beauty": "Explicit irritation, dryness, redness, or other product harm usually indicates 1 star; enthusiastic praise and comfort indicate 5 stars.",
+      "game": "Separate franchise enthusiasm from product judgment: criticism of being derivative or minimally changed lowers ratings; clear enjoyment supports 5 stars.",
+      "baby": "Use the review's practical outcome and satisfaction; brief praise such as 'Nice blankets' still supports 5 stars.",
+      "office": "Treat explicit usefulness, value, laughter, or satisfaction as 5 stars unless meaningful defects or complaints are stated."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: Great buy text: Love this eyeliner!",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Causes Irritation, dryness, and redness on my skin text: At first, I though the combination with my primer  and this product caused the irritation, So, I started using it without any other product, to see what tri",
+          "answer": "<answer>1</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: Five Stars text: :)",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: yeah...it's okay text: If you have a child that is really super interested in polar bears and other arctic animals, this might be a good choice. I actually thought the game was kind of repetitive and boring. After",
+          "answer": "<answer>3</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: I love huggies text: I have tried many different brands of diapers over the years and I have always preferred Huggies to any other brand. They are so absorbent and I do not have leaks with them like I have with ot",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Sleep saver text: This is a lifesaver with twins! Helps keep hands and feet swaddled so they are waking themselves up and then waking up their sibling.",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: works great! text: I picked this up for a classroom and got colored chalk, kids love it and so easy to clean.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: nice plastic, cute design text: With the kids finally doing in-person instruction at school this year, it was time for some belated school shopping.  Tape, staplers, pencil lead, etc.<br /><br />The deli mini stap",
+          "answer": "<answer>5</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.\n- Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.\n- When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.\n\nTask-specific rule (beauty): Explicit irritation, dryness, redness, or other product harm usually indicates 1 star; enthusiastic praise and comfort indicate 5 stars.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.\n- Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.\n- When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.\n\nTask-specific rule (game): Separate franchise enthusiasm from product judgment: criticism of being derivative or minimally changed lowers ratings; clear enjoyment supports 5 stars.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.\n- Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.\n- When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.\n\nTask-specific rule (baby): Use the review's practical outcome and satisfaction; brief praise such as 'Nice blankets' still supports 5 stars.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.\n- Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.\n- When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.\n\nTask-specific rule (office): Treat explicit usefulness, value, laughter, or satisfaction as 5 stars unless meaningful defects or complaints are stated."
+    }
+  }
+}

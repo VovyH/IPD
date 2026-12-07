@@ -1,0 +1,60 @@
+{
+  "domain": "grounding",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.116,
+    "web_qa": 0.066
+  },
+  "domain_mean_percent": 9.1,
+  "timing": {
+    "prompt_evolution_sec": 198.10315139312297,
+    "distill_sec": 258.41138441488147,
+    "end_to_end_train_sec": 474.73956121783704,
+    "eval_sec": 44.46362391114235
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Ensure predictions align with the most specific and accurate entity in the context.",
+        "helpful": 9,
+        "harmful": 6
+      },
+      {
+        "id": 2,
+        "text": "Prioritize exact matches over broader categories when the context explicitly names entities.",
+        "helpful": 9,
+        "harmful": 6
+      },
+      {
+        "id": 3,
+        "text": "1-2: Prefer explicit named entities over inferred or generalized terms in the context.",
+        "helpful": 2,
+        "harmful": 3
+      },
+      {
+        "id": 4,
+        "text": "1-2: When exact names are present, avoid partial matches or inferred categories.",
+        "helpful": 2,
+        "harmful": 3
+      }
+    ],
+    "task_hints": {
+      "squad": "Identify the exact named entity or term explicitly mentioned in the context.",
+      "hotpot_qa": "Select the precise name or title directly stated in the context, avoiding inferred or partial matches.",
+      "trivia_qa": "Choose the most directly mentioned or implied answer based on explicit details in the context.",
+      "drop": "Pick the exact numerical value or specific term explicitly stated in the context."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "domain": "amazon",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 69.17777777777778,
+  "std_percent": 5.238461747639421,
+  "mean_e2e_train_min": 1.8072592680704676,
+  "per_seed": [
+    {
+      "domain": "amazon",
+      "seed": 42,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.756,
+        "pet": 0.68,
+        "sports": 0.724
+      },
+      "domain_mean_percent": 72.0,
+      "timing": {
+        "prompt_evolution_sec": 40.09493012772873,
+        "distill_sec": 60.00317214941606,
+        "end_to_end_train_sec": 102.40801224205643,
+        "eval_sec": 25.033095790073276
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Reward positive sentiment with higher scores for clear, specific praise.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Penalize negative sentiment with lower scores for vague, general complaints.",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Focus on product performance and user satisfaction in skincare reviews.",
+          "game": "Highlight gameplay experience and personal preference in gaming reviews.",
+          "baby": "Prioritize product functionality and safety in baby product reviews.",
+          "office": "Emphasize usability and reliability in office supply reviews."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        }
+      }
+    },
+    {
+      "domain": "amazon",
+      "seed": 43,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.672,
+        "pet": 0.598,
+        "sports": 0.624
+      },
+      "domain_mean_percent": 63.13333333333333,
+      "timing": {
+        "prompt_evolution_sec": 59.03387936018407,
+        "distill_sec": 58.17560988338664,
+        "end_to_end_train_sec": 119.81835130695254,
+        "eval_sec": 25.63758367067203
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Positive sentiment with specific examples of quality or satisfaction indicates higher ratings.",
+            "helpful": 13,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Negative sentiment with clear product failure or dissatisfaction indicates lower ratings.",
+            "helpful": 13,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Focus on specific positive attributes or clear dissatisfaction in product performance.",
+          "game": "Prioritize explicit feedback on comfort, durability, and functional aspects of the product.",
+          "baby": "Highlight softness, print quality, and relevance to specific use cases like business or personal use.",
+          "office": "Emphasize performance in real-world tasks, ease of use, and reliability in professional settings."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        }
+      }
+    },
+    {
+      "domain": "amazon",
+      "seed": 44,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.746,
+        "pet": 0.698,
+        "sports": 0.728
+      },
+      "domain_mean_percent": 72.39999999999999,
+      "timing": {
+        "prompt_evolution_sec": 39.22583674965426,
+        "distill_sec": 62.49216524558142,
+        "end_to_end_train_sec": 103.08030470367521,
+        "eval_sec": 25.629432678688318
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Use positive sentiment words and specific details to determine high ratings (5 stars).",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Focus on clear, concise, and actionable feedback for lower ratings (1-4 stars).",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Identify positive sentiment and specific product details for high ratings. Use negative feedback for lower ratings.",
+          "game": "Look for enthusiastic language and specific game features for high ratings. Use general praise for lower ratings.",
+          "baby": "Focus on product usability and specific benefits for high ratings. Use general praise for lower ratings.",
+          "office": "Identify clear, actionable feedback and specific product features for high ratings. Use general praise for lower ratings."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        }
+      }
+    }
+  ]
+}

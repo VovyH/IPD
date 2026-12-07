@@ -1,0 +1,109 @@
+{
+  "domain": "amazon",
+  "seed": 42,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.78,
+    "pet": 0.696,
+    "sports": 0.742
+  },
+  "domain_mean_percent": 73.93333333333332,
+  "timing": {
+    "prompt_evolution_sec": 41.92344469949603,
+    "distill_sec": 63.82586686639115,
+    "end_to_end_train_sec": 108.49966396996751,
+    "eval_sec": 25.869507681112736
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 3,
+        "text": "Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Unqualified praise and successful performance merit 5; immediate breakage or severe thinness merits 1. Output only <answer>N</answer>.",
+      "game": "Successful use and positive fit merit 5 despite preference differences; usable comparative inferiority is usually 2. Output only <answer>N</answer>.",
+      "baby": "Irreparable defects merit 2; strong adverse bodily reactions merit 1, even with flavor or appearance positives. Output only <answer>N</answer>.",
+      "office": "Fully successful, effective use with strong praise merits 5; unreadable, nonfunctional, or unusable products merit 1. Output only <answer>N</answer>."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: She loved it! There's a lot of storage and a ... text: Purchased this Caboodle for my 11 year old niece.  She loved it!  There's a lot of storage and a mirror inside.  Perfect to store all of her makeup and other",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: I will post a picture later but the salon I work for wants to use it because it is so good! text: It works so well. I will post a picture later but the salon I work for wants to use it because it is so good!",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: It is an interactive movie text: I will start out with the apparently heretical statement that I was not a fan of the earlier final fantasy games. I am a big RPG fan, but please don't shoot, maim or otherwise atta",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Space saver and really good layout. text: These can get hot when in use for a long time. My son is super happy with this. It has to store games and charge remotes. I really like this as it helps with space.",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Stable and the handles are very useful text: This one actually works great. Not the case with some of the others on the market. The handles really help my two year old and it’s very stable.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Great Design for Baby Changing Station text: New baby, this Ubbi Diaper Storage Caddy and Changing Mat is the perfect changing station for parents, grandparents, and babysitters. Diapers, Wipes, Changing Mat and a",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: Great resource for easy use! text: It’s always nice to have greeting cards on hand. The storage box is sturdy and dividers enhance functionality. Plenty of room to keep additional cards. A variety of envelope colo",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Great Christmas Cards! text: Look super clean and love the different patterns!",
+          "answer": "<answer>5</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.\n- Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.\n- Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.\n\nTask-specific rule (beauty): Unqualified praise and successful performance merit 5; immediate breakage or severe thinness merits 1. Output only <answer>N</answer>.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.\n- Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.\n- Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.\n\nTask-specific rule (game): Successful use and positive fit merit 5 despite preference differences; usable comparative inferiority is usually 2. Output only <answer>N</answer>.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.\n- Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.\n- Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.\n\nTask-specific rule (baby): Irreparable defects merit 2; strong adverse bodily reactions merit 1, even with flavor or appearance positives. Output only <answer>N</answer>.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.\n- Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.\n- Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.\n\nTask-specific rule (office): Fully successful, effective use with strong praise merits 5; unreadable, nonfunctional, or unusable products merit 1. Output only <answer>N</answer>."
+    }
+  }
+}

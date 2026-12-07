@@ -1,0 +1,120 @@
+{
+  "domain": "grounding",
+  "seed": 43,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.112,
+    "web_qa": 0.072
+  },
+  "domain_mean_percent": 9.2,
+  "timing": {
+    "prompt_evolution_sec": 65.20332760503516,
+    "distill_sec": 211.0824615843594,
+    "end_to_end_train_sec": 290.4286927836947,
+    "eval_sec": 30.438611936289817
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.",
+        "helpful": 9,
+        "harmful": 11
+      },
+      {
+        "id": 2,
+        "text": "For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.",
+        "helpful": 9,
+        "harmful": 11
+      },
+      {
+        "id": 3,
+        "text": "For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.",
+        "helpful": 5,
+        "harmful": 5
+      },
+      {
+        "id": 4,
+        "text": "For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.",
+        "helpful": 5,
+        "harmful": 5
+      },
+      {
+        "id": 5,
+        "text": "Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.",
+        "helpful": 1,
+        "harmful": 4
+      },
+      {
+        "id": 6,
+        "text": "For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.",
+        "helpful": 1,
+        "harmful": 4
+      }
+    ],
+    "task_hints": {
+      "squad": "Return shortest exact span only; 'why' asks named model/entity; no sentence, source, or related place; match asked type.",
+      "hotpot_qa": "Resolve all hops silently; output final entity/year/term only; no sentences, publication wrappers, or intermediate facts; pick most specific requested answer.",
+      "trivia_qa": "Return exact requested entity/term only; no definitions, lists, sentences, or book/plot wrappers; match the asked item, not related one.",
+      "drop": "Minimal span only: entities/teams/persons only; numbers as digits with no commas; compute difference/sum if asked; never full sentence or list."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    },
+    "solved_pool": {
+      "squad": [
+        {
+          "question": "Context: Due to geographical proximity of the Central American countries to the U.S. which has powerful military, economic, and political influences, there were several movements and proposals by the United States during",
+          "answer": "2001"
+        },
+        {
+          "question": "Context: Postwar broadcast coverage was extended to Birmingham in 1949 with the opening of the Sutton Coldfield transmitting station, and by the mid-1950s most of the country was covered, transmitting a 405-line interlac",
+          "answer": "VHF"
+        }
+      ],
+      "hotpot_qa": [
+        {
+          "question": "Context: Maple Leaf Sports &amp; Entertainment: Maple Leaf Sports & Entertainment Ltd. (MLSE) is a professional sports and commercial real estate company based in Toronto, Ontario, Canada. With assets that include franch",
+          "answer": "Canada"
+        },
+        {
+          "question": "Context: Gara LaMarche: Gara LaMarche (born August 26, 1954) is the president of the Democracy Alliance, a network of liberal donors who coordinate their political giving. LaMarche previously served as president and CEO",
+          "answer": "2003"
+        }
+      ],
+      "trivia_qa": [
+        {
+          "question": "Context: Gainsborough is a town in the West Lindsey district of Lincolnshire, England. The population of the town was 18,508 at the 2011 census.  It is situated 18 mi north-west from the city and county town of Lincoln,",
+          "answer": "Lincolnshire"
+        },
+        {
+          "question": "Context: A kidney stone, also known as a renal calculus or nephrolith, is a solid piece of material which is formed in the kidneys from minerals in urine. Kidney stones typically leave the body in the urine stream, and a",
+          "answer": "Kidney stones"
+        }
+      ],
+      "drop": [
+        {
+          "question": "Context: As of the census of 2010, there were 2,213 people, 870 households, and 563 families residing in the town. The population density was . There were 902 housing units at an average density of . The racial makeup of",
+          "answer": "African American"
+        },
+        {
+          "question": "Context: US imports decreased 66% from $4.4 billion (1929) to $1.5 billion (1933), and exports decreased 61% from $5.4 billion to $2.1 billion. GNP fell from $103.1 billion in 1929 to $75.8 billion in 1931 and bottomed o",
+          "answer": "1933"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.\n- For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.\n- For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.\n- For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.\n- Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.\n- For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.\n\nTask-specific rule (squad): Return shortest exact span only; 'why' asks named model/entity; no sentence, source, or related place; match asked type.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.\n- For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.\n- For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.\n- For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.\n- Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.\n- For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.\n\nTask-specific rule (hotpot_qa): Resolve all hops silently; output final entity/year/term only; no sentences, publication wrappers, or intermediate facts; pick most specific requested answer.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.\n- For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.\n- For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.\n- For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.\n- Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.\n- For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.\n\nTask-specific rule (trivia_qa): Return exact requested entity/term only; no definitions, lists, sentences, or book/plot wrappers; match the asked item, not related one.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.\n- For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.\n- For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.\n- For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.\n- Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.\n- For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.\n\nTask-specific rule (drop): Minimal span only: entities/teams/persons only; numbers as digits with no commas; compute difference/sum if asked; never full sentence or list."
+    }
+  }
+}

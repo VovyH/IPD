@@ -1,0 +1,350 @@
+{
+  "domain": "medmcqa",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 31.45118476825794,
+  "std_percent": 1.2890360639336764,
+  "mean_e2e_train_min": 2.9322969746672447,
+  "per_seed": [
+    {
+      "domain": "medmcqa",
+      "seed": 42,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "dental": 0.35,
+        "anatomy": 0.3803418803418803,
+        "surgery": 0.2926829268292683,
+        "pediatrics": 0.2863247863247863
+      },
+      "domain_mean_percent": 32.733739837398375,
+      "timing": {
+        "prompt_evolution_sec": 118.9272483875975,
+        "distill_sec": 116.95206882758066,
+        "end_to_end_train_sec": 242.37343772221357,
+        "eval_sec": 28.068843476008624
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.",
+            "helpful": 39,
+            "harmful": 1
+          },
+          {
+            "id": 2,
+            "text": "Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.",
+            "helpful": 39,
+            "harmful": 1
+          },
+          {
+            "id": 3,
+            "text": "For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.",
+            "helpful": 29,
+            "harmful": 1
+          },
+          {
+            "id": 4,
+            "text": "For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.",
+            "helpful": 29,
+            "harmful": 1
+          },
+          {
+            "id": 5,
+            "text": "Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.",
+            "helpful": 19,
+            "harmful": 1
+          },
+          {
+            "id": 6,
+            "text": "Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.",
+            "helpful": 19,
+            "harmful": 1
+          }
+        ],
+        "task_hints": {
+          "ob_gyn": "For diagnostic criteria and obstetric presentations, match each finding precisely; return one verbatim listed option in <answer> tags.",
+          "medicine": "Identify the syndrome from hallmark clinical findings before selecting; return one verbatim listed option in <answer> tags.",
+          "pharmacology": "Distinguish drug class, mechanism, and antigenicity directly from options; return one verbatim listed option in <answer> tags.",
+          "pathology": "Use the defining clinical or epidemiologic association, not pigmentation or dose distractors; return one verbatim listed option in <answer> tags."
+        },
+        "solved_counts": {
+          "ob_gyn": 2,
+          "medicine": 2,
+          "pharmacology": 2,
+          "pathology": 2
+        },
+        "solved_pool": {
+          "ob_gyn": [
+            {
+              "question": "Normal size but non functioning uterus is usually associated with: (A) Stenosis of the external os (B) Uterine synechiae (C) Partial agenesis of the vagina (D) Complete absence of vagina",
+              "answer": "<answer>B</answer>"
+            },
+            {
+              "question": "M/c cause of APH is (A) Placenta pre (B) Abruptio placenta (C) Vasa pre (D) Placenta accreta",
+              "answer": "<answer> (B) Abruptio placenta </answer>"
+            }
+          ],
+          "medicine": [
+            {
+              "question": "Which of the following is the most commonly used site for Deep Brain Stimulation to reduce frequency of Parkinsonism symptoms (A) Striatus (B) Globus Pallidus (C) Subthalamic Nucleus (D) Putamen",
+              "answer": "<answer>C</answer>"
+            },
+            {
+              "question": "Drug of choice for maintenance therapy in PS VT is- (A) Amiodarone (B) Lignocaine (C) Verapamil (D) Adenosine",
+              "answer": "<answer>C</answer>"
+            }
+          ],
+          "pharmacology": [
+            {
+              "question": "All of the following antibacterial agents act by inhibiting cell wall synthesis, except : (A) Carbapenems (B) Monobactams (C) Cephalosporins (D) Nitrofurantoin",
+              "answer": "<answer>D) Nitrofurantoin</answer>"
+            },
+            {
+              "question": "Mosapride produces its gastrokinetic effects by acting as an agonist at which of the following receptor? (A) 5HT1 (B) 5HT2 (C) 5HT3 (D) 5HT4",
+              "answer": "<answer>D) 5HT4</answer>"
+            }
+          ],
+          "pathology": [
+            {
+              "question": "Which of the following is the most common tumours of hea? (A) Myxoma (B) Lipoma (C) Rhabdomyoma (D) None of the above",
+              "answer": "<answer> (A) Myxoma </answer>"
+            },
+            {
+              "question": "Steven Johnson Syndrome is seen with what kind of hypersensitivity reaction? (A) Type 1 (B) Type 2 (C) Type 3 (D) Type 4",
+              "answer": "<answer>D) Type 4</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.\n- Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.\n- For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.\n- For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.\n- Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.\n- Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.\n\nTask-specific rule (ob_gyn): For diagnostic criteria and obstetric presentations, match each finding precisely; return one verbatim listed option in <answer> tags.",
+          "medicine": "You are a helpful assistant.\n\nGuidelines:\n- Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.\n- Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.\n- For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.\n- For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.\n- Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.\n- Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.\n\nTask-specific rule (medicine): Identify the syndrome from hallmark clinical findings before selecting; return one verbatim listed option in <answer> tags.",
+          "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.\n- Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.\n- For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.\n- For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.\n- Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.\n- Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.\n\nTask-specific rule (pharmacology): Distinguish drug class, mechanism, and antigenicity directly from options; return one verbatim listed option in <answer> tags.",
+          "pathology": "You are a helpful assistant.\n\nGuidelines:\n- Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.\n- Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.\n- For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.\n- For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.\n- Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.\n- Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.\n\nTask-specific rule (pathology): Use the defining clinical or epidemiologic association, not pigmentation or dose distractors; return one verbatim listed option in <answer> tags."
+        }
+      }
+    },
+    {
+      "domain": "medmcqa",
+      "seed": 43,
+      "K": 30,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "dental": 0.326,
+        "anatomy": 0.358974358974359,
+        "surgery": 0.2872628726287263,
+        "pediatrics": 0.2863247863247863
+      },
+      "domain_mean_percent": 31.46405044819679,
+      "timing": {
+        "prompt_evolution_sec": 94.63033206667751,
+        "distill_sec": 85.48169872816652,
+        "end_to_end_train_sec": 184.31774088088423,
+        "eval_sec": 23.392785500269383
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.",
+            "helpful": 19,
+            "harmful": 1
+          },
+          {
+            "id": 2,
+            "text": "Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.",
+            "helpful": 19,
+            "harmful": 1
+          },
+          {
+            "id": 3,
+            "text": "When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.",
+            "helpful": 13,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.",
+            "helpful": 13,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "ob_gyn": "Verify canonical percentage thresholds, index-twin convention, and tissue-specific gland anatomy; output exactly <answer>LETTER</answer> with no spaces.",
+          "medicine": "Prefer the most sensitive established diagnostic test and confirm classic hematologic differentials; output exactly <answer>LETTER</answer>.",
+          "pharmacology": "Match each drug to its canonical class and hallmark spectrum or toxicity; output exactly <answer>LETTER</answer>, never option text.",
+          "pathology": "Use defining translocations, cell types, and lesion patterns; resolve malformed choices clinically, then output exactly <answer>LETTER</answer>."
+        },
+        "solved_counts": {
+          "ob_gyn": 2,
+          "medicine": 2,
+          "pharmacology": 2,
+          "pathology": 2
+        },
+        "solved_pool": {
+          "ob_gyn": [
+            {
+              "question": "A baby is born with a large defect in the occipital bone through which the posterior poion of the brain has herniated. Which of the following terms best describes this lesion? (A) Encephalocele (B) Meningocele (C) Myeloc",
+              "answer": "<answer>A</answer>"
+            },
+            {
+              "question": "Which of the following cells predominate on vaginal cytology in menopausal women (A) Intermediate cells (B) Superficial cells (C) Parabasal cells (D) Superficial cells and intermediate cells",
+              "answer": "<answer>C</answer>"
+            }
+          ],
+          "medicine": [
+            {
+              "question": "B cell functions is tested by all of the following except? (A) C H 50 count (B) Amount of Ig G (C) PPD testing (D) Cytokine",
+              "answer": "<answer>None of the above</answer>"
+            },
+            {
+              "question": "A family consist of husband, wife and 2 children wife's father has huntington's chorea. Which statement is true: (A) Chance of getting disease in child is 1:4 (B) Can occur upto age of 50 (C) If wife does not get disease",
+              "answer": "<answer>C</answer>"
+            }
+          ],
+          "pharmacology": [
+            {
+              "question": "Mechanism of action of paclitaxel is : (A) Topoisomerase inhibition (B) Increases the polymerization of tubulin (C) Inhibits protein synthesis (D) Alkylation of DNA",
+              "answer": "<answer> (B) Increases the polymerization of tubulin </answer>"
+            },
+            {
+              "question": "Mechanism of action of statins is by: (A) Competitive inhibition (B) Noncompetitive inhibition (C) Uncompetitive (D) Irreversible inhibition",
+              "answer": "<answer> (A) Competitive inhibition </answer>"
+            }
+          ],
+          "pathology": [
+            {
+              "question": "All are familial breast cancer gene is all EXCEPT? (A) BRCA1 (B) P53 (C) P16 (D) PTEN",
+              "answer": "<answer>C</answer>"
+            },
+            {
+              "question": "After recovering from a viral respiratory tract infection, a 23-year-old female presents with weakness in her distal extremities that rapidly ascends to involve proximal muscles. Physical examination reveals absent deep",
+              "answer": "<answer>C</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.\n- Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.\n- When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.\n- For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.\n\nTask-specific rule (ob_gyn): Verify canonical percentage thresholds, index-twin convention, and tissue-specific gland anatomy; output exactly <answer>LETTER</answer> with no spaces.",
+          "medicine": "You are a helpful assistant.\n\nGuidelines:\n- For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.\n- Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.\n- When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.\n- For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.\n\nTask-specific rule (medicine): Prefer the most sensitive established diagnostic test and confirm classic hematologic differentials; output exactly <answer>LETTER</answer>.",
+          "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.\n- Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.\n- When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.\n- For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.\n\nTask-specific rule (pharmacology): Match each drug to its canonical class and hallmark spectrum or toxicity; output exactly <answer>LETTER</answer>, never option text.",
+          "pathology": "You are a helpful assistant.\n\nGuidelines:\n- For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.\n- Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.\n- When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.\n- For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.\n\nTask-specific rule (pathology): Use defining translocations, cell types, and lesion patterns; resolve malformed choices clinically, then output exactly <answer>LETTER</answer>."
+        }
+      }
+    },
+    {
+      "domain": "medmcqa",
+      "seed": 44,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "dental": 0.304,
+        "anatomy": 0.3333333333333333,
+        "surgery": 0.2953929539295393,
+        "pediatrics": 0.27350427350427353
+      },
+      "domain_mean_percent": 30.155764019178655,
+      "timing": {
+        "prompt_evolution_sec": 41.415230767801404,
+        "distill_sec": 57.50518943788484,
+        "end_to_end_train_sec": 101.12227683700621,
+        "eval_sec": 23.288639329839498
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 3,
+            "text": "For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "ob_gyn": "Use canonical biometric dating and lesion facts; for “except,” find the false statement. Output exactly <answer>X</answer>.",
+          "medicine": "Choose established emergency therapy and classic neurologic signs, not supportive alternatives. Output exactly <answer>X</answer>.",
+          "pharmacology": "Recall signature adverse-effect patterns and receptor profiles; identify the true exception. Output exactly <answer>X</answer>.",
+          "pathology": "Map hemorrhage size and hemostasis sequence to canonical terms. Output exactly <answer>X</answer>."
+        },
+        "solved_counts": {
+          "ob_gyn": 2,
+          "medicine": 2,
+          "pharmacology": 2,
+          "pathology": 2
+        },
+        "solved_pool": {
+          "ob_gyn": [
+            {
+              "question": "FALSE statement about etiology of Endometriosis is (A) Hormonal (B) Affects affluent class (C) Familial and risk is 0.5-1.5% (D) Common cause of post menopausal bleeding",
+              "answer": "<answer>D</answer>"
+            },
+            {
+              "question": "Test used to differentiate between maternal and fetal blood in a given sample:(AIIMS May 2013, May 2012) (A) Kleihauer-Betke test (B) Osmotic fragility test (C) Apt test (D) Bubbling test",
+              "answer": "<answer>C</answer>"
+            }
+          ],
+          "medicine": [
+            {
+              "question": "Renin plays impoant role in (A) Renovascular hypeension (B) Malignant hypeension (C) Coronary aery disease (D) Essential hypeension'",
+              "answer": "<answer>A</answer>"
+            },
+            {
+              "question": "Which one of the following is not Included in Jone's Major criteria - (A) Pan carditis (B) Syndenhams chorea (C) Subcutaneous nodule (D) High ESR",
+              "answer": "<answer>D</answer>"
+            }
+          ],
+          "pharmacology": [
+            {
+              "question": "which of the following drug doesnot come in to ATRIPLA regimen ? (A) tenofovir (B) lamivudine (C) eerinz (D) nevirapine",
+              "answer": "<answer>D</answer>"
+            },
+            {
+              "question": "Mefloquine is contraindicated with - (A) Quinine (B) Atenolol (C) Enalapril (D) Verapamil",
+              "answer": "<answer>A</answer>"
+            }
+          ],
+          "pathology": [
+            {
+              "question": "Which of the following is seen in idiopathic thrombocytopenic purpura: (A) Thrornbocytosis (B) Increased prothrombin time (C) Increased bleeding time (D) Increased clotting time",
+              "answer": "<answer>C</answer>"
+            },
+            {
+              "question": "A 65-year-old man is brought to the emergency room in a disoriented state. The patient has an odor of alcohol on his breath. Physical examination reveals palmar erythema, diffuse spider angiomata on the upper trunk and f",
+              "answer": "<answer>B) Hyperestrogenism</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.\n- For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.\n- Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.\n\nTask-specific rule (ob_gyn): Use canonical biometric dating and lesion facts; for “except,” find the false statement. Output exactly <answer>X</answer>.",
+          "medicine": "You are a helpful assistant.\n\nGuidelines:\n- For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.\n- For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.\n- Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.\n\nTask-specific rule (medicine): Choose established emergency therapy and classic neurologic signs, not supportive alternatives. Output exactly <answer>X</answer>.",
+          "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.\n- For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.\n- Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.\n\nTask-specific rule (pharmacology): Recall signature adverse-effect patterns and receptor profiles; identify the true exception. Output exactly <answer>X</answer>.",
+          "pathology": "You are a helpful assistant.\n\nGuidelines:\n- For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.\n- For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.\n- Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.\n\nTask-specific rule (pathology): Map hemorrhage size and hemostasis sequence to canonical terms. Output exactly <answer>X</answer>."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "domain": "grounding",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.268,
+    "web_qa": 0.178
+  },
+  "domain_mean_percent": 22.3,
+  "timing": {
+    "prompt_evolution_sec": 98.46566785825416,
+    "distill_sec": 361.1092162937857,
+    "end_to_end_train_sec": 478.60822214744985,
+    "eval_sec": 173.38160846289247
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 2,
+        "text": "For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.",
+        "helpful": 23,
+        "harmful": 10
+      },
+      {
+        "id": 1,
+        "text": "Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').",
+        "helpful": 23,
+        "harmful": 10
+      },
+      {
+        "id": 4,
+        "text": "For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.",
+        "helpful": 20,
+        "harmful": 10
+      },
+      {
+        "id": 3,
+        "text": "Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.",
+        "helpful": 20,
+        "harmful": 10
+      },
+      {
+        "id": 6,
+        "text": "For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.",
+        "helpful": 17,
+        "harmful": 8
+      },
+      {
+        "id": 5,
+        "text": "Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.",
+        "helpful": 17,
+        "harmful": 8
+      }
+    ],
+    "task_hints": {
+      "squad": "Copy exact answer span; strip leading pronouns/prepositions and nonessential time/place modifiers; no explanations.",
+      "hotpot_qa": "Resolve each hop, then verify final entity matches asked type/year; output full name/alias only.",
+      "trivia_qa": "Output exact title/term matching the asked category; never substitute another work or output a sentence.",
+      "drop": "Output one minimal span/number with unit; exclude lists, possessives, repeated mentions, and overlapping categories."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    },
+    "solved_pool": {
+      "squad": [
+        {
+          "question": "Context: In 2003, the ICZN ruled in its Opinion 2027 that if wild animals and their domesticated derivatives are regarded as one species, then the scientific name of that species is the scientific name of the wild animal",
+          "answer": "Canis familiaris"
+        },
+        {
+          "question": "Context: The thorax is a tagma composed of three sections, the prothorax, mesothorax and the metathorax. The anterior segment, closest to the head, is the prothorax, with the major features being the first pair of legs a",
+          "answer": "three sections"
+        }
+      ],
+      "hotpot_qa": [
+        {
+          "question": "Context: David N. Weiss: David Nathan Weiss is an American writer, lecturer and labor leader. He is a screenwriter of films, including \"All Dogs go to Heaven\", \"The Rugrats Movie\", \"Shrek 2\", \"Clockstoppers\", \"\", \"\", \"Th",
+          "answer": "Nickelodeon"
+        },
+        {
+          "question": "Context: Palant: Palant is a Polish game similar to baseball, played using a wooden stick and rubber balls. Similar games are German Schlagball, Russian lapta and Romanian oină. Three Lions (video game): Three Lions (The",
+          "answer": "a small, hard, leather-cased ball"
+        }
+      ],
+      "trivia_qa": [
+        {
+          "question": "Context: Colin \"Trigger\" Ball is a fictional character in the popular BBC sitcom Only Fools and Horses and its prequel Rock & Chips. He was played by Roger Lloyd-Pack in Only Fools and Horses and Lewis Osbourne in Rock &",
+          "answer": "Roger Lloyd-Pack"
+        },
+        {
+          "question": "Context: The Fortress of Solitude is the place of solace and occasional headquarters for Superman in DC Comics. Its predecessor, Superman's \"Secret Citadel\", first appeared in Superman #17, where it was said to be built",
+          "answer": "Superman's"
+        }
+      ],
+      "drop": [
+        {
+          "question": "Context: The Broncos' rush defense, which allowed a combined 95 yards in their first four games, surrendered 148 yards in a stunning home loss to the New York Giants, while the offense rushed for only 46 yards, after ave",
+          "answer": "97"
+        },
+        {
+          "question": "Context: The Chiefs jumped out to a 21-7 lead at the end of the first quarter, consisting of a 10-yard touchdown run by quarterback Alex Smith, followed by Smith throwing a pair of touchdown passes&#8212;a 70-yarder to w",
+          "answer": "3"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.\n- Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').\n- For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.\n- Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.\n- For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.\n- Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.\n\nTask-specific rule (squad): Copy exact answer span; strip leading pronouns/prepositions and nonessential time/place modifiers; no explanations.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.\n- Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').\n- For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.\n- Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.\n- For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.\n- Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.\n\nTask-specific rule (hotpot_qa): Resolve each hop, then verify final entity matches asked type/year; output full name/alias only.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.\n- Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').\n- For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.\n- Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.\n- For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.\n- Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.\n\nTask-specific rule (trivia_qa): Output exact title/term matching the asked category; never substitute another work or output a sentence.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.\n- Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').\n- For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.\n- Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.\n- For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.\n- Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.\n\nTask-specific rule (drop): Output one minimal span/number with unit; exclude lists, possessives, repeated mentions, and overlapping categories."
+    }
+  }
+}

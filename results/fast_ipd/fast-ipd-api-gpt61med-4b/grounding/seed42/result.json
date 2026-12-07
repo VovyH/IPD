@@ -1,0 +1,120 @@
+{
+  "domain": "grounding",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.272,
+    "web_qa": 0.19
+  },
+  "domain_mean_percent": 23.1,
+  "timing": {
+    "prompt_evolution_sec": 214.70185756776482,
+    "distill_sec": 435.03758252970874,
+    "end_to_end_train_sec": 667.1229524808004,
+    "eval_sec": 197.62986622331664
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 2,
+        "text": "Normalize harmless spelling and article variants only when clearly equivalent; preserve names, numbers, and requested entities exactly.",
+        "helpful": 24,
+        "harmful": 9
+      },
+      {
+        "id": 5,
+        "text": "For linked questions, trace every relation to the requested endpoint; for arithmetic, compute only the requested quantity using verified operands and units.",
+        "helpful": 15,
+        "harmful": 5
+      },
+      {
+        "id": 7,
+        "text": "Preserve all context-supported qualifiers required for the canonical answer; do not shorten an entity or phrase if that changes its meaning.",
+        "helpful": 7,
+        "harmful": 3
+      },
+      {
+        "id": 8,
+        "text": "Resolve the question’s operation and linked endpoint before extracting text; for arithmetic, calculate the requested relation rather than copying a nearby number.",
+        "helpful": 7,
+        "harmful": 3
+      },
+      {
+        "id": 9,
+        "text": "For extractive questions, return the minimal gold-equivalent span: omit incidental wording, but retain grammatical complements and meaning-changing qualifiers.",
+        "helpful": 1,
+        "harmful": 1
+      },
+      {
+        "id": 10,
+        "text": "For linked or clue-based questions, resolve every relation and disambiguate candidates before outputting only the canonical requested endpoint.",
+        "helpful": 1,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "squad": "Answer with the shortest exact span; remove incidental modifiers, but include required complements such as “for absorption of fatty acids.”",
+      "hotpot_qa": "Trace all hops, verify the final relation, and output only the canonical endpoint with required nationality, year, or alias qualifiers.",
+      "trivia_qa": "Use all clues to identify the requested work, person, or item; output its exact canonical name only, not a related title or category.",
+      "drop": "Parse the requested direction and operation, verify operands and units, then output only the computed final value or exact phrase."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    },
+    "solved_pool": {
+      "squad": [
+        {
+          "question": "Context: Windows 8 development started before Windows 7 had shipped in 2009. At the Consumer Electronics Show in January 2011, it was announced that the next version of Windows would add support for ARM system-on-chips a",
+          "answer": "Consumer Electronics Show"
+        },
+        {
+          "question": "Context: In 2003, the ICZN ruled in its Opinion 2027 that if wild animals and their domesticated derivatives are regarded as one species, then the scientific name of that species is the scientific name of the wild animal",
+          "answer": "Canis familiaris"
+        }
+      ],
+      "hotpot_qa": [
+        {
+          "question": "Context: 4th Infantry Regiment (Imperial Japanese Army): The 4th Infantry Regiment was an infantry regiment in the Imperial Japanese Army. The regiment was attached to the 2nd Division. The regiment was raised at Sendai",
+          "answer": "Second Sino-Japanese War"
+        },
+        {
+          "question": "Context: David N. Weiss: David Nathan Weiss is an American writer, lecturer and labor leader. He is a screenwriter of films, including \"All Dogs go to Heaven\", \"The Rugrats Movie\", \"Shrek 2\", \"Clockstoppers\", \"\", \"\", \"Th",
+          "answer": "Nickelodeon"
+        }
+      ],
+      "trivia_qa": [
+        {
+          "question": "Context: Colin \"Trigger\" Ball is a fictional character in the popular BBC sitcom Only Fools and Horses and its prequel Rock & Chips. He was played by Roger Lloyd-Pack in Only Fools and Horses and Lewis Osbourne in Rock &",
+          "answer": "Roger Lloyd-Pack"
+        },
+        {
+          "question": "Context: Scotch whisky, often simply called Scotch, is malt whisky or grain whisky made in Scotland. Scotch whisky must be made in a manner specified by law.  All Scotch whisky was originally made from malted barley. Com",
+          "answer": "Three"
+        }
+      ],
+      "drop": [
+        {
+          "question": "Context: The Chiefs jumped out to a 21-7 lead at the end of the first quarter, consisting of a 10-yard touchdown run by quarterback Alex Smith, followed by Smith throwing a pair of touchdown passes&#8212;a 70-yarder to w",
+          "answer": "3"
+        },
+        {
+          "question": "Context: Coming off their hotly contested road win over the Lions, the Vikings flew to the desert for a Week 15 duel with the newly crowned NFC West champion Arizona Cardinals. Early in the first quarter, the Vikings got",
+          "answer": "2"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- Normalize harmless spelling and article variants only when clearly equivalent; preserve names, numbers, and requested entities exactly.\n- For linked questions, trace every relation to the requested endpoint; for arithmetic, compute only the requested quantity using verified operands and units.\n- Preserve all context-supported qualifiers required for the canonical answer; do not shorten an entity or phrase if that changes its meaning.\n- Resolve the question’s operation and linked endpoint before extracting text; for arithmetic, calculate the requested relation rather than copying a nearby number.\n- For extractive questions, return the minimal gold-equivalent span: omit incidental wording, but retain grammatical complements and meaning-changing qualifiers.\n- For linked or clue-based questions, resolve every relation and disambiguate candidates before outputting only the canonical requested endpoint.\n\nTask-specific rule (squad): Answer with the shortest exact span; remove incidental modifiers, but include required complements such as “for absorption of fatty acids.”",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Normalize harmless spelling and article variants only when clearly equivalent; preserve names, numbers, and requested entities exactly.\n- For linked questions, trace every relation to the requested endpoint; for arithmetic, compute only the requested quantity using verified operands and units.\n- Preserve all context-supported qualifiers required for the canonical answer; do not shorten an entity or phrase if that changes its meaning.\n- Resolve the question’s operation and linked endpoint before extracting text; for arithmetic, calculate the requested relation rather than copying a nearby number.\n- For extractive questions, return the minimal gold-equivalent span: omit incidental wording, but retain grammatical complements and meaning-changing qualifiers.\n- For linked or clue-based questions, resolve every relation and disambiguate candidates before outputting only the canonical requested endpoint.\n\nTask-specific rule (hotpot_qa): Trace all hops, verify the final relation, and output only the canonical endpoint with required nationality, year, or alias qualifiers.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Normalize harmless spelling and article variants only when clearly equivalent; preserve names, numbers, and requested entities exactly.\n- For linked questions, trace every relation to the requested endpoint; for arithmetic, compute only the requested quantity using verified operands and units.\n- Preserve all context-supported qualifiers required for the canonical answer; do not shorten an entity or phrase if that changes its meaning.\n- Resolve the question’s operation and linked endpoint before extracting text; for arithmetic, calculate the requested relation rather than copying a nearby number.\n- For extractive questions, return the minimal gold-equivalent span: omit incidental wording, but retain grammatical complements and meaning-changing qualifiers.\n- For linked or clue-based questions, resolve every relation and disambiguate candidates before outputting only the canonical requested endpoint.\n\nTask-specific rule (trivia_qa): Use all clues to identify the requested work, person, or item; output its exact canonical name only, not a related title or category.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- Normalize harmless spelling and article variants only when clearly equivalent; preserve names, numbers, and requested entities exactly.\n- For linked questions, trace every relation to the requested endpoint; for arithmetic, compute only the requested quantity using verified operands and units.\n- Preserve all context-supported qualifiers required for the canonical answer; do not shorten an entity or phrase if that changes its meaning.\n- Resolve the question’s operation and linked endpoint before extracting text; for arithmetic, calculate the requested relation rather than copying a nearby number.\n- For extractive questions, return the minimal gold-equivalent span: omit incidental wording, but retain grammatical complements and meaning-changing qualifiers.\n- For linked or clue-based questions, resolve every relation and disambiguate candidates before outputting only the canonical requested endpoint.\n\nTask-specific rule (drop): Parse the requested direction and operation, verify operands and units, then output only the computed final value or exact phrase."
+    }
+  }
+}

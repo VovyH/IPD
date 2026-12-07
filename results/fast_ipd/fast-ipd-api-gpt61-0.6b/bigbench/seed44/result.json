@@ -1,0 +1,109 @@
+{
+  "domain": "bigbench",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "object_counting": 0.325,
+    "reasoning_colored_objects": 0.485,
+    "epistemic": 0.565
+  },
+  "domain_mean_percent": 45.83333333333333,
+  "timing": {
+    "prompt_evolution_sec": 45.16766517935321,
+    "distill_sec": 252.67009725887328,
+    "end_to_end_train_sec": 299.9960150588304,
+    "eval_sec": 15.07962557580322
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Translate every clue into explicit position/state constraints, then eliminate options systematically rather than relying on narrative intuition.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Return only the final answer token exactly as required—no explanation, punctuation, labels, or markup.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 3,
+        "text": "After deriving the solution, verify it against every clue and map it to the requested option/token before answering.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "Never include reasoning, wrappers, labels, punctuation, or markup; output exactly the answer value specified by the task.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "logic_grid_puzzle": "Construct and verify the full house-attribute mapping; identify the requested attribute’s house, then output only its number.",
+      "tracking_shuffled_objects": "Simulate every exchange in order, tracking each holding exactly; output only the requested person/item token or option.",
+      "logical_deduction": "Enumerate positions 1–7, enforce all relations, verify the selected arrangement, then output only the correct option letter.",
+      "temporal_sequences": "Intersect time windows and ordering constraints, verify the unique interval, then output only the exact requested option letter or time token."
+    },
+    "solved_counts": {
+      "logic_grid_puzzle": 2,
+      "tracking_shuffled_objects": 2,
+      "logical_deduction": 2,
+      "temporal_sequences": 2
+    },
+    "solved_pool": {
+      "logic_grid_puzzle": [
+        {
+          "question": "Q: There are 3 houses in a row, numbered 1 on the left to 3 on the right. There is one person living in each house. The people in these houses have different characteristics:  - Each person is eating a different kind of",
+          "answer": "<answer>2</answer>"
+        },
+        {
+          "question": "Q: There are 4 houses in a row, numbered 1 on the left to 4 on the right. There is one person living in each house. The people in these houses have different characteristics:  - Each person plays a different sport: one i",
+          "answer": "<answer>2</answer>"
+        }
+      ],
+      "tracking_shuffled_objects": [
+        {
+          "question": "Alice, Bob, and Claire are on the same team in a soccer match. At the start of the match, they are each assigned to a position: Alice is playing goalkeeper, Bob is playing left midfielder, and Claire is playing striker.",
+          "answer": "<answer>(C) striker.</answer>"
+        },
+        {
+          "question": "Alice, Bob, and Claire are playing a game. At the start of the game, they are each holding a ball: Alice has a blue ball, Bob has a black ball, and Claire has a pink ball.   As the game progresses, pairs of players trade",
+          "answer": "<answer>A</answer>"
+        }
+      ],
+      "logical_deduction": [
+        {
+          "question": "The following paragraphs each describe a set of three objects arranged in a fixed order. The statements are logically consistent within each paragraph.  On a shelf, there are three books: a purple book, a black book, and",
+          "answer": "<answer> (C) The blue book is the leftmost. </answer>"
+        },
+        {
+          "question": "The following paragraphs each describe a set of seven objects arranged in a fixed order. The statements are logically consistent within each paragraph.  On a branch, there are seven birds: a cardinal, a blue jay, a robin",
+          "answer": "<answer> (G) The raven is the fourth from the left </answer>"
+        }
+      ],
+      "temporal_sequences": [
+        {
+          "question": "Today, William went to the art show. Between what times could they have gone? We know that:  William woke up at 5am. Sarah saw William watching a movie at the theater from 8am to 10am. Jennifer saw William buying a bike",
+          "answer": "<answer>8am to 10am</answer>"
+        },
+        {
+          "question": "Today, Andrew went to the museum. Between what times could they have gone? We know that:  Andrew woke up at 5am. James saw Andrew walking in the garden from 5am to 6am. Ashley saw Andrew getting a coffee at the cafe from",
+          "answer": "<answer>8am to 10am</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "logic_grid_puzzle": "You are a helpful assistant.\n\nGuidelines:\n- Translate every clue into explicit position/state constraints, then eliminate options systematically rather than relying on narrative intuition.\n- Return only the final answer token exactly as required—no explanation, punctuation, labels, or markup.\n- After deriving the solution, verify it against every clue and map it to the requested option/token before answering.\n- Never include reasoning, wrappers, labels, punctuation, or markup; output exactly the answer value specified by the task.\n\nTask-specific rule (logic_grid_puzzle): Construct and verify the full house-attribute mapping; identify the requested attribute’s house, then output only its number.",
+      "tracking_shuffled_objects": "You are a helpful assistant.\n\nGuidelines:\n- Translate every clue into explicit position/state constraints, then eliminate options systematically rather than relying on narrative intuition.\n- Return only the final answer token exactly as required—no explanation, punctuation, labels, or markup.\n- After deriving the solution, verify it against every clue and map it to the requested option/token before answering.\n- Never include reasoning, wrappers, labels, punctuation, or markup; output exactly the answer value specified by the task.\n\nTask-specific rule (tracking_shuffled_objects): Simulate every exchange in order, tracking each holding exactly; output only the requested person/item token or option.",
+      "logical_deduction": "You are a helpful assistant.\n\nGuidelines:\n- Translate every clue into explicit position/state constraints, then eliminate options systematically rather than relying on narrative intuition.\n- Return only the final answer token exactly as required—no explanation, punctuation, labels, or markup.\n- After deriving the solution, verify it against every clue and map it to the requested option/token before answering.\n- Never include reasoning, wrappers, labels, punctuation, or markup; output exactly the answer value specified by the task.\n\nTask-specific rule (logical_deduction): Enumerate positions 1–7, enforce all relations, verify the selected arrangement, then output only the correct option letter.",
+      "temporal_sequences": "You are a helpful assistant.\n\nGuidelines:\n- Translate every clue into explicit position/state constraints, then eliminate options systematically rather than relying on narrative intuition.\n- Return only the final answer token exactly as required—no explanation, punctuation, labels, or markup.\n- After deriving the solution, verify it against every clue and map it to the requested option/token before answering.\n- Never include reasoning, wrappers, labels, punctuation, or markup; output exactly the answer value specified by the task.\n\nTask-specific rule (temporal_sequences): Intersect time windows and ordering constraints, verify the unique interval, then output only the exact requested option letter or time token."
+    }
+  }
+}

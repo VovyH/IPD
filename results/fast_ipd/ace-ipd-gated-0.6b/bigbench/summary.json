@@ -1,0 +1,197 @@
+{
+  "domain": "bigbench",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 46.138888888888886,
+  "std_percent": 0.29265704869035136,
+  "mean_e2e_train_min": 5.322421825141646,
+  "per_seed": [
+    {
+      "domain": "bigbench",
+      "seed": 42,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "object_counting": 0.33,
+        "reasoning_colored_objects": 0.485,
+        "epistemic": 0.56
+      },
+      "domain_mean_percent": 45.833333333333336,
+      "timing": {
+        "prompt_evolution_sec": 61.130605241749436,
+        "distill_sec": 292.1506505534053,
+        "end_to_end_train_sec": 358.03036413760856,
+        "eval_sec": 19.605449247173965
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Ensure the answer is the position of the object as per the question's exact wording.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Verify that all constraints are satisfied before finalizing the answer.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 3,
+            "text": "Ensure the answer matches the exact format required by the question, even if it contradicts initial assumptions.",
+            "helpful": 3,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Verify all constraints are explicitly addressed in the reasoning process to avoid partial or incorrect deductions.",
+            "helpful": 3,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "logic_grid_puzzle": "Identify the correct position based on all constraints and match the exact format.",
+          "tracking_shuffled_objects": "Track the sequence of objects and match the exact format for the answer.",
+          "logical_deduction": "Deduce the correct position based on all clues and match the exact format.",
+          "temporal_sequences": "Determine the time range based on all events and match the exact format."
+        },
+        "solved_counts": {
+          "logic_grid_puzzle": 2,
+          "tracking_shuffled_objects": 2,
+          "logical_deduction": 2,
+          "temporal_sequences": 2
+        }
+      }
+    },
+    {
+      "domain": "bigbench",
+      "seed": 43,
+      "K": 10,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "object_counting": 0.34,
+        "reasoning_colored_objects": 0.49,
+        "epistemic": 0.555
+      },
+      "domain_mean_percent": 46.166666666666664,
+      "timing": {
+        "prompt_evolution_sec": 42.23621352389455,
+        "distill_sec": 152.55046325502917,
+        "end_to_end_train_sec": 197.13783926796168,
+        "eval_sec": 19.7927191038616
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Ensure all answers are correctly formatted with the exact required syntax (e.g., <answer>...</answer>).",
+            "helpful": 8,
+            "harmful": 2
+          },
+          {
+            "id": 2,
+            "text": "Verify that all logical deductions are based on the provided constraints and eliminate any assumptions.",
+            "helpful": 8,
+            "harmful": 2
+          },
+          {
+            "id": 3,
+            "text": "Ensure all logical deductions strictly follow the given constraints without introducing external assumptions.",
+            "helpful": 1,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Verify that answers strictly adhere to the required format and match the exact expected syntax.",
+            "helpful": 1,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "logic_grid_puzzle": "Use the grid to systematically eliminate options and identify the correct position based on all constraints.",
+          "tracking_shuffled_objects": "Track each object's movement step-by-step and ensure all swaps are accurately recorded.",
+          "logical_deduction": "Carefully analyze the sequence of statements and use elimination to determine the correct order.",
+          "temporal_sequences": "Identify overlapping time intervals and determine the most plausible time frame based on all given events."
+        },
+        "solved_counts": {
+          "logic_grid_puzzle": 2,
+          "tracking_shuffled_objects": 2,
+          "logical_deduction": 2,
+          "temporal_sequences": 2
+        }
+      }
+    },
+    {
+      "domain": "bigbench",
+      "seed": 44,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "object_counting": 0.35,
+        "reasoning_colored_objects": 0.48,
+        "epistemic": 0.5625
+      },
+      "domain_mean_percent": 46.416666666666664,
+      "timing": {
+        "prompt_evolution_sec": 70.31987341493368,
+        "distill_sec": 328.0819087456912,
+        "end_to_end_train_sec": 402.86772511992604,
+        "eval_sec": 18.340126883704215
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Ensure the correct house number is determined by cross-referencing all attributes in logic grid puzzles.",
+            "helpful": 17,
+            "harmful": 3
+          },
+          {
+            "id": 2,
+            "text": "Track all object movements and updates in shuffled object tasks to avoid misattribution.",
+            "helpful": 17,
+            "harmful": 3
+          },
+          {
+            "id": 3,
+            "text": "1-2 concise new domain rules (<=30 words each): Ensure all attributes are cross-referenced for accurate house number deduction. Track object movements precisely to avoid misattribution.",
+            "helpful": 14,
+            "harmful": 1
+          },
+          {
+            "id": 4,
+            "text": "1-2 concise new domain rules (<=30 words each): Verify all constraints are satisfied before finalizing deductions. Maintain a consistent tracking system for shuffled objects.",
+            "helpful": 14,
+            "harmful": 1
+          }
+        ],
+        "task_hints": {
+          "logic_grid_puzzle": "Cross-reference all attributes to determine the correct house number. Ensure all constraints are satisfied.",
+          "tracking_shuffled_objects": "Track all object movements precisely. Maintain a consistent tracking system to avoid misattribution.",
+          "logical_deduction": "Use the given statements to deduce the correct order of objects. Verify all constraints are satisfied.",
+          "temporal_sequences": "Analyze time intervals and events to determine the correct time frame. Ensure all constraints are satisfied."
+        },
+        "solved_counts": {
+          "logic_grid_puzzle": 2,
+          "tracking_shuffled_objects": 2,
+          "logical_deduction": 2,
+          "temporal_sequences": 2
+        }
+      }
+    }
+  ]
+}

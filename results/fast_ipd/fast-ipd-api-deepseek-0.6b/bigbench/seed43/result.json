@@ -1,0 +1,84 @@
+{
+  "domain": "bigbench",
+  "seed": 43,
+  "K": 10,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "object_counting": 0.34,
+    "reasoning_colored_objects": 0.4825,
+    "epistemic": 0.5575
+  },
+  "domain_mean_percent": 46.0,
+  "timing": {
+    "prompt_evolution_sec": 12.069232204928994,
+    "distill_sec": 155.95443213637918,
+    "end_to_end_train_sec": 169.51894566696137,
+    "eval_sec": 15.440821703057736
+  },
+  "final_playbook": {
+    "rules": [],
+    "task_hints": {
+      "logic_grid_puzzle": "",
+      "tracking_shuffled_objects": "",
+      "logical_deduction": "",
+      "temporal_sequences": ""
+    },
+    "solved_counts": {
+      "logic_grid_puzzle": 2,
+      "tracking_shuffled_objects": 2,
+      "logical_deduction": 2,
+      "temporal_sequences": 2
+    },
+    "solved_pool": {
+      "logic_grid_puzzle": [
+        {
+          "question": "Q: There are 4 houses in a row, numbered 1 on the left to 4 on the right. There is one person living in each house. The people in these houses have different characteristics:  - Each person has different pets: one is a d",
+          "answer": "<answer>2</answer>"
+        },
+        {
+          "question": "Q: There are 4 houses in a row, numbered 1 on the left to 4 on the right. There is one person living in each house. The people in these houses have different characteristics:  - Each person has a favorite color: one like",
+          "answer": "<answer>4</answer>"
+        }
+      ],
+      "tracking_shuffled_objects": [
+        {
+          "question": "Alice, Bob, and Claire are on the same team in a soccer match. At the start of the match, they are each assigned to a position: Alice is playing cheerleader, Bob is playing benchwarmer, and Claire is playing left winger.",
+          "answer": "<answer>(C) left winger.</answer>"
+        },
+        {
+          "question": "Alice, Bob, and Claire are playing a game. At the start of the game, they are each holding a ball: Alice has a green ball, Bob has a black ball, and Claire has a blue ball.   As the game progresses, pairs of players trad",
+          "answer": "<answer>B</answer>"
+        }
+      ],
+      "logical_deduction": [
+        {
+          "question": "The following paragraphs each describe a set of seven objects arranged in a fixed order. The statements are logically consistent within each paragraph.  In a golf tournament, there were seven golfers: Ada, Amy, Eli, Rob,",
+          "answer": "<answer> (A) Ada finished second-to-last. </answer>"
+        },
+        {
+          "question": "The following paragraphs each describe a set of three objects arranged in a fixed order. The statements are logically consistent within each paragraph.  On a branch, there are three birds: an owl, a crow, and a cardinal.",
+          "answer": "<answer>A</answer>"
+        }
+      ],
+      "temporal_sequences": [
+        {
+          "question": "Today, Sean went to the construction site. Between what times could they have gone? We know that:  Sean woke up at 7am. Anthony saw Sean taking photos near the Leaning Tower of Pisa from 7am to 10am. Lisa saw Sean readin",
+          "answer": "<answer>7am to 10am</answer>"
+        },
+        {
+          "question": "Today, Nancy went to the football field. Between what times could they have gone? We know that:  Nancy woke up at 7am. Hannah saw Nancy fixing their computer at the electronic store from 7am to 11am. Sarah saw Nancy wait",
+          "answer": "<answer>7am to 11am</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "logic_grid_puzzle": "You are a helpful assistant.",
+      "tracking_shuffled_objects": "You are a helpful assistant.",
+      "logical_deduction": "You are a helpful assistant.",
+      "temporal_sequences": "You are a helpful assistant."
+    }
+  }
+}

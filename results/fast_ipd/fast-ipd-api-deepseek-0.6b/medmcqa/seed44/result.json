@@ -1,0 +1,98 @@
+{
+  "domain": "medmcqa",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.328,
+    "anatomy": 0.37606837606837606,
+    "surgery": 0.3116531165311653,
+    "pediatrics": 0.2863247863247863
+  },
+  "domain_mean_percent": 32.55115697310819,
+  "timing": {
+    "prompt_evolution_sec": 18.54622810287401,
+    "distill_sec": 64.6652763793245,
+    "end_to_end_train_sec": 85.46681418968365,
+    "eval_sec": 28.742893767543137
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Final answer must be exactly <answer>LETTER</answer> with one uppercase option letter; no option text, parentheses, or explanation.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "For 'except' items, reject true statements; use classic definitions: CRL for early dating, thrombolysis in massive PE shock, petechiae 1–2 mm, vasoconstriction causes immediate hemostasis.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "Use exact <answer>LETTER</answer>. For dating, CRL is most accurate early; for endometriosis, clear fluid is false (chocolate cysts).",
+      "medicine": "Use exact <answer>LETTER</answer>. Massive PE with shock → thrombolytic therapy; pontine hemorrhage → pinpoint pupils, not hypotension.",
+      "pharmacology": "Use exact <answer>LETTER</answer>. For ADR exceptions, anticholinergics cause constipation/dry mouth/sedation, not diarrhea; match all drug descriptors.",
+      "pathology": "Use exact <answer>LETTER</answer>. Petechiae = 1–2 mm; purpura larger. Immediate hemostasis after injury = vasoconstriction, not fibrin."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    },
+    "solved_pool": {
+      "ob_gyn": [
+        {
+          "question": "Kamla, a 30 yrs old lady examined for infeility by hysterosalpingography, reveals 'Bead-like' fallopian tube & clubbing of ampulla. Most likely cause is: (A) Gonococcus (B) Mycoplasma (C) Chlamydia (D) Mycobacterium tube",
+          "answer": "<answer>D</answer>"
+        },
+        {
+          "question": "Which of the following is true regarding technique of Cu-T inseion: (A) Preferably done under local anaesthesia with paracervical block with cervical dilatation upto Hegar dilator No.8 (B) Preferably done with Push-in te",
+          "answer": "<answer> (C) Preferably done with Withdrawal technique and requires assessment of uterocervical length prior to inseion"
+        }
+      ],
+      "medicine": [
+        {
+          "question": "Osteitis fibrosa cystica is seen in (A) Hyperparathyroidism (B) Hypoparathyroidism (C) Hypothroidism (D) Hypehyroidism",
+          "answer": "<answer> (A) Hyperparathyroidism </answer>"
+        },
+        {
+          "question": "Renin plays impoant role in (A) Renovascular hypeension (B) Malignant hypeension (C) Coronary aery disease (D) Essential hypeension'",
+          "answer": "<answer> (A) Renovascular hypertension </answer>"
+        }
+      ],
+      "pharmacology": [
+        {
+          "question": "Denosumab is a monoclonal antibody used for the treatment of: (A) Osteomalacia (B) Osteoahritis (C) Osteoporosis (D) Breast carcinoma",
+          "answer": "<answer>C</answer>"
+        },
+        {
+          "question": "which of the following drug doesnot come in to ATRIPLA regimen ? (A) tenofovir (B) lamivudine (C) eerinz (D) nevirapine",
+          "answer": "<answer>D</answer>"
+        }
+      ],
+      "pathology": [
+        {
+          "question": "Which of the following is seen in idiopathic thrombocytopenic purpura: (A) Thrornbocytosis (B) Increased prothrombin time (C) Increased bleeding time (D) Increased clotting time",
+          "answer": "<answer> (C) Increased bleeding time </answer>"
+        },
+        {
+          "question": "Minute 1 to 2mm hemorrhages are known as (A) Petechiae (B) Purpura (C) Ecchymosis (D) Bruises",
+          "answer": "<answer> (A) Petechiae </answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- Final answer must be exactly <answer>LETTER</answer> with one uppercase option letter; no option text, parentheses, or explanation.\n- For 'except' items, reject true statements; use classic definitions: CRL for early dating, thrombolysis in massive PE shock, petechiae 1–2 mm, vasoconstriction causes immediate hemostasis.\n\nTask-specific rule (ob_gyn): Use exact <answer>LETTER</answer>. For dating, CRL is most accurate early; for endometriosis, clear fluid is false (chocolate cysts).",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- Final answer must be exactly <answer>LETTER</answer> with one uppercase option letter; no option text, parentheses, or explanation.\n- For 'except' items, reject true statements; use classic definitions: CRL for early dating, thrombolysis in massive PE shock, petechiae 1–2 mm, vasoconstriction causes immediate hemostasis.\n\nTask-specific rule (medicine): Use exact <answer>LETTER</answer>. Massive PE with shock → thrombolytic therapy; pontine hemorrhage → pinpoint pupils, not hypotension.",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- Final answer must be exactly <answer>LETTER</answer> with one uppercase option letter; no option text, parentheses, or explanation.\n- For 'except' items, reject true statements; use classic definitions: CRL for early dating, thrombolysis in massive PE shock, petechiae 1–2 mm, vasoconstriction causes immediate hemostasis.\n\nTask-specific rule (pharmacology): Use exact <answer>LETTER</answer>. For ADR exceptions, anticholinergics cause constipation/dry mouth/sedation, not diarrhea; match all drug descriptors.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- Final answer must be exactly <answer>LETTER</answer> with one uppercase option letter; no option text, parentheses, or explanation.\n- For 'except' items, reject true statements; use classic definitions: CRL for early dating, thrombolysis in massive PE shock, petechiae 1–2 mm, vasoconstriction causes immediate hemostasis.\n\nTask-specific rule (pathology): Use exact <answer>LETTER</answer>. Petechiae = 1–2 mm; purpura larger. Immediate hemostasis after injury = vasoconstriction, not fibrin."
+    }
+  }
+}

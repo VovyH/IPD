@@ -1,0 +1,109 @@
+{
+  "domain": "amazon",
+  "seed": 42,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.774,
+    "pet": 0.708,
+    "sports": 0.748
+  },
+  "domain_mean_percent": 74.33333333333333,
+  "timing": {
+    "prompt_evolution_sec": 11.806427471805364,
+    "distill_sec": 47.72599618835375,
+    "end_to_end_train_sec": 61.096822598949075,
+    "eval_sec": 20.26610248396173
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Calibrate stars to sentiment intensity: strongly negative reviews are 1-2 and glowing positive reviews are 5; avoid defaulting to neutral 3.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "Treat broken, unusable, or seriously flawed products as 1-2 even if the title sounds mild; reserve 3 for genuinely mixed reviews.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "Positive superlatives ('perfect', 'love it', 'very impressed') signal 5, not 4; do not downgrade brief positive reviews to 4.",
+        "helpful": 9,
+        "harmful": 1
+      },
+      {
+        "id": 4,
+        "text": "Concrete defects (bent, burned, unusable) or adverse effects mean 1-2, never 3, even if other aspects are positive.",
+        "helpful": 9,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "beauty": "Output <answer>N</answer> only. 'Perfect'/'love it' = 5 even in short reviews; negative/broken = 1-2; mixed = 3.",
+      "game": "Output <answer>N</answer> only. 'Fun'/'worth it' = 5; mixed = 3; disappointing vs alternatives = 1-2; don't over-weight personal size preference.",
+      "baby": "Output <answer>N</answer> only. Any damage/burn = 1-2 (not 3); adverse reaction = 1; cute but flawed = 2; positive usable = 4-5.",
+      "office": "Output <answer>N</answer> only. 'Very impressed'/works as intended = 5 (not 4); unusable/misleading = 1; mixed = 3."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: I will post a picture later but the salon I work for wants to use it because it is so good! text: It works so well. I will post a picture later but the salon I work for wants to use it because it is so good!",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: She loved it! There's a lot of storage and a ... text: Purchased this Caboodle for my 11 year old niece.  She loved it!  There's a lot of storage and a mirror inside.  Perfect to store all of her makeup and other",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: It is an interactive movie text: I will start out with the apparently heretical statement that I was not a fan of the earlier final fantasy games. I am a big RPG fan, but please don't shoot, maim or otherwise atta",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Space saver and really good layout. text: These can get hot when in use for a long time. My son is super happy with this. It has to store games and charge remotes. I really like this as it helps with space.",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Stable and the handles are very useful text: This one actually works great. Not the case with some of the others on the market. The handles really help my two year old and it’s very stable.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Great Design for Baby Changing Station text: New baby, this Ubbi Diaper Storage Caddy and Changing Mat is the perfect changing station for parents, grandparents, and babysitters. Diapers, Wipes, Changing Mat and a",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: Great for organizers (and the traveling person.) text: Avoid becoming a comedian, and needing to tell jokes, just because your organizer looses its business cards.  And, avoid cutting the larger sheets down to org",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Great Christmas Cards! text: Look super clean and love the different patterns!",
+          "answer": "<answer>5</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Calibrate stars to sentiment intensity: strongly negative reviews are 1-2 and glowing positive reviews are 5; avoid defaulting to neutral 3.\n- Treat broken, unusable, or seriously flawed products as 1-2 even if the title sounds mild; reserve 3 for genuinely mixed reviews.\n- Positive superlatives ('perfect', 'love it', 'very impressed') signal 5, not 4; do not downgrade brief positive reviews to 4.\n- Concrete defects (bent, burned, unusable) or adverse effects mean 1-2, never 3, even if other aspects are positive.\n\nTask-specific rule (beauty): Output <answer>N</answer> only. 'Perfect'/'love it' = 5 even in short reviews; negative/broken = 1-2; mixed = 3.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Calibrate stars to sentiment intensity: strongly negative reviews are 1-2 and glowing positive reviews are 5; avoid defaulting to neutral 3.\n- Treat broken, unusable, or seriously flawed products as 1-2 even if the title sounds mild; reserve 3 for genuinely mixed reviews.\n- Positive superlatives ('perfect', 'love it', 'very impressed') signal 5, not 4; do not downgrade brief positive reviews to 4.\n- Concrete defects (bent, burned, unusable) or adverse effects mean 1-2, never 3, even if other aspects are positive.\n\nTask-specific rule (game): Output <answer>N</answer> only. 'Fun'/'worth it' = 5; mixed = 3; disappointing vs alternatives = 1-2; don't over-weight personal size preference.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Calibrate stars to sentiment intensity: strongly negative reviews are 1-2 and glowing positive reviews are 5; avoid defaulting to neutral 3.\n- Treat broken, unusable, or seriously flawed products as 1-2 even if the title sounds mild; reserve 3 for genuinely mixed reviews.\n- Positive superlatives ('perfect', 'love it', 'very impressed') signal 5, not 4; do not downgrade brief positive reviews to 4.\n- Concrete defects (bent, burned, unusable) or adverse effects mean 1-2, never 3, even if other aspects are positive.\n\nTask-specific rule (baby): Output <answer>N</answer> only. Any damage/burn = 1-2 (not 3); adverse reaction = 1; cute but flawed = 2; positive usable = 4-5.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Calibrate stars to sentiment intensity: strongly negative reviews are 1-2 and glowing positive reviews are 5; avoid defaulting to neutral 3.\n- Treat broken, unusable, or seriously flawed products as 1-2 even if the title sounds mild; reserve 3 for genuinely mixed reviews.\n- Positive superlatives ('perfect', 'love it', 'very impressed') signal 5, not 4; do not downgrade brief positive reviews to 4.\n- Concrete defects (bent, burned, unusable) or adverse effects mean 1-2, never 3, even if other aspects are positive.\n\nTask-specific rule (office): Output <answer>N</answer> only. 'Very impressed'/works as intended = 5 (not 4); unusable/misleading = 1; mixed = 3."
+    }
+  }
+}

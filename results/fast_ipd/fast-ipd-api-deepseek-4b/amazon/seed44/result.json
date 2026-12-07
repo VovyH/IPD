@@ -1,0 +1,109 @@
+{
+  "domain": "amazon",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.762,
+    "pet": 0.722,
+    "sports": 0.756
+  },
+  "domain_mean_percent": 74.66666666666667,
+  "timing": {
+    "prompt_evolution_sec": 28.364181210752577,
+    "distill_sec": 104.01415814878419,
+    "end_to_end_train_sec": 138.5964991049841,
+    "eval_sec": 39.96854057488963
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.",
+        "helpful": 18,
+        "harmful": 2
+      },
+      {
+        "id": 2,
+        "text": "Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.",
+        "helpful": 18,
+        "harmful": 2
+      },
+      {
+        "id": 3,
+        "text": "Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.",
+        "helpful": 8,
+        "harmful": 2
+      },
+      {
+        "id": 4,
+        "text": "Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.",
+        "helpful": 8,
+        "harmful": 2
+      }
+    ],
+    "task_hints": {
+      "beauty": "Output only one digit. Irritation/redness/dryness = 1; true-to-picture, comfortable, natural-looking wig = 5; no prose.",
+      "game": "Output only one digit. Title star cues override body: 'Four Stars'=4; enthusiastic enjoyment=5; disappointment/mixed=2-3.",
+      "baby": "Output only one digit. Works fine but stretched/trashed = 3; functional praise/helpful tip = 5; missing parts/misdescription = 1.",
+      "office": "Output only one digit. Strong satisfaction/value/amusement = 5; complaints/quality issues = 1; never include explanations."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: Great buy text: Love this eyeliner!",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Causes Irritation, dryness, and redness on my skin text: At first, I though the combination with my primer  and this product caused the irritation, So, I started using it without any other product, to see what tri",
+          "answer": "<answer>1</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: Five Stars text: :)",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: yeah...it's okay text: If you have a child that is really super interested in polar bears and other arctic animals, this might be a good choice. I actually thought the game was kind of repetitive and boring. After",
+          "answer": "<answer>3</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Sleep saver text: This is a lifesaver with twins! Helps keep hands and feet swaddled so they are waking themselves up and then waking up their sibling.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Not as described, it’s tiny text: Seller is impossible to work with, the quality and description is off. The paper the sticker is on maybe what I ordered but the actual decal is much smaller.",
+          "answer": "<answer>1</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: works great! text: I picked this up for a classroom and got colored chalk, kids love it and so easy to clean.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Does the job text: Helps keep me organized, The phone holder slot on the front was a handy surprise.",
+          "answer": "<answer>5</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.\n- Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.\n- Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.\n- Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.\n\nTask-specific rule (beauty): Output only one digit. Irritation/redness/dryness = 1; true-to-picture, comfortable, natural-looking wig = 5; no prose.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.\n- Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.\n- Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.\n- Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.\n\nTask-specific rule (game): Output only one digit. Title star cues override body: 'Four Stars'=4; enthusiastic enjoyment=5; disappointment/mixed=2-3.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.\n- Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.\n- Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.\n- Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.\n\nTask-specific rule (baby): Output only one digit. Works fine but stretched/trashed = 3; functional praise/helpful tip = 5; missing parts/misdescription = 1.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.\n- Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.\n- Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.\n- Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.\n\nTask-specific rule (office): Output only one digit. Strong satisfaction/value/amusement = 5; complaints/quality issues = 1; never include explanations."
+    }
+  }
+}

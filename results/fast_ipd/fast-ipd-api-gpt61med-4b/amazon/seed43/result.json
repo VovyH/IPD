@@ -1,0 +1,121 @@
+{
+  "domain": "amazon",
+  "seed": 43,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.768,
+    "pet": 0.72,
+    "sports": 0.76
+  },
+  "domain_mean_percent": 74.93333333333332,
+  "timing": {
+    "prompt_evolution_sec": 72.9771197126247,
+    "distill_sec": 108.74345270637423,
+    "end_to_end_train_sec": 187.0160784921609,
+    "eval_sec": 39.98100381810218
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.",
+        "helpful": 18,
+        "harmful": 2
+      },
+      {
+        "id": 2,
+        "text": "Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.",
+        "helpful": 18,
+        "harmful": 2
+      },
+      {
+        "id": 3,
+        "text": "Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.",
+        "helpful": 8,
+        "harmful": 2
+      },
+      {
+        "id": 4,
+        "text": "Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.",
+        "helpful": 8,
+        "harmful": 2
+      },
+      {
+        "id": 5,
+        "text": "Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.",
+        "helpful": 1,
+        "harmful": 0
+      },
+      {
+        "id": 6,
+        "text": "Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.",
+        "helpful": 1,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Do not over-penalize isolated thinness or size complaints when overall satisfaction is positive; output exactly one integer 1-5.",
+      "game": "Enthusiastic enjoyment and successful use merit 5; humorous or minor downsides do not lower the rating materially; output exactly one integer 1-5.",
+      "baby": "Positive fit, quality, and wash results support 5; age-range limits or minor softness differences are not material; output exactly one integer 1-5.",
+      "office": "Strong performance with a personal preference or incidental date issue usually merits 4; reserve lower ratings for material dissatisfaction; output exactly one integer 1-5."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: Versatile and easy to use text: The wands are very easy to use. The different shapes are excellent for use on different parts of the face and neck in my practice.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Very Hydrating text: This serum is a milky looking, thin serum that goes on easily and absorbs quickly.  After applying, my skin looks hydrated but a bit shiny, probably a result of the squalane.<br /><br />The se",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: Wireless controller text: Great buy for my boys! They love having an extra wireless  controller.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Havit RGB Wired Gaming Keyboard text: Love the keyboard, night website browsing great 👍🏽after awhile it stops lighting up and typing keys isn't good.",
+          "answer": "<answer>3</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Well made in America. A good value. text: Going on it's second year of guarding the entry to my front porch year around, still working and still looking good. It is a little tricky to get used to latching and unla",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: all purpose family wipes text: For four years, we've had a subscription for Huggies natural wipes. We've used them to wipe off soiled bottoms, unicorns painted on faces and sandy hands before eating and so forth.<",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: Love Wraping with These! text: I love these!  Using a wrist dispenser makes wrapping lots of presents so much easier.  At Christmas or for birthdays this dispenser is indispensable!  LOL.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Four Stars text: Nice cart...good for many uses...paperwork, crafts...etc",
+          "answer": "<answer>4</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.\n- Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.\n- Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.\n- Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.\n- Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.\n- Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.\n\nTask-specific rule (beauty): Do not over-penalize isolated thinness or size complaints when overall satisfaction is positive; output exactly one integer 1-5.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.\n- Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.\n- Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.\n- Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.\n- Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.\n- Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.\n\nTask-specific rule (game): Enthusiastic enjoyment and successful use merit 5; humorous or minor downsides do not lower the rating materially; output exactly one integer 1-5.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.\n- Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.\n- Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.\n- Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.\n- Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.\n- Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.\n\nTask-specific rule (baby): Positive fit, quality, and wash results support 5; age-range limits or minor softness differences are not material; output exactly one integer 1-5.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.\n- Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.\n- Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.\n- Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.\n- Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.\n- Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.\n\nTask-specific rule (office): Strong performance with a personal preference or incidental date issue usually merits 4; reserve lower ratings for material dissatisfaction; output exactly one integer 1-5."
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "domain": "medmcqa",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.372,
+    "anatomy": 0.37606837606837606,
+    "surgery": 0.3008130081300813,
+    "pediatrics": 0.2863247863247863
+  },
+  "domain_mean_percent": 33.38015426308109,
+  "timing": {
+    "prompt_evolution_sec": 38.51581930881366,
+    "distill_sec": 126.49098581215367,
+    "end_to_end_train_sec": 170.45971033209935,
+    "eval_sec": 29.352763163857162
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 2,
+        "text": "Drugs/tumors: PSVT maintenance verapamil; d-tubocurarine competitive nondepolarizing; leprosy alternative ofloxacin; cardiac myxoma most common; fibromatosis benign.",
+        "helpful": 38,
+        "harmful": 2
+      },
+      {
+        "id": 1,
+        "text": "Ob/Gyn: ovulation = cycle length −14 days; low-risk first-stage FHR every 30 min.",
+        "helpful": 38,
+        "harmful": 2
+      },
+      {
+        "id": 4,
+        "text": "PSVT maintenance=verapamil (adenosine acute only); visceral serous pericardium pain-insensitive; d-tubocurarine competitive nondepolarizing; zidovudine resistance=RT mutations.",
+        "helpful": 29,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "Ovulation occurs 14 days before next menses: 40-day cycle → day 26, not day 20; low-risk first-stage FHR q30 min.",
+        "helpful": 29,
+        "harmful": 1
+      },
+      {
+        "id": 6,
+        "text": "Streptokinase antigenic; propofol non-halogenated; Peutz-Jeghers multiple brown pigmentation; single whole-body 300 rads can be lethal; AS murmur radiates to carotids.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 5,
+        "text": "PCOD: ovarian volume >10 mL or ≥12 follicles 2–9 mm in either ovary, not >20 cysts; brow: anterior fontanelle + supraorbital ridge; Kaposi = HHV8.",
+        "helpful": 19,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "Output exactly <answer>(X) option text</answer>. Brow=anterior fontanelle+supraorbital ridge; CuT-380A=10 years.",
+      "medicine": "Output exactly <answer>(X) option text</answer>. Bronze diabetes=hemochromatosis/cirrhosis/diabetes; polycythemia exception gastric carcinoma.",
+      "pharmacology": "Output exactly <answer>(X) option text</answer>. Norfloxacin least oral fluoroquinolone; butorphanol nasal spray.",
+      "pathology": "Output exactly <answer>(X) option text</answer>. Myeloma minor=plasmacytoma biopsy; Peutz-Jeghers false=hyperplastic polyp."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    },
+    "solved_pool": {
+      "ob_gyn": [
+        {
+          "question": "M/c cause of APH is (A) Placenta pre (B) Abruptio placenta (C) Vasa pre (D) Placenta accreta",
+          "answer": "<answer> (B) Abruptio placenta </answer>"
+        },
+        {
+          "question": "In 40 days of menstrual cycle the ovulation occurs at : (A) 14th day (B) 20th day (C) 26th day (D) 30th day",
+          "answer": "<answer>(C) 26th day</answer>"
+        }
+      ],
+      "medicine": [
+        {
+          "question": "Which of the following drugs is useful in the prophylaxis of migraine? (A) Propranolol (B) Sumatriptan (C) Domperidone (D) Ergotamine",
+          "answer": "<answer>(A) Propranolol</answer>"
+        },
+        {
+          "question": "Drug of choice for maintenance therapy in PS VT is- (A) Amiodarone (B) Lignocaine (C) Verapamil (D) Adenosine",
+          "answer": "<answer>(C) Verapamil</answer>"
+        }
+      ],
+      "pharmacology": [
+        {
+          "question": "Which of the following statements regarding naltrexone are true ? (A) It is an opioid antagonist (B) It is used in alcohol dependence (C) It is used to treat opioid dependence (D) All of these",
+          "answer": "<answer>D</answer>"
+        },
+        {
+          "question": "All of the following antibacterial agents act by inhibiting cell wall synthesis, except : (A) Carbapenems (B) Monobactams (C) Cephalosporins (D) Nitrofurantoin",
+          "answer": "<answer>D</answer>"
+        }
+      ],
+      "pathology": [
+        {
+          "question": "Graft rejection is ? (A) Cell mediated (B) Humoral (C) Both (D) None",
+          "answer": "<answer> (C) Both </answer>"
+        },
+        {
+          "question": "Which of the following is the most common tumours of hea? (A) Myxoma (B) Lipoma (C) Rhabdomyoma (D) None of the above",
+          "answer": "<answer> (A) Myxoma </answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- Drugs/tumors: PSVT maintenance verapamil; d-tubocurarine competitive nondepolarizing; leprosy alternative ofloxacin; cardiac myxoma most common; fibromatosis benign.\n- Ob/Gyn: ovulation = cycle length −14 days; low-risk first-stage FHR every 30 min.\n- PSVT maintenance=verapamil (adenosine acute only); visceral serous pericardium pain-insensitive; d-tubocurarine competitive nondepolarizing; zidovudine resistance=RT mutations.\n- Ovulation occurs 14 days before next menses: 40-day cycle → day 26, not day 20; low-risk first-stage FHR q30 min.\n- Streptokinase antigenic; propofol non-halogenated; Peutz-Jeghers multiple brown pigmentation; single whole-body 300 rads can be lethal; AS murmur radiates to carotids.\n- PCOD: ovarian volume >10 mL or ≥12 follicles 2–9 mm in either ovary, not >20 cysts; brow: anterior fontanelle + supraorbital ridge; Kaposi = HHV8.\n\nTask-specific rule (ob_gyn): Output exactly <answer>(X) option text</answer>. Brow=anterior fontanelle+supraorbital ridge; CuT-380A=10 years.",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- Drugs/tumors: PSVT maintenance verapamil; d-tubocurarine competitive nondepolarizing; leprosy alternative ofloxacin; cardiac myxoma most common; fibromatosis benign.\n- Ob/Gyn: ovulation = cycle length −14 days; low-risk first-stage FHR every 30 min.\n- PSVT maintenance=verapamil (adenosine acute only); visceral serous pericardium pain-insensitive; d-tubocurarine competitive nondepolarizing; zidovudine resistance=RT mutations.\n- Ovulation occurs 14 days before next menses: 40-day cycle → day 26, not day 20; low-risk first-stage FHR q30 min.\n- Streptokinase antigenic; propofol non-halogenated; Peutz-Jeghers multiple brown pigmentation; single whole-body 300 rads can be lethal; AS murmur radiates to carotids.\n- PCOD: ovarian volume >10 mL or ≥12 follicles 2–9 mm in either ovary, not >20 cysts; brow: anterior fontanelle + supraorbital ridge; Kaposi = HHV8.\n\nTask-specific rule (medicine): Output exactly <answer>(X) option text</answer>. Bronze diabetes=hemochromatosis/cirrhosis/diabetes; polycythemia exception gastric carcinoma.",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- Drugs/tumors: PSVT maintenance verapamil; d-tubocurarine competitive nondepolarizing; leprosy alternative ofloxacin; cardiac myxoma most common; fibromatosis benign.\n- Ob/Gyn: ovulation = cycle length −14 days; low-risk first-stage FHR every 30 min.\n- PSVT maintenance=verapamil (adenosine acute only); visceral serous pericardium pain-insensitive; d-tubocurarine competitive nondepolarizing; zidovudine resistance=RT mutations.\n- Ovulation occurs 14 days before next menses: 40-day cycle → day 26, not day 20; low-risk first-stage FHR q30 min.\n- Streptokinase antigenic; propofol non-halogenated; Peutz-Jeghers multiple brown pigmentation; single whole-body 300 rads can be lethal; AS murmur radiates to carotids.\n- PCOD: ovarian volume >10 mL or ≥12 follicles 2–9 mm in either ovary, not >20 cysts; brow: anterior fontanelle + supraorbital ridge; Kaposi = HHV8.\n\nTask-specific rule (pharmacology): Output exactly <answer>(X) option text</answer>. Norfloxacin least oral fluoroquinolone; butorphanol nasal spray.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- Drugs/tumors: PSVT maintenance verapamil; d-tubocurarine competitive nondepolarizing; leprosy alternative ofloxacin; cardiac myxoma most common; fibromatosis benign.\n- Ob/Gyn: ovulation = cycle length −14 days; low-risk first-stage FHR every 30 min.\n- PSVT maintenance=verapamil (adenosine acute only); visceral serous pericardium pain-insensitive; d-tubocurarine competitive nondepolarizing; zidovudine resistance=RT mutations.\n- Ovulation occurs 14 days before next menses: 40-day cycle → day 26, not day 20; low-risk first-stage FHR q30 min.\n- Streptokinase antigenic; propofol non-halogenated; Peutz-Jeghers multiple brown pigmentation; single whole-body 300 rads can be lethal; AS murmur radiates to carotids.\n- PCOD: ovarian volume >10 mL or ≥12 follicles 2–9 mm in either ovary, not >20 cysts; brow: anterior fontanelle + supraorbital ridge; Kaposi = HHV8.\n\nTask-specific rule (pathology): Output exactly <answer>(X) option text</answer>. Myeloma minor=plasmacytoma biopsy; Peutz-Jeghers false=hyperplastic polyp."
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "domain": "grounding",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.122,
+    "web_qa": 0.072
+  },
+  "domain_mean_percent": 9.700000000000001,
+  "timing": {
+    "prompt_evolution_sec": 202.4207381522283,
+    "distill_sec": 228.59858600003645,
+    "end_to_end_train_sec": 443.3240965027362,
+    "eval_sec": 29.98413792718202
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 7,
+        "text": "Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.",
+        "helpful": 8,
+        "harmful": 7
+      },
+      {
+        "id": 8,
+        "text": "Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.",
+        "helpful": 8,
+        "harmful": 7
+      },
+      {
+        "id": 9,
+        "text": "Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.",
+        "helpful": 2,
+        "harmful": 1
+      },
+      {
+        "id": 10,
+        "text": "Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.",
+        "helpful": 2,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "squad": "Identify the exact grammatical answer slot, then copy only the shortest contiguous phrase filling it; exclude leading context and explanatory clauses.",
+      "hotpot_qa": "Complete both hops and verify the final entity against the requested type; output only its shortest exact contiguous source span.",
+      "trivia_qa": "Determine whether the question asks for a title, name, term, quote, or fact, then copy only that exact contiguous phrase.",
+      "drop": "Answer the specified clause and fact type; include required head nouns such as Squadron, preserve digits and capitalization, and output one exact span."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    },
+    "solved_pool": {
+      "squad": [
+        {
+          "question": "Context: In New Jersey and Illinois, all death row inmates had their sentences commuted to life in prison without parole when the death penalty repeal bills were signed into law. In Maryland, Governor Martin O'Malley com",
+          "answer": "Martin O'Malley"
+        },
+        {
+          "question": "Context: In 2003, the ICZN ruled in its Opinion 2027 that if wild animals and their domesticated derivatives are regarded as one species, then the scientific name of that species is the scientific name of the wild animal",
+          "answer": "Canis familiaris"
+        }
+      ],
+      "hotpot_qa": [
+        {
+          "question": "Context: 4th Infantry Regiment (Imperial Japanese Army): The 4th Infantry Regiment was an infantry regiment in the Imperial Japanese Army. The regiment was attached to the 2nd Division. The regiment was raised at Sendai",
+          "answer": "The Second Sino-Japanese War."
+        },
+        {
+          "question": "Context: Battle of Nuremberg (1945): The Battle of Nuremberg was a five-day battle between the forces of the United States 7th Army on one side, and Nazi Germany and Russian Liberation Army volunteers on the other during",
+          "answer": "FG 42."
+        }
+      ],
+      "trivia_qa": [
+        {
+          "question": "Context: Prince Andrew, Duke of York,  (Andrew Albert Christian Edward, born 19 February 1960), is the second son and third child of Queen Elizabeth II and Prince Philip, Duke of Edinburgh. At the time of his birth, he w",
+          "answer": "Sarah Ferguson"
+        },
+        {
+          "question": "Context: Colin \"Trigger\" Ball is a fictional character in the popular BBC sitcom Only Fools and Horses and its prequel Rock & Chips. He was played by Roger Lloyd-Pack in Only Fools and Horses and Lewis Osbourne in Rock &",
+          "answer": "Roger Lloyd-Pack"
+        }
+      ],
+      "drop": [
+        {
+          "question": "Context: The Rams 8th game was an NFC duel with the Panthers inside their dome. In the second quarter the Rams took the lead as kicker Josh Brown nailed a 33-yard field goal. This was followed by QB Sam Bradford completi",
+          "answer": "44"
+        },
+        {
+          "question": "Context: Coming off their hotly contested road win over the Lions, the Vikings flew to the desert for a Week 15 duel with the newly crowned NFC West champion Arizona Cardinals. Early in the first quarter, the Vikings got",
+          "answer": "2"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.\n- Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.\n- Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.\n- Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.\n\nTask-specific rule (squad): Identify the exact grammatical answer slot, then copy only the shortest contiguous phrase filling it; exclude leading context and explanatory clauses.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.\n- Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.\n- Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.\n- Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.\n\nTask-specific rule (hotpot_qa): Complete both hops and verify the final entity against the requested type; output only its shortest exact contiguous source span.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.\n- Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.\n- Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.\n- Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.\n\nTask-specific rule (trivia_qa): Determine whether the question asks for a title, name, term, quote, or fact, then copy only that exact contiguous phrase.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.\n- Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.\n- Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.\n- Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.\n\nTask-specific rule (drop): Answer the specified clause and fact type; include required head nouns such as Squadron, preserve digits and capitalization, and output one exact span."
+    }
+  }
+}

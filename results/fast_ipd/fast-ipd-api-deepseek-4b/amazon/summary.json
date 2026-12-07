@@ -1,0 +1,341 @@
+{
+  "domain": "amazon",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 74.77777777777779,
+  "std_percent": 0.443888541231956,
+  "mean_e2e_train_min": 2.559836360374983,
+  "per_seed": [
+    {
+      "domain": "amazon",
+      "seed": 42,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.774,
+        "pet": 0.72,
+        "sports": 0.764
+      },
+      "domain_mean_percent": 75.26666666666667,
+      "timing": {
+        "prompt_evolution_sec": 24.441863625776023,
+        "distill_sec": 105.60831484384835,
+        "end_to_end_train_sec": 136.4457808174193,
+        "eval_sec": 40.61293392023072
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Always output only one integer from 1 to 5; no explanation, labels, or extra text.",
+            "helpful": 19,
+            "harmful": 1
+          },
+          {
+            "id": 2,
+            "text": "Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.",
+            "helpful": 19,
+            "harmful": 1
+          },
+          {
+            "id": 3,
+            "text": "Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 5,
+            "text": "Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.",
+            "helpful": 5,
+            "harmful": 0
+          },
+          {
+            "id": 6,
+            "text": "Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.",
+            "helpful": 5,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Output exactly one digit 1-5 only. Love plus cosmetic filing caveat = 5; no pigmentation/waxy = 1.",
+          "game": "Output exactly one digit 1-5 only. 'Loves' or neutral product listing = 5; explicit 'worst/not fun' = 1-2.",
+          "baby": "Output exactly one digit 1-5 only. Works but minor functional caveat = 4; leak/damage/frustration = 1-2; neutral dislike = 3.",
+          "office": "Output exactly one digit 1-5 only. 'Pretty good' with a drawback = 4; strong no-complaint satisfaction = 5."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: I will post a picture later but the salon I work for wants to use it because it is so good! text: It works so well. I will post a picture later but the salon I work for wants to use it because it is so good!",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: She loved it! There's a lot of storage and a ... text: Purchased this Caboodle for my 11 year old niece.  She loved it!  There's a lot of storage and a mirror inside.  Perfect to store all of her makeup and other",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: It is an interactive movie text: I will start out with the apparently heretical statement that I was not a fan of the earlier final fantasy games. I am a big RPG fan, but please don't shoot, maim or otherwise atta",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Space saver and really good layout. text: These can get hot when in use for a long time. My son is super happy with this. It has to store games and charge remotes. I really like this as it helps with space.",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: Great Design for Baby Changing Station text: New baby, this Ubbi Diaper Storage Caddy and Changing Mat is the perfect changing station for parents, grandparents, and babysitters. Diapers, Wipes, Changing Mat and a",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: great gate for the price text: i have two cats so i put it in my door jamb of my balcony door so we could get some air and it held it's own.. still have it.",
+              "answer": "<answer>4</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: Perfect For Transferring My Recipes Into text: I have a really nice recipe book.  The problem is that it is falling apart.  I wanted to find a good solid book to put my recipes into, and this is it.<br /><br />COV",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Great Christmas Cards! text: Look super clean and love the different patterns!",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Always output only one integer from 1 to 5; no explanation, labels, or extra text.\n- Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.\n- Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.\n- Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.\n- Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.\n- Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.\n\nTask-specific rule (beauty): Output exactly one digit 1-5 only. Love plus cosmetic filing caveat = 5; no pigmentation/waxy = 1.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Always output only one integer from 1 to 5; no explanation, labels, or extra text.\n- Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.\n- Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.\n- Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.\n- Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.\n- Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.\n\nTask-specific rule (game): Output exactly one digit 1-5 only. 'Loves' or neutral product listing = 5; explicit 'worst/not fun' = 1-2.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Always output only one integer from 1 to 5; no explanation, labels, or extra text.\n- Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.\n- Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.\n- Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.\n- Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.\n- Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.\n\nTask-specific rule (baby): Output exactly one digit 1-5 only. Works but minor functional caveat = 4; leak/damage/frustration = 1-2; neutral dislike = 3.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Always output only one integer from 1 to 5; no explanation, labels, or extra text.\n- Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.\n- Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.\n- Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.\n- Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.\n- Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.\n\nTask-specific rule (office): Output exactly one digit 1-5 only. 'Pretty good' with a drawback = 4; strong no-complaint satisfaction = 5."
+        }
+      }
+    },
+    {
+      "domain": "amazon",
+      "seed": 43,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.764,
+        "pet": 0.714,
+        "sports": 0.754
+      },
+      "domain_mean_percent": 74.4,
+      "timing": {
+        "prompt_evolution_sec": 15.943624163977802,
+        "distill_sec": 161.8542132154107,
+        "end_to_end_train_sec": 185.72826494509354,
+        "eval_sec": 40.492615597788244
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Return only <answer>N</answer>. Weigh overall satisfaction; slight thickness/fit complaints usually mean 4, not 5.",
+          "game": "Return only <answer>N</answer>. Separate enthusiastic 5s from minor caveats or expectation mismatches that imply 4.",
+          "baby": "Return only <answer>N</answer>. Negative fit/stretch or 'not like picture' signals a low rating, not positive sentiment.",
+          "office": "Return only <answer>N</answer>. Strong repeat-purchase/value praise is 5; avoid verbose reasoning."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: Versatile and easy to use text: The wands are very easy to use. The different shapes are excellent for use on different parts of the face and neck in my practice.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Very Hydrating text: This serum is a milky looking, thin serum that goes on easily and absorbs quickly.  After applying, my skin looks hydrated but a bit shiny, probably a result of the squalane.<br /><br />The se",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: Wireless controller text: Great buy for my boys! They love having an extra wireless  controller.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Not throwing my mouse anymore text: I'd give it a 5/5, but the product is not easy to cut down to fit your device. The product is rather large and I use a smaller mouse. Otherwise it does exactly what I need.<br /",
+              "answer": "<answer>4</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: all purpose family wipes text: For four years, we've had a subscription for Huggies natural wipes. We've used them to wipe off soiled bottoms, unicorns painted on faces and sandy hands before eating and so forth.<",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Well made in America. A good value. text: Going on it's second year of guarding the entry to my front porch year around, still working and still looking good. It is a little tricky to get used to latching and unla",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: Four Stars text: Nice cart...good for many uses...paperwork, crafts...etc",
+              "answer": "<answer>4</answer>"
+            },
+            {
+              "question": "title: Love Wraping with These! text: I love these!  Using a wrist dispenser makes wrapping lots of presents so much easier.  At Christmas or for birthdays this dispenser is indispensable!  LOL.",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.\n- Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.\n\nTask-specific rule (beauty): Return only <answer>N</answer>. Weigh overall satisfaction; slight thickness/fit complaints usually mean 4, not 5.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.\n- Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.\n\nTask-specific rule (game): Return only <answer>N</answer>. Separate enthusiastic 5s from minor caveats or expectation mismatches that imply 4.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.\n- Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.\n\nTask-specific rule (baby): Return only <answer>N</answer>. Negative fit/stretch or 'not like picture' signals a low rating, not positive sentiment.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.\n- Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.\n\nTask-specific rule (office): Return only <answer>N</answer>. Strong repeat-purchase/value praise is 5; avoid verbose reasoning."
+        }
+      }
+    },
+    {
+      "domain": "amazon",
+      "seed": 44,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.762,
+        "pet": 0.722,
+        "sports": 0.756
+      },
+      "domain_mean_percent": 74.66666666666667,
+      "timing": {
+        "prompt_evolution_sec": 28.364181210752577,
+        "distill_sec": 104.01415814878419,
+        "end_to_end_train_sec": 138.5964991049841,
+        "eval_sec": 39.96854057488963
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.",
+            "helpful": 18,
+            "harmful": 2
+          },
+          {
+            "id": 2,
+            "text": "Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.",
+            "helpful": 18,
+            "harmful": 2
+          },
+          {
+            "id": 3,
+            "text": "Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.",
+            "helpful": 8,
+            "harmful": 2
+          },
+          {
+            "id": 4,
+            "text": "Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.",
+            "helpful": 8,
+            "harmful": 2
+          }
+        ],
+        "task_hints": {
+          "beauty": "Output only one digit. Irritation/redness/dryness = 1; true-to-picture, comfortable, natural-looking wig = 5; no prose.",
+          "game": "Output only one digit. Title star cues override body: 'Four Stars'=4; enthusiastic enjoyment=5; disappointment/mixed=2-3.",
+          "baby": "Output only one digit. Works fine but stretched/trashed = 3; functional praise/helpful tip = 5; missing parts/misdescription = 1.",
+          "office": "Output only one digit. Strong satisfaction/value/amusement = 5; complaints/quality issues = 1; never include explanations."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: Great buy text: Love this eyeliner!",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Causes Irritation, dryness, and redness on my skin text: At first, I though the combination with my primer  and this product caused the irritation, So, I started using it without any other product, to see what tri",
+              "answer": "<answer>1</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: Five Stars text: :)",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: yeah...it's okay text: If you have a child that is really super interested in polar bears and other arctic animals, this might be a good choice. I actually thought the game was kind of repetitive and boring. After",
+              "answer": "<answer>3</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: Sleep saver text: This is a lifesaver with twins! Helps keep hands and feet swaddled so they are waking themselves up and then waking up their sibling.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Not as described, it’s tiny text: Seller is impossible to work with, the quality and description is off. The paper the sticker is on maybe what I ordered but the actual decal is much smaller.",
+              "answer": "<answer>1</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: works great! text: I picked this up for a classroom and got colored chalk, kids love it and so easy to clean.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Does the job text: Helps keep me organized, The phone holder slot on the front was a handy surprise.",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.\n- Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.\n- Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.\n- Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.\n\nTask-specific rule (beauty): Output only one digit. Irritation/redness/dryness = 1; true-to-picture, comfortable, natural-looking wig = 5; no prose.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.\n- Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.\n- Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.\n- Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.\n\nTask-specific rule (game): Output only one digit. Title star cues override body: 'Four Stars'=4; enthusiastic enjoyment=5; disappointment/mixed=2-3.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.\n- Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.\n- Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.\n- Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.\n\nTask-specific rule (baby): Output only one digit. Works fine but stretched/trashed = 3; functional praise/helpful tip = 5; missing parts/misdescription = 1.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Return only one digit 1-5 (no words, XML, or explanation); infer rating from the full title and review text.\n- Treat explicit star phrases in titles (e.g., 'Four Stars') as labels; map severe irritation/quality complaints to 1 and enthusiastic praise to 5.\n- Final answer must be exactly one digit 1-5 and nothing else; no reasoning, XML, labels, punctuation, or prose.\n- Explicit title star phrases are the rating label and override body tone: 'Four Stars'=4, 'Five Stars'=5, even when text is short or mixed.\n\nTask-specific rule (office): Output only one digit. Strong satisfaction/value/amusement = 5; complaints/quality issues = 1; never include explanations."
+        }
+      }
+    }
+  ]
+}

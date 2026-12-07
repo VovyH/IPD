@@ -1,0 +1,50 @@
+{
+  "domain": "medmcqa",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.34,
+    "anatomy": 0.39316239316239315,
+    "surgery": 0.3008130081300813,
+    "pediatrics": 0.2905982905982906
+  },
+  "domain_mean_percent": 33.114342297269125,
+  "timing": {
+    "prompt_evolution_sec": 43.46241695387289,
+    "distill_sec": 81.65463303634897,
+    "end_to_end_train_sec": 128.24645976210013,
+    "eval_sec": 40.633509651292115
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "For obstetrics and gynecology, prioritize fetal biometry measurements like crown-rump length for gestational age estimation.",
+        "helpful": 9,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "In pharmacology, focus on drug mechanisms and side effects, particularly those related to receptor affinity and cardiac risks.",
+        "helpful": 9,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "Use fetal biometry measurements like crown-rump length for gestational age. Avoid overreliance on gestational sac diameter.",
+      "medicine": "Prioritize hemodynamic management in critical conditions. Thrombolytic therapy is first-line in massive pulmonary embolism.",
+      "pharmacology": "Focus on drug mechanisms, receptor affinities, and side effects. Be cautious of QT prolongation risks with certain antipsychotics.",
+      "pathology": "Understand the stages of hemostasis and clot formation. Petechiae are small, pinpoint hemorrhages."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    }
+  }
+}

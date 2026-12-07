@@ -1,0 +1,374 @@
+{
+  "domain": "grounding",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 23.233333333333334,
+  "std_percent": 0.8326663997864535,
+  "mean_e2e_train_min": 7.351637759905619,
+  "per_seed": [
+    {
+      "domain": "grounding",
+      "seed": 42,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.268,
+        "web_qa": 0.178
+      },
+      "domain_mean_percent": 22.3,
+      "timing": {
+        "prompt_evolution_sec": 98.46566785825416,
+        "distill_sec": 361.1092162937857,
+        "end_to_end_train_sec": 478.60822214744985,
+        "eval_sec": 173.38160846289247
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 2,
+            "text": "For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.",
+            "helpful": 23,
+            "harmful": 10
+          },
+          {
+            "id": 1,
+            "text": "Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').",
+            "helpful": 23,
+            "harmful": 10
+          },
+          {
+            "id": 4,
+            "text": "For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.",
+            "helpful": 20,
+            "harmful": 10
+          },
+          {
+            "id": 3,
+            "text": "Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.",
+            "helpful": 20,
+            "harmful": 10
+          },
+          {
+            "id": 6,
+            "text": "For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.",
+            "helpful": 17,
+            "harmful": 8
+          },
+          {
+            "id": 5,
+            "text": "Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.",
+            "helpful": 17,
+            "harmful": 8
+          }
+        ],
+        "task_hints": {
+          "squad": "Copy exact answer span; strip leading pronouns/prepositions and nonessential time/place modifiers; no explanations.",
+          "hotpot_qa": "Resolve each hop, then verify final entity matches asked type/year; output full name/alias only.",
+          "trivia_qa": "Output exact title/term matching the asked category; never substitute another work or output a sentence.",
+          "drop": "Output one minimal span/number with unit; exclude lists, possessives, repeated mentions, and overlapping categories."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        },
+        "solved_pool": {
+          "squad": [
+            {
+              "question": "Context: In 2003, the ICZN ruled in its Opinion 2027 that if wild animals and their domesticated derivatives are regarded as one species, then the scientific name of that species is the scientific name of the wild animal",
+              "answer": "Canis familiaris"
+            },
+            {
+              "question": "Context: The thorax is a tagma composed of three sections, the prothorax, mesothorax and the metathorax. The anterior segment, closest to the head, is the prothorax, with the major features being the first pair of legs a",
+              "answer": "three sections"
+            }
+          ],
+          "hotpot_qa": [
+            {
+              "question": "Context: David N. Weiss: David Nathan Weiss is an American writer, lecturer and labor leader. He is a screenwriter of films, including \"All Dogs go to Heaven\", \"The Rugrats Movie\", \"Shrek 2\", \"Clockstoppers\", \"\", \"\", \"Th",
+              "answer": "Nickelodeon"
+            },
+            {
+              "question": "Context: Palant: Palant is a Polish game similar to baseball, played using a wooden stick and rubber balls. Similar games are German Schlagball, Russian lapta and Romanian oină. Three Lions (video game): Three Lions (The",
+              "answer": "a small, hard, leather-cased ball"
+            }
+          ],
+          "trivia_qa": [
+            {
+              "question": "Context: Colin \"Trigger\" Ball is a fictional character in the popular BBC sitcom Only Fools and Horses and its prequel Rock & Chips. He was played by Roger Lloyd-Pack in Only Fools and Horses and Lewis Osbourne in Rock &",
+              "answer": "Roger Lloyd-Pack"
+            },
+            {
+              "question": "Context: The Fortress of Solitude is the place of solace and occasional headquarters for Superman in DC Comics. Its predecessor, Superman's \"Secret Citadel\", first appeared in Superman #17, where it was said to be built",
+              "answer": "Superman's"
+            }
+          ],
+          "drop": [
+            {
+              "question": "Context: The Broncos' rush defense, which allowed a combined 95 yards in their first four games, surrendered 148 yards in a stunning home loss to the New York Giants, while the offense rushed for only 46 yards, after ave",
+              "answer": "97"
+            },
+            {
+              "question": "Context: The Chiefs jumped out to a 21-7 lead at the end of the first quarter, consisting of a 10-yard touchdown run by quarterback Alex Smith, followed by Smith throwing a pair of touchdown passes&#8212;a 70-yarder to w",
+              "answer": "3"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "squad": "You are a helpful assistant.\n\nGuidelines:\n- For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.\n- Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').\n- For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.\n- Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.\n- For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.\n- Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.\n\nTask-specific rule (squad): Copy exact answer span; strip leading pronouns/prepositions and nonessential time/place modifiers; no explanations.",
+          "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.\n- Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').\n- For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.\n- Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.\n- For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.\n- Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.\n\nTask-specific rule (hotpot_qa): Resolve each hop, then verify final entity matches asked type/year; output full name/alias only.",
+          "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.\n- Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').\n- For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.\n- Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.\n- For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.\n- Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.\n\nTask-specific rule (trivia_qa): Output exact title/term matching the asked category; never substitute another work or output a sentence.",
+          "drop": "You are a helpful assistant.\n\nGuidelines:\n- For names use full form from context (surname included, not first name only); for quantities extract the number even if implicit; don't default to 'Not enough information' when a supporting span exists.\n- Return only the minimal exact span; never add leading words ('In'), articles, or explanations. Include required modifiers and exclude prepositions (answer 'Christianity', not 'for Christianity').\n- For person/entity names, copy the fullest contextual span, including middle names, birth names, or stage-name aliases when present; never truncate to a common name.\n- Preserve the context’s exact number form unless the task asks for numeric extraction; answer only the requested minimal span, never a full sentence.\n- For definition or 'what is called' questions, answer the named term from context (e.g., 'Seismology'), not a sentence that defines it.\n- Return only the answer-bearing span, not a full sentence or comparison explanation; for multi-hop questions resolve relations silently and output just the requested entity/attribute.\n\nTask-specific rule (drop): Output one minimal span/number with unit; exclude lists, possessives, repeated mentions, and overlapping categories."
+        }
+      }
+    },
+    {
+      "domain": "grounding",
+      "seed": 43,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.28,
+        "web_qa": 0.198
+      },
+      "domain_mean_percent": 23.900000000000002,
+      "timing": {
+        "prompt_evolution_sec": 105.57965841516852,
+        "distill_sec": 303.9230963648297,
+        "end_to_end_train_sec": 430.1258495138027,
+        "eval_sec": 163.41385810263455
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 2,
+            "text": "For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.",
+            "helpful": 30,
+            "harmful": 10
+          },
+          {
+            "id": 1,
+            "text": "Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.",
+            "helpful": 30,
+            "harmful": 10
+          },
+          {
+            "id": 3,
+            "text": "Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.",
+            "helpful": 22,
+            "harmful": 9
+          },
+          {
+            "id": 5,
+            "text": "Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.",
+            "helpful": 21,
+            "harmful": 9
+          },
+          {
+            "id": 10,
+            "text": "Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.",
+            "helpful": 14,
+            "harmful": 6
+          },
+          {
+            "id": 12,
+            "text": "For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.",
+            "helpful": 9,
+            "harmful": 4
+          }
+        ],
+        "task_hints": {
+          "squad": "Copy the exact contiguous noun phrase answering the asked relation; stop before parentheticals/translations; do not replace with a nearby location or add modifiers.",
+          "hotpot_qa": "Return the exact entity/title tied to the relation; drop generic descriptors like 'magazine' unless official, and keep full subset phrases like 'three of their four sons'.",
+          "trivia_qa": "Answer exact canonical entity from context with required legal suffix/title; never substitute a nearby entity or use outside knowledge.",
+          "drop": "Output integer counts/percentages without decimals or signs; subtract/compare only explicit values tied to the asked endpoint, not aggregate/initial values."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        },
+        "solved_pool": {
+          "squad": [
+            {
+              "question": "Context: The first English coffeehouse opened in Oxford in 1650. Brian Cowan said that Oxford coffeehouses developed into \"penny universities\", offering a locus of learning that was less formal than structured institutio",
+              "answer": "Oxford"
+            },
+            {
+              "question": "Context: Postwar broadcast coverage was extended to Birmingham in 1949 with the opening of the Sutton Coldfield transmitting station, and by the mid-1950s most of the country was covered, transmitting a 405-line interlac",
+              "answer": "VHF"
+            }
+          ],
+          "hotpot_qa": [
+            {
+              "question": "Context: Optometry and Vision Science: Optometry and Vision Science is a monthly peer-reviewed medical journal published by Lippincott Williams & Wilkins on behalf of the American Academy of Optometry. The journal was es",
+              "answer": "1880"
+            },
+            {
+              "question": "Context: Grand Central Parkway: The Grand Central Parkway (GCP) is a 14.61-mile (23.51 km) long parkway that stretches from the Triborough Bridge in New York City to Nassau County on Long Island. At the Queens–Nassau bor",
+              "answer": "Herricks"
+            }
+          ],
+          "trivia_qa": [
+            {
+              "question": "Context: A kidney stone, also known as a renal calculus or nephrolith, is a solid piece of material which is formed in the kidneys from minerals in urine. Kidney stones typically leave the body in the urine stream, and a",
+              "answer": "A kidney stone"
+            },
+            {
+              "question": "Context: Edward III (13 November 1312 – 21 June 1377) was King of England from 25 January 1327 until his death; he is noted for his military success and for restoring royal authority after the disastrous and unorthodox r",
+              "answer": "Richard II"
+            }
+          ],
+          "drop": [
+            {
+              "question": "Context: In 1602 O'Neill destroyed his capital at Dungannon due to the approach of Mountjoy's forces, and withdrew to hide in the woods. In a symbolic gesture Mountjoy smashed the O'Neills' inauguration stone at Tullagho",
+              "answer": "symbolic gesture"
+            },
+            {
+              "question": "Context: Coming off their dominating home win over the Raiders, the Packers flew to the Edward Jones Dome for a Week 15 duel with the St. Louis Rams. In the first quarter, Green Bay drew first blood as rookie RB Ryan Gra",
+              "answer": "46"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "squad": "You are a helpful assistant.\n\nGuidelines:\n- For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.\n- Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.\n- Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.\n- Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.\n- Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.\n- For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.\n\nTask-specific rule (squad): Copy the exact contiguous noun phrase answering the asked relation; stop before parentheticals/translations; do not replace with a nearby location or add modifiers.",
+          "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.\n- Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.\n- Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.\n- Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.\n- Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.\n- For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.\n\nTask-specific rule (hotpot_qa): Return the exact entity/title tied to the relation; drop generic descriptors like 'magazine' unless official, and keep full subset phrases like 'three of their four sons'.",
+          "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.\n- Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.\n- Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.\n- Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.\n- Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.\n- For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.\n\nTask-specific rule (trivia_qa): Answer exact canonical entity from context with required legal suffix/title; never substitute a nearby entity or use outside knowledge.",
+          "drop": "You are a helpful assistant.\n\nGuidelines:\n- For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.\n- Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.\n- Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.\n- Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.\n- Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.\n- For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.\n\nTask-specific rule (drop): Output integer counts/percentages without decimals or signs; subtract/compare only explicit values tied to the asked endpoint, not aggregate/initial values."
+        }
+      }
+    },
+    {
+      "domain": "grounding",
+      "seed": 44,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.28,
+        "web_qa": 0.19
+      },
+      "domain_mean_percent": 23.5,
+      "timing": {
+        "prompt_evolution_sec": 86.2991351513192,
+        "distill_sec": 311.43437231192365,
+        "end_to_end_train_sec": 414.5607251217589,
+        "eval_sec": 153.39914156822488
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 2,
+            "text": "Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.",
+            "helpful": 24,
+            "harmful": 6
+          },
+          {
+            "id": 1,
+            "text": "Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.",
+            "helpful": 24,
+            "harmful": 6
+          },
+          {
+            "id": 4,
+            "text": "Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.",
+            "helpful": 15,
+            "harmful": 6
+          },
+          {
+            "id": 3,
+            "text": "For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.",
+            "helpful": 15,
+            "harmful": 6
+          },
+          {
+            "id": 6,
+            "text": "Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.",
+            "helpful": 14,
+            "harmful": 6
+          },
+          {
+            "id": 5,
+            "text": "For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.",
+            "helpful": 14,
+            "harmful": 6
+          }
+        ],
+        "task_hints": {
+          "squad": "Return exact contiguous span; for date/duration ranges preserve boundary words like from/to; numeric answers omit parenthetical conversions; never add or drop prepositions.",
+          "hotpot_qa": "Resolve every hop; match all clues; return final entity or full definitional phrase, not earlier labels/associates; use full formal name when supplied.",
+          "trivia_qa": "Output one exact context entity; never abstain, explain, or say text lacks information; match all clues and nickname before answering.",
+          "drop": "Recompute from exact context operands; return only requested number/date/entity with unit; never copy nearby numbers or include calculation prose."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        },
+        "solved_pool": {
+          "squad": [
+            {
+              "question": "Context: Innocent gave some dispensations as the crisis progressed. Monastic communities were allowed to celebrate Mass in private from 1209 onwards, and late in 1212 the Holy Viaticum for the dying was authorised. The r",
+              "answer": "French invasion."
+            },
+            {
+              "question": "Context: Specification-based testing aims to test the functionality of software according to the applicable requirements. This level of testing usually requires thorough test cases to be provided to the tester, who then",
+              "answer": "Specification-based testing"
+            }
+          ],
+          "hotpot_qa": [
+            {
+              "question": "Context: Lois McMaster Bujold: Lois McMaster Bujold ( ; born November 2, 1949) is an American speculative fiction writer. She is one of the most acclaimed writers in her field, having won the Hugo Award for best novel fo",
+              "answer": "Lavie Tidhar"
+            },
+            {
+              "question": "Context: How to Save a Life: \"How to Save a Life\" is a song by American pop rock band The Fray. It was released as the second single from their debut studio album of the same name. The song is one of the band's most popu",
+              "answer": "4.7 million"
+            }
+          ],
+          "trivia_qa": [
+            {
+              "question": "Context: RoboCop is a 1987 American cyberpunk  action film directed by Paul Verhoeven and written by Edward Neumeier and Michael Miner. The film stars Peter Weller, Nancy Allen, Dan O'Herlihy, Kurtwood Smith, Miguel Ferr",
+              "answer": "Detroit"
+            },
+            {
+              "question": "Context: Dizzy Dishes is an animated cartoon created by Fleischer Studios in 1930, as part of the Talkartoon series.  It is famous as the first cartoon in which Betty Boop appears.  Plot  The cartoon begins with four ant",
+              "answer": "Betty Boop"
+            }
+          ],
+          "drop": [
+            {
+              "question": "Context: The causes of the war were rooted in interrelated issues, Florentine opposition to the expansion of the Papal States in central Italy , and antipathy toward the Parte Guelfa in Florence. Specifically, Florence f",
+              "answer": "600"
+            },
+            {
+              "question": "Context: Upon his appointment as Bishop of Wrocław in 1198, Jarosław of Opole, elder son of the Silesian duke Bolesław I the Tall, received the territories around the town of Nysa  from his father. After Jarosław's death",
+              "answer": "Nysa-Grodków"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "squad": "You are a helpful assistant.\n\nGuidelines:\n- Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.\n- Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.\n- Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.\n- For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.\n- Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.\n- For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.\n\nTask-specific rule (squad): Return exact contiguous span; for date/duration ranges preserve boundary words like from/to; numeric answers omit parenthetical conversions; never add or drop prepositions.",
+          "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.\n- Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.\n- Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.\n- For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.\n- Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.\n- For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.\n\nTask-specific rule (hotpot_qa): Resolve every hop; match all clues; return final entity or full definitional phrase, not earlier labels/associates; use full formal name when supplied.",
+          "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.\n- Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.\n- Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.\n- For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.\n- Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.\n- For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.\n\nTask-specific rule (trivia_qa): Output one exact context entity; never abstain, explain, or say text lacks information; match all clues and nickname before answering.",
+          "drop": "You are a helpful assistant.\n\nGuidelines:\n- Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.\n- Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.\n- Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.\n- For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.\n- Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.\n- For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.\n\nTask-specific rule (drop): Recompute from exact context operands; return only requested number/date/entity with unit; never copy nearby numbers or include calculation prose."
+        }
+      }
+    }
+  ]
+}

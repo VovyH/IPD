@@ -1,0 +1,104 @@
+{
+  "domain": "medmcqa",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.304,
+    "anatomy": 0.3333333333333333,
+    "surgery": 0.2953929539295393,
+    "pediatrics": 0.27350427350427353
+  },
+  "domain_mean_percent": 30.155764019178655,
+  "timing": {
+    "prompt_evolution_sec": 41.415230767801404,
+    "distill_sec": 57.50518943788484,
+    "end_to_end_train_sec": 101.12227683700621,
+    "eval_sec": 23.288639329839498
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 3,
+        "text": "For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "Use canonical biometric dating and lesion facts; for “except,” find the false statement. Output exactly <answer>X</answer>.",
+      "medicine": "Choose established emergency therapy and classic neurologic signs, not supportive alternatives. Output exactly <answer>X</answer>.",
+      "pharmacology": "Recall signature adverse-effect patterns and receptor profiles; identify the true exception. Output exactly <answer>X</answer>.",
+      "pathology": "Map hemorrhage size and hemostasis sequence to canonical terms. Output exactly <answer>X</answer>."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    },
+    "solved_pool": {
+      "ob_gyn": [
+        {
+          "question": "FALSE statement about etiology of Endometriosis is (A) Hormonal (B) Affects affluent class (C) Familial and risk is 0.5-1.5% (D) Common cause of post menopausal bleeding",
+          "answer": "<answer>D</answer>"
+        },
+        {
+          "question": "Test used to differentiate between maternal and fetal blood in a given sample:(AIIMS May 2013, May 2012) (A) Kleihauer-Betke test (B) Osmotic fragility test (C) Apt test (D) Bubbling test",
+          "answer": "<answer>C</answer>"
+        }
+      ],
+      "medicine": [
+        {
+          "question": "Renin plays impoant role in (A) Renovascular hypeension (B) Malignant hypeension (C) Coronary aery disease (D) Essential hypeension'",
+          "answer": "<answer>A</answer>"
+        },
+        {
+          "question": "Which one of the following is not Included in Jone's Major criteria - (A) Pan carditis (B) Syndenhams chorea (C) Subcutaneous nodule (D) High ESR",
+          "answer": "<answer>D</answer>"
+        }
+      ],
+      "pharmacology": [
+        {
+          "question": "which of the following drug doesnot come in to ATRIPLA regimen ? (A) tenofovir (B) lamivudine (C) eerinz (D) nevirapine",
+          "answer": "<answer>D</answer>"
+        },
+        {
+          "question": "Mefloquine is contraindicated with - (A) Quinine (B) Atenolol (C) Enalapril (D) Verapamil",
+          "answer": "<answer>A</answer>"
+        }
+      ],
+      "pathology": [
+        {
+          "question": "Which of the following is seen in idiopathic thrombocytopenic purpura: (A) Thrornbocytosis (B) Increased prothrombin time (C) Increased bleeding time (D) Increased clotting time",
+          "answer": "<answer>C</answer>"
+        },
+        {
+          "question": "A 65-year-old man is brought to the emergency room in a disoriented state. The patient has an odor of alcohol on his breath. Physical examination reveals palmar erythema, diffuse spider angiomata on the upper trunk and f",
+          "answer": "<answer>B) Hyperestrogenism</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.\n- For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.\n- Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.\n\nTask-specific rule (ob_gyn): Use canonical biometric dating and lesion facts; for “except,” find the false statement. Output exactly <answer>X</answer>.",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.\n- For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.\n- Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.\n\nTask-specific rule (medicine): Choose established emergency therapy and classic neurologic signs, not supportive alternatives. Output exactly <answer>X</answer>.",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.\n- For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.\n- Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.\n\nTask-specific rule (pharmacology): Recall signature adverse-effect patterns and receptor profiles; identify the true exception. Output exactly <answer>X</answer>.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- For definition-based questions, match the hallmark size, site, composition, or clinical feature; for emergencies, select the established first-line treatment, not supportive alternatives.\n- For each question, identify the canonical hallmark or first-line treatment, then compare all options explicitly, especially when “except” reverses the expected answer.\n- Return exactly <answer>X</answer>, where X is the single correct option letter without parentheses, punctuation, explanation, or extra whitespace.\n\nTask-specific rule (pathology): Map hemorrhage size and hemostasis sequence to canonical terms. Output exactly <answer>X</answer>."
+    }
+  }
+}

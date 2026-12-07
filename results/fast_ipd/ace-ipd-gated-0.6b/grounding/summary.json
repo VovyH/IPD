@@ -1,0 +1,206 @@
+{
+  "domain": "grounding",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 9.6,
+  "std_percent": 0.4582575694955843,
+  "mean_e2e_train_min": 7.666430484544899,
+  "per_seed": [
+    {
+      "domain": "grounding",
+      "seed": 42,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.116,
+        "web_qa": 0.066
+      },
+      "domain_mean_percent": 9.1,
+      "timing": {
+        "prompt_evolution_sec": 198.10315139312297,
+        "distill_sec": 258.41138441488147,
+        "end_to_end_train_sec": 474.73956121783704,
+        "eval_sec": 44.46362391114235
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Ensure predictions align with the most specific and accurate entity in the context.",
+            "helpful": 9,
+            "harmful": 6
+          },
+          {
+            "id": 2,
+            "text": "Prioritize exact matches over broader categories when the context explicitly names entities.",
+            "helpful": 9,
+            "harmful": 6
+          },
+          {
+            "id": 3,
+            "text": "1-2: Prefer explicit named entities over inferred or generalized terms in the context.",
+            "helpful": 2,
+            "harmful": 3
+          },
+          {
+            "id": 4,
+            "text": "1-2: When exact names are present, avoid partial matches or inferred categories.",
+            "helpful": 2,
+            "harmful": 3
+          }
+        ],
+        "task_hints": {
+          "squad": "Identify the exact named entity or term explicitly mentioned in the context.",
+          "hotpot_qa": "Select the precise name or title directly stated in the context, avoiding inferred or partial matches.",
+          "trivia_qa": "Choose the most directly mentioned or implied answer based on explicit details in the context.",
+          "drop": "Pick the exact numerical value or specific term explicitly stated in the context."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        }
+      }
+    },
+    {
+      "domain": "grounding",
+      "seed": 43,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.12,
+        "web_qa": 0.08
+      },
+      "domain_mean_percent": 10.0,
+      "timing": {
+        "prompt_evolution_sec": 157.90754595864564,
+        "distill_sec": 296.36657610489056,
+        "end_to_end_train_sec": 472.6717402092181,
+        "eval_sec": 42.23432474816218
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Ensure predictions match exact phrases in context, avoiding added information.",
+            "helpful": 13,
+            "harmful": 17
+          },
+          {
+            "id": 2,
+            "text": "Prioritize precise numerical or named entities over inferred or generalized answers.",
+            "helpful": 13,
+            "harmful": 17
+          },
+          {
+            "id": 7,
+            "text": "1-2: Prioritize exact named entities and avoid inferred or generalized answers.",
+            "helpful": 3,
+            "harmful": 7
+          },
+          {
+            "id": 8,
+            "text": "1-2: Match exact phrases from context; avoid adding or inferring information.",
+            "helpful": 3,
+            "harmful": 7
+          }
+        ],
+        "task_hints": {
+          "squad": "Match exact phrases from context; avoid adding or inferring information.",
+          "hotpot_qa": "Extract precise named entities or figures; avoid generalized conclusions.",
+          "trivia_qa": "Focus on specific named entities or exact figures from context.",
+          "drop": "Identify exact entities mentioned; avoid inferred or generalized answers."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        }
+      }
+    },
+    {
+      "domain": "grounding",
+      "seed": 44,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.122,
+        "web_qa": 0.072
+      },
+      "domain_mean_percent": 9.700000000000001,
+      "timing": {
+        "prompt_evolution_sec": 165.33977310964838,
+        "distill_sec": 247.66141531895846,
+        "end_to_end_train_sec": 432.5461857910268,
+        "eval_sec": 49.291545880027115
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 4,
+            "text": "2: Verify dates and specific facts before generalizing answers.",
+            "helpful": 21,
+            "harmful": 14
+          },
+          {
+            "id": 3,
+            "text": "1: Prioritize exact names and titles over inferred terms in context.",
+            "helpful": 21,
+            "harmful": 14
+          },
+          {
+            "id": 2,
+            "text": "Prioritize factual accuracy over general knowledge when resolving ambiguous answers.",
+            "helpful": 23,
+            "harmful": 17
+          },
+          {
+            "id": 1,
+            "text": "Ensure predictions match the most specific and directly supported answer in the context.",
+            "helpful": 23,
+            "harmful": 17
+          },
+          {
+            "id": 15,
+            "text": "5: Use exact numerical values from context; avoid inferred or assumed numbers.",
+            "helpful": 3,
+            "harmful": 2
+          },
+          {
+            "id": 16,
+            "text": "6: Prioritize fully stated names and titles; avoid common or assumed aliases.",
+            "helpful": 3,
+            "harmful": 2
+          }
+        ],
+        "task_hints": {
+          "squad": "Select exact term from context; avoid inferred or assumed terms.",
+          "hotpot_qa": "Use explicitly stated names and dates; avoid inferred or assumed connections.",
+          "trivia_qa": "Identify exact name or term from context; avoid common or assumed aliases.",
+          "drop": "Choose most directly supported answer; avoid assumptions or generalizations."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        }
+      }
+    }
+  ]
+}

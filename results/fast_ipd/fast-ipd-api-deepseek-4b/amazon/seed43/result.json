@@ -1,0 +1,97 @@
+{
+  "domain": "amazon",
+  "seed": 43,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.764,
+    "pet": 0.714,
+    "sports": 0.754
+  },
+  "domain_mean_percent": 74.4,
+  "timing": {
+    "prompt_evolution_sec": 15.943624163977802,
+    "distill_sec": 161.8542132154107,
+    "end_to_end_train_sec": 185.72826494509354,
+    "eval_sec": 40.492615597788244
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Return only <answer>N</answer>. Weigh overall satisfaction; slight thickness/fit complaints usually mean 4, not 5.",
+      "game": "Return only <answer>N</answer>. Separate enthusiastic 5s from minor caveats or expectation mismatches that imply 4.",
+      "baby": "Return only <answer>N</answer>. Negative fit/stretch or 'not like picture' signals a low rating, not positive sentiment.",
+      "office": "Return only <answer>N</answer>. Strong repeat-purchase/value praise is 5; avoid verbose reasoning."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: Versatile and easy to use text: The wands are very easy to use. The different shapes are excellent for use on different parts of the face and neck in my practice.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Very Hydrating text: This serum is a milky looking, thin serum that goes on easily and absorbs quickly.  After applying, my skin looks hydrated but a bit shiny, probably a result of the squalane.<br /><br />The se",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: Wireless controller text: Great buy for my boys! They love having an extra wireless  controller.",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Not throwing my mouse anymore text: I'd give it a 5/5, but the product is not easy to cut down to fit your device. The product is rather large and I use a smaller mouse. Otherwise it does exactly what I need.<br /",
+          "answer": "<answer>4</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: all purpose family wipes text: For four years, we've had a subscription for Huggies natural wipes. We've used them to wipe off soiled bottoms, unicorns painted on faces and sandy hands before eating and so forth.<",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Well made in America. A good value. text: Going on it's second year of guarding the entry to my front porch year around, still working and still looking good. It is a little tricky to get used to latching and unla",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: Four Stars text: Nice cart...good for many uses...paperwork, crafts...etc",
+          "answer": "<answer>4</answer>"
+        },
+        {
+          "question": "title: Love Wraping with These! text: I love these!  Using a wrist dispenser makes wrapping lots of presents so much easier.  At Christmas or for birthdays this dispenser is indispensable!  LOL.",
+          "answer": "<answer>5</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.\n- Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.\n\nTask-specific rule (beauty): Return only <answer>N</answer>. Weigh overall satisfaction; slight thickness/fit complaints usually mean 4, not 5.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.\n- Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.\n\nTask-specific rule (game): Return only <answer>N</answer>. Separate enthusiastic 5s from minor caveats or expectation mismatches that imply 4.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.\n- Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.\n\nTask-specific rule (baby): Return only <answer>N</answer>. Negative fit/stretch or 'not like picture' signals a low rating, not positive sentiment.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Always output exactly <answer>N</answer> with an integer 1-5; no explanation or extra text.\n- Infer Amazon star ratings from overall sentiment plus concrete complaints; fit/quality issues usually lower the score.\n\nTask-specific rule (office): Return only <answer>N</answer>. Strong repeat-purchase/value praise is 5; avoid verbose reasoning."
+    }
+  }
+}

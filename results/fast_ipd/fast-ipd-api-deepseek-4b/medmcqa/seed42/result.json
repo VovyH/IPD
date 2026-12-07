@@ -1,0 +1,110 @@
+{
+  "domain": "medmcqa",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.514,
+    "anatomy": 0.5897435897435898,
+    "surgery": 0.5880758807588076,
+    "pediatrics": 0.6794871794871795
+  },
+  "domain_mean_percent": 59.28266624973942,
+  "timing": {
+    "prompt_evolution_sec": 135.1908287703991,
+    "distill_sec": 1152.5332841640338,
+    "end_to_end_train_sec": 1348.2696814797819,
+    "eval_sec": 30.566199951805174
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "For single-best-answer medical MCQs, select exactly one option letter; do not over-explain; verify maintenance vs acute, and 'except/not/cannot' polarity before answering.",
+        "helpful": 36,
+        "harmful": 4
+      },
+      {
+        "id": 2,
+        "text": "Use discriminating defining features: benign vs malignant, classic drug of choice, and features shared by both differentials; answer the exception/negative stem, not general associations.",
+        "helpful": 36,
+        "harmful": 4
+      },
+      {
+        "id": 3,
+        "text": "Output only the single option letter (A–D); never include explanation, preamble, or option text.",
+        "helpful": 17,
+        "harmful": 3
+      },
+      {
+        "id": 4,
+        "text": "For 'all except/except' questions, evaluate every option and select the false/non-matching one; use defining features for diagnosis.",
+        "helpful": 17,
+        "harmful": 3
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "Output one option letter only. PCOD: ≥12 follicles 2–9 mm or volume >10 mL; brow = anterior fontanelle/supraorbital ridge.",
+      "medicine": "Output one option letter only. Perivalvular abscess: TEE with Doppler; match vignette to classic diagnosis (herpetic whitlow).",
+      "pharmacology": "Output one option letter only. Aminophylline adult loading dose 5 mg/kg; GH exception: Laron dwarfism uses IGF-1, not GH.",
+      "pathology": "Output one option letter only. Whole-body radiation lethal dose around 300 rads; sideroblastic anemia: alcohol/ATT with high iron/transferrin saturation."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    },
+    "solved_pool": {
+      "ob_gyn": [
+        {
+          "question": "a-Fetoprotein is increased in all the following except : (A) Increased maternal weight (B) Multiple gestation (C) Maternal hepatoma (D) Abdominal wall defect",
+          "answer": "<answer>A</answer>"
+        },
+        {
+          "question": "M/c cause of APH is (A) Placenta pre (B) Abruptio placenta (C) Vasa pre (D) Placenta accreta",
+          "answer": "<answer>B</answer>"
+        }
+      ],
+      "medicine": [
+        {
+          "question": "Which of the following drugs is useful in the prophylaxis of migraine? (A) Propranolol (B) Sumatriptan (C) Domperidone (D) Ergotamine",
+          "answer": "<answer>A</answer>"
+        },
+        {
+          "question": "Which of the following is the most commonly used site for Deep Brain Stimulation to reduce frequency of Parkinsonism symptoms (A) Striatus (B) Globus Pallidus (C) Subthalamic Nucleus (D) Putamen",
+          "answer": "<answer>(C)</answer>"
+        }
+      ],
+      "pharmacology": [
+        {
+          "question": "Adverse effects that limit the use of adrenoceptor blockers include: (A) Bronchoconstriction from α blocking agents (B) Heart failure exacerbation from β blockers (C) Impaired blood sugar response with α blockers (D) Inc",
+          "answer": "<answer>B</answer>"
+        },
+        {
+          "question": "The Gustatory nucleus is a pa of(NOT REALTED TO PHARMACOLOGY) (A) Solitary nucleus (B) Hypoglossal nucleus (C) Nucleus ambiguous (D) Dorsal motor nucleus",
+          "answer": "<answer>A</answer>"
+        }
+      ],
+      "pathology": [
+        {
+          "question": "Massive blood transfusion complication is all except - (A) Hypothermia (B) Hypernatremia (C) Hypocalcemia (D) Hyperkalemia",
+          "answer": "<answer>B</answer>"
+        },
+        {
+          "question": "Graft rejection is ? (A) Cell mediated (B) Humoral (C) Both (D) None",
+          "answer": "<answer>C</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- For single-best-answer medical MCQs, select exactly one option letter; do not over-explain; verify maintenance vs acute, and 'except/not/cannot' polarity before answering.\n- Use discriminating defining features: benign vs malignant, classic drug of choice, and features shared by both differentials; answer the exception/negative stem, not general associations.\n- Output only the single option letter (A–D); never include explanation, preamble, or option text.\n- For 'all except/except' questions, evaluate every option and select the false/non-matching one; use defining features for diagnosis.\n\nTask-specific rule (ob_gyn): Output one option letter only. PCOD: ≥12 follicles 2–9 mm or volume >10 mL; brow = anterior fontanelle/supraorbital ridge.",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- For single-best-answer medical MCQs, select exactly one option letter; do not over-explain; verify maintenance vs acute, and 'except/not/cannot' polarity before answering.\n- Use discriminating defining features: benign vs malignant, classic drug of choice, and features shared by both differentials; answer the exception/negative stem, not general associations.\n- Output only the single option letter (A–D); never include explanation, preamble, or option text.\n- For 'all except/except' questions, evaluate every option and select the false/non-matching one; use defining features for diagnosis.\n\nTask-specific rule (medicine): Output one option letter only. Perivalvular abscess: TEE with Doppler; match vignette to classic diagnosis (herpetic whitlow).",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- For single-best-answer medical MCQs, select exactly one option letter; do not over-explain; verify maintenance vs acute, and 'except/not/cannot' polarity before answering.\n- Use discriminating defining features: benign vs malignant, classic drug of choice, and features shared by both differentials; answer the exception/negative stem, not general associations.\n- Output only the single option letter (A–D); never include explanation, preamble, or option text.\n- For 'all except/except' questions, evaluate every option and select the false/non-matching one; use defining features for diagnosis.\n\nTask-specific rule (pharmacology): Output one option letter only. Aminophylline adult loading dose 5 mg/kg; GH exception: Laron dwarfism uses IGF-1, not GH.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- For single-best-answer medical MCQs, select exactly one option letter; do not over-explain; verify maintenance vs acute, and 'except/not/cannot' polarity before answering.\n- Use discriminating defining features: benign vs malignant, classic drug of choice, and features shared by both differentials; answer the exception/negative stem, not general associations.\n- Output only the single option letter (A–D); never include explanation, preamble, or option text.\n- For 'all except/except' questions, evaluate every option and select the false/non-matching one; use defining features for diagnosis.\n\nTask-specific rule (pathology): Output one option letter only. Whole-body radiation lethal dose around 300 rads; sideroblastic anemia: alcohol/ATT with high iron/transferrin saturation."
+    }
+  }
+}

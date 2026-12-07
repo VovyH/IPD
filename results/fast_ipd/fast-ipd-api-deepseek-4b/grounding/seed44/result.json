@@ -1,0 +1,120 @@
+{
+  "domain": "grounding",
+  "seed": 44,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.28,
+    "web_qa": 0.19
+  },
+  "domain_mean_percent": 23.5,
+  "timing": {
+    "prompt_evolution_sec": 86.2991351513192,
+    "distill_sec": 311.43437231192365,
+    "end_to_end_train_sec": 414.5607251217589,
+    "eval_sec": 153.39914156822488
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 2,
+        "text": "Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.",
+        "helpful": 24,
+        "harmful": 6
+      },
+      {
+        "id": 1,
+        "text": "Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.",
+        "helpful": 24,
+        "harmful": 6
+      },
+      {
+        "id": 4,
+        "text": "Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.",
+        "helpful": 15,
+        "harmful": 6
+      },
+      {
+        "id": 3,
+        "text": "For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.",
+        "helpful": 15,
+        "harmful": 6
+      },
+      {
+        "id": 6,
+        "text": "Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.",
+        "helpful": 14,
+        "harmful": 6
+      },
+      {
+        "id": 5,
+        "text": "For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.",
+        "helpful": 14,
+        "harmful": 6
+      }
+    ],
+    "task_hints": {
+      "squad": "Return exact contiguous span; for date/duration ranges preserve boundary words like from/to; numeric answers omit parenthetical conversions; never add or drop prepositions.",
+      "hotpot_qa": "Resolve every hop; match all clues; return final entity or full definitional phrase, not earlier labels/associates; use full formal name when supplied.",
+      "trivia_qa": "Output one exact context entity; never abstain, explain, or say text lacks information; match all clues and nickname before answering.",
+      "drop": "Recompute from exact context operands; return only requested number/date/entity with unit; never copy nearby numbers or include calculation prose."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    },
+    "solved_pool": {
+      "squad": [
+        {
+          "question": "Context: Innocent gave some dispensations as the crisis progressed. Monastic communities were allowed to celebrate Mass in private from 1209 onwards, and late in 1212 the Holy Viaticum for the dying was authorised. The r",
+          "answer": "French invasion."
+        },
+        {
+          "question": "Context: Specification-based testing aims to test the functionality of software according to the applicable requirements. This level of testing usually requires thorough test cases to be provided to the tester, who then",
+          "answer": "Specification-based testing"
+        }
+      ],
+      "hotpot_qa": [
+        {
+          "question": "Context: Lois McMaster Bujold: Lois McMaster Bujold ( ; born November 2, 1949) is an American speculative fiction writer. She is one of the most acclaimed writers in her field, having won the Hugo Award for best novel fo",
+          "answer": "Lavie Tidhar"
+        },
+        {
+          "question": "Context: How to Save a Life: \"How to Save a Life\" is a song by American pop rock band The Fray. It was released as the second single from their debut studio album of the same name. The song is one of the band's most popu",
+          "answer": "4.7 million"
+        }
+      ],
+      "trivia_qa": [
+        {
+          "question": "Context: RoboCop is a 1987 American cyberpunk  action film directed by Paul Verhoeven and written by Edward Neumeier and Michael Miner. The film stars Peter Weller, Nancy Allen, Dan O'Herlihy, Kurtwood Smith, Miguel Ferr",
+          "answer": "Detroit"
+        },
+        {
+          "question": "Context: Dizzy Dishes is an animated cartoon created by Fleischer Studios in 1930, as part of the Talkartoon series.  It is famous as the first cartoon in which Betty Boop appears.  Plot  The cartoon begins with four ant",
+          "answer": "Betty Boop"
+        }
+      ],
+      "drop": [
+        {
+          "question": "Context: The causes of the war were rooted in interrelated issues, Florentine opposition to the expansion of the Papal States in central Italy , and antipathy toward the Parte Guelfa in Florence. Specifically, Florence f",
+          "answer": "600"
+        },
+        {
+          "question": "Context: Upon his appointment as Bishop of Wrocław in 1198, Jarosław of Opole, elder son of the Silesian duke Bolesław I the Tall, received the territories around the town of Nysa  from his father. After Jarosław's death",
+          "answer": "Nysa-Grodków"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.\n- Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.\n- Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.\n- For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.\n- Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.\n- For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.\n\nTask-specific rule (squad): Return exact contiguous span; for date/duration ranges preserve boundary words like from/to; numeric answers omit parenthetical conversions; never add or drop prepositions.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.\n- Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.\n- Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.\n- For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.\n- Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.\n- For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.\n\nTask-specific rule (hotpot_qa): Resolve every hop; match all clues; return final entity or full definitional phrase, not earlier labels/associates; use full formal name when supplied.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.\n- Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.\n- Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.\n- For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.\n- Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.\n- For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.\n\nTask-specific rule (trivia_qa): Output one exact context entity; never abstain, explain, or say text lacks information; match all clues and nickname before answering.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- Verify answer type and granularity match the question (person, place, date, count, label, or full definition) and reject nearby distractors.\n- Return the shortest exact contiguous span from context that answers the question; do not add articles, prepositions, punctuation, or extra entities.\n- Output exactly one contiguous answer span; never include alternatives, quotes, slashes, explanations, yes/no preambles, or extra listed items.\n- For multi-hop questions, resolve every hop and return only the final asked entity; reject earlier-hop entities and nearby distractors.\n- Emit only the canonical answer string: no parenthetical notes, trailing sentences, slash alternatives, or country/brand qualifiers unless the question explicitly asks for that variant.\n- For definition/role questions, return the complete exact predicate phrase (including coordinated verbs/objects) rather than a clause fragment; for single-fact questions, return only the minimal span.\n\nTask-specific rule (drop): Recompute from exact context operands; return only requested number/date/entity with unit; never copy nearby numbers or include calculation prose."
+    }
+  }
+}

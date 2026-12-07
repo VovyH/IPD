@@ -1,0 +1,110 @@
+{
+  "domain": "medmcqa",
+  "seed": 43,
+  "K": 30,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.326,
+    "anatomy": 0.358974358974359,
+    "surgery": 0.2872628726287263,
+    "pediatrics": 0.2863247863247863
+  },
+  "domain_mean_percent": 31.46405044819679,
+  "timing": {
+    "prompt_evolution_sec": 94.63033206667751,
+    "distill_sec": 85.48169872816652,
+    "end_to_end_train_sec": 184.31774088088423,
+    "eval_sec": 23.392785500269383
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.",
+        "helpful": 13,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.",
+        "helpful": 13,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "Verify canonical percentage thresholds, index-twin convention, and tissue-specific gland anatomy; output exactly <answer>LETTER</answer> with no spaces.",
+      "medicine": "Prefer the most sensitive established diagnostic test and confirm classic hematologic differentials; output exactly <answer>LETTER</answer>.",
+      "pharmacology": "Match each drug to its canonical class and hallmark spectrum or toxicity; output exactly <answer>LETTER</answer>, never option text.",
+      "pathology": "Use defining translocations, cell types, and lesion patterns; resolve malformed choices clinically, then output exactly <answer>LETTER</answer>."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    },
+    "solved_pool": {
+      "ob_gyn": [
+        {
+          "question": "A baby is born with a large defect in the occipital bone through which the posterior poion of the brain has herniated. Which of the following terms best describes this lesion? (A) Encephalocele (B) Meningocele (C) Myeloc",
+          "answer": "<answer>A</answer>"
+        },
+        {
+          "question": "Which of the following cells predominate on vaginal cytology in menopausal women (A) Intermediate cells (B) Superficial cells (C) Parabasal cells (D) Superficial cells and intermediate cells",
+          "answer": "<answer>C</answer>"
+        }
+      ],
+      "medicine": [
+        {
+          "question": "B cell functions is tested by all of the following except? (A) C H 50 count (B) Amount of Ig G (C) PPD testing (D) Cytokine",
+          "answer": "<answer>None of the above</answer>"
+        },
+        {
+          "question": "A family consist of husband, wife and 2 children wife's father has huntington's chorea. Which statement is true: (A) Chance of getting disease in child is 1:4 (B) Can occur upto age of 50 (C) If wife does not get disease",
+          "answer": "<answer>C</answer>"
+        }
+      ],
+      "pharmacology": [
+        {
+          "question": "Mechanism of action of paclitaxel is : (A) Topoisomerase inhibition (B) Increases the polymerization of tubulin (C) Inhibits protein synthesis (D) Alkylation of DNA",
+          "answer": "<answer> (B) Increases the polymerization of tubulin </answer>"
+        },
+        {
+          "question": "Mechanism of action of statins is by: (A) Competitive inhibition (B) Noncompetitive inhibition (C) Uncompetitive (D) Irreversible inhibition",
+          "answer": "<answer> (A) Competitive inhibition </answer>"
+        }
+      ],
+      "pathology": [
+        {
+          "question": "All are familial breast cancer gene is all EXCEPT? (A) BRCA1 (B) P53 (C) P16 (D) PTEN",
+          "answer": "<answer>C</answer>"
+        },
+        {
+          "question": "After recovering from a viral respiratory tract infection, a 23-year-old female presents with weakness in her distal extremities that rapidly ascends to involve proximal muscles. Physical examination reveals absent deep",
+          "answer": "<answer>C</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.\n- Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.\n- When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.\n- For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.\n\nTask-specific rule (ob_gyn): Verify canonical percentage thresholds, index-twin convention, and tissue-specific gland anatomy; output exactly <answer>LETTER</answer> with no spaces.",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.\n- Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.\n- When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.\n- For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.\n\nTask-specific rule (medicine): Prefer the most sensitive established diagnostic test and confirm classic hematologic differentials; output exactly <answer>LETTER</answer>.",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.\n- Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.\n- When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.\n- For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.\n\nTask-specific rule (pharmacology): Match each drug to its canonical class and hallmark spectrum or toxicity; output exactly <answer>LETTER</answer>, never option text.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- For “except/not” questions, identify the single option that violates the defining feature; verify anatomy, timing, mechanisms, and classic drug toxicities against standard associations.\n- Return only the selected option in exactly <answer>LETTER</answer> format, with no explanation or extra text; resolve duplicated or malformed options by using the clinically standard association.\n- When options are duplicated, truncated, or malformed, reconstruct the intended standard choices before selecting; prioritize canonical definitions, diagnostic sensitivity, and hallmark pathology associations.\n- For EXCEPT questions, test every option against the defining feature and select the lone contradiction; never infer from option order or malformed wording.\n\nTask-specific rule (pathology): Use defining translocations, cell types, and lesion patterns; resolve malformed choices clinically, then output exactly <answer>LETTER</answer>."
+    }
+  }
+}

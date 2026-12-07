@@ -1,0 +1,49 @@
+{
+  "domain": "amazon",
+  "seed": 43,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.672,
+    "pet": 0.598,
+    "sports": 0.624
+  },
+  "domain_mean_percent": 63.13333333333333,
+  "timing": {
+    "prompt_evolution_sec": 59.03387936018407,
+    "distill_sec": 58.17560988338664,
+    "end_to_end_train_sec": 119.81835130695254,
+    "eval_sec": 25.63758367067203
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Positive sentiment with specific examples of quality or satisfaction indicates higher ratings.",
+        "helpful": 13,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Negative sentiment with clear product failure or dissatisfaction indicates lower ratings.",
+        "helpful": 13,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Focus on specific positive attributes or clear dissatisfaction in product performance.",
+      "game": "Prioritize explicit feedback on comfort, durability, and functional aspects of the product.",
+      "baby": "Highlight softness, print quality, and relevance to specific use cases like business or personal use.",
+      "office": "Emphasize performance in real-world tasks, ease of use, and reliability in professional settings."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    }
+  }
+}

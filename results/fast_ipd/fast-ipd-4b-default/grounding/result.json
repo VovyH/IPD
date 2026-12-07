@@ -1,0 +1,11 @@
+{
+  "domain": "grounding",
+  "method": "default",
+  "student": "Qwen3.5-4B",
+  "task_scores": {
+    "natural_questions": 0.256,
+    "web_qa": 0.164
+  },
+  "domain_mean_percent": 21.000000000000004,
+  "eval_sec": 155.76141783595085
+}

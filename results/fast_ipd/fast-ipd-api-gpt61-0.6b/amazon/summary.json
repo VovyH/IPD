@@ -1,0 +1,341 @@
+{
+  "domain": "amazon",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 72.77777777777777,
+  "std_percent": 1.0356604620205354,
+  "mean_e2e_train_min": 1.7359773621532237,
+  "per_seed": [
+    {
+      "domain": "amazon",
+      "seed": 42,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.78,
+        "pet": 0.696,
+        "sports": 0.742
+      },
+      "domain_mean_percent": 73.93333333333332,
+      "timing": {
+        "prompt_evolution_sec": 41.92344469949603,
+        "distill_sec": 63.82586686639115,
+        "end_to_end_train_sec": 108.49966396996751,
+        "eval_sec": 25.869507681112736
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 3,
+            "text": "Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Unqualified praise and successful performance merit 5; immediate breakage or severe thinness merits 1. Output only <answer>N</answer>.",
+          "game": "Successful use and positive fit merit 5 despite preference differences; usable comparative inferiority is usually 2. Output only <answer>N</answer>.",
+          "baby": "Irreparable defects merit 2; strong adverse bodily reactions merit 1, even with flavor or appearance positives. Output only <answer>N</answer>.",
+          "office": "Fully successful, effective use with strong praise merits 5; unreadable, nonfunctional, or unusable products merit 1. Output only <answer>N</answer>."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: She loved it! There's a lot of storage and a ... text: Purchased this Caboodle for my 11 year old niece.  She loved it!  There's a lot of storage and a mirror inside.  Perfect to store all of her makeup and other",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: I will post a picture later but the salon I work for wants to use it because it is so good! text: It works so well. I will post a picture later but the salon I work for wants to use it because it is so good!",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: It is an interactive movie text: I will start out with the apparently heretical statement that I was not a fan of the earlier final fantasy games. I am a big RPG fan, but please don't shoot, maim or otherwise atta",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Space saver and really good layout. text: These can get hot when in use for a long time. My son is super happy with this. It has to store games and charge remotes. I really like this as it helps with space.",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: Stable and the handles are very useful text: This one actually works great. Not the case with some of the others on the market. The handles really help my two year old and it’s very stable.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Great Design for Baby Changing Station text: New baby, this Ubbi Diaper Storage Caddy and Changing Mat is the perfect changing station for parents, grandparents, and babysitters. Diapers, Wipes, Changing Mat and a",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: Great resource for easy use! text: It’s always nice to have greeting cards on hand. The storage box is sturdy and dividers enhance functionality. Plenty of room to keep additional cards. A variety of envelope colo",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Great Christmas Cards! text: Look super clean and love the different patterns!",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.\n- Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.\n- Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.\n\nTask-specific rule (beauty): Unqualified praise and successful performance merit 5; immediate breakage or severe thinness merits 1. Output only <answer>N</answer>.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.\n- Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.\n- Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.\n\nTask-specific rule (game): Successful use and positive fit merit 5 despite preference differences; usable comparative inferiority is usually 2. Output only <answer>N</answer>.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.\n- Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.\n- Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.\n\nTask-specific rule (baby): Irreparable defects merit 2; strong adverse bodily reactions merit 1, even with flavor or appearance positives. Output only <answer>N</answer>.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit overall satisfaction to stars: enthusiastic, unqualified praise merits 5; severe failure, unusability, or strong health reaction merits 1; mixed but mostly negative merits 2.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no explanation or extra text.\n- Treat clear successful use with enthusiastic or unqualified praise as 5, even without words like perfect or flawless.\n- Rate severe adverse reactions or unusable/nonfunctional products 1; do not soften for partial positives, while preference differences alone should not lower quality ratings.\n\nTask-specific rule (office): Fully successful, effective use with strong praise merits 5; unreadable, nonfunctional, or unusable products merit 1. Output only <answer>N</answer>."
+        }
+      }
+    },
+    {
+      "domain": "amazon",
+      "seed": 43,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.752,
+        "pet": 0.69,
+        "sports": 0.716
+      },
+      "domain_mean_percent": 71.93333333333332,
+      "timing": {
+        "prompt_evolution_sec": 41.092172532808036,
+        "distill_sec": 50.8428251799196,
+        "end_to_end_train_sec": 93.80076244287193,
+        "eval_sec": 19.445075972937047
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.",
+            "helpful": 19,
+            "harmful": 1
+          },
+          {
+            "id": 2,
+            "text": "Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.",
+            "helpful": 19,
+            "harmful": 1
+          },
+          {
+            "id": 3,
+            "text": "Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Use 5 for brief unequivocal praise; prioritize negative experience text over positive titles. Output exactly <answer>N</answer>.",
+          "game": "Use 5 for clear praise even with minor caveats; use 1 for failures or rejection. Output exactly <answer>N</answer>.",
+          "baby": "Brief explicit praise or love is 5; qualified comfort is 4. Output exactly <answer>N</answer>.",
+          "office": "Successful performance and clear value praise are 5; explicit failure or rejection is 1. Output exactly <answer>N</answer>."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: Versatile and easy to use text: The wands are very easy to use. The different shapes are excellent for use on different parts of the face and neck in my practice.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Very Hydrating text: This serum is a milky looking, thin serum that goes on easily and absorbs quickly.  After applying, my skin looks hydrated but a bit shiny, probably a result of the squalane.<br /><br />The se",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: Havit RGB Wired Gaming Keyboard text: Love the keyboard, night website browsing great 👍🏽after awhile it stops lighting up and typing keys isn't good.",
+              "answer": "<answer>3</answer>"
+            },
+            {
+              "question": "title: Wireless controller text: Great buy for my boys! They love having an extra wireless  controller.",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: Do not buy text: These are not strong adhesives. Every time I tried to open it without the key (like a toddler would) the cabinet opened easily every time. Do not waste your money, it’s not worth it. I returned th",
+              "answer": "<answer>1</answer>"
+            },
+            {
+              "question": "title: Well made in America. A good value. text: Going on it's second year of guarding the entry to my front porch year around, still working and still looking good. It is a little tricky to get used to latching and unla",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: Love Wraping with These! text: I love these!  Using a wrist dispenser makes wrapping lots of presents so much easier.  At Christmas or for birthdays this dispenser is indispensable!  LOL.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Perfect for small spaces! text: I was looking for a storage shelf for my bathroom in a very slim area between the toilet and the wall, and this fit the bill.  It fit perfectly in the spot I was intending it for.<b",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.\n- Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.\n- Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.\n- When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.\n\nTask-specific rule (beauty): Use 5 for brief unequivocal praise; prioritize negative experience text over positive titles. Output exactly <answer>N</answer>.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.\n- Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.\n- Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.\n- When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.\n\nTask-specific rule (game): Use 5 for clear praise even with minor caveats; use 1 for failures or rejection. Output exactly <answer>N</answer>.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.\n- Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.\n- Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.\n- When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.\n\nTask-specific rule (baby): Brief explicit praise or love is 5; qualified comfort is 4. Output exactly <answer>N</answer>.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Infer 1–5 from explicit sentiment: severe defect or rejection=1; clear satisfaction or strong praise=5; moderate positive/qualified praise=4; do not overrate merely from a positive title.\n- Output exactly one tag, <answer>N</answer>, with no explanation, whitespace-sensitive extras, or alternative formatting.\n- Treat explicit praise such as “cute,” “beautiful and soft,” or “love” as 5 even when the review is brief; do not downgrade for brevity.\n- When title and text conflict, prioritize explicit text; clear failures, rejection, or awful purchase language warrant 1 despite positive titles.\n\nTask-specific rule (office): Successful performance and clear value praise are 5; explicit failure or rejection is 1. Output exactly <answer>N</answer>."
+        }
+      }
+    },
+    {
+      "domain": "amazon",
+      "seed": 44,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.75,
+        "pet": 0.696,
+        "sports": 0.728
+      },
+      "domain_mean_percent": 72.46666666666667,
+      "timing": {
+        "prompt_evolution_sec": 66.29258291004226,
+        "distill_sec": 42.096738094929606,
+        "end_to_end_train_sec": 110.17549877474084,
+        "eval_sec": 19.573078311048448
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.",
+            "helpful": 9,
+            "harmful": 1
+          },
+          {
+            "id": 2,
+            "text": "Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.",
+            "helpful": 9,
+            "harmful": 1
+          },
+          {
+            "id": 3,
+            "text": "Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.",
+            "helpful": 2,
+            "harmful": 1
+          },
+          {
+            "id": 4,
+            "text": "When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.",
+            "helpful": 2,
+            "harmful": 1
+          }
+        ],
+        "task_hints": {
+          "beauty": "Explicit irritation, dryness, redness, or other product harm usually indicates 1 star; enthusiastic praise and comfort indicate 5 stars.",
+          "game": "Separate franchise enthusiasm from product judgment: criticism of being derivative or minimally changed lowers ratings; clear enjoyment supports 5 stars.",
+          "baby": "Use the review's practical outcome and satisfaction; brief praise such as 'Nice blankets' still supports 5 stars.",
+          "office": "Treat explicit usefulness, value, laughter, or satisfaction as 5 stars unless meaningful defects or complaints are stated."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: Great buy text: Love this eyeliner!",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Causes Irritation, dryness, and redness on my skin text: At first, I though the combination with my primer  and this product caused the irritation, So, I started using it without any other product, to see what tri",
+              "answer": "<answer>1</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: Five Stars text: :)",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: yeah...it's okay text: If you have a child that is really super interested in polar bears and other arctic animals, this might be a good choice. I actually thought the game was kind of repetitive and boring. After",
+              "answer": "<answer>3</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: I love huggies text: I have tried many different brands of diapers over the years and I have always preferred Huggies to any other brand. They are so absorbent and I do not have leaks with them like I have with ot",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Sleep saver text: This is a lifesaver with twins! Helps keep hands and feet swaddled so they are waking themselves up and then waking up their sibling.",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: works great! text: I picked this up for a classroom and got colored chalk, kids love it and so easy to clean.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: nice plastic, cute design text: With the kids finally doing in-person instruction at school this year, it was time for some belated school shopping.  Tape, staplers, pencil lead, etc.<br /><br />The deli mini stap",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.\n- Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.\n- When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.\n\nTask-specific rule (beauty): Explicit irritation, dryness, redness, or other product harm usually indicates 1 star; enthusiastic praise and comfort indicate 5 stars.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.\n- Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.\n- When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.\n\nTask-specific rule (game): Separate franchise enthusiasm from product judgment: criticism of being derivative or minimally changed lowers ratings; clear enjoyment supports 5 stars.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.\n- Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.\n- When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.\n\nTask-specific rule (baby): Use the review's practical outcome and satisfaction; brief praise such as 'Nice blankets' still supports 5 stars.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Infer the star rating from the review's overall sentiment: prioritize explicit harms or dissatisfaction over neutral context, and strong praise or delight as 5 stars.\n- Output exactly one rating wrapped as <answer>N</answer>, where N is an integer from 1 to 5; include no other text.\n- Treat brief, unqualified praise or statements that the product works as 5 stars; do not downgrade merely because the review is short.\n- When the product is effective but includes a minor drawback or inconvenience, assign 4 stars rather than 5.\n\nTask-specific rule (office): Treat explicit usefulness, value, laughter, or satisfaction as 5 stars unless meaningful defects or complaints are stated."
+        }
+      }
+    }
+  ]
+}

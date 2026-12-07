@@ -1,0 +1,96 @@
+{
+  "domain": "grounding",
+  "seed": 43,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.112,
+    "web_qa": 0.072
+  },
+  "domain_mean_percent": 9.2,
+  "timing": {
+    "prompt_evolution_sec": 152.28637012513354,
+    "distill_sec": 219.2652171854861,
+    "end_to_end_train_sec": 384.9418863891624,
+    "eval_sec": 30.22878479771316
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.",
+        "helpful": 3,
+        "harmful": 2
+      },
+      {
+        "id": 2,
+        "text": "Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.",
+        "helpful": 3,
+        "harmful": 2
+      }
+    ],
+    "task_hints": {
+      "squad": "Locate the answer-bearing span in context and output only the requested entity, phrase, or value.",
+      "hotpot_qa": "Resolve the question target across context, then output only the exact short answer, not a related fact or explanation.",
+      "trivia_qa": "Disambiguate the question’s intended referent and output only its exact name or value from the evidence.",
+      "drop": "Extract the requested number or span exactly; omit calculations, labels, commentary, and trailing punctuation unless required."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    },
+    "solved_pool": {
+      "squad": [
+        {
+          "question": "Context: Israel has 18,096 kilometers (11,244 mi) of paved roads, and 2.4 million motor vehicles. The number of motor vehicles per 1,000 persons was 324, relatively low with respect to developed countries. Israel has 5,7",
+          "answer": "5,715"
+        },
+        {
+          "question": "Context: Postwar broadcast coverage was extended to Birmingham in 1949 with the opening of the Sutton Coldfield transmitting station, and by the mid-1950s most of the country was covered, transmitting a 405-line interlac",
+          "answer": "VHF"
+        }
+      ],
+      "hotpot_qa": [
+        {
+          "question": "Context: Maple Leaf Sports &amp; Entertainment: Maple Leaf Sports & Entertainment Ltd. (MLSE) is a professional sports and commercial real estate company based in Toronto, Ontario, Canada. With assets that include franch",
+          "answer": "Canada"
+        },
+        {
+          "question": "Context: Gara LaMarche: Gara LaMarche (born August 26, 1954) is the president of the Democracy Alliance, a network of liberal donors who coordinate their political giving. LaMarche previously served as president and CEO",
+          "answer": "2003"
+        }
+      ],
+      "trivia_qa": [
+        {
+          "question": "Context: Gainsborough is a town in the West Lindsey district of Lincolnshire, England. The population of the town was 18,508 at the 2011 census.  It is situated 18 mi north-west from the city and county town of Lincoln,",
+          "answer": "Lincolnshire"
+        },
+        {
+          "question": "Context: A kidney stone, also known as a renal calculus or nephrolith, is a solid piece of material which is formed in the kidneys from minerals in urine. Kidney stones typically leave the body in the urine stream, and a",
+          "answer": "Kidney stones"
+        }
+      ],
+      "drop": [
+        {
+          "question": "Context: Graduation rates among district-run schools, meanwhile, steadily increased in the ten years from 2005. In 2005, Philadelphia had a district graduation rate of 52%. This number increased to 65% in 2014, still bel",
+          "answer": "reading"
+        },
+        {
+          "question": "Context: Plymouth Colony lost close to eight percent of its adult male population and a smaller percentage of women and children to Indian warfare or other causes associated with the war.:332 Indian losses were much grea",
+          "answer": "plagues"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.\n- Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.\n\nTask-specific rule (squad): Locate the answer-bearing span in context and output only the requested entity, phrase, or value.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.\n- Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.\n\nTask-specific rule (hotpot_qa): Resolve the question target across context, then output only the exact short answer, not a related fact or explanation.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.\n- Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.\n\nTask-specific rule (trivia_qa): Disambiguate the question’s intended referent and output only its exact name or value from the evidence.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.\n- Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.\n\nTask-specific rule (drop): Extract the requested number or span exactly; omit calculations, labels, commentary, and trailing punctuation unless required."
+    }
+  }
+}

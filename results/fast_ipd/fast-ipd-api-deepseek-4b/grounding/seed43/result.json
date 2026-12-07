@@ -1,0 +1,120 @@
+{
+  "domain": "grounding",
+  "seed": 43,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.28,
+    "web_qa": 0.198
+  },
+  "domain_mean_percent": 23.900000000000002,
+  "timing": {
+    "prompt_evolution_sec": 105.57965841516852,
+    "distill_sec": 303.9230963648297,
+    "end_to_end_train_sec": 430.1258495138027,
+    "eval_sec": 163.41385810263455
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 2,
+        "text": "For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.",
+        "helpful": 30,
+        "harmful": 10
+      },
+      {
+        "id": 1,
+        "text": "Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.",
+        "helpful": 30,
+        "harmful": 10
+      },
+      {
+        "id": 3,
+        "text": "Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.",
+        "helpful": 22,
+        "harmful": 9
+      },
+      {
+        "id": 5,
+        "text": "Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.",
+        "helpful": 21,
+        "harmful": 9
+      },
+      {
+        "id": 10,
+        "text": "Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.",
+        "helpful": 14,
+        "harmful": 6
+      },
+      {
+        "id": 12,
+        "text": "For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.",
+        "helpful": 9,
+        "harmful": 4
+      }
+    ],
+    "task_hints": {
+      "squad": "Copy the exact contiguous noun phrase answering the asked relation; stop before parentheticals/translations; do not replace with a nearby location or add modifiers.",
+      "hotpot_qa": "Return the exact entity/title tied to the relation; drop generic descriptors like 'magazine' unless official, and keep full subset phrases like 'three of their four sons'.",
+      "trivia_qa": "Answer exact canonical entity from context with required legal suffix/title; never substitute a nearby entity or use outside knowledge.",
+      "drop": "Output integer counts/percentages without decimals or signs; subtract/compare only explicit values tied to the asked endpoint, not aggregate/initial values."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    },
+    "solved_pool": {
+      "squad": [
+        {
+          "question": "Context: The first English coffeehouse opened in Oxford in 1650. Brian Cowan said that Oxford coffeehouses developed into \"penny universities\", offering a locus of learning that was less formal than structured institutio",
+          "answer": "Oxford"
+        },
+        {
+          "question": "Context: Postwar broadcast coverage was extended to Birmingham in 1949 with the opening of the Sutton Coldfield transmitting station, and by the mid-1950s most of the country was covered, transmitting a 405-line interlac",
+          "answer": "VHF"
+        }
+      ],
+      "hotpot_qa": [
+        {
+          "question": "Context: Optometry and Vision Science: Optometry and Vision Science is a monthly peer-reviewed medical journal published by Lippincott Williams & Wilkins on behalf of the American Academy of Optometry. The journal was es",
+          "answer": "1880"
+        },
+        {
+          "question": "Context: Grand Central Parkway: The Grand Central Parkway (GCP) is a 14.61-mile (23.51 km) long parkway that stretches from the Triborough Bridge in New York City to Nassau County on Long Island. At the Queens–Nassau bor",
+          "answer": "Herricks"
+        }
+      ],
+      "trivia_qa": [
+        {
+          "question": "Context: A kidney stone, also known as a renal calculus or nephrolith, is a solid piece of material which is formed in the kidneys from minerals in urine. Kidney stones typically leave the body in the urine stream, and a",
+          "answer": "A kidney stone"
+        },
+        {
+          "question": "Context: Edward III (13 November 1312 – 21 June 1377) was King of England from 25 January 1327 until his death; he is noted for his military success and for restoring royal authority after the disastrous and unorthodox r",
+          "answer": "Richard II"
+        }
+      ],
+      "drop": [
+        {
+          "question": "Context: In 1602 O'Neill destroyed his capital at Dungannon due to the approach of Mountjoy's forces, and withdrew to hide in the woods. In a symbolic gesture Mountjoy smashed the O'Neills' inauguration stone at Tullagho",
+          "answer": "symbolic gesture"
+        },
+        {
+          "question": "Context: Coming off their dominating home win over the Raiders, the Packers flew to the Edward Jones Dome for a Week 15 duel with the St. Louis Rams. In the first quarter, Green Bay drew first blood as rookie RB Ryan Gra",
+          "answer": "46"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.\n- Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.\n- Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.\n- Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.\n- Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.\n- For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.\n\nTask-specific rule (squad): Copy the exact contiguous noun phrase answering the asked relation; stop before parentheticals/translations; do not replace with a nearby location or add modifiers.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.\n- Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.\n- Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.\n- Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.\n- Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.\n- For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.\n\nTask-specific rule (hotpot_qa): Return the exact entity/title tied to the relation; drop generic descriptors like 'magazine' unless official, and keep full subset phrases like 'three of their four sons'.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.\n- Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.\n- Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.\n- Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.\n- Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.\n- For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.\n\nTask-specific rule (trivia_qa): Answer exact canonical entity from context with required legal suffix/title; never substitute a nearby entity or use outside knowledge.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- For numeric quantities, output digits only (e.g., 3, 23) unless the question explicitly requires a unit.\n- Return the shortest exact answer span from the context; do not add articles, units, explanatory words, or restate the question.\n- Preserve leading prepositions/articles when they are part of the exact answer phrase; otherwise omit trailing descriptive, locative, or temporal modifiers.\n- Never answer with meta-commentary, explanations, or 'not mentioned'; always copy the exact contiguous span from context that answers the asked relation.\n- Keep internal commas, parentheses, and 'or' only when inside the exact contiguous relation span; stop before extra modifiers.\n- For numeric endpoints and personal names, answer the exact asked value/form: choose final/asked endpoint over initial ones, and do not expand a surname-only span into full name.\n\nTask-specific rule (drop): Output integer counts/percentages without decimals or signs; subtract/compare only explicit values tied to the asked endpoint, not aggregate/initial values."
+    }
+  }
+}

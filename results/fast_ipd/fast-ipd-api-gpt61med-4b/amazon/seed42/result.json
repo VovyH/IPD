@@ -1,0 +1,109 @@
+{
+  "domain": "amazon",
+  "seed": 42,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.758,
+    "pet": 0.714,
+    "sports": 0.754
+  },
+  "domain_mean_percent": 74.2,
+  "timing": {
+    "prompt_evolution_sec": 73.3425696999766,
+    "distill_sec": 99.40977980662137,
+    "end_to_end_train_sec": 179.0583036588505,
+    "eval_sec": 39.93055360391736
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.",
+        "helpful": 17,
+        "harmful": 3
+      },
+      {
+        "id": 2,
+        "text": "Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.",
+        "helpful": 17,
+        "harmful": 3
+      },
+      {
+        "id": 3,
+        "text": "Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.",
+        "helpful": 0,
+        "harmful": 1
+      },
+      {
+        "id": 4,
+        "text": "Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.",
+        "helpful": 0,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "beauty": "Minor filing or fit issues are outweighed by enthusiasm and easy fixes; clear love supports 5. Output one digit only.",
+      "game": "Clear enjoyment or recommendation supports 5 even without technical comparison; no criticism with positive usage warrants 5. Output one digit only.",
+      "baby": "Do not over-penalize thickness or preference when the item is soft, usable, and positively described; reserve low ratings for rejection or defects.",
+      "office": "Balance praise with inconveniences; 'pretty good' plus a notable drawback is typically 4, while strong unqualified praise may be 5. Output one digit."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: I will post a picture later but the salon I work for wants to use it because it is so good! text: It works so well. I will post a picture later but the salon I work for wants to use it because it is so good!",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: She loved it! There's a lot of storage and a ... text: Purchased this Caboodle for my 11 year old niece.  She loved it!  There's a lot of storage and a mirror inside.  Perfect to store all of her makeup and other",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: It is an interactive movie text: I will start out with the apparently heretical statement that I was not a fan of the earlier final fantasy games. I am a big RPG fan, but please don't shoot, maim or otherwise atta",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Space saver and really good layout. text: These can get hot when in use for a long time. My son is super happy with this. It has to store games and charge remotes. I really like this as it helps with space.",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Very nice gift for a baby shower text: I bought this for my niece's baby shower. It is a very nice baby shower gift. I can't comment completely on the sturdiness. If she runs into any issues I will update.",
+          "answer": "<answer>4</answer>"
+        },
+        {
+          "question": "title: Great Design for Baby Changing Station text: New baby, this Ubbi Diaper Storage Caddy and Changing Mat is the perfect changing station for parents, grandparents, and babysitters. Diapers, Wipes, Changing Mat and a",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: Perfect For Transferring My Recipes Into text: I have a really nice recipe book.  The problem is that it is falling apart.  I wanted to find a good solid book to put my recipes into, and this is it.<br /><br />COV",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Great Christmas Cards! text: Look super clean and love the different patterns!",
+          "answer": "<answer>5</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.\n- Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.\n- Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.\n- Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.\n\nTask-specific rule (beauty): Minor filing or fit issues are outweighed by enthusiasm and easy fixes; clear love supports 5. Output one digit only.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.\n- Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.\n- Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.\n- Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.\n\nTask-specific rule (game): Clear enjoyment or recommendation supports 5 even without technical comparison; no criticism with positive usage warrants 5. Output one digit only.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.\n- Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.\n- Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.\n- Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.\n\nTask-specific rule (baby): Do not over-penalize thickness or preference when the item is soft, usable, and positively described; reserve low ratings for rejection or defects.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.\n- Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.\n- Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.\n- Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.\n\nTask-specific rule (office): Balance praise with inconveniences; 'pretty good' plus a notable drawback is typically 4, while strong unqualified praise may be 5. Output one digit."
+    }
+  }
+}

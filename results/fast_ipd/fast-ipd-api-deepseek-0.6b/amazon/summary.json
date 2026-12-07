@@ -1,0 +1,231 @@
+{
+  "domain": "amazon",
+  "method": "ace_ipd",
+  "seeds": [
+    43,
+    44
+  ],
+  "mean_percent": 74.03333333333333,
+  "std_percent": 0.6128258770283466,
+  "mean_e2e_train_min": 1.01463867360726,
+  "per_seed": [
+    {
+      "domain": "amazon",
+      "seed": 43,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.776,
+        "pet": 0.7,
+        "sports": 0.758
+      },
+      "domain_mean_percent": 74.46666666666667,
+      "timing": {
+        "prompt_evolution_sec": 12.16268247924745,
+        "distill_sec": 46.470789175480604,
+        "end_to_end_train_sec": 60.442780010867864,
+        "eval_sec": 19.581705280113965
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Calibrate star ratings to sentiment intensity: explicit negatives ('disappointed', 'wouldn't buy', 'unpleasant') => 1-2; strong praise ('love', 'perfect', 'worth it') => 5.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Reserve 5 for enthusiastic or unqualified praise; use 4 for mild positive or expected performance; do not inflate negative reviews to 3-4.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 3,
+            "text": "Map terse positive descriptors ('cute', 'beautiful', 'love', 'buying again') to 5; map explicit functional failure ('didn't stay', 'quit', 'constantly falling down') to 1-2.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Do not assign 3 or 4 to clear positive/negative reviews; use 5 for enthusiastic satisfaction and 1-2 for clear dissatisfaction.",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Brief positives ('cute', 'beautiful', 'love')=5; 'didn't stay' or functional failure=1-2. Output exactly <answer>N</answer>.",
+          "game": "Overall positive specs/satisfaction=5; hardware failure or 'wouldn't buy another'=1. Output exactly <answer>N</answer>.",
+          "baby": "Enthusiastic 'love', 'beautiful', 'soft', 'buying again'=5; output exactly <answer>N</answer>.",
+          "office": "Strong negatives ('awful', 'falling down')=1; 'exactly as expected' or value endorsement=5. Output exactly <answer>N</answer>."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: Versatile and easy to use text: The wands are very easy to use. The different shapes are excellent for use on different parts of the face and neck in my practice.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Very Hydrating text: This serum is a milky looking, thin serum that goes on easily and absorbs quickly.  After applying, my skin looks hydrated but a bit shiny, probably a result of the squalane.<br /><br />The se",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: Havit RGB Wired Gaming Keyboard text: Love the keyboard, night website browsing great 👍🏽after awhile it stops lighting up and typing keys isn't good.",
+              "answer": "<answer>3</answer>"
+            },
+            {
+              "question": "title: Wireless controller text: Great buy for my boys! They love having an extra wireless  controller.",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: Well made in America. A good value. text: Going on it's second year of guarding the entry to my front porch year around, still working and still looking good. It is a little tricky to get used to latching and unla",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Do not buy text: These are not strong adhesives. Every time I tried to open it without the key (like a toddler would) the cabinet opened easily every time. Do not waste your money, it’s not worth it. I returned th",
+              "answer": "<answer>1</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: Four Stars text: Nice cart...good for many uses...paperwork, crafts...etc",
+              "answer": "<answer>4</answer>"
+            },
+            {
+              "question": "title: Love Wraping with These! text: I love these!  Using a wrist dispenser makes wrapping lots of presents so much easier.  At Christmas or for birthdays this dispenser is indispensable!  LOL.",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Calibrate star ratings to sentiment intensity: explicit negatives ('disappointed', 'wouldn't buy', 'unpleasant') => 1-2; strong praise ('love', 'perfect', 'worth it') => 5.\n- Reserve 5 for enthusiastic or unqualified praise; use 4 for mild positive or expected performance; do not inflate negative reviews to 3-4.\n- Map terse positive descriptors ('cute', 'beautiful', 'love', 'buying again') to 5; map explicit functional failure ('didn't stay', 'quit', 'constantly falling down') to 1-2.\n- Do not assign 3 or 4 to clear positive/negative reviews; use 5 for enthusiastic satisfaction and 1-2 for clear dissatisfaction.\n\nTask-specific rule (beauty): Brief positives ('cute', 'beautiful', 'love')=5; 'didn't stay' or functional failure=1-2. Output exactly <answer>N</answer>.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Calibrate star ratings to sentiment intensity: explicit negatives ('disappointed', 'wouldn't buy', 'unpleasant') => 1-2; strong praise ('love', 'perfect', 'worth it') => 5.\n- Reserve 5 for enthusiastic or unqualified praise; use 4 for mild positive or expected performance; do not inflate negative reviews to 3-4.\n- Map terse positive descriptors ('cute', 'beautiful', 'love', 'buying again') to 5; map explicit functional failure ('didn't stay', 'quit', 'constantly falling down') to 1-2.\n- Do not assign 3 or 4 to clear positive/negative reviews; use 5 for enthusiastic satisfaction and 1-2 for clear dissatisfaction.\n\nTask-specific rule (game): Overall positive specs/satisfaction=5; hardware failure or 'wouldn't buy another'=1. Output exactly <answer>N</answer>.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Calibrate star ratings to sentiment intensity: explicit negatives ('disappointed', 'wouldn't buy', 'unpleasant') => 1-2; strong praise ('love', 'perfect', 'worth it') => 5.\n- Reserve 5 for enthusiastic or unqualified praise; use 4 for mild positive or expected performance; do not inflate negative reviews to 3-4.\n- Map terse positive descriptors ('cute', 'beautiful', 'love', 'buying again') to 5; map explicit functional failure ('didn't stay', 'quit', 'constantly falling down') to 1-2.\n- Do not assign 3 or 4 to clear positive/negative reviews; use 5 for enthusiastic satisfaction and 1-2 for clear dissatisfaction.\n\nTask-specific rule (baby): Enthusiastic 'love', 'beautiful', 'soft', 'buying again'=5; output exactly <answer>N</answer>.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Calibrate star ratings to sentiment intensity: explicit negatives ('disappointed', 'wouldn't buy', 'unpleasant') => 1-2; strong praise ('love', 'perfect', 'worth it') => 5.\n- Reserve 5 for enthusiastic or unqualified praise; use 4 for mild positive or expected performance; do not inflate negative reviews to 3-4.\n- Map terse positive descriptors ('cute', 'beautiful', 'love', 'buying again') to 5; map explicit functional failure ('didn't stay', 'quit', 'constantly falling down') to 1-2.\n- Do not assign 3 or 4 to clear positive/negative reviews; use 5 for enthusiastic satisfaction and 1-2 for clear dissatisfaction.\n\nTask-specific rule (office): Strong negatives ('awful', 'falling down')=1; 'exactly as expected' or value endorsement=5. Output exactly <answer>N</answer>."
+        }
+      }
+    },
+    {
+      "domain": "amazon",
+      "seed": 44,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.77,
+        "pet": 0.698,
+        "sports": 0.74
+      },
+      "domain_mean_percent": 73.6,
+      "timing": {
+        "prompt_evolution_sec": 15.895209197886288,
+        "distill_sec": 43.664365033619106,
+        "end_to_end_train_sec": 61.313860822003335,
+        "eval_sec": 19.534365687984973
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Default to 5 for enthusiastic, complaint-free reviews, even short ones; use 4 only for minor reservations and 2-3 for mixed reviews with substantive criticism.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Rate products causing irritation, dryness, redness, or allergic reactions as 1, even when the reviewer is unsure whether the product or a combination caused it.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 3,
+            "text": "Apply rule 1 strictly: any explicit 'disappointed' or 'a little tricky' reservation is 4; severe quality decline/change is 2.",
+            "helpful": 1,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Short complaint-free praise such as 'good,' 'just works,' or 'best for...' is 5; never infer unstated flaws.",
+            "helpful": 1,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Output <answer>1-5</answer>. Irritation/allergy =1; minor disappointment/reservation =4; enthusiastic no-complaint =5.",
+          "game": "Output <answer>1-5</answer>. Enthusiastic or terse positive ('good') =5; mixed comparisons with substantive criticism =2-3.",
+          "baby": "Output <answer>1-5</answer>. Short/ease praise =5; any 'little tricky' reservation =4; strong disappointment/quality decline =2.",
+          "office": "Output <answer>1-5</answer>. Satisfied, inexpensive, humorous, or use-case praise =5; minor reservation =4; clear complaint =2-3."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: Great buy text: Love this eyeliner!",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Causes Irritation, dryness, and redness on my skin text: At first, I though the combination with my primer  and this product caused the irritation, So, I started using it without any other product, to see what tri",
+              "answer": "<answer>1</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: Five Stars text: :)",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: yeah...it's okay text: If you have a child that is really super interested in polar bears and other arctic animals, this might be a good choice. I actually thought the game was kind of repetitive and boring. After",
+              "answer": "<answer>3</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: I love huggies text: I have tried many different brands of diapers over the years and I have always preferred Huggies to any other brand. They are so absorbent and I do not have leaks with them like I have with ot",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Sleep saver text: This is a lifesaver with twins! Helps keep hands and feet swaddled so they are waking themselves up and then waking up their sibling.",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: works great! text: I picked this up for a classroom and got colored chalk, kids love it and so easy to clean.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: nice plastic, cute design text: With the kids finally doing in-person instruction at school this year, it was time for some belated school shopping.  Tape, staplers, pencil lead, etc.<br /><br />The deli mini stap",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Default to 5 for enthusiastic, complaint-free reviews, even short ones; use 4 only for minor reservations and 2-3 for mixed reviews with substantive criticism.\n- Rate products causing irritation, dryness, redness, or allergic reactions as 1, even when the reviewer is unsure whether the product or a combination caused it.\n- Apply rule 1 strictly: any explicit 'disappointed' or 'a little tricky' reservation is 4; severe quality decline/change is 2.\n- Short complaint-free praise such as 'good,' 'just works,' or 'best for...' is 5; never infer unstated flaws.\n\nTask-specific rule (beauty): Output <answer>1-5</answer>. Irritation/allergy =1; minor disappointment/reservation =4; enthusiastic no-complaint =5.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Default to 5 for enthusiastic, complaint-free reviews, even short ones; use 4 only for minor reservations and 2-3 for mixed reviews with substantive criticism.\n- Rate products causing irritation, dryness, redness, or allergic reactions as 1, even when the reviewer is unsure whether the product or a combination caused it.\n- Apply rule 1 strictly: any explicit 'disappointed' or 'a little tricky' reservation is 4; severe quality decline/change is 2.\n- Short complaint-free praise such as 'good,' 'just works,' or 'best for...' is 5; never infer unstated flaws.\n\nTask-specific rule (game): Output <answer>1-5</answer>. Enthusiastic or terse positive ('good') =5; mixed comparisons with substantive criticism =2-3.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Default to 5 for enthusiastic, complaint-free reviews, even short ones; use 4 only for minor reservations and 2-3 for mixed reviews with substantive criticism.\n- Rate products causing irritation, dryness, redness, or allergic reactions as 1, even when the reviewer is unsure whether the product or a combination caused it.\n- Apply rule 1 strictly: any explicit 'disappointed' or 'a little tricky' reservation is 4; severe quality decline/change is 2.\n- Short complaint-free praise such as 'good,' 'just works,' or 'best for...' is 5; never infer unstated flaws.\n\nTask-specific rule (baby): Output <answer>1-5</answer>. Short/ease praise =5; any 'little tricky' reservation =4; strong disappointment/quality decline =2.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Default to 5 for enthusiastic, complaint-free reviews, even short ones; use 4 only for minor reservations and 2-3 for mixed reviews with substantive criticism.\n- Rate products causing irritation, dryness, redness, or allergic reactions as 1, even when the reviewer is unsure whether the product or a combination caused it.\n- Apply rule 1 strictly: any explicit 'disappointed' or 'a little tricky' reservation is 4; severe quality decline/change is 2.\n- Short complaint-free praise such as 'good,' 'just works,' or 'best for...' is 5; never infer unstated flaws.\n\nTask-specific rule (office): Output <answer>1-5</answer>. Satisfied, inexpensive, humorous, or use-case praise =5; minor reservation =4; clear complaint =2-3."
+        }
+      }
+    }
+  ]
+}

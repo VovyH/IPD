@@ -1,0 +1,13 @@
+{
+  "domain": "medmcqa",
+  "method": "default",
+  "student": "Qwen3.5-4B",
+  "task_scores": {
+    "dental": 0.444,
+    "anatomy": 0.5897435897435898,
+    "surgery": 0.5203252032520326,
+    "pediatrics": 0.4700854700854701
+  },
+  "domain_mean_percent": 50.60385657702731,
+  "eval_sec": 927.5201715170406
+}

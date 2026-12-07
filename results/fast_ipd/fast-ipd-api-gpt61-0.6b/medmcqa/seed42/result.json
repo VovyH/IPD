@@ -1,0 +1,122 @@
+{
+  "domain": "medmcqa",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.35,
+    "anatomy": 0.3803418803418803,
+    "surgery": 0.2926829268292683,
+    "pediatrics": 0.2863247863247863
+  },
+  "domain_mean_percent": 32.733739837398375,
+  "timing": {
+    "prompt_evolution_sec": 118.9272483875975,
+    "distill_sec": 116.95206882758066,
+    "end_to_end_train_sec": 242.37343772221357,
+    "eval_sec": 28.068843476008624
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.",
+        "helpful": 39,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.",
+        "helpful": 39,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.",
+        "helpful": 29,
+        "harmful": 1
+      },
+      {
+        "id": 4,
+        "text": "For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.",
+        "helpful": 29,
+        "harmful": 1
+      },
+      {
+        "id": 5,
+        "text": "Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 6,
+        "text": "Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.",
+        "helpful": 19,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "For diagnostic criteria and obstetric presentations, match each finding precisely; return one verbatim listed option in <answer> tags.",
+      "medicine": "Identify the syndrome from hallmark clinical findings before selecting; return one verbatim listed option in <answer> tags.",
+      "pharmacology": "Distinguish drug class, mechanism, and antigenicity directly from options; return one verbatim listed option in <answer> tags.",
+      "pathology": "Use the defining clinical or epidemiologic association, not pigmentation or dose distractors; return one verbatim listed option in <answer> tags."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    },
+    "solved_pool": {
+      "ob_gyn": [
+        {
+          "question": "Normal size but non functioning uterus is usually associated with: (A) Stenosis of the external os (B) Uterine synechiae (C) Partial agenesis of the vagina (D) Complete absence of vagina",
+          "answer": "<answer>B</answer>"
+        },
+        {
+          "question": "M/c cause of APH is (A) Placenta pre (B) Abruptio placenta (C) Vasa pre (D) Placenta accreta",
+          "answer": "<answer> (B) Abruptio placenta </answer>"
+        }
+      ],
+      "medicine": [
+        {
+          "question": "Which of the following is the most commonly used site for Deep Brain Stimulation to reduce frequency of Parkinsonism symptoms (A) Striatus (B) Globus Pallidus (C) Subthalamic Nucleus (D) Putamen",
+          "answer": "<answer>C</answer>"
+        },
+        {
+          "question": "Drug of choice for maintenance therapy in PS VT is- (A) Amiodarone (B) Lignocaine (C) Verapamil (D) Adenosine",
+          "answer": "<answer>C</answer>"
+        }
+      ],
+      "pharmacology": [
+        {
+          "question": "All of the following antibacterial agents act by inhibiting cell wall synthesis, except : (A) Carbapenems (B) Monobactams (C) Cephalosporins (D) Nitrofurantoin",
+          "answer": "<answer>D) Nitrofurantoin</answer>"
+        },
+        {
+          "question": "Mosapride produces its gastrokinetic effects by acting as an agonist at which of the following receptor? (A) 5HT1 (B) 5HT2 (C) 5HT3 (D) 5HT4",
+          "answer": "<answer>D) 5HT4</answer>"
+        }
+      ],
+      "pathology": [
+        {
+          "question": "Which of the following is the most common tumours of hea? (A) Myxoma (B) Lipoma (C) Rhabdomyoma (D) None of the above",
+          "answer": "<answer> (A) Myxoma </answer>"
+        },
+        {
+          "question": "Steven Johnson Syndrome is seen with what kind of hypersensitivity reaction? (A) Type 1 (B) Type 2 (C) Type 3 (D) Type 4",
+          "answer": "<answer>D) Type 4</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.\n- Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.\n- For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.\n- For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.\n- Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.\n- Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.\n\nTask-specific rule (ob_gyn): For diagnostic criteria and obstetric presentations, match each finding precisely; return one verbatim listed option in <answer> tags.",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.\n- Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.\n- For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.\n- For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.\n- Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.\n- Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.\n\nTask-specific rule (medicine): Identify the syndrome from hallmark clinical findings before selecting; return one verbatim listed option in <answer> tags.",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.\n- Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.\n- For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.\n- For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.\n- Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.\n- Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.\n\nTask-specific rule (pharmacology): Distinguish drug class, mechanism, and antigenicity directly from options; return one verbatim listed option in <answer> tags.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- Apply standard formulas and distinctions before answering: ovulation = cycle length − 14; maintenance PSVT differs from acute termination; visceral pericardium is pain-insensitive.\n- Return exactly one choice inside <answer>...</answer>, preserving the option letter and text; never output explanations, None, or an option absent from the stem.\n- For each stem, match the exact asked distinction: ovulation = cycle length − 14; maintenance PSVT uses verapamil; visceral serous pericardium is pain-insensitive; d-tubocurarine is competitive nondepolarizing.\n- For pharmacology and pathology, identify zidovudine resistance as reverse-transcriptase mutation, cardiac myxoma as most common, and Hodgkin/NHL nondifferentiator as painless lymphadenopathy.\n- Independently evaluate each stem and all listed options; do not reuse unrelated memorized associations or infer answers from prior examples.\n- Output exactly one verbatim listed option, including its letter and text, enclosed in <answer>...</answer>; never output explanations or None.\n\nTask-specific rule (pathology): Use the defining clinical or epidemiologic association, not pigmentation or dose distractors; return one verbatim listed option in <answer> tags."
+    }
+  }
+}

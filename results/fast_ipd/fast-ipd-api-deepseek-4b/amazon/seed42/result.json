@@ -1,0 +1,121 @@
+{
+  "domain": "amazon",
+  "seed": 42,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.774,
+    "pet": 0.72,
+    "sports": 0.764
+  },
+  "domain_mean_percent": 75.26666666666667,
+  "timing": {
+    "prompt_evolution_sec": 24.441863625776023,
+    "distill_sec": 105.60831484384835,
+    "end_to_end_train_sec": 136.4457808174193,
+    "eval_sec": 40.61293392023072
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Always output only one integer from 1 to 5; no explanation, labels, or extra text.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 5,
+        "text": "Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.",
+        "helpful": 5,
+        "harmful": 0
+      },
+      {
+        "id": 6,
+        "text": "Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.",
+        "helpful": 5,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Output exactly one digit 1-5 only. Love plus cosmetic filing caveat = 5; no pigmentation/waxy = 1.",
+      "game": "Output exactly one digit 1-5 only. 'Loves' or neutral product listing = 5; explicit 'worst/not fun' = 1-2.",
+      "baby": "Output exactly one digit 1-5 only. Works but minor functional caveat = 4; leak/damage/frustration = 1-2; neutral dislike = 3.",
+      "office": "Output exactly one digit 1-5 only. 'Pretty good' with a drawback = 4; strong no-complaint satisfaction = 5."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: I will post a picture later but the salon I work for wants to use it because it is so good! text: It works so well. I will post a picture later but the salon I work for wants to use it because it is so good!",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: She loved it! There's a lot of storage and a ... text: Purchased this Caboodle for my 11 year old niece.  She loved it!  There's a lot of storage and a mirror inside.  Perfect to store all of her makeup and other",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: It is an interactive movie text: I will start out with the apparently heretical statement that I was not a fan of the earlier final fantasy games. I am a big RPG fan, but please don't shoot, maim or otherwise atta",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Space saver and really good layout. text: These can get hot when in use for a long time. My son is super happy with this. It has to store games and charge remotes. I really like this as it helps with space.",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Great Design for Baby Changing Station text: New baby, this Ubbi Diaper Storage Caddy and Changing Mat is the perfect changing station for parents, grandparents, and babysitters. Diapers, Wipes, Changing Mat and a",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: great gate for the price text: i have two cats so i put it in my door jamb of my balcony door so we could get some air and it held it's own.. still have it.",
+          "answer": "<answer>4</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: Perfect For Transferring My Recipes Into text: I have a really nice recipe book.  The problem is that it is falling apart.  I wanted to find a good solid book to put my recipes into, and this is it.<br /><br />COV",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Great Christmas Cards! text: Look super clean and love the different patterns!",
+          "answer": "<answer>5</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Always output only one integer from 1 to 5; no explanation, labels, or extra text.\n- Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.\n- Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.\n- Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.\n- Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.\n- Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.\n\nTask-specific rule (beauty): Output exactly one digit 1-5 only. Love plus cosmetic filing caveat = 5; no pigmentation/waxy = 1.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Always output only one integer from 1 to 5; no explanation, labels, or extra text.\n- Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.\n- Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.\n- Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.\n- Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.\n- Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.\n\nTask-specific rule (game): Output exactly one digit 1-5 only. 'Loves' or neutral product listing = 5; explicit 'worst/not fun' = 1-2.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Always output only one integer from 1 to 5; no explanation, labels, or extra text.\n- Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.\n- Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.\n- Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.\n- Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.\n- Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.\n\nTask-specific rule (baby): Output exactly one digit 1-5 only. Works but minor functional caveat = 4; leak/damage/frustration = 1-2; neutral dislike = 3.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Always output only one integer from 1 to 5; no explanation, labels, or extra text.\n- Use the title and dominant complaint, not isolated positive words, to decide mixed-review ratings.\n- Return exactly one digit 1-5 as the entire response; never include analysis, labels, or punctuation.\n- Rate ambiguous/mixed reviews near 3; reserve 1-2 for clear severe complaints and 5 for clear satisfaction.\n- Return exactly one digit 1-5 as the entire response; no tags, labels, punctuation, or analysis, because extra text breaks the parser.\n- Do not downgrade strong 'love' reviews for minor cosmetic/fixable caveats; use 5. Rate 'pretty good' with a real drawback as 4.\n\nTask-specific rule (office): Output exactly one digit 1-5 only. 'Pretty good' with a drawback = 4; strong no-complaint satisfaction = 5."
+    }
+  }
+}

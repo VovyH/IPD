@@ -1,0 +1,12 @@
+{
+  "domain": "bigbench",
+  "method": "default",
+  "student": "Qwen3.5-4B",
+  "task_scores": {
+    "object_counting": 0.94,
+    "reasoning_colored_objects": 0.9775,
+    "epistemic": 0.83
+  },
+  "domain_mean_percent": 91.58333333333333,
+  "eval_sec": 446.4166194940917
+}

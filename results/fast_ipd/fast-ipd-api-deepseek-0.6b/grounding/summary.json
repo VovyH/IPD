@@ -1,0 +1,253 @@
+{
+  "domain": "grounding",
+  "method": "ace_ipd",
+  "seeds": [
+    43,
+    44
+  ],
+  "mean_percent": 10.2,
+  "std_percent": 1.4142135623730963,
+  "mean_e2e_train_min": 4.451164002347893,
+  "per_seed": [
+    {
+      "domain": "grounding",
+      "seed": 43,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.112,
+        "web_qa": 0.072
+      },
+      "domain_mean_percent": 9.2,
+      "timing": {
+        "prompt_evolution_sec": 65.20332760503516,
+        "distill_sec": 211.0824615843594,
+        "end_to_end_train_sec": 290.4286927836947,
+        "eval_sec": 30.438611936289817
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.",
+            "helpful": 9,
+            "harmful": 11
+          },
+          {
+            "id": 2,
+            "text": "For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.",
+            "helpful": 9,
+            "harmful": 11
+          },
+          {
+            "id": 3,
+            "text": "For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.",
+            "helpful": 5,
+            "harmful": 5
+          },
+          {
+            "id": 4,
+            "text": "For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.",
+            "helpful": 5,
+            "harmful": 5
+          },
+          {
+            "id": 5,
+            "text": "Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.",
+            "helpful": 1,
+            "harmful": 4
+          },
+          {
+            "id": 6,
+            "text": "For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.",
+            "helpful": 1,
+            "harmful": 4
+          }
+        ],
+        "task_hints": {
+          "squad": "Return shortest exact span only; 'why' asks named model/entity; no sentence, source, or related place; match asked type.",
+          "hotpot_qa": "Resolve all hops silently; output final entity/year/term only; no sentences, publication wrappers, or intermediate facts; pick most specific requested answer.",
+          "trivia_qa": "Return exact requested entity/term only; no definitions, lists, sentences, or book/plot wrappers; match the asked item, not related one.",
+          "drop": "Minimal span only: entities/teams/persons only; numbers as digits with no commas; compute difference/sum if asked; never full sentence or list."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        },
+        "solved_pool": {
+          "squad": [
+            {
+              "question": "Context: Due to geographical proximity of the Central American countries to the U.S. which has powerful military, economic, and political influences, there were several movements and proposals by the United States during",
+              "answer": "2001"
+            },
+            {
+              "question": "Context: Postwar broadcast coverage was extended to Birmingham in 1949 with the opening of the Sutton Coldfield transmitting station, and by the mid-1950s most of the country was covered, transmitting a 405-line interlac",
+              "answer": "VHF"
+            }
+          ],
+          "hotpot_qa": [
+            {
+              "question": "Context: Maple Leaf Sports &amp; Entertainment: Maple Leaf Sports & Entertainment Ltd. (MLSE) is a professional sports and commercial real estate company based in Toronto, Ontario, Canada. With assets that include franch",
+              "answer": "Canada"
+            },
+            {
+              "question": "Context: Gara LaMarche: Gara LaMarche (born August 26, 1954) is the president of the Democracy Alliance, a network of liberal donors who coordinate their political giving. LaMarche previously served as president and CEO",
+              "answer": "2003"
+            }
+          ],
+          "trivia_qa": [
+            {
+              "question": "Context: Gainsborough is a town in the West Lindsey district of Lincolnshire, England. The population of the town was 18,508 at the 2011 census.  It is situated 18 mi north-west from the city and county town of Lincoln,",
+              "answer": "Lincolnshire"
+            },
+            {
+              "question": "Context: A kidney stone, also known as a renal calculus or nephrolith, is a solid piece of material which is formed in the kidneys from minerals in urine. Kidney stones typically leave the body in the urine stream, and a",
+              "answer": "Kidney stones"
+            }
+          ],
+          "drop": [
+            {
+              "question": "Context: As of the census of 2010, there were 2,213 people, 870 households, and 563 families residing in the town. The population density was . There were 902 housing units at an average density of . The racial makeup of",
+              "answer": "African American"
+            },
+            {
+              "question": "Context: US imports decreased 66% from $4.4 billion (1929) to $1.5 billion (1933), and exports decreased 61% from $5.4 billion to $2.1 billion. GNP fell from $103.1 billion in 1929 to $75.8 billion in 1931 and bottomed o",
+              "answer": "1933"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "squad": "You are a helpful assistant.\n\nGuidelines:\n- Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.\n- For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.\n- For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.\n- For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.\n- Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.\n- For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.\n\nTask-specific rule (squad): Return shortest exact span only; 'why' asks named model/entity; no sentence, source, or related place; match asked type.",
+          "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.\n- For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.\n- For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.\n- For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.\n- Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.\n- For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.\n\nTask-specific rule (hotpot_qa): Resolve all hops silently; output final entity/year/term only; no sentences, publication wrappers, or intermediate facts; pick most specific requested answer.",
+          "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.\n- For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.\n- For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.\n- For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.\n- Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.\n- For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.\n\nTask-specific rule (trivia_qa): Return exact requested entity/term only; no definitions, lists, sentences, or book/plot wrappers; match the asked item, not related one.",
+          "drop": "You are a helpful assistant.\n\nGuidelines:\n- Answer only the exact minimal context span that satisfies the question; never output explanatory sentences or related clauses.\n- For multi-hop questions, verify each hop and the final entity/date before answering; do not return intermediate facts or publication names.\n- For numeric questions, copy the exact requested figure from context as digits only; never compute, round, or substitute a nearby number.\n- For entity/term questions, return the specific requested answer, not a broader category, definition, list, or explanatory clause.\n- Return only the requested answer span, stripped of sentence wrappers; choose the specific entity/term asked, not a related broader or adjacent fact.\n- For arithmetic questions, compute the requested value and output digits only, with no commas, units, explanation, or full sentence.\n\nTask-specific rule (drop): Minimal span only: entities/teams/persons only; numbers as digits with no commas; compute difference/sum if asked; never full sentence or list."
+        }
+      }
+    },
+    {
+      "domain": "grounding",
+      "seed": 44,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.136,
+        "web_qa": 0.088
+      },
+      "domain_mean_percent": 11.200000000000001,
+      "timing": {
+        "prompt_evolution_sec": 75.00327601190656,
+        "distill_sec": 155.50972113618627,
+        "end_to_end_train_sec": 243.71098749805242,
+        "eval_sec": 37.6133144707419
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 2,
+            "text": "For comparison questions, return the winning option/entity exactly, not Yes/No or a supporting sentence.",
+            "helpful": 21,
+            "harmful": 19
+          },
+          {
+            "id": 1,
+            "text": "Answer with the shortest exact span from the context that directly answers the question; never return a full explanatory sentence.",
+            "helpful": 21,
+            "harmful": 19
+          },
+          {
+            "id": 8,
+            "text": "For name/path/place answers, copy the exact context phrase, preserving multiword names and birth names; do not normalize to a shorter synonym, stage name, code, or sentence.",
+            "helpful": 9,
+            "harmful": 11
+          },
+          {
+            "id": 7,
+            "text": "For list/quantity/percentage/rank questions, match the requested answer type exactly: full list, number+unit, or ordinal label; never substitute a sentence or different statistic.",
+            "helpful": 9,
+            "harmful": 11
+          },
+          {
+            "id": 4,
+            "text": "For multi-hop questions, answer only the final requested entity, not an intermediate title, author, film, or alias unless context uses it.",
+            "helpful": 14,
+            "harmful": 16
+          },
+          {
+            "id": 3,
+            "text": "Copy the exact answer wording from context verbatim; never paraphrase, expand, add prefixes such as 'The answer is', or answer 'None of the above'.",
+            "helpful": 14,
+            "harmful": 16
+          }
+        ],
+        "task_hints": {
+          "squad": "Answer with exact shortest span from context; for battle/role/entity questions use the named place/person/title only, never a full explanatory sentence.",
+          "hotpot_qa": "Resolve all hops and question constraints (date, nationality, role) to final entity; never stop at intermediate title, city, director, or alias.",
+          "trivia_qa": "Output exact named answer; for founder/commissioner answer person name only; for historical/alternate names use context term matching period, not similar modern name.",
+          "drop": "Match exact requested statistic type/unit; for scores/yardage/rankings return only the asked number/ordinal/label, not a related stat or sentence."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        },
+        "solved_pool": {
+          "squad": [
+            {
+              "question": "Context: Sometime after the publication of the Eclogues (probably before 37 BC), Virgil became part of the circle of Maecenas, Octavian's capable agent d'affaires who sought to counter sympathy for Antony among the leadi",
+              "answer": "Horace"
+            },
+            {
+              "question": "Context: Innocent gave some dispensations as the crisis progressed. Monastic communities were allowed to celebrate Mass in private from 1209 onwards, and late in 1212 the Holy Viaticum for the dying was authorised. The r",
+              "answer": "French invasion"
+            }
+          ],
+          "hotpot_qa": [
+            {
+              "question": "Context: How to Save a Life: \"How to Save a Life\" is a song by American pop rock band The Fray. It was released as the second single from their debut studio album of the same name. The song is one of the band's most popu",
+              "answer": "4.7 million"
+            },
+            {
+              "question": "Context: Lois McMaster Bujold: Lois McMaster Bujold ( ; born November 2, 1949) is an American speculative fiction writer. She is one of the most acclaimed writers in her field, having won the Hugo Award for best novel fo",
+              "answer": "Lavie Tidhar"
+            }
+          ],
+          "trivia_qa": [
+            {
+              "question": "Context: Patrick David Newell (27 March 1932 – 22 July 1988)  was a British actor known for his large size.  He was educated at Taunton School and completed his National Service, where a fellow recruit was Michael Caine,",
+              "answer": "Mother"
+            },
+            {
+              "question": "Context: RoboCop is a 1987 American cyberpunk  action film directed by Paul Verhoeven and written by Edward Neumeier and Michael Miner. The film stars Peter Weller, Nancy Allen, Dan O'Herlihy, Kurtwood Smith, Miguel Ferr",
+              "answer": "Detroit"
+            }
+          ],
+          "drop": [
+            {
+              "question": "Context: Prior to 1873, the silver dollar circulated in many parts of the world, with a value in relation to the British gold British sovereign coin of roughly $1  4s 2d (21p approx). As a result of the decision of the G",
+              "answer": "gold dollars"
+            },
+            {
+              "question": "Context: After the Bills punted on their opening drive, the Patriots drove 48 yards to the Bills 25 and Gostkowski was good on a 43-yard field goal. On the second play of the Bills next drive, Fitzpatrick was strip-sacke",
+              "answer": "1"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "squad": "You are a helpful assistant.\n\nGuidelines:\n- For comparison questions, return the winning option/entity exactly, not Yes/No or a supporting sentence.\n- Answer with the shortest exact span from the context that directly answers the question; never return a full explanatory sentence.\n- For name/path/place answers, copy the exact context phrase, preserving multiword names and birth names; do not normalize to a shorter synonym, stage name, code, or sentence.\n- For list/quantity/percentage/rank questions, match the requested answer type exactly: full list, number+unit, or ordinal label; never substitute a sentence or different statistic.\n- For multi-hop questions, answer only the final requested entity, not an intermediate title, author, film, or alias unless context uses it.\n- Copy the exact answer wording from context verbatim; never paraphrase, expand, add prefixes such as 'The answer is', or answer 'None of the above'.\n\nTask-specific rule (squad): Answer with exact shortest span from context; for battle/role/entity questions use the named place/person/title only, never a full explanatory sentence.",
+          "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- For comparison questions, return the winning option/entity exactly, not Yes/No or a supporting sentence.\n- Answer with the shortest exact span from the context that directly answers the question; never return a full explanatory sentence.\n- For name/path/place answers, copy the exact context phrase, preserving multiword names and birth names; do not normalize to a shorter synonym, stage name, code, or sentence.\n- For list/quantity/percentage/rank questions, match the requested answer type exactly: full list, number+unit, or ordinal label; never substitute a sentence or different statistic.\n- For multi-hop questions, answer only the final requested entity, not an intermediate title, author, film, or alias unless context uses it.\n- Copy the exact answer wording from context verbatim; never paraphrase, expand, add prefixes such as 'The answer is', or answer 'None of the above'.\n\nTask-specific rule (hotpot_qa): Resolve all hops and question constraints (date, nationality, role) to final entity; never stop at intermediate title, city, director, or alias.",
+          "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- For comparison questions, return the winning option/entity exactly, not Yes/No or a supporting sentence.\n- Answer with the shortest exact span from the context that directly answers the question; never return a full explanatory sentence.\n- For name/path/place answers, copy the exact context phrase, preserving multiword names and birth names; do not normalize to a shorter synonym, stage name, code, or sentence.\n- For list/quantity/percentage/rank questions, match the requested answer type exactly: full list, number+unit, or ordinal label; never substitute a sentence or different statistic.\n- For multi-hop questions, answer only the final requested entity, not an intermediate title, author, film, or alias unless context uses it.\n- Copy the exact answer wording from context verbatim; never paraphrase, expand, add prefixes such as 'The answer is', or answer 'None of the above'.\n\nTask-specific rule (trivia_qa): Output exact named answer; for founder/commissioner answer person name only; for historical/alternate names use context term matching period, not similar modern name.",
+          "drop": "You are a helpful assistant.\n\nGuidelines:\n- For comparison questions, return the winning option/entity exactly, not Yes/No or a supporting sentence.\n- Answer with the shortest exact span from the context that directly answers the question; never return a full explanatory sentence.\n- For name/path/place answers, copy the exact context phrase, preserving multiword names and birth names; do not normalize to a shorter synonym, stage name, code, or sentence.\n- For list/quantity/percentage/rank questions, match the requested answer type exactly: full list, number+unit, or ordinal label; never substitute a sentence or different statistic.\n- For multi-hop questions, answer only the final requested entity, not an intermediate title, author, film, or alias unless context uses it.\n- Copy the exact answer wording from context verbatim; never paraphrase, expand, add prefixes such as 'The answer is', or answer 'None of the above'.\n\nTask-specific rule (drop): Match exact requested statistic type/unit; for scores/yardage/rankings return only the asked number/ordinal/label, not a related stat or sentence."
+        }
+      }
+    }
+  ]
+}

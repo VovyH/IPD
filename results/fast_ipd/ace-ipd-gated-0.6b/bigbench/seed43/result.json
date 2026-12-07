@@ -1,0 +1,61 @@
+{
+  "domain": "bigbench",
+  "seed": 43,
+  "K": 10,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "object_counting": 0.34,
+    "reasoning_colored_objects": 0.49,
+    "epistemic": 0.555
+  },
+  "domain_mean_percent": 46.166666666666664,
+  "timing": {
+    "prompt_evolution_sec": 42.23621352389455,
+    "distill_sec": 152.55046325502917,
+    "end_to_end_train_sec": 197.13783926796168,
+    "eval_sec": 19.7927191038616
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Ensure all answers are correctly formatted with the exact required syntax (e.g., <answer>...</answer>).",
+        "helpful": 8,
+        "harmful": 2
+      },
+      {
+        "id": 2,
+        "text": "Verify that all logical deductions are based on the provided constraints and eliminate any assumptions.",
+        "helpful": 8,
+        "harmful": 2
+      },
+      {
+        "id": 3,
+        "text": "Ensure all logical deductions strictly follow the given constraints without introducing external assumptions.",
+        "helpful": 1,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "Verify that answers strictly adhere to the required format and match the exact expected syntax.",
+        "helpful": 1,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "logic_grid_puzzle": "Use the grid to systematically eliminate options and identify the correct position based on all constraints.",
+      "tracking_shuffled_objects": "Track each object's movement step-by-step and ensure all swaps are accurately recorded.",
+      "logical_deduction": "Carefully analyze the sequence of statements and use elimination to determine the correct order.",
+      "temporal_sequences": "Identify overlapping time intervals and determine the most plausible time frame based on all given events."
+    },
+    "solved_counts": {
+      "logic_grid_puzzle": 2,
+      "tracking_shuffled_objects": 2,
+      "logical_deduction": 2,
+      "temporal_sequences": 2
+    }
+  }
+}

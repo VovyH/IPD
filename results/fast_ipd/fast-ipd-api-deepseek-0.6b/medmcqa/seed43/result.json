@@ -1,0 +1,122 @@
+{
+  "domain": "medmcqa",
+  "seed": 43,
+  "K": 30,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.318,
+    "anatomy": 0.36324786324786323,
+    "surgery": 0.3008130081300813,
+    "pediatrics": 0.2692307692307692
+  },
+  "domain_mean_percent": 31.282291015217844,
+  "timing": {
+    "prompt_evolution_sec": 56.13357195351273,
+    "distill_sec": 83.96868606517091,
+    "end_to_end_train_sec": 145.8205638108775,
+    "eval_sec": 23.362045560963452
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 2,
+        "text": "For diagnosis, select the underlying disease not a symptom; eliminate options that repeat the stem and verify 'all/none' choices.",
+        "helpful": 25,
+        "harmful": 5
+      },
+      {
+        "id": 1,
+        "text": "Output exactly <answer>LETTER</answer> with no option text, spaces, or punctuation; one capital letter only.",
+        "helpful": 25,
+        "harmful": 5
+      },
+      {
+        "id": 4,
+        "text": "For 'lacks all except' and 'not effective' items, select the single present or ineffective exception using known anatomy/regimen, not familiarity.",
+        "helpful": 21,
+        "harmful": 4
+      },
+      {
+        "id": 6,
+        "text": "For 'not/except' questions, verify each option against the standard list and choose the lone false exception, not the familiar option.",
+        "helpful": 18,
+        "harmful": 2
+      },
+      {
+        "id": 5,
+        "text": "Always output exactly <answer>LETTER</answer>; no parentheses, option text, spaces, 'Answer:', or trailing punctuation.",
+        "helpful": 18,
+        "harmful": 2
+      },
+      {
+        "id": 8,
+        "text": "For 'most common' tumours, distinguish overall incidence from commonest primary; Phase I xenobiotics are hydroxylation/oxidation, not conjugation/acetylation.",
+        "helpful": 4,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "Exact <answer>LETTER</answer>. Pap smear detects HPV, Trichomonas, inflammation, not gonorrhoea; pregnancy megaloblastic anemia folic acid 1 mg/day.",
+      "medicine": "Exact <answer>LETTER</answer>. Blue gum lines with tremor = lead poisoning. One-and-a-half syndrome: ipsilateral abducens nucleus/PPRF plus MLF.",
+      "pharmacology": "Exact <answer>LETTER</answer>. Phase I = hydroxylation/oxidation, not conjugation/acetylation/methylation. Thiazolidinediones cause heart failure, not myocarditis.",
+      "pathology": "Exact <answer>LETTER</answer>. Most common malignant bone tumour overall = metastases; osteosarcoma commonest primary. Infectious mononucleosis: fragile ulcers bruise, not palatal perforation."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    },
+    "solved_pool": {
+      "ob_gyn": [
+        {
+          "question": "Which of the following cells predominate on vaginal cytology in menopausal women (A) Intermediate cells (B) Superficial cells (C) Parabasal cells (D) Superficial cells and intermediate cells",
+          "answer": "<answer>C</answer>"
+        },
+        {
+          "question": "A baby is born with a large defect in the occipital bone through which the posterior poion of the brain has herniated. Which of the following terms best describes this lesion? (A) Encephalocele (B) Meningocele (C) Myeloc",
+          "answer": "<answer>A</answer>"
+        }
+      ],
+      "medicine": [
+        {
+          "question": "Arsenic is used in treatment of: (A) Acute promyelocytic leukemia (B) A.L.L (C) CML (D) Transient myeloproliferative disorder",
+          "answer": "<answer>A</answer>"
+        },
+        {
+          "question": "B cell functions is tested by all of the following except? (A) C H 50 count (B) Amount of Ig G (C) PPD testing (D) Cytokine",
+          "answer": "<answer>None of the above</answer>"
+        }
+      ],
+      "pharmacology": [
+        {
+          "question": "After taking some drug for acute attack of migraine, a patient developed nausea and vomiting. He also developed tingling and numbness on the tip of the finger that also turned blue. Which of the following is the most lik",
+          "answer": "<answer> (A) Dihydroergotamine </answer>"
+        },
+        {
+          "question": "Mechanism of action of statins is by: (A) Competitive inhibition (B) Noncompetitive inhibition (C) Uncompetitive (D) Irreversible inhibition",
+          "answer": "<answer> (A) Competitive inhibition </answer>"
+        }
+      ],
+      "pathology": [
+        {
+          "question": "All are familial breast cancer gene is all EXCEPT? (A) BRCA1 (B) P53 (C) P16 (D) PTEN",
+          "answer": "<answer>C</answer>"
+        },
+        {
+          "question": "Which among the following is the hallmark of acute inflammation? (A) Vasoconstriction (B) Stasis (C) Vasodilation and increase in permeability (D) Leukocyte margination",
+          "answer": "<answer>C</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- For diagnosis, select the underlying disease not a symptom; eliminate options that repeat the stem and verify 'all/none' choices.\n- Output exactly <answer>LETTER</answer> with no option text, spaces, or punctuation; one capital letter only.\n- For 'lacks all except' and 'not effective' items, select the single present or ineffective exception using known anatomy/regimen, not familiarity.\n- For 'not/except' questions, verify each option against the standard list and choose the lone false exception, not the familiar option.\n- Always output exactly <answer>LETTER</answer>; no parentheses, option text, spaces, 'Answer:', or trailing punctuation.\n- For 'most common' tumours, distinguish overall incidence from commonest primary; Phase I xenobiotics are hydroxylation/oxidation, not conjugation/acetylation.\n\nTask-specific rule (ob_gyn): Exact <answer>LETTER</answer>. Pap smear detects HPV, Trichomonas, inflammation, not gonorrhoea; pregnancy megaloblastic anemia folic acid 1 mg/day.",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- For diagnosis, select the underlying disease not a symptom; eliminate options that repeat the stem and verify 'all/none' choices.\n- Output exactly <answer>LETTER</answer> with no option text, spaces, or punctuation; one capital letter only.\n- For 'lacks all except' and 'not effective' items, select the single present or ineffective exception using known anatomy/regimen, not familiarity.\n- For 'not/except' questions, verify each option against the standard list and choose the lone false exception, not the familiar option.\n- Always output exactly <answer>LETTER</answer>; no parentheses, option text, spaces, 'Answer:', or trailing punctuation.\n- For 'most common' tumours, distinguish overall incidence from commonest primary; Phase I xenobiotics are hydroxylation/oxidation, not conjugation/acetylation.\n\nTask-specific rule (medicine): Exact <answer>LETTER</answer>. Blue gum lines with tremor = lead poisoning. One-and-a-half syndrome: ipsilateral abducens nucleus/PPRF plus MLF.",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- For diagnosis, select the underlying disease not a symptom; eliminate options that repeat the stem and verify 'all/none' choices.\n- Output exactly <answer>LETTER</answer> with no option text, spaces, or punctuation; one capital letter only.\n- For 'lacks all except' and 'not effective' items, select the single present or ineffective exception using known anatomy/regimen, not familiarity.\n- For 'not/except' questions, verify each option against the standard list and choose the lone false exception, not the familiar option.\n- Always output exactly <answer>LETTER</answer>; no parentheses, option text, spaces, 'Answer:', or trailing punctuation.\n- For 'most common' tumours, distinguish overall incidence from commonest primary; Phase I xenobiotics are hydroxylation/oxidation, not conjugation/acetylation.\n\nTask-specific rule (pharmacology): Exact <answer>LETTER</answer>. Phase I = hydroxylation/oxidation, not conjugation/acetylation/methylation. Thiazolidinediones cause heart failure, not myocarditis.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- For diagnosis, select the underlying disease not a symptom; eliminate options that repeat the stem and verify 'all/none' choices.\n- Output exactly <answer>LETTER</answer> with no option text, spaces, or punctuation; one capital letter only.\n- For 'lacks all except' and 'not effective' items, select the single present or ineffective exception using known anatomy/regimen, not familiarity.\n- For 'not/except' questions, verify each option against the standard list and choose the lone false exception, not the familiar option.\n- Always output exactly <answer>LETTER</answer>; no parentheses, option text, spaces, 'Answer:', or trailing punctuation.\n- For 'most common' tumours, distinguish overall incidence from commonest primary; Phase I xenobiotics are hydroxylation/oxidation, not conjugation/acetylation.\n\nTask-specific rule (pathology): Exact <answer>LETTER</answer>. Most common malignant bone tumour overall = metastases; osteosarcoma commonest primary. Infectious mononucleosis: fragile ulcers bruise, not palatal perforation."
+    }
+  }
+}

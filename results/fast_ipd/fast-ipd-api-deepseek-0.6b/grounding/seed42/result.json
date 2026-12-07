@@ -1,0 +1,96 @@
+{
+  "domain": "grounding",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "natural_questions": 0.122,
+    "web_qa": 0.074
+  },
+  "domain_mean_percent": 9.8,
+  "timing": {
+    "prompt_evolution_sec": 51.585094733629376,
+    "distill_sec": 193.8388141952455,
+    "end_to_end_train_sec": 257.1712606321089,
+    "eval_sec": 30.262775384820998
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Return only the minimal answer span copied exactly from the context; no prefixes, explanations, or extra words.",
+        "helpful": 2,
+        "harmful": 3
+      },
+      {
+        "id": 2,
+        "text": "Verify the answer against every constraint in the question (entity, date, unit) before answering; never truncate suffixes.",
+        "helpful": 2,
+        "harmful": 3
+      }
+    ],
+    "task_hints": {
+      "squad": "Extract the shortest exact substring as the answer; drop leading context words and never prefix with explanation.",
+      "hotpot_qa": "Cross-check every hop in the question across all documents; output the specific entity or date matching all constraints.",
+      "trivia_qa": "Output only the named entity (person, title, film) with exact spelling; no sentences or descriptions.",
+      "drop": "Answer with the minimal span including full qualifiers and units (e.g., '2nd Squadron'); never truncate."
+    },
+    "solved_counts": {
+      "squad": 2,
+      "hotpot_qa": 2,
+      "trivia_qa": 2,
+      "drop": 2
+    },
+    "solved_pool": {
+      "squad": [
+        {
+          "question": "Context: In New Jersey and Illinois, all death row inmates had their sentences commuted to life in prison without parole when the death penalty repeal bills were signed into law. In Maryland, Governor Martin O'Malley com",
+          "answer": "Martin O'Malley"
+        },
+        {
+          "question": "Context: In 2003, the ICZN ruled in its Opinion 2027 that if wild animals and their domesticated derivatives are regarded as one species, then the scientific name of that species is the scientific name of the wild animal",
+          "answer": "Canis familiaris"
+        }
+      ],
+      "hotpot_qa": [
+        {
+          "question": "Context: Roden Cutler: Sir Arthur Roden Cutler, {'1': \", '2': \", '3': \", '4': \"} (24 May 1916 – 21 February 2002), known as Sir Roden Cutler, was an Australian diplomat, the longest serving Governor of New South Wales an",
+          "answer": "2011"
+        },
+        {
+          "question": "Context: 4th Infantry Regiment (Imperial Japanese Army): The 4th Infantry Regiment was an infantry regiment in the Imperial Japanese Army. The regiment was attached to the 2nd Division. The regiment was raised at Sendai",
+          "answer": "The Second Sino-Japanese War."
+        }
+      ],
+      "trivia_qa": [
+        {
+          "question": "Context: Prince Andrew, Duke of York,  (Andrew Albert Christian Edward, born 19 February 1960), is the second son and third child of Queen Elizabeth II and Prince Philip, Duke of Edinburgh. At the time of his birth, he w",
+          "answer": "Sarah Ferguson"
+        },
+        {
+          "question": "Context: Colin \"Trigger\" Ball is a fictional character in the popular BBC sitcom Only Fools and Horses and its prequel Rock & Chips. He was played by Roger Lloyd-Pack in Only Fools and Horses and Lewis Osbourne in Rock &",
+          "answer": "Roger Lloyd-Pack"
+        }
+      ],
+      "drop": [
+        {
+          "question": "Context: The Rams 8th game was an NFC duel with the Panthers inside their dome. In the second quarter the Rams took the lead as kicker Josh Brown nailed a 33-yard field goal. This was followed by QB Sam Bradford completi",
+          "answer": "44"
+        },
+        {
+          "question": "Context: Coming off their hotly contested road win over the Lions, the Vikings flew to the desert for a Week 15 duel with the newly crowned NFC West champion Arizona Cardinals. Early in the first quarter, the Vikings got",
+          "answer": "2"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "squad": "You are a helpful assistant.\n\nGuidelines:\n- Return only the minimal answer span copied exactly from the context; no prefixes, explanations, or extra words.\n- Verify the answer against every constraint in the question (entity, date, unit) before answering; never truncate suffixes.\n\nTask-specific rule (squad): Extract the shortest exact substring as the answer; drop leading context words and never prefix with explanation.",
+      "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Return only the minimal answer span copied exactly from the context; no prefixes, explanations, or extra words.\n- Verify the answer against every constraint in the question (entity, date, unit) before answering; never truncate suffixes.\n\nTask-specific rule (hotpot_qa): Cross-check every hop in the question across all documents; output the specific entity or date matching all constraints.",
+      "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Return only the minimal answer span copied exactly from the context; no prefixes, explanations, or extra words.\n- Verify the answer against every constraint in the question (entity, date, unit) before answering; never truncate suffixes.\n\nTask-specific rule (trivia_qa): Output only the named entity (person, title, film) with exact spelling; no sentences or descriptions.",
+      "drop": "You are a helpful assistant.\n\nGuidelines:\n- Return only the minimal answer span copied exactly from the context; no prefixes, explanations, or extra words.\n- Verify the answer against every constraint in the question (entity, date, unit) before answering; never truncate suffixes.\n\nTask-specific rule (drop): Answer with the minimal span including full qualifiers and units (e.g., '2nd Squadron'); never truncate."
+    }
+  }
+}

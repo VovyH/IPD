@@ -1,0 +1,353 @@
+{
+  "domain": "amazon",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 74.84444444444445,
+  "std_percent": 0.6049181150584981,
+  "mean_e2e_train_min": 3.03598733118787,
+  "per_seed": [
+    {
+      "domain": "amazon",
+      "seed": 42,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.758,
+        "pet": 0.714,
+        "sports": 0.754
+      },
+      "domain_mean_percent": 74.2,
+      "timing": {
+        "prompt_evolution_sec": 73.3425696999766,
+        "distill_sec": 99.40977980662137,
+        "end_to_end_train_sec": 179.0583036588505,
+        "eval_sec": 39.93055360391736
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.",
+            "helpful": 17,
+            "harmful": 3
+          },
+          {
+            "id": 2,
+            "text": "Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.",
+            "helpful": 17,
+            "harmful": 3
+          },
+          {
+            "id": 3,
+            "text": "Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.",
+            "helpful": 0,
+            "harmful": 1
+          },
+          {
+            "id": 4,
+            "text": "Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.",
+            "helpful": 0,
+            "harmful": 1
+          }
+        ],
+        "task_hints": {
+          "beauty": "Minor filing or fit issues are outweighed by enthusiasm and easy fixes; clear love supports 5. Output one digit only.",
+          "game": "Clear enjoyment or recommendation supports 5 even without technical comparison; no criticism with positive usage warrants 5. Output one digit only.",
+          "baby": "Do not over-penalize thickness or preference when the item is soft, usable, and positively described; reserve low ratings for rejection or defects.",
+          "office": "Balance praise with inconveniences; 'pretty good' plus a notable drawback is typically 4, while strong unqualified praise may be 5. Output one digit."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: I will post a picture later but the salon I work for wants to use it because it is so good! text: It works so well. I will post a picture later but the salon I work for wants to use it because it is so good!",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: She loved it! There's a lot of storage and a ... text: Purchased this Caboodle for my 11 year old niece.  She loved it!  There's a lot of storage and a mirror inside.  Perfect to store all of her makeup and other",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: It is an interactive movie text: I will start out with the apparently heretical statement that I was not a fan of the earlier final fantasy games. I am a big RPG fan, but please don't shoot, maim or otherwise atta",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Space saver and really good layout. text: These can get hot when in use for a long time. My son is super happy with this. It has to store games and charge remotes. I really like this as it helps with space.",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: Very nice gift for a baby shower text: I bought this for my niece's baby shower. It is a very nice baby shower gift. I can't comment completely on the sturdiness. If she runs into any issues I will update.",
+              "answer": "<answer>4</answer>"
+            },
+            {
+              "question": "title: Great Design for Baby Changing Station text: New baby, this Ubbi Diaper Storage Caddy and Changing Mat is the perfect changing station for parents, grandparents, and babysitters. Diapers, Wipes, Changing Mat and a",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: Perfect For Transferring My Recipes Into text: I have a really nice recipe book.  The problem is that it is falling apart.  I wanted to find a good solid book to put my recipes into, and this is it.<br /><br />COV",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Great Christmas Cards! text: Look super clean and love the different patterns!",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.\n- Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.\n- Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.\n- Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.\n\nTask-specific rule (beauty): Minor filing or fit issues are outweighed by enthusiasm and easy fixes; clear love supports 5. Output one digit only.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.\n- Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.\n- Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.\n- Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.\n\nTask-specific rule (game): Clear enjoyment or recommendation supports 5 even without technical comparison; no criticism with positive usage warrants 5. Output one digit only.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.\n- Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.\n- Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.\n- Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.\n\nTask-specific rule (baby): Do not over-penalize thickness or preference when the item is soft, usable, and positively described; reserve low ratings for rejection or defects.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Infer a single overall sentiment rating from 1 (most negative) to 5 (most positive), weighing the review’s final outcome over isolated positive details.\n- Output only the numeric rating 1, 2, 3, 4, or 5; never include explanations, labels, punctuation, or extra text.\n- Map mixed reviews by final verdict and purchase outcome; minor drawbacks with clear enjoyment can still merit 5, while severe defects or rejection lower the rating.\n- Convert the decision to one bare digit from 1–5; never output reasoning, tags, quotes, labels, punctuation, or extra text.\n\nTask-specific rule (office): Balance praise with inconveniences; 'pretty good' plus a notable drawback is typically 4, while strong unqualified praise may be 5. Output one digit."
+        }
+      }
+    },
+    {
+      "domain": "amazon",
+      "seed": 43,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.768,
+        "pet": 0.72,
+        "sports": 0.76
+      },
+      "domain_mean_percent": 74.93333333333332,
+      "timing": {
+        "prompt_evolution_sec": 72.9771197126247,
+        "distill_sec": 108.74345270637423,
+        "end_to_end_train_sec": 187.0160784921609,
+        "eval_sec": 39.98100381810218
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.",
+            "helpful": 18,
+            "harmful": 2
+          },
+          {
+            "id": 2,
+            "text": "Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.",
+            "helpful": 18,
+            "harmful": 2
+          },
+          {
+            "id": 3,
+            "text": "Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.",
+            "helpful": 8,
+            "harmful": 2
+          },
+          {
+            "id": 4,
+            "text": "Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.",
+            "helpful": 8,
+            "harmful": 2
+          },
+          {
+            "id": 5,
+            "text": "Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.",
+            "helpful": 1,
+            "harmful": 0
+          },
+          {
+            "id": 6,
+            "text": "Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.",
+            "helpful": 1,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Do not over-penalize isolated thinness or size complaints when overall satisfaction is positive; output exactly one integer 1-5.",
+          "game": "Enthusiastic enjoyment and successful use merit 5; humorous or minor downsides do not lower the rating materially; output exactly one integer 1-5.",
+          "baby": "Positive fit, quality, and wash results support 5; age-range limits or minor softness differences are not material; output exactly one integer 1-5.",
+          "office": "Strong performance with a personal preference or incidental date issue usually merits 4; reserve lower ratings for material dissatisfaction; output exactly one integer 1-5."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: Versatile and easy to use text: The wands are very easy to use. The different shapes are excellent for use on different parts of the face and neck in my practice.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Very Hydrating text: This serum is a milky looking, thin serum that goes on easily and absorbs quickly.  After applying, my skin looks hydrated but a bit shiny, probably a result of the squalane.<br /><br />The se",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: Wireless controller text: Great buy for my boys! They love having an extra wireless  controller.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Havit RGB Wired Gaming Keyboard text: Love the keyboard, night website browsing great 👍🏽after awhile it stops lighting up and typing keys isn't good.",
+              "answer": "<answer>3</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: Well made in America. A good value. text: Going on it's second year of guarding the entry to my front porch year around, still working and still looking good. It is a little tricky to get used to latching and unla",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: all purpose family wipes text: For four years, we've had a subscription for Huggies natural wipes. We've used them to wipe off soiled bottoms, unicorns painted on faces and sandy hands before eating and so forth.<",
+              "answer": "<answer>5</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: Love Wraping with These! text: I love these!  Using a wrist dispenser makes wrapping lots of presents so much easier.  At Christmas or for birthdays this dispenser is indispensable!  LOL.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Four Stars text: Nice cart...good for many uses...paperwork, crafts...etc",
+              "answer": "<answer>4</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.\n- Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.\n- Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.\n- Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.\n- Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.\n- Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.\n\nTask-specific rule (beauty): Do not over-penalize isolated thinness or size complaints when overall satisfaction is positive; output exactly one integer 1-5.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.\n- Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.\n- Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.\n- Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.\n- Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.\n- Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.\n\nTask-specific rule (game): Enthusiastic enjoyment and successful use merit 5; humorous or minor downsides do not lower the rating materially; output exactly one integer 1-5.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.\n- Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.\n- Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.\n- Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.\n- Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.\n- Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.\n\nTask-specific rule (baby): Positive fit, quality, and wash results support 5; age-range limits or minor softness differences are not material; output exactly one integer 1-5.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Infer the review's overall star rating from sentiment, balancing praise with complaints and avoiding unsupported assumptions.\n- Output only the single integer rating 1-5; never include explanations, labels, tags, or surrounding text.\n- Use the full review, not title-only sentiment; explicit limitations or dissatisfaction should reduce the rating when material.\n- Return the calibrated integer immediately, with no reasoning, markup, XML tags, or surrounding characters.\n- Treat minor preferences, cosmetic differences, narrow intended-use limits, or harmless quirks as non-material; strong overall satisfaction can still merit 5.\n- Use explicit successful performance, fit, durability, and enthusiasm as strong 5-star evidence; reduce ratings only for material dissatisfaction or unmet expectations.\n\nTask-specific rule (office): Strong performance with a personal preference or incidental date issue usually merits 4; reserve lower ratings for material dissatisfaction; output exactly one integer 1-5."
+        }
+      }
+    },
+    {
+      "domain": "amazon",
+      "seed": 44,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "electronics": 0.774,
+        "pet": 0.724,
+        "sports": 0.764
+      },
+      "domain_mean_percent": 75.4,
+      "timing": {
+        "prompt_evolution_sec": 72.34766302304342,
+        "distill_sec": 101.77751857461408,
+        "end_to_end_train_sec": 180.4033374628052,
+        "eval_sec": 40.40251091867685
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 3,
+            "text": "Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).",
+            "helpful": 1,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.",
+            "helpful": 1,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "beauty": "Honor explicit stars; enthusiastic successful use is 5 unless concrete dissatisfaction appears. Output one bare integer only.",
+          "game": "Honor explicit title ratings first; strong enjoyment or praise is 5. Output one bare integer, never tags or explanations.",
+          "baby": "Separate incidental safety/context concerns from product performance; mixed approval and criticism usually indicates 3–4. Output one bare integer.",
+          "office": "Honor explicit star titles; enthusiastic satisfaction is 5, while merely adequate performance is 4. Output one bare integer only."
+        },
+        "solved_counts": {
+          "beauty": 2,
+          "game": 2,
+          "baby": 2,
+          "office": 2
+        },
+        "solved_pool": {
+          "beauty": [
+            {
+              "question": "title: Causes Irritation, dryness, and redness on my skin text: At first, I though the combination with my primer  and this product caused the irritation, So, I started using it without any other product, to see what tri",
+              "answer": "<answer>1</answer>"
+            },
+            {
+              "question": "title: Don't waste your money......not worth it. text: Not overly impressed with this shampoo.  Would not purchase it again.  I would like to return, but not sure since there were 2-3 applications used if it can be retur",
+              "answer": "<answer>2</answer>"
+            }
+          ],
+          "game": [
+            {
+              "question": "title: Ah...Nostalgia.... text: This is the title that started it all.  Very engaging campaign and story line.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: yeah...it's okay text: If you have a child that is really super interested in polar bears and other arctic animals, this might be a good choice. I actually thought the game was kind of repetitive and boring. After",
+              "answer": "<answer>3</answer>"
+            }
+          ],
+          "baby": [
+            {
+              "question": "title: Sleep saver text: This is a lifesaver with twins! Helps keep hands and feet swaddled so they are waking themselves up and then waking up their sibling.",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: Not as described, it’s tiny text: Seller is impossible to work with, the quality and description is off. The paper the sticker is on maybe what I ordered but the actual decal is much smaller.",
+              "answer": "<answer>1</answer>"
+            }
+          ],
+          "office": [
+            {
+              "question": "title: nice plastic, cute design text: With the kids finally doing in-person instruction at school this year, it was time for some belated school shopping.  Tape, staplers, pencil lead, etc.<br /><br />The deli mini stap",
+              "answer": "<answer>5</answer>"
+            },
+            {
+              "question": "title: works great! text: I picked this up for a classroom and got colored chalk, kids love it and so easy to clean.",
+              "answer": "<answer>5</answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.\n- Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.\n- Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).\n- Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.\n\nTask-specific rule (beauty): Honor explicit stars; enthusiastic successful use is 5 unless concrete dissatisfaction appears. Output one bare integer only.",
+          "game": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.\n- Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.\n- Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).\n- Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.\n\nTask-specific rule (game): Honor explicit title ratings first; strong enjoyment or praise is 5. Output one bare integer, never tags or explanations.",
+          "baby": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.\n- Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.\n- Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).\n- Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.\n\nTask-specific rule (baby): Separate incidental safety/context concerns from product performance; mixed approval and criticism usually indicates 3–4. Output one bare integer.",
+          "office": "You are a helpful assistant.\n\nGuidelines:\n- Map explicit star-rating phrases directly (e.g., “Four Stars” = 4); otherwise infer 1–5 from overall sentiment and stated product experience.\n- Return only the single integer rating 1, 2, 3, 4, or 5—no explanation, labels, tags, or surrounding text.\n- Treat explicit star-rating wording in the title or text as decisive, overriding inferred sentiment (e.g., “Four Stars”=4, “Five Stars”=5).\n- Strongly enthusiastic praise or clearly successful product experience warrants 5 unless meaningful dissatisfaction or reservations are stated; mixed praise and criticism warrants 3–4.\n\nTask-specific rule (office): Honor explicit star titles; enthusiastic satisfaction is 5, while merely adequate performance is 4. Output one bare integer only."
+        }
+      }
+    }
+  ]
+}

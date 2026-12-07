@@ -1,0 +1,338 @@
+{
+  "domain": "grounding",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 9.866666666666667,
+  "std_percent": 0.7637626158259742,
+  "mean_e2e_train_min": 7.368207442087845,
+  "per_seed": [
+    {
+      "domain": "grounding",
+      "seed": 42,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.122,
+        "web_qa": 0.072
+      },
+      "domain_mean_percent": 9.700000000000001,
+      "timing": {
+        "prompt_evolution_sec": 202.4207381522283,
+        "distill_sec": 228.59858600003645,
+        "end_to_end_train_sec": 443.3240965027362,
+        "eval_sec": 29.98413792718202
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 7,
+            "text": "Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.",
+            "helpful": 8,
+            "harmful": 7
+          },
+          {
+            "id": 8,
+            "text": "Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.",
+            "helpful": 8,
+            "harmful": 7
+          },
+          {
+            "id": 9,
+            "text": "Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.",
+            "helpful": 2,
+            "harmful": 1
+          },
+          {
+            "id": 10,
+            "text": "Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.",
+            "helpful": 2,
+            "harmful": 1
+          }
+        ],
+        "task_hints": {
+          "squad": "Identify the exact grammatical answer slot, then copy only the shortest contiguous phrase filling it; exclude leading context and explanatory clauses.",
+          "hotpot_qa": "Complete both hops and verify the final entity against the requested type; output only its shortest exact contiguous source span.",
+          "trivia_qa": "Determine whether the question asks for a title, name, term, quote, or fact, then copy only that exact contiguous phrase.",
+          "drop": "Answer the specified clause and fact type; include required head nouns such as Squadron, preserve digits and capitalization, and output one exact span."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        },
+        "solved_pool": {
+          "squad": [
+            {
+              "question": "Context: In New Jersey and Illinois, all death row inmates had their sentences commuted to life in prison without parole when the death penalty repeal bills were signed into law. In Maryland, Governor Martin O'Malley com",
+              "answer": "Martin O'Malley"
+            },
+            {
+              "question": "Context: In 2003, the ICZN ruled in its Opinion 2027 that if wild animals and their domesticated derivatives are regarded as one species, then the scientific name of that species is the scientific name of the wild animal",
+              "answer": "Canis familiaris"
+            }
+          ],
+          "hotpot_qa": [
+            {
+              "question": "Context: 4th Infantry Regiment (Imperial Japanese Army): The 4th Infantry Regiment was an infantry regiment in the Imperial Japanese Army. The regiment was attached to the 2nd Division. The regiment was raised at Sendai",
+              "answer": "The Second Sino-Japanese War."
+            },
+            {
+              "question": "Context: Battle of Nuremberg (1945): The Battle of Nuremberg was a five-day battle between the forces of the United States 7th Army on one side, and Nazi Germany and Russian Liberation Army volunteers on the other during",
+              "answer": "FG 42."
+            }
+          ],
+          "trivia_qa": [
+            {
+              "question": "Context: Prince Andrew, Duke of York,  (Andrew Albert Christian Edward, born 19 February 1960), is the second son and third child of Queen Elizabeth II and Prince Philip, Duke of Edinburgh. At the time of his birth, he w",
+              "answer": "Sarah Ferguson"
+            },
+            {
+              "question": "Context: Colin \"Trigger\" Ball is a fictional character in the popular BBC sitcom Only Fools and Horses and its prequel Rock & Chips. He was played by Roger Lloyd-Pack in Only Fools and Horses and Lewis Osbourne in Rock &",
+              "answer": "Roger Lloyd-Pack"
+            }
+          ],
+          "drop": [
+            {
+              "question": "Context: The Rams 8th game was an NFC duel with the Panthers inside their dome. In the second quarter the Rams took the lead as kicker Josh Brown nailed a 33-yard field goal. This was followed by QB Sam Bradford completi",
+              "answer": "44"
+            },
+            {
+              "question": "Context: Coming off their hotly contested road win over the Lions, the Vikings flew to the desert for a Week 15 duel with the newly crowned NFC West champion Arizona Cardinals. Early in the first quarter, the Vikings got",
+              "answer": "2"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "squad": "You are a helpful assistant.\n\nGuidelines:\n- Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.\n- Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.\n- Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.\n- Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.\n\nTask-specific rule (squad): Identify the exact grammatical answer slot, then copy only the shortest contiguous phrase filling it; exclude leading context and explanatory clauses.",
+          "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.\n- Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.\n- Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.\n- Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.\n\nTask-specific rule (hotpot_qa): Complete both hops and verify the final entity against the requested type; output only its shortest exact contiguous source span.",
+          "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.\n- Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.\n- Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.\n- Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.\n\nTask-specific rule (trivia_qa): Determine whether the question asks for a title, name, term, quote, or fact, then copy only that exact contiguous phrase.",
+          "drop": "You are a helpful assistant.\n\nGuidelines:\n- Use the question’s answer type and grammatical target as binding; reject related subjects, explanations, locations, causes, and paraphrases.\n- Return one contiguous source span only; include appositives or aliases only when needed to identify the requested entity, otherwise output the shortest exact phrase.\n- Resolve the question’s requested role before extraction: follow references and multi-hop links to the final entity or fact, ignoring nearby distractors.\n- Copy the complete minimal source phrase that fills the requested grammatical slot; retain necessary head nouns, modifiers, digits, and capitalization, without explanations or paraphrase.\n\nTask-specific rule (drop): Answer the specified clause and fact type; include required head nouns such as Squadron, preserve digits and capitalization, and output one exact span."
+        }
+      }
+    },
+    {
+      "domain": "grounding",
+      "seed": 43,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.112,
+        "web_qa": 0.072
+      },
+      "domain_mean_percent": 9.2,
+      "timing": {
+        "prompt_evolution_sec": 152.28637012513354,
+        "distill_sec": 219.2652171854861,
+        "end_to_end_train_sec": 384.9418863891624,
+        "eval_sec": 30.22878479771316
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.",
+            "helpful": 3,
+            "harmful": 2
+          },
+          {
+            "id": 2,
+            "text": "Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.",
+            "helpful": 3,
+            "harmful": 2
+          }
+        ],
+        "task_hints": {
+          "squad": "Locate the answer-bearing span in context and output only the requested entity, phrase, or value.",
+          "hotpot_qa": "Resolve the question target across context, then output only the exact short answer, not a related fact or explanation.",
+          "trivia_qa": "Disambiguate the question’s intended referent and output only its exact name or value from the evidence.",
+          "drop": "Extract the requested number or span exactly; omit calculations, labels, commentary, and trailing punctuation unless required."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        },
+        "solved_pool": {
+          "squad": [
+            {
+              "question": "Context: Israel has 18,096 kilometers (11,244 mi) of paved roads, and 2.4 million motor vehicles. The number of motor vehicles per 1,000 persons was 324, relatively low with respect to developed countries. Israel has 5,7",
+              "answer": "5,715"
+            },
+            {
+              "question": "Context: Postwar broadcast coverage was extended to Birmingham in 1949 with the opening of the Sutton Coldfield transmitting station, and by the mid-1950s most of the country was covered, transmitting a 405-line interlac",
+              "answer": "VHF"
+            }
+          ],
+          "hotpot_qa": [
+            {
+              "question": "Context: Maple Leaf Sports &amp; Entertainment: Maple Leaf Sports & Entertainment Ltd. (MLSE) is a professional sports and commercial real estate company based in Toronto, Ontario, Canada. With assets that include franch",
+              "answer": "Canada"
+            },
+            {
+              "question": "Context: Gara LaMarche: Gara LaMarche (born August 26, 1954) is the president of the Democracy Alliance, a network of liberal donors who coordinate their political giving. LaMarche previously served as president and CEO",
+              "answer": "2003"
+            }
+          ],
+          "trivia_qa": [
+            {
+              "question": "Context: Gainsborough is a town in the West Lindsey district of Lincolnshire, England. The population of the town was 18,508 at the 2011 census.  It is situated 18 mi north-west from the city and county town of Lincoln,",
+              "answer": "Lincolnshire"
+            },
+            {
+              "question": "Context: A kidney stone, also known as a renal calculus or nephrolith, is a solid piece of material which is formed in the kidneys from minerals in urine. Kidney stones typically leave the body in the urine stream, and a",
+              "answer": "Kidney stones"
+            }
+          ],
+          "drop": [
+            {
+              "question": "Context: Graduation rates among district-run schools, meanwhile, steadily increased in the ten years from 2005. In 2005, Philadelphia had a district graduation rate of 52%. This number increased to 65% in 2014, still bel",
+              "answer": "reading"
+            },
+            {
+              "question": "Context: Plymouth Colony lost close to eight percent of its adult male population and a smaller percentage of women and children to Indian warfare or other causes associated with the war.:332 Indian losses were much grea",
+              "answer": "plagues"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "squad": "You are a helpful assistant.\n\nGuidelines:\n- Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.\n- Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.\n\nTask-specific rule (squad): Locate the answer-bearing span in context and output only the requested entity, phrase, or value.",
+          "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.\n- Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.\n\nTask-specific rule (hotpot_qa): Resolve the question target across context, then output only the exact short answer, not a related fact or explanation.",
+          "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.\n- Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.\n\nTask-specific rule (trivia_qa): Disambiguate the question’s intended referent and output only its exact name or value from the evidence.",
+          "drop": "You are a helpful assistant.\n\nGuidelines:\n- Answer only what the question asks, grounding every claim in the provided context; do not substitute related entities, titles, or facts from memory.\n- Return the minimal exact answer span requested, with no explanation, sentence framing, or invented alternatives; preserve numbers and proper names precisely.\n\nTask-specific rule (drop): Extract the requested number or span exactly; omit calculations, labels, commentary, and trailing punctuation unless required."
+        }
+      }
+    },
+    {
+      "domain": "grounding",
+      "seed": 44,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "natural_questions": 0.132,
+        "web_qa": 0.082
+      },
+      "domain_mean_percent": 10.700000000000001,
+      "timing": {
+        "prompt_evolution_sec": 254.42827252484858,
+        "distill_sec": 228.10453322855756,
+        "end_to_end_train_sec": 498.0113566839136,
+        "eval_sec": 38.95925030298531
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 10,
+            "text": "For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.",
+            "helpful": 12,
+            "harmful": 8
+          },
+          {
+            "id": 9,
+            "text": "Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.",
+            "helpful": 12,
+            "harmful": 8
+          },
+          {
+            "id": 2,
+            "text": "Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).",
+            "helpful": 22,
+            "harmful": 18
+          },
+          {
+            "id": 1,
+            "text": "Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.",
+            "helpful": 22,
+            "harmful": 18
+          },
+          {
+            "id": 8,
+            "text": "For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.",
+            "helpful": 14,
+            "harmful": 11
+          },
+          {
+            "id": 7,
+            "text": "Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.",
+            "helpful": 14,
+            "harmful": 11
+          }
+        ],
+        "task_hints": {
+          "squad": "Return the exact requested span with requested units only; distinguish event dates from later dates and omit conversions or context.",
+          "hotpot_qa": "Follow both hops using the specified relation, reject distractors, and output only the final canonical entity or value.",
+          "trivia_qa": "Identify the requested person or name form from context; distinguish aliases and roles, then output only the canonical answer.",
+          "drop": "Use only explicitly referenced values, compute when required, remove currency or explanatory text unless requested, and output the target alone."
+        },
+        "solved_counts": {
+          "squad": 2,
+          "hotpot_qa": 2,
+          "trivia_qa": 2,
+          "drop": 2
+        },
+        "solved_pool": {
+          "squad": [
+            {
+              "question": "Context: The Ottoman Navy vastly contributed to the expansion of the Empire's territories on the European continent. It initiated the conquest of North Africa, with the addition of Algeria and Egypt to the Ottoman Empire",
+              "answer": "European continent"
+            },
+            {
+              "question": "Context: Innocent gave some dispensations as the crisis progressed. Monastic communities were allowed to celebrate Mass in private from 1209 onwards, and late in 1212 the Holy Viaticum for the dying was authorised. The r",
+              "answer": "French invasion"
+            }
+          ],
+          "hotpot_qa": [
+            {
+              "question": "Context: How to Save a Life: \"How to Save a Life\" is a song by American pop rock band The Fray. It was released as the second single from their debut studio album of the same name. The song is one of the band's most popu",
+              "answer": "4.7 million"
+            },
+            {
+              "question": "Context: Lois McMaster Bujold: Lois McMaster Bujold ( ; born November 2, 1949) is an American speculative fiction writer. She is one of the most acclaimed writers in her field, having won the Hugo Award for best novel fo",
+              "answer": "Lavie Tidhar."
+            }
+          ],
+          "trivia_qa": [
+            {
+              "question": "Context: Patrick David Newell (27 March 1932 – 22 July 1988)  was a British actor known for his large size.  He was educated at Taunton School and completed his National Service, where a fellow recruit was Michael Caine,",
+              "answer": "Mother"
+            },
+            {
+              "question": "Context: RoboCop is a 1987 American cyberpunk  action film directed by Paul Verhoeven and written by Edward Neumeier and Michael Miner. The film stars Peter Weller, Nancy Allen, Dan O'Herlihy, Kurtwood Smith, Miguel Ferr",
+              "answer": "Detroit, Michigan."
+            }
+          ],
+          "drop": [
+            {
+              "question": "Context: As of the 2010 United States Census, there were 1,339,532 people, 448,528 households, and 340,523 families residing in the county. The population of Nassau County was estimated by the U.S. Census to have increas",
+              "answer": "Indian"
+            },
+            {
+              "question": "Context: After the Bills punted on their opening drive, the Patriots drove 48 yards to the Bills 25 and Gostkowski was good on a 43-yard field goal. On the second play of the Bills next drive, Fitzpatrick was strip-sacke",
+              "answer": "1"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "squad": "You are a helpful assistant.\n\nGuidelines:\n- For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.\n- Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.\n- Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).\n- Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.\n- For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.\n- Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.\n\nTask-specific rule (squad): Return the exact requested span with requested units only; distinguish event dates from later dates and omit conversions or context.",
+          "hotpot_qa": "You are a helpful assistant.\n\nGuidelines:\n- For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.\n- Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.\n- Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).\n- Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.\n- For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.\n- Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.\n\nTask-specific rule (hotpot_qa): Follow both hops using the specified relation, reject distractors, and output only the final canonical entity or value.",
+          "trivia_qa": "You are a helpful assistant.\n\nGuidelines:\n- For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.\n- Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.\n- Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).\n- Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.\n- For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.\n- Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.\n\nTask-specific rule (trivia_qa): Identify the requested person or name form from context; distinguish aliases and roles, then output only the canonical answer.",
+          "drop": "You are a helpful assistant.\n\nGuidelines:\n- For lists and multi-value comparisons, include every explicitly requested item; for rankings, labels, and arithmetic, output the requested result rather than a supporting value.\n- Resolve the question’s semantic relation before copying text: return the requested canonical entity or value, including full names or labels when required, not a nearby alias or description.\n- Ground every answer in the context and resolve the question's target relation precisely (for example, office versus constitution, event date versus later date).\n- Answer only the exact entity, value, or span requested by the question; do not provide explanations, paraphrases, or related alternatives.\n- For comparison or arithmetic questions, use only the explicitly referenced values, compute the requested result, and output the resulting entity or number alone.\n- Determine the answer type and grammatical target first; reject nearby entities, descriptions, premises, and distractors even when they are contextually prominent.\n\nTask-specific rule (drop): Use only explicitly referenced values, compute when required, remove currency or explanatory text unless requested, and output the target alone."
+        }
+      }
+    }
+  ]
+}
