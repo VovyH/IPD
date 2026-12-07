@@ -1,0 +1,172 @@
+[
+  {
+    "elapsed_sec": 18.405944255180657,
+    "raw_delta": {
+      "add_rules": [
+        "For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.",
+        "When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Prioritize political entities like 'politician' and 'politicalparty' over generic types like 'organisation' or 'event'.",
+        "science": "Use precise types like 'scientist' and 'university' instead of generic ones like 'organisation' or 'misc'.",
+        "music": "Identify specific types like 'location' and 'event' for venues and seasons, avoid 'band' or 'musicalartist' when uncertain.",
+        "literature": "Use exact types like 'book', 'poem', and 'writer' over 'misc' or 'organisation' when context supports it."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Prioritize political entities like 'politician' and 'politicalparty' over generic types like 'organisation' or 'event'.",
+        "science": "Use precise types like 'scientist' and 'university' instead of generic ones like 'organisation' or 'misc'.",
+        "music": "Identify specific types like 'location' and 'event' for venues and seasons, avoid 'band' or 'musicalartist' when uncertain.",
+        "literature": "Use exact types like 'book', 'poem', and 'writer' over 'misc' or 'organisation' when context supports it."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 0,
+        "music": 0,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [],
+        "music": [],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n\nTask-specific rule (politics): Prioritize political entities like 'politician' and 'politicalparty' over generic types like 'organisation' or 'event'.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n\nTask-specific rule (science): Use precise types like 'scientist' and 'university' instead of generic ones like 'organisation' or 'misc'.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n\nTask-specific rule (music): Identify specific types like 'location' and 'event' for venues and seasons, avoid 'band' or 'musicalartist' when uncertain.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n\nTask-specific rule (literature): Use exact types like 'book', 'poem', and 'writer' over 'misc' or 'organisation' when context supports it."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0.0625,
+    "playbook_accepted": true,
+    "total_evolve_sec": 29.34525604872033
+  },
+  {
+    "elapsed_sec": 18.790555072948337,
+    "raw_delta": {
+      "add_rules": [
+        "1: For political entities, prefer 'politicalparty' over 'organisation' when context indicates a political organization.",
+        "2: In science, prioritize 'scientist' and 'university' over generic types like 'organisation' or 'misc' when context supports it."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Prioritize 'politicalparty' for political organizations, 'politician' for individuals, and 'organisation' for non-political entities.",
+        "science": "Use 'scientist', 'university', and 'award' for scientific contexts; avoid generic types like 'organisation' or 'misc' when specific types are supported.",
+        "music": "Identify 'event' for performances, 'location' for venues, and 'misc' for ambiguous terms like 'panto season'.",
+        "literature": "Use 'book', 'poem', and 'writer' when context supports it; avoid 'misc' or 'organisation' unless necessary."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.",
+          "helpful": 10,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.",
+          "helpful": 10,
+          "harmful": 0
+        },
+        {
+          "id": 3,
+          "text": "1: For political entities, prefer 'politicalparty' over 'organisation' when context indicates a political organization.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 4,
+          "text": "2: In science, prioritize 'scientist' and 'university' over generic types like 'organisation' or 'misc' when context supports it.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Prioritize 'politicalparty' for political organizations, 'politician' for individuals, and 'organisation' for non-political entities.",
+        "science": "Use 'scientist', 'university', and 'award' for scientific contexts; avoid generic types like 'organisation' or 'misc' when specific types are supported.",
+        "music": "Identify 'event' for performances, 'location' for venues, and 'misc' for ambiguous terms like 'panto season'.",
+        "literature": "Use 'book', 'poem', and 'writer' when context supports it; avoid 'misc' or 'organisation' unless necessary."
+      },
+      "solved_counts": {
+        "politics": 2,
+        "science": 1,
+        "music": 2,
+        "literature": 2
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Page returned to cabinet after the 1934 Australian federal election , when the Country Party entered",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Country Party\", \"politicalparty\"],\n    [\"United Australia Party\", \"politicalparty\"],"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Social conservatives often felt that they were being sidelined by officials in the Progressive Conser",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Social Credit Party of Canada\", \"politicalparty\"],\n    [\"Progressive Conservative Party"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "{\"entities\": [[\"Sagan\", \"person\"], [\"NASA Distinguished Public Service Medal\", \"award\"], [\"National Academy of Sciences"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Despite this , The Godfather Part III went on to gather 7 Academy A",
+            "answer": "```json\n{\"entities\": [[\"The Godfather Part III\", \"music\"], [\"Academy Award for Best Director\", \"award\"], [\"Academy Award"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The Benedictines and their offshoots ( Cistercians and Trappists am",
+            "answer": "```json\n{\"entities\": [[\"The Benedictines\", \"organisation\"], [\"Cistercians\", \"organisation\"], [\"Trappists\", \"organisation"
+          }
+        ],
+        "literature": [
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: In an article for The Atlantic , film critic Ty Burr deemed The Birth of a Nation the m",
+            "answer": "```json\n{\"entities\": [[\"The Birth of a Nation\", \"poem\"], [\"Ty Burr\", \"person\"], [\"The Atlantic\", \"magazine\"], [\"film cri"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: In 1990 , he published the last Rabbit novel , Rabbit at Rest , which won the Pulitzer",
+            "answer": "```json\n{\"entities\": [[\"Pulitzer Prize\", \"award\"], [\"National Book Critics Circle Award\", \"award\"], [\"Rabbit at Rest\", \""
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n- 1: For political entities, prefer 'politicalparty' over 'organisation' when context indicates a political organization.\n- 2: In science, prioritize 'scientist' and 'university' over generic types like 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (politics): Prioritize 'politicalparty' for political organizations, 'politician' for individuals, and 'organisation' for non-political entities.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n- 1: For political entities, prefer 'politicalparty' over 'organisation' when context indicates a political organization.\n- 2: In science, prioritize 'scientist' and 'university' over generic types like 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (science): Use 'scientist', 'university', and 'award' for scientific contexts; avoid generic types like 'organisation' or 'misc' when specific types are supported.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n- 1: For political entities, prefer 'politicalparty' over 'organisation' when context indicates a political organization.\n- 2: In science, prioritize 'scientist' and 'university' over generic types like 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (music): Identify 'event' for performances, 'location' for venues, and 'misc' for ambiguous terms like 'panto season'.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n- 1: For political entities, prefer 'politicalparty' over 'organisation' when context indicates a political organization.\n- 2: In science, prioritize 'scientist' and 'university' over generic types like 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (literature): Use 'book', 'poem', and 'writer' when context supports it; avoid 'misc' or 'organisation' unless necessary."
+      }
+    },
+    "step": 11,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0625,
+    "old_pb_acc": 0.3125,
+    "new_pb_acc": 0.25,
+    "playbook_accepted": false,
+    "total_evolve_sec": 29.952155895065516
+  }
+]

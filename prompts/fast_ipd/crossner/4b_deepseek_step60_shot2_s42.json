@@ -1,0 +1,59 @@
+{
+  "tag": "4b_deepseek_step60_shot2_s42",
+  "domain": "crossner",
+  "score_percent": 56.03,
+  "task_scores": {
+    "ai": 47.27,
+    "conll2003": 64.8
+  },
+  "rules": [
+    {
+      "id": 2,
+      "text": "Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.",
+      "helpful": 56,
+      "harmful": 4
+    },
+    {
+      "id": 1,
+      "text": "Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.",
+      "helpful": 56,
+      "harmful": 4
+    },
+    {
+      "id": 4,
+      "text": "Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.",
+      "helpful": 38,
+      "harmful": 2
+    },
+    {
+      "id": 3,
+      "text": "Emit raw JSON only; never use markdown code fences or extra text.",
+      "helpful": 38,
+      "harmful": 2
+    },
+    {
+      "id": 6,
+      "text": "Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.",
+      "helpful": 30,
+      "harmful": 0
+    },
+    {
+      "id": 5,
+      "text": "Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.",
+      "helpful": 30,
+      "harmful": 0
+    }
+  ],
+  "task_hints": {
+    "politics": "Full election spans with dates/country; label parties and abbreviations politicalparty, candidates politician; include all candidate names.",
+    "science": "Scientific researchers scientist; universities/institutes university; preserve full institution and award names; non-scientists person.",
+    "music": "Never empty; named genres/subgenres musicgenre; exact album titles album; bands band; performers musicalartist; cited non-performers person.",
+    "literature": "Preserve full award/work/poem titles; poem titles poem; genre words literarygenre; writers writer; nationality adjectives misc; include all names."
+  },
+  "rendered_system_prompts": {
+    "politics": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.\n- Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.\n- Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.\n- Emit raw JSON only; never use markdown code fences or extra text.\n- Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.\n- Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.\n\nTask-specific rule (politics): Full election spans with dates/country; label parties and abbreviations politicalparty, candidates politician; include all candidate names.",
+    "science": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.\n- Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.\n- Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.\n- Emit raw JSON only; never use markdown code fences or extra text.\n- Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.\n- Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.\n\nTask-specific rule (science): Scientific researchers scientist; universities/institutes university; preserve full institution and award names; non-scientists person.",
+    "music": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.\n- Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.\n- Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.\n- Emit raw JSON only; never use markdown code fences or extra text.\n- Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.\n- Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.\n\nTask-specific rule (music): Never empty; named genres/subgenres musicgenre; exact album titles album; bands band; performers musicalartist; cited non-performers person.",
+    "literature": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.\n- Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.\n- Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.\n- Emit raw JSON only; never use markdown code fences or extra text.\n- Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.\n- Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.\n\nTask-specific rule (literature): Preserve full award/work/poem titles; poem titles poem; genre words literarygenre; writers writer; nationality adjectives misc; include all names."
+  }
+}

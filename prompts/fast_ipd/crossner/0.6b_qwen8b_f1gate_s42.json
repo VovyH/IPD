@@ -1,0 +1,47 @@
+{
+  "tag": "0.6b_qwen8b_f1gate_s42",
+  "domain": "crossner",
+  "score_percent": 22.95,
+  "task_scores": {
+    "ai": 14.88,
+    "conll2003": 31.02
+  },
+  "rules": [
+    {
+      "id": 1,
+      "text": "Ensure entity types strictly match allowed types and use correct formatting for nested lists.",
+      "helpful": 20,
+      "harmful": 0
+    },
+    {
+      "id": 2,
+      "text": "Use exact entity names from gold standards and avoid partial or incorrect matches.",
+      "helpful": 20,
+      "harmful": 0
+    },
+    {
+      "id": 3,
+      "text": "1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.",
+      "helpful": 10,
+      "harmful": 0
+    },
+    {
+      "id": 4,
+      "text": "1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.",
+      "helpful": 10,
+      "harmful": 0
+    }
+  ],
+  "task_hints": {
+    "politics": "Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+    "science": "Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+    "music": "Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+    "literature": "Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+  },
+  "rendered_system_prompts": {
+    "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (politics): Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+    "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (science): Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+    "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (music): Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+    "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (literature): Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+  }
+}

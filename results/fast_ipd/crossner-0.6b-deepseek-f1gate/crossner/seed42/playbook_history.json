@@ -1,0 +1,172 @@
+[
+  {
+    "elapsed_sec": 5.192383875139058,
+    "raw_delta": {
+      "add_rules": [
+        "Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).",
+        "Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Output JSON list only; prefer politician/politicalparty over person/organisation for named political figures and parties; ignore type-list tokens.",
+        "science": "Use university/organisation/scientist/person for real names; never label universities as academicjournal or echo allowed types; output JSON only.",
+        "music": "Label actual titles as album/song/award; do not output allowed-type tokens or markdown; include only entities in text.",
+        "literature": "Use writer/book/poem/person for real names; do not treat type words or characters as events; output strict JSON entities only."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Output JSON list only; prefer politician/politicalparty over person/organisation for named political figures and parties; ignore type-list tokens.",
+        "science": "Use university/organisation/scientist/person for real names; never label universities as academicjournal or echo allowed types; output JSON only.",
+        "music": "Label actual titles as album/song/award; do not output allowed-type tokens or markdown; include only entities in text.",
+        "literature": "Use writer/book/poem/person for real names; do not treat type words or characters as events; output strict JSON entities only."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 0,
+        "music": 0,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [],
+        "music": [],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).\n- Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.\n\nTask-specific rule (politics): Output JSON list only; prefer politician/politicalparty over person/organisation for named political figures and parties; ignore type-list tokens.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).\n- Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.\n\nTask-specific rule (science): Use university/organisation/scientist/person for real names; never label universities as academicjournal or echo allowed types; output JSON only.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).\n- Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.\n\nTask-specific rule (music): Label actual titles as album/song/award; do not output allowed-type tokens or markdown; include only entities in text.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).\n- Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.\n\nTask-specific rule (literature): Use writer/book/poem/person for real names; do not treat type words or characters as events; output strict JSON entities only."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0,
+    "old_pb_acc": 0.0625,
+    "new_pb_acc": 0.125,
+    "playbook_accepted": true,
+    "total_evolve_sec": 16.289304483681917
+  },
+  {
+    "elapsed_sec": 6.6982279368676245,
+    "raw_delta": {
+      "add_rules": [
+        "Never emit allowed type words (e.g., country, person, album) as entities; label only actual text spans with the most specific type.",
+        "Output raw JSON only — no markdown fences or code blocks; include every named entity present in the text."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Label named political figures as politician, parties as politicalparty; never output type-list tokens; include all named politicians. Raw JSON only.",
+        "science": "Universities -> university; research institutes/labs -> organisation, never academicjournal. Raw JSON only, no fences; include all named institutions.",
+        "music": "Award category names -> award; album/song titles -> album/song; never echo type tokens. Include all named works, artists, organisations. Raw JSON only.",
+        "literature": "Prose works -> book not poem; do not label title characters as person; authors -> writer. Include all named works. Raw JSON only."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).",
+          "helpful": 9,
+          "harmful": 1
+        },
+        {
+          "id": 2,
+          "text": "Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.",
+          "helpful": 9,
+          "harmful": 1
+        },
+        {
+          "id": 3,
+          "text": "Never emit allowed type words (e.g., country, person, album) as entities; label only actual text spans with the most specific type.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 4,
+          "text": "Output raw JSON only — no markdown fences or code blocks; include every named entity present in the text.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Label named political figures as politician, parties as politicalparty; never output type-list tokens; include all named politicians. Raw JSON only.",
+        "science": "Universities -> university; research institutes/labs -> organisation, never academicjournal. Raw JSON only, no fences; include all named institutions.",
+        "music": "Award category names -> award; album/song titles -> album/song; never echo type tokens. Include all named works, artists, organisations. Raw JSON only.",
+        "literature": "Prose works -> book not poem; do not label title characters as person; authors -> writer. Include all named works. Raw JSON only."
+      },
+      "solved_counts": {
+        "politics": 2,
+        "science": 1,
+        "music": 2,
+        "literature": 2
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He attended an academy run by the crown prince 's ethics tutor in Tokyo , and briefly studied at Keio",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"crown prince\", \"politicalparty\"],\n    [\"ethics tutor\", \"organization\"],\n    [\"Tokyo\", \"l"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Page returned to cabinet after the 1934 Australian federal election , when the Country Party entered",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Page\", \"event\"],\n    [\"1934 Australian federal election\", \"election\"],\n    [\"Country Par"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"University of Antwerp\", \"university\"], [\"clinical microbiology\", \"discipline\"], [\"Institute of T"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The Stone Roses ' influences included garage rock , electronic danc",
+            "answer": "```json\n{\"entities\": [[\"The Stone Roses\", \"band\"], [\"garage rock\", \"musicgenre\"], [\"electronic dance music\", \"musicgenre"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: In September 2007 , Boney M. ' s last four original albums , Boonoo",
+            "answer": "```json\n{\"entities\": [[\"Boney M.\", \"band\"], [\"Boonoonoonoos\", \"album\"], [\"Ten Thousand Lightyears\", \"album\"], [\"Kalimba"
+          }
+        ],
+        "literature": [
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Most notably , she was the food editor of The New York Times Magazine , the editor of T",
+            "answer": "{\"entities\": [[\"The New York Times\", \"book\"], [\"The New York Times Magazine\", \"magazine\"], [\"T Living\", \"magazine\"], [\"T"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Also in 2007 he provided consulting services to Silver Pictures on the film adaptation",
+            "answer": "```json\n{\"entities\": [[\"Silver Pictures\", \"organisation\"], [\"Altered Carbon\", \"poem\"], [\"Richard K. Morgan\", \"writer\"],"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).\n- Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.\n- Never emit allowed type words (e.g., country, person, album) as entities; label only actual text spans with the most specific type.\n- Output raw JSON only — no markdown fences or code blocks; include every named entity present in the text.\n\nTask-specific rule (politics): Label named political figures as politician, parties as politicalparty; never output type-list tokens; include all named politicians. Raw JSON only.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).\n- Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.\n- Never emit allowed type words (e.g., country, person, album) as entities; label only actual text spans with the most specific type.\n- Output raw JSON only — no markdown fences or code blocks; include every named entity present in the text.\n\nTask-specific rule (science): Universities -> university; research institutes/labs -> organisation, never academicjournal. Raw JSON only, no fences; include all named institutions.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).\n- Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.\n- Never emit allowed type words (e.g., country, person, album) as entities; label only actual text spans with the most specific type.\n- Output raw JSON only — no markdown fences or code blocks; include every named entity present in the text.\n\nTask-specific rule (music): Award category names -> award; album/song titles -> album/song; never echo type tokens. Include all named works, artists, organisations. Raw JSON only.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Use only the provided allowed entity type labels; never output the type list or placeholder entries. Classify by task-specific ontology (e.g., politician not person, university not academicjournal).\n- Return exactly one JSON object with an \"entities\" array of [surface, label] pairs; no markdown fences, explanations, or invented entities.\n- Never emit allowed type words (e.g., country, person, album) as entities; label only actual text spans with the most specific type.\n- Output raw JSON only — no markdown fences or code blocks; include every named entity present in the text.\n\nTask-specific rule (literature): Prose works -> book not poem; do not label title characters as person; authors -> writer. Include all named works. Raw JSON only."
+      }
+    },
+    "step": 11,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0625,
+    "old_pb_acc": 0.3125,
+    "new_pb_acc": 0.375,
+    "playbook_accepted": true,
+    "total_evolve_sec": 17.99938247585669
+  }
+]

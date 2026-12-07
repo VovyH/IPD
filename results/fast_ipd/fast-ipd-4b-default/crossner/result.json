@@ -1,0 +1,11 @@
+{
+  "domain": "crossner",
+  "method": "default",
+  "student": "Qwen3.5-4B",
+  "task_scores": {
+    "ai": 0.3064406779661017,
+    "conll2003": 0.608355091383812
+  },
+  "domain_mean_percent": 45.73978846749569,
+  "eval_sec": 105.12737447395921
+}

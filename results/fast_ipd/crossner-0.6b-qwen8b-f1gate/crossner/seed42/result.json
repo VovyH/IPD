@@ -1,0 +1,104 @@
+{
+  "domain": "crossner",
+  "seed": 42,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.1488481984642646,
+    "conll2003": 0.31022530329289427
+  },
+  "domain_mean_percent": 22.953675087857945,
+  "timing": {
+    "prompt_evolution_sec": 56.17921254225075,
+    "distill_sec": 237.1558933747001,
+    "end_to_end_train_sec": 304.9928267430514,
+    "eval_sec": 82.23282053600997
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Ensure entity types strictly match allowed types and use correct formatting for nested lists.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Use exact entity names from gold standards and avoid partial or incorrect matches.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 3,
+        "text": "1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "politics": "Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+      "science": "Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+      "music": "Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+      "literature": "Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: After winning the 1979 United Kingdom general election , Margaret Thatcher appointed Keith Joseph , t",
+          "answer": "```json\n{\"entities\": [[\"Margaret Thatcher\", \"politician\"], [\"Keith Joseph\", \"politician\"], [\"Hayekian Centre for Policy"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Marxism-Leninism remains the ideology of several communist states around the world and the official i",
+          "answer": "```json\n{\"entities\": [[\"Communist Party of China\", \"politicalparty\"], [\"Communist Party of Cuba\", \"politicalparty\"], [\"C"
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "```json\n{\"entities\": [[\"University of Antwerp\", \"university\"], [\"clinical microbiology\", \"discipline\"], [\"Institute of T"
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The Stone Roses ' influences included garage rock , electronic danc",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"The Stone Roses\", \"musicalartist\"],\n    [\"garage rock\", \"musicgenre\"],\n    [\"electronic"
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The shows were later taken into Europe , and featured such stars as",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Johnny Cash\", \"musicalartist\"],\n    [\"Dolly Parton\", \"musicalartist\"],\n    [\"Tammy Wynet"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: His most famous poem is The Airs of Palestine .",
+          "answer": "```json\n{\"entities\": [[\"The Airs of Palestine\", \"poem\"]]}\n```"
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Lindbergh 's Pulitzer Prize -winning biographer , A. Scott Berg , contended that Lindbe",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"A. Scott Berg\", \"writer\"],\n    [\"Pulitzer Prize\", \"award\"],\n    [\"Lindbergh\", \"person\"],"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (politics): Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (science): Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (music): Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (literature): Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+    }
+  }
+}

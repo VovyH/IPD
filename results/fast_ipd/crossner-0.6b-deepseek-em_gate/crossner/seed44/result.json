@@ -1,0 +1,83 @@
+{
+  "domain": "crossner",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.08874340789234406,
+    "conll2003": 0.3187448389760528
+  },
+  "domain_mean_percent": 20.374412343419845,
+  "timing": {
+    "prompt_evolution_sec": 220.96963697765023,
+    "distill_sec": 698.8735752953216,
+    "end_to_end_train_sec": 1006.5979933012277,
+    "eval_sec": 160.48312331270427
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 7,
+        "text": "Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.",
+        "helpful": 2,
+        "harmful": 3
+      },
+      {
+        "id": 8,
+        "text": "Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.",
+        "helpful": 2,
+        "harmful": 3
+      }
+    ],
+    "task_hints": {
+      "politics": "JSON object entities [[span,type]] only; full spans; Belgrade=location not 'Belgrade mayor'; parties=politicalparty; omit standalone years and type labels.",
+      "science": "Entities array only; never echo type names or placeholders; named committees/associations=organisation; full award titles=award; scientists=scientist/person.",
+      "music": "Never output allowed type names as spans; full award category titles=award; chart/industry bodies=organisation; countries=country; albums/songs only real titles.",
+      "literature": "Never echo type labels/placeholders; named works=book/poem, generic 'poem'=literarygenre, writers=person/writer; spans verbatim from text."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 0
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Communi",
+          "answer": "```json\n{\"entities\": [[\"2016 CELAC summit\", \"event\"], [\"IV CELAC summit\", \"event\"], [\"Community of Latin American and Ca"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882",
+          "answer": "```json\n{\"entities\": [[\"Toronto\", \"location\"], [\"Montreal\", \"location\"], [\"Berlin\", \"location\"]]}\n```"
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "{\"entities\": [[\"Jan Baptist van Helmont\", \"scientist\"], [\"Robert Boyle\", \"scientist\"], [\"Isaac Newton\", \"scientist\"]]}"
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The Righteous Brothers , Bobby Hatfield and Bill Medley , also gues",
+          "answer": "{\"entities\": [[\"The Righteous Brothers\", \"band\"], [\"Bobby Hatfield\", \"musicalartist\"], [\"Bill Medley\", \"musicalartist\"],"
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: As a group , the Spice Girls have received a number of notable awar",
+          "answer": "{\"entities\": [[\"Spice Girls\", \"band\"], [\"Brit Awards\", \"award\"], [\"American Music Awards\", \"award\"], [\"MTV Europe Music"
+        }
+      ],
+      "literature": []
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.\n- Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.\n\nTask-specific rule (politics): JSON object entities [[span,type]] only; full spans; Belgrade=location not 'Belgrade mayor'; parties=politicalparty; omit standalone years and type labels.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.\n- Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.\n\nTask-specific rule (science): Entities array only; never echo type names or placeholders; named committees/associations=organisation; full award titles=award; scientists=scientist/person.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.\n- Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.\n\nTask-specific rule (music): Never output allowed type names as spans; full award category titles=award; chart/industry bodies=organisation; countries=country; albums/songs only real titles.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.\n- Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.\n\nTask-specific rule (literature): Never echo type labels/placeholders; named works=book/poem, generic 'poem'=literarygenre, writers=person/writer; spans verbatim from text."
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "domain": "crossner",
+  "seed": 43,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.0695983379501385,
+    "conll2003": 0.3185550082101806
+  },
+  "domain_mean_percent": 19.40766730801596,
+  "timing": {
+    "prompt_evolution_sec": 203.82260610815138,
+    "distill_sec": 776.9357274947688,
+    "end_to_end_train_sec": 1066.649456646759,
+    "eval_sec": 151.50027279322967
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 5,
+        "text": "Always output raw JSON with entities as [text,type] pairs; never code fences, allowed-type words as entities, 'none', or generic placeholders.",
+        "helpful": 6,
+        "harmful": 4
+      },
+      {
+        "id": 6,
+        "text": "Copy exact input spans; political parties and abbreviations=politicalparty; people=politician/writer/musicalartist; Mercury/Venus planets=astronomicalobject.",
+        "helpful": 6,
+        "harmful": 4
+      },
+      {
+        "id": 7,
+        "text": "Never truncate entity text, quotes, brackets, arrays, or objects; finish every span and close all JSON structures before stopping.",
+        "helpful": 3,
+        "harmful": 2
+      },
+      {
+        "id": 8,
+        "text": "Use exact minimal named spans from the input, not surrounding descriptions, generic labels, or allowed-type words as entity text.",
+        "helpful": 3,
+        "harmful": 2
+      }
+    ],
+    "task_hints": {
+      "politics": "Universities/colleges use location or organisation per exact span, never country; parties=politicalparty; exact event names like 'I CALC summit'. Raw valid JSON.",
+      "science": "WHO and named institutes=organisation, not academicjournal; include full organisation names; planets=astronomicalobject. Emit complete raw JSON pairs only.",
+      "music": "Bands including Pentatonix, Straight No Chaser, Home Free=band; use exact spans, not musicalartist; include all named groups. Raw JSON.",
+      "literature": "Awards use exact prize span, e.g. 'Pulitzer Prize' not 'finalist'; authors=writer, directors/filmmakers=person; never emit type words. Raw JSON."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 1,
+      "literature": 0
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: More recent Governors-General in this category include Lord Casey , Paul Hasluck , Sir John Kerr , Ni",
+          "answer": "{\"entities\": [[\"Lord Casey\", \"politician\"], [\"Paul Hasluck\", \"politician\"], [\"Sir John Kerr\", \"politician\"], [\"Ninian St"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882",
+          "answer": "{\"entities\": [[\"Toronto\", \"location\"], [\"Montreal\", \"location\"], [\"Berlin\", \"location\"]]}"
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "{\"entities\": [[\"Jupiter\", \"astronomicalobject\"], [\"Saturn\", \"astronomicalobject\"], [\"Neptune\", \"astronomicalobject\"], [\""
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: As a group , the Spice Girls have received a number of notable awar",
+          "answer": "{\"entities\": [[\"Spice Girls\", \"band\"], [\"Brit Awards\", \"award\"], [\"American Music Awards\", \"award\"], [\"MTV Europe Music"
+        }
+      ],
+      "literature": []
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- Always output raw JSON with entities as [text,type] pairs; never code fences, allowed-type words as entities, 'none', or generic placeholders.\n- Copy exact input spans; political parties and abbreviations=politicalparty; people=politician/writer/musicalartist; Mercury/Venus planets=astronomicalobject.\n- Never truncate entity text, quotes, brackets, arrays, or objects; finish every span and close all JSON structures before stopping.\n- Use exact minimal named spans from the input, not surrounding descriptions, generic labels, or allowed-type words as entity text.\n\nTask-specific rule (politics): Universities/colleges use location or organisation per exact span, never country; parties=politicalparty; exact event names like 'I CALC summit'. Raw valid JSON.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- Always output raw JSON with entities as [text,type] pairs; never code fences, allowed-type words as entities, 'none', or generic placeholders.\n- Copy exact input spans; political parties and abbreviations=politicalparty; people=politician/writer/musicalartist; Mercury/Venus planets=astronomicalobject.\n- Never truncate entity text, quotes, brackets, arrays, or objects; finish every span and close all JSON structures before stopping.\n- Use exact minimal named spans from the input, not surrounding descriptions, generic labels, or allowed-type words as entity text.\n\nTask-specific rule (science): WHO and named institutes=organisation, not academicjournal; include full organisation names; planets=astronomicalobject. Emit complete raw JSON pairs only.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- Always output raw JSON with entities as [text,type] pairs; never code fences, allowed-type words as entities, 'none', or generic placeholders.\n- Copy exact input spans; political parties and abbreviations=politicalparty; people=politician/writer/musicalartist; Mercury/Venus planets=astronomicalobject.\n- Never truncate entity text, quotes, brackets, arrays, or objects; finish every span and close all JSON structures before stopping.\n- Use exact minimal named spans from the input, not surrounding descriptions, generic labels, or allowed-type words as entity text.\n\nTask-specific rule (music): Bands including Pentatonix, Straight No Chaser, Home Free=band; use exact spans, not musicalartist; include all named groups. Raw JSON.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- Always output raw JSON with entities as [text,type] pairs; never code fences, allowed-type words as entities, 'none', or generic placeholders.\n- Copy exact input spans; political parties and abbreviations=politicalparty; people=politician/writer/musicalartist; Mercury/Venus planets=astronomicalobject.\n- Never truncate entity text, quotes, brackets, arrays, or objects; finish every span and close all JSON structures before stopping.\n- Use exact minimal named spans from the input, not surrounding descriptions, generic labels, or allowed-type words as entity text.\n\nTask-specific rule (literature): Awards use exact prize span, e.g. 'Pulitzer Prize' not 'finalist'; authors=writer, directors/filmmakers=person; never emit type words. Raw JSON."
+    }
+  }
+}

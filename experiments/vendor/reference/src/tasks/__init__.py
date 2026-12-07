@@ -39,11 +39,14 @@ GROUNDING_TASKS = [
     "drop",
     "trivia_qa",
 ]
+CROSSNER_TASKS = ["politics", "science", "music", "literature", "ai", "conll2003"]
 
 
 def get_task(task_name):
     if task_name in ['ner_politics','ner_science','ner_music','ner_literature','ner_ai']:
         class_name = 'NER'
+    elif task_name in CROSSNER_TASKS:
+        class_name = "CrossNER"
     elif task_name in GROUNDING_TASKS:
         class_name = "Grounding"
     elif task_name in SAFETY_TASKS:

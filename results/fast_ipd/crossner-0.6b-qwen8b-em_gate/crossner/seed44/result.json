@@ -1,0 +1,94 @@
+{
+  "domain": "crossner",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.07300017056114617,
+    "conll2003": 0.313758389261745
+  },
+  "domain_mean_percent": 19.337927991144557,
+  "timing": {
+    "prompt_evolution_sec": 208.36865601921454,
+    "distill_sec": 660.4150973823853,
+    "end_to_end_train_sec": 955.1989227230661,
+    "eval_sec": 145.2688385997899
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 6,
+        "text": "For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.",
+        "helpful": 3,
+        "harmful": 7
+      },
+      {
+        "id": 7,
+        "text": "For political events, prefer 'event' over generic types when context specifies a political gathering.",
+        "helpful": 1,
+        "harmful": 4
+      },
+      {
+        "id": 8,
+        "text": "For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.",
+        "helpful": 1,
+        "harmful": 4
+      }
+    ],
+    "task_hints": {
+      "politics": "Use 'politician' for historical figures with political roles, 'politicalparty' for political organizations, and avoid generic types.",
+      "science": "Use 'scientist' for individuals, 'university' for educational institutions, and 'award' for academic awards, avoiding generic types.",
+      "music": "Identify specific types like 'event' for performances, 'location' for venues, and avoid generic types.",
+      "literature": "Use 'book', 'poem', and 'writer' when context supports them, and avoid generic types like 'misc'."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 1
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: More recent Governors-General in this category include Lord Casey , Paul Hasluck , Sir John Kerr , Ni",
+          "answer": "```json\n{\"entities\": [[\"Lord Casey\", \"politician\"], [\"Paul Hasluck\", \"politician\"], [\"Sir John Kerr\", \"politician\"], [\"N"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882",
+          "answer": "```json\n{\"entities\": [[\"Toronto\", \"location\"], [\"Montreal\", \"location\"], [\"Berlin\", \"location\"]]}\n```"
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}"
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The band also released three full-length albums dubbed ( and later",
+          "answer": "```json\n{\"entities\": [[\"The Trilogy\", \"album\"], [\"The Maggot\", \"album\"], [\"The Bootlicker\", \"album\"], [\"The Crybaby\", \"a"
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: As a group , the Spice Girls have received a number of notable awar",
+          "answer": "```json\n{\"entities\": [[\"Spice Girls\", \"band\"], [\"Brit Awards\", \"award\"], [\"American Music Awards\", \"award\"], [\"MTV Europ"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: With the publications of Sense and Sensibility ( 1811 ) , Pride and Prejudice ( 1813 )",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Sense and Sensibility\", \"book\"],\n    [\"Pride and Prejudice\", \"book\"],\n    [\"Mansfield Pa"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.\n- For political events, prefer 'event' over generic types when context specifies a political gathering.\n- For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (politics): Use 'politician' for historical figures with political roles, 'politicalparty' for political organizations, and avoid generic types.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.\n- For political events, prefer 'event' over generic types when context specifies a political gathering.\n- For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (science): Use 'scientist' for individuals, 'university' for educational institutions, and 'award' for academic awards, avoiding generic types.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.\n- For political events, prefer 'event' over generic types when context specifies a political gathering.\n- For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (music): Identify specific types like 'event' for performances, 'location' for venues, and avoid generic types.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.\n- For political events, prefer 'event' over generic types when context specifies a political gathering.\n- For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (literature): Use 'book', 'poem', and 'writer' when context supports them, and avoid generic types like 'misc'."
+    }
+  }
+}

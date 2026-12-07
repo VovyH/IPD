@@ -1,0 +1,802 @@
+[
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Three United States presidents have been impeached by the House of Representatives : Andrew Johnson in 1868 , Bill Clinton in 1998 , and Donald Trump in 2019 .",
+    "answer": "{\"entities\":[[\"Andrew Johnson\",\"politician\"],[\"Bill Clinton\",\"politician\"],[\"Donald Trump\",\"politician\"],[\"House of Representatives\",\"misc\"],[\"United States\",\"country\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Three United States presidents have been impeached by the House of Representatives : Andrew Johnson in 1868 , Bill Clinton in 1998 , and Donald Trump in 2019 ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Kristol was a fellow of the American Academy of Arts and Sciences , a member of the Council on Foreign Relations and a fellow emeritus at the American Enterprise Institute ( having been an associate fellow from 1972 , a senior fellow from 1977 and the John M. Olin Distinguished Fellow from 1988 to 1999 ) .",
+    "answer": "{\"entities\":[[\"American Academy of Arts and Sciences\",\"organisation\"],[\"American Enterprise Institute\",\"organisation\"],[\"Council on Foreign Relations\",\"organisation\"],[\"John M. Olin Distinguished Fellow\",\"misc\"],[\"Kristol\",\"person\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Kristol was a fellow of the American Academy of Arts and Sciences , a member of the Council on Foreign Relations and a fellow emeritus at the American Enterprise Institute ( having been an associate fellow from 1972 , a senior fellow from 1977 and the John M. Olin Distinguished Fellow from 1988 to 1999 ) ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: He attended an academy run by the crown prince 's ethics tutor in Tokyo , and briefly studied at Keio University and the Tokyo Physics School ( now the Tokyo University of Science ) .",
+    "answer": "{\"entities\":[[\"Keio University\",\"organisation\"],[\"Tokyo\",\"location\"],[\"Tokyo Physics School\",\"organisation\"],[\"Tokyo University of Science\",\"organisation\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "He attended an academy run by the crown prince 's ethics tutor in Tokyo , and briefly studied at Keio University and the Tokyo Physics School ( now the Tokyo University of Science ) ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Community of Latin American and Caribbean States .",
+    "answer": "{\"entities\":[[\"2016 CELAC summit\",\"event\"],[\"Community of Latin American and Caribbean States\",\"organisation\"],[\"IV CELAC summit\",\"event\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Community of Latin American and Caribbean States ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: The only interruptions occurred in 1813-1814 , occasioned by the German War of Liberation ( War of the Sixth Coalition ) , during which the university was closed , and those occasioned by two prolonged literary tours , first in 1820 to Paris , London and Oxford with his colleague Johann Karl Thilo ( 1794-1853 ) for the examination of rare oriental manuscripts , and in 1835 to England and the Netherlands in connection with his Phoenician studies .",
+    "answer": "{\"entities\":[[\"England\",\"country\"],[\"German\",\"misc\"],[\"Johann Karl Thilo\",\"person\"],[\"London\",\"location\"],[\"Netherlands\",\"country\"],[\"Oxford\",\"location\"],[\"Paris\",\"location\"],[\"Phoenician\",\"misc\"],[\"War of Liberation\",\"event\"],[\"War of the Sixth Coalition\",\"event\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "The only interruptions occurred in 1813-1814 , occasioned by the German War of Liberation ( War of the Sixth Coalition ) , during which the university was closed , and those occasioned by two prolonged literary tours , first in 1820 to Paris , London and Oxford with his colleague Johann Karl Thilo ( 1794-1853 ) for the examination of rare oriental manuscripts , and in 1835 to England and the Netherlands in connection with his Phoenician studies ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Its continued use by the Southern Army 's post-war veterans groups , the United Confederate Veterans ( U.C.V. ) and the later Sons of Confederate Veterans , ( S.C.V. ) , and elements of the design by related similar female descendants organizations of the United Daughters of the Confederacy , ( U.D.C. ) , led to the assumption that it was , as it has been termed , the soldier 's flag or the Confederate battle flag .",
+    "answer": "{\"entities\":[[\"S.C.V.\",\"organisation\"],[\"Sons of Confederate Veterans\",\"organisation\"],[\"Southern Army\",\"organisation\"],[\"U.C.V.\",\"organisation\"],[\"U.D.C.\",\"organisation\"],[\"United Confederate Veterans\",\"organisation\"],[\"United Daughters of the Confederacy\",\"organisation\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Its continued use by the Southern Army 's post-war veterans groups , the United Confederate Veterans ( U.C.V. ) and the later Sons of Confederate Veterans , ( S.C.V. ) , and elements of the design by related similar female descendants organizations of the United Daughters of the Confederacy , ( U.D.C. ) , led to the assumption that it was , as it has been termed , the soldier 's flag or the Confederate battle flag ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: In Italy , the Italian Social Movement led by Giorgio Almirante was a major neo-fascist movement that transformed itself into a self-described post-fascist movement called the National Alliance ( AN ) , which has been an ally of Silvio Berlusconi ' s Forza Italia for a decade .",
+    "answer": "{\"entities\":[[\"AN\",\"politicalparty\"],[\"Forza Italia\",\"politicalparty\"],[\"Giorgio Almirante\",\"politician\"],[\"Italian Social Movement\",\"politicalparty\"],[\"Italy\",\"location\"],[\"National Alliance\",\"politicalparty\"],[\"Silvio Berlusconi\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "In Italy , the Italian Social Movement led by Giorgio Almirante was a major neo-fascist movement that transformed itself into a self-described post-fascist movement called the National Alliance ( AN ) , which has been an ally of Silvio Berlusconi ' s Forza Italia for a decade ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: On 12 April 2019 a new Eurosceptic party , the Brexit Party was officially launched by former UK Independence Party Leader Nigel Farage .",
+    "answer": "{\"entities\":[[\"Brexit Party\",\"politicalparty\"],[\"Nigel Farage\",\"politician\"],[\"UK Independence Party\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "On 12 April 2019 a new Eurosceptic party , the Brexit Party was officially launched by former UK Independence Party Leader Nigel Farage ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: In the 1994 European Parliament election in Ireland , Patricia McKenna topped the poll in the Dublin constituency and Nuala Ahern won a seat in Leinster .",
+    "answer": "{\"entities\":[[\"1994 European Parliament election in Ireland\",\"election\"],[\"Dublin\",\"location\"],[\"Leinster\",\"location\"],[\"Nuala Ahern\",\"politician\"],[\"Patricia McKenna\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "In the 1994 European Parliament election in Ireland , Patricia McKenna topped the poll in the Dublin constituency and Nuala Ahern won a seat in Leinster ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Genscher was one of the FDP 's driving forces when , in 1982 , the party switched sides from its coalition with the SPD to support the Christian Democratic Union of Germany in their Constructive vote of no confidence to have incumbent Helmut Schmidt replaced with opposition leader Helmut Kohl as Chancellor .",
+    "answer": "{\"entities\":[[\"Christian Democratic Union of Germany\",\"politicalparty\"],[\"FDP\",\"politicalparty\"],[\"Genscher\",\"politician\"],[\"Helmut Kohl\",\"politician\"],[\"Helmut Schmidt\",\"politician\"],[\"SPD\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Genscher was one of the FDP 's driving forces when , in 1982 , the party switched sides from its coalition with the SPD to support the Christian Democratic Union of Germany in their Constructive vote of no confidence to have incumbent Helmut Schmidt replaced with opposition leader Helmut Kohl as Chancellor ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: The People 's Party , led by Aznar , won the most parliamentary seats at the 1996 Spanish general election , but he failed to obtain a majority in the Congress of Deputies , which forced the PP to seek the support of Basque ( Basque Nationalist Party ) , Catalan ( Convergence and Union ) and Canarian ( Canarian Coalition ) regionalists .",
+    "answer": "{\"entities\":[[\"1996 Spanish general election\",\"election\"],[\"Aznar\",\"politician\"],[\"Basque\",\"misc\"],[\"Basque Nationalist Party\",\"politicalparty\"],[\"Canarian\",\"misc\"],[\"Canarian Coalition\",\"politicalparty\"],[\"Catalan\",\"misc\"],[\"Congress of Deputies\",\"organisation\"],[\"Convergence and Union\",\"politicalparty\"],[\"The People 's Party\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "The People 's Party , led by Aznar , won the most parliamentary seats at the 1996 Spanish general election , but he failed to obtain a majority in the Congress of Deputies , which forced the PP to seek the support of Basque ( Basque Nationalist Party ) , Catalan ( Convergence and Union ) and Canarian ( Canarian Coalition ) regionalists ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882 by a lodge in Berlin .",
+    "answer": "{\"entities\":[[\"Berlin\",\"location\"],[\"Montreal\",\"location\"],[\"Toronto\",\"location\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882 by a lodge in Berlin ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: PIA currently offers cargo / service for these international destinations Abu Dhabi , Bangkok , Barcelona , Birmingham , China - Beijing , Copenhagen , Dammam , Delhi , Dhaka , Doha , Dubai , Jeddah , Kabul , Kuala Lumpur , London , Manchester , Medina , Milan , Muscat , Najaf , Oslo , Paris , Riyadh , Sharjah , Tokyo - Narita and Toronto - Canada .",
+    "answer": "{\"entities\":[[\"Abu Dhabi\",\"location\"],[\"Bangkok\",\"location\"],[\"Barcelona\",\"location\"],[\"Beijing\",\"location\"],[\"Birmingham\",\"location\"],[\"Canada\",\"country\"],[\"China\",\"country\"],[\"Copenhagen\",\"location\"],[\"Dammam\",\"location\"],[\"Delhi\",\"location\"],[\"Dhaka\",\"location\"],[\"Doha\",\"location\"],[\"Dubai\",\"location\"],[\"Jeddah\",\"location\"],[\"Kabul\",\"location\"],[\"Kuala Lumpur\",\"location\"],[\"London\",\"location\"],[\"Manchester\",\"location\"],[\"Medina\",\"location\"],[\"Milan\",\"location\"],[\"Muscat\",\"location\"],[\"Najaf\",\"location\"],[\"Narita\",\"location\"],[\"Oslo\",\"location\"],[\"PIA\",\"organisation\"],[\"Paris\",\"location\"],[\"Riyadh\",\"location\"],[\"Sharjah\",\"location\"],[\"Tokyo\",\"location\"],[\"Toronto\",\"location\"],[\"cargo\",\"misc\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "PIA currently offers cargo / service for these international destinations Abu Dhabi , Bangkok , Barcelona , Birmingham , China - Beijing , Copenhagen , Dammam , Delhi , Dhaka , Doha , Dubai , Jeddah , Kabul , Kuala Lumpur , London , Manchester , Medina , Milan , Muscat , Najaf , Oslo , Paris , Riyadh , Sharjah , Tokyo - Narita and Toronto - Canada ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Amid the Democratic presidential primary in 2008 United States presidential election , Carter was speculated to endorse Senator Barack Obama over his main primary rival Hillary Clinton amid his speaking favorably of the candidate , as well as remarks from the Carter family that showed their support for Obama .",
+    "answer": "{\"entities\":[[\"2008 United States presidential election\",\"election\"],[\"Barack Obama\",\"politician\"],[\"Carter\",\"politician\"],[\"Hillary Clinton\",\"politician\"],[\"Obama\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Amid the Democratic presidential primary in 2008 United States presidential election , Carter was speculated to endorse Senator Barack Obama over his main primary rival Hillary Clinton amid his speaking favorably of the candidate , as well as remarks from the Carter family that showed their support for Obama ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: After two failed attempts , New Democratic Party candidate Olivia Chow ( wife of NDP leader Jack Layton ) , was elected in the 2006 Canadian federal election , representing the riding of Trinity - Spadina , and the Bloc Québécois had an ethnic Chinese candidate , May Chiu , running in the riding of LaSalle - Émard against Liberal Party of Canada leader Paul Martin during the 2006 election .",
+    "answer": "{\"entities\":[[\"2006 Canadian federal election\",\"election\"],[\"2006 election\",\"election\"],[\"Bloc Québécois\",\"politicalparty\"],[\"Jack Layton\",\"politician\"],[\"LaSalle - Émard\",\"location\"],[\"Liberal Party of Canada\",\"politicalparty\"],[\"May Chiu\",\"politician\"],[\"NDP\",\"politicalparty\"],[\"New Democratic Party\",\"politicalparty\"],[\"Olivia Chow\",\"politician\"],[\"Paul Martin\",\"politician\"],[\"Trinity - Spadina\",\"location\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "After two failed attempts , New Democratic Party candidate Olivia Chow ( wife of NDP leader Jack Layton ) , was elected in the 2006 Canadian federal election , representing the riding of Trinity - Spadina , and the Bloc Québécois had an ethnic Chinese candidate , May Chiu , running in the riding of LaSalle - Émard against Liberal Party of Canada leader Paul Martin during the 2006 election ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: The January 1910 United Kingdom general election and December 1910 United Kingdom general election elections in 1910 destroyed the large Liberal majority , meaning they relied on the Irish Parliamentary Party to maintain a government .",
+    "answer": "{\"entities\":[[\"December 1910 United Kingdom general election\",\"election\"],[\"Irish Parliamentary Party\",\"politicalparty\"],[\"January 1910 United Kingdom general election\",\"election\"],[\"Liberal\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "The January 1910 United Kingdom general election and December 1910 United Kingdom general election elections in 1910 destroyed the large Liberal majority , meaning they relied on the Irish Parliamentary Party to maintain a government ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Following Genscher 's resignation , Chancellor Helmut Kohl and FDP chairman Otto Graf Lambsdorff named Irmgard Schwaetzer , a former aide to Genscher , to be the new Foreign Minister .",
+    "answer": "{\"entities\":[[\"FDP\",\"politicalparty\"],[\"Genscher\",\"politician\"],[\"Helmut Kohl\",\"politician\"],[\"Irmgard Schwaetzer\",\"politician\"],[\"Otto Graf Lambsdorff\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Following Genscher 's resignation , Chancellor Helmut Kohl and FDP chairman Otto Graf Lambsdorff named Irmgard Schwaetzer , a former aide to Genscher , to be the new Foreign Minister ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Đinđić was voted out of his position as Belgrade mayor by the Serbian Renewal Movement , Socialist Party of Serbia and Serbian Radical Party .",
+    "answer": "{\"entities\":[[\"Belgrade\",\"location\"],[\"Serbian Radical Party\",\"politicalparty\"],[\"Serbian Renewal Movement\",\"politicalparty\"],[\"Socialist Party of Serbia\",\"politicalparty\"],[\"Đinđić\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Đinđić was voted out of his position as Belgrade mayor by the Serbian Renewal Movement , Socialist Party of Serbia and Serbian Radical Party ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: On the train trip from Washington D.C. , to Gettysburg on November 18 , Lincoln was accompanied by three members of his Cabinet , William H. Seward , John Palmer Usher and Montgomery Blair , several foreign officials , his secretary John Nicolay , and his assistant secretary , John Hay .",
+    "answer": "{\"entities\":[[\"Gettysburg\",\"location\"],[\"John Hay\",\"politician\"],[\"John Nicolay\",\"politician\"],[\"John Palmer Usher\",\"politician\"],[\"Lincoln\",\"politician\"],[\"Montgomery Blair\",\"politician\"],[\"Washington D.C.\",\"location\"],[\"William H. Seward\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "On the train trip from Washington D.C. , to Gettysburg on November 18 , Lincoln was accompanied by three members of his Cabinet , William H. Seward , John Palmer Usher and Montgomery Blair , several foreign officials , his secretary John Nicolay , and his assistant secretary , John Hay ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Page returned to cabinet after the 1934 Australian federal election , when the Country Party entered a new coalition with Joseph Lyons ' United Australia Party .",
+    "answer": "{\"entities\":[[\"1934 Australian federal election\",\"election\"],[\"Country Party\",\"politicalparty\"],[\"Joseph Lyons\",\"politician\"],[\"United Australia Party\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Page returned to cabinet after the 1934 Australian federal election , when the Country Party entered a new coalition with Joseph Lyons ' United Australia Party ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: He was the former president of the American Political Science Association and a member of the American Academy of Arts and Sciences , American Philosophical Society and Human Rights Foundation .",
+    "answer": "{\"entities\":[[\"American Academy of Arts and Sciences\",\"organisation\"],[\"American Philosophical Society\",\"organisation\"],[\"American Political Science Association\",\"organisation\"],[\"Human Rights Foundation\",\"organisation\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "He was the former president of the American Political Science Association and a member of the American Academy of Arts and Sciences , American Philosophical Society and Human Rights Foundation ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: After winning the 1979 United Kingdom general election , Margaret Thatcher appointed Keith Joseph , the director of the Hayekian Centre for Policy Studies , as her secretary of state for industry in an effort to redirect parliament 's economic strategies .",
+    "answer": "{\"entities\":[[\"1979 United Kingdom general election\",\"election\"],[\"Hayekian Centre for Policy Studies\",\"organisation\"],[\"Keith Joseph\",\"politician\"],[\"Margaret Thatcher\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "After winning the 1979 United Kingdom general election , Margaret Thatcher appointed Keith Joseph , the director of the Hayekian Centre for Policy Studies , as her secretary of state for industry in an effort to redirect parliament 's economic strategies ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Manuel Zelaya of the Liberal Party of Honduras ( Partido Liberal de Honduras : PLH ) won , with Porfirio Pepe Lobo of the National Party of Honduras ( Partido Nacional de Honduras : PNH ) coming in second .",
+    "answer": "{\"entities\":[[\"Liberal Party of Honduras\",\"politicalparty\"],[\"Manuel Zelaya\",\"politician\"],[\"National Party of Honduras\",\"politicalparty\"],[\"PLH\",\"politicalparty\"],[\"PNH\",\"politicalparty\"],[\"Partido Liberal de Honduras\",\"politicalparty\"],[\"Partido Nacional de Honduras\",\"politicalparty\"],[\"Porfirio Pepe Lobo\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Manuel Zelaya of the Liberal Party of Honduras ( Partido Liberal de Honduras : PLH ) won , with Porfirio Pepe Lobo of the National Party of Honduras ( Partido Nacional de Honduras : PNH ) coming in second ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: As of February 2012 the political composition of the council was : 11 Democratic Unionist Party ( DUP ) , 6 Alliance Party of Northern Ireland , 3 Ulster Unionist Party ( UUP ) , 2 Social Democratic and Labour Party ( SDLP ) and 1 Green Party in Northern Ireland councillor .",
+    "answer": "{\"entities\":[[\"Alliance Party of Northern Ireland\",\"politicalparty\"],[\"DUP\",\"politicalparty\"],[\"Democratic Unionist Party\",\"politicalparty\"],[\"Green Party in Northern Ireland\",\"politicalparty\"],[\"SDLP\",\"politicalparty\"],[\"Social Democratic and Labour Party\",\"politicalparty\"],[\"UUP\",\"politicalparty\"],[\"Ulster Unionist Party\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "As of February 2012 the political composition of the council was : 11 Democratic Unionist Party ( DUP ) , 6 Alliance Party of Northern Ireland , 3 Ulster Unionist Party ( UUP ) , 2 Social Democratic and Labour Party ( SDLP ) and 1 Green Party in Northern Ireland councillor ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: He was also the Member of Parliament for Upper Bann from 1990 Upper Bann by-election to 2005 United Kingdom general election in Northern Ireland and the Member of the Legislative Assembly ( MLA ) for Upper Bann from 1998 to 2007 Northern Ireland Assembly election .",
+    "answer": "{\"entities\":[[\"1990 Upper Bann by-election\",\"election\"],[\"2005 United Kingdom general election in Northern Ireland\",\"election\"],[\"2007 Northern Ireland Assembly election\",\"election\"],[\"Legislative Assembly\",\"organisation\"],[\"MLA\",\"organisation\"],[\"Parliament\",\"organisation\"],[\"Upper Bann\",\"organisation\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "He was also the Member of Parliament for Upper Bann from 1990 Upper Bann by-election to 2005 United Kingdom general election in Northern Ireland and the Member of the Legislative Assembly ( MLA ) for Upper Bann from 1998 to 2007 Northern Ireland Assembly election ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: This resulted in significant breakthroughs at the 2013 United Kingdom local elections , 2014 European Parliament election in the United Kingdom , and 2015 United Kingdom general election .",
+    "answer": "{\"entities\":[[\"2013 United Kingdom local elections\",\"election\"],[\"2014 European Parliament election in the United Kingdom\",\"election\"],[\"2015 United Kingdom general election\",\"election\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "This resulted in significant breakthroughs at the 2013 United Kingdom local elections , 2014 European Parliament election in the United Kingdom , and 2015 United Kingdom general election ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Kissinger - along with William Perry , Sam Nunn , and George Shultz - has called upon governments to embrace the vision of a world free of nuclear weapons , and in three Wall Street Journal op-ed s proposed an ambitious program of urgent steps to that end .",
+    "answer": "{\"entities\":[[\"George Shultz\",\"politician\"],[\"Kissinger\",\"politician\"],[\"Sam Nunn\",\"politician\"],[\"Wall Street Journal\",\"organisation\"],[\"William Perry\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Kissinger - along with William Perry , Sam Nunn , and George Shultz - has called upon governments to embrace the vision of a world free of nuclear weapons , and in three Wall Street Journal op-ed s proposed an ambitious program of urgent steps to that end ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: After it left Gelsenkirchen , the train was boarded by other Jews from Münster , Dortmund and a few other stops along the way , and mostly by the Jews of Hanover , 500 in number .",
+    "answer": "{\"entities\":[[\"Dortmund\",\"location\"],[\"Gelsenkirchen\",\"location\"],[\"Hanover\",\"location\"],[\"Münster\",\"location\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "After it left Gelsenkirchen , the train was boarded by other Jews from Münster , Dortmund and a few other stops along the way , and mostly by the Jews of Hanover , 500 in number ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Zappa set excerpts from the PMRC hearings to Synclavier music in his composition Porn Wars on the 1985 album Frank Zappa Meets the Mothers of Prevention , and the full recording was released in 2010 as Congress Shall Make No Law ... Zappa is heard interacting with Senators Fritz Hollings , Slade Gorton and Al Gore .",
+    "answer": "{\"entities\":[[\"Al Gore\",\"politician\"],[\"Congress Shall Make No Law\",\"misc\"],[\"Frank Zappa Meets the Mothers of Prevention\",\"misc\"],[\"Fritz Hollings\",\"politician\"],[\"PMRC\",\"organisation\"],[\"Porn Wars\",\"misc\"],[\"Slade Gorton\",\"politician\"],[\"Zappa\",\"person\"],[\"Zappa\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Zappa set excerpts from the PMRC hearings to Synclavier music in his composition Porn Wars on the 1985 album Frank Zappa Meets the Mothers of Prevention , and the full recording was released in 2010 as Congress Shall Make No Law ... Zappa is heard interacting with Senators Fritz Hollings , Slade Gorton and Al Gore ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: The heads of state summit was followed by a ministerial summit on November 2009 in Montego Bay , Jamaica to prepare an action plan to develop the agenda agreed in the I CALC summit .",
+    "answer": "{\"entities\":[[\"I CALC summit\",\"event\"],[\"Jamaica\",\"country\"],[\"Montego Bay\",\"location\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "The heads of state summit was followed by a ministerial summit on November 2009 in Montego Bay , Jamaica to prepare an action plan to develop the agenda agreed in the I CALC summit ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: More recent Governors-General in this category include Lord Casey , Paul Hasluck , Sir John Kerr , Ninian Stephen , Bill Hayden and Sir William Deane .",
+    "answer": "{\"entities\":[[\"Bill Hayden\",\"politician\"],[\"Lord Casey\",\"politician\"],[\"Ninian Stephen\",\"politician\"],[\"Paul Hasluck\",\"politician\"],[\"Sir John Kerr\",\"politician\"],[\"Sir William Deane\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "More recent Governors-General in this category include Lord Casey , Paul Hasluck , Sir John Kerr , Ninian Stephen , Bill Hayden and Sir William Deane ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Rowse was elected a Fellow of the British Academy ( FBA ) , of the Royal Historical Society ( FRHistS ) and of the Royal Society of Literature ( FRSL ) .",
+    "answer": "{\"entities\":[[\"British Academy\",\"organisation\"],[\"FBA\",\"organisation\"],[\"FRHistS\",\"organisation\"],[\"FRSL\",\"organisation\"],[\"Rowse\",\"person\"],[\"Royal Historical Society\",\"organisation\"],[\"Royal Society of Literature\",\"organisation\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Rowse was elected a Fellow of the British Academy ( FBA ) , of the Royal Historical Society ( FRHistS ) and of the Royal Society of Literature ( FRSL ) ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Though Roosevelt won the backing of Treasury Secretary William Gibbs McAdoo and Governor Martin H. Glynn , he faced a formidable opponent in the Tammany-backed James W. Gerard .",
+    "answer": "{\"entities\":[[\"James W. Gerard\",\"politician\"],[\"Martin H. Glynn\",\"politician\"],[\"Roosevelt\",\"politician\"],[\"William Gibbs McAdoo\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Though Roosevelt won the backing of Treasury Secretary William Gibbs McAdoo and Governor Martin H. Glynn , he faced a formidable opponent in the Tammany-backed James W. Gerard ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Various Governors-General had previously served as governors of an Australian state or colony : Lord Hopetoun ( Victoria 1889-1895 ) ; Lord Tennyson ( South Australia 1899-1902 ) ; Lord Gowrie ( South Australia 1928-34 ; and New South Wales 1935-1936 ) ; Major General Michael Jeffery ( Western Australia 1993-2000 ) ; Quentin Bryce ( Queensland 2003-2008 ) ; General David Hurley ( New South Wales 2014 - 2019 ) .",
+    "answer": "{\"entities\":[[\"Australian\",\"misc\"],[\"David Hurley\",\"politician\"],[\"Lord Gowrie\",\"politician\"],[\"Lord Hopetoun\",\"politician\"],[\"Lord Tennyson\",\"politician\"],[\"Michael Jeffery\",\"politician\"],[\"New South Wales\",\"location\"],[\"Queensland\",\"location\"],[\"Quentin Bryce\",\"politician\"],[\"South Australia\",\"location\"],[\"Victoria\",\"location\"],[\"Western Australia\",\"location\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Various Governors-General had previously served as governors of an Australian state or colony : Lord Hopetoun ( Victoria 1889-1895 ) ; Lord Tennyson ( South Australia 1899-1902 ) ; Lord Gowrie ( South Australia 1928-34 ; and New South Wales 1935-1936 ) ; Major General Michael Jeffery ( Western Australia 1993-2000 ) ; Quentin Bryce ( Queensland 2003-2008 ) ; General David Hurley ( New South Wales 2014 - 2019 ) ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Formed by the Social Democratic Party ( SDP ) and the Liberal Party , the SDP-Liberal Alliance was established in 1981 , contesting the 1983 United Kingdom general election , 1984 European Parliament election in the United Kingdom and 1987 United Kingdom general election .",
+    "answer": "{\"entities\":[[\"1983 United Kingdom general election\",\"election\"],[\"1984 European Parliament election in the United Kingdom\",\"election\"],[\"1987 United Kingdom general election\",\"election\"],[\"Liberal Party\",\"politicalparty\"],[\"SDP\",\"politicalparty\"],[\"SDP-Liberal Alliance\",\"politicalparty\"],[\"Social Democratic Party\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Formed by the Social Democratic Party ( SDP ) and the Liberal Party , the SDP-Liberal Alliance was established in 1981 , contesting the 1983 United Kingdom general election , 1984 European Parliament election in the United Kingdom and 1987 United Kingdom general election ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Following boundary changes , Major became the MP for the newly formed seat of Huntingdon in 1983 United Kingdom general election ( retaining the seat in 1987 United Kingdom general election , 1992 United Kingdom general election and 1997 United Kingdom general election before retiring from Parliament in 2001 United Kingdom general election ) .",
+    "answer": "{\"entities\":[[\"1983 United Kingdom general election\",\"election\"],[\"1987 United Kingdom general election\",\"election\"],[\"1992 United Kingdom general election\",\"election\"],[\"1997 United Kingdom general election\",\"election\"],[\"2001 United Kingdom general election\",\"election\"],[\"Huntingdon\",\"location\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Following boundary changes , Major became the MP for the newly formed seat of Huntingdon in 1983 United Kingdom general election ( retaining the seat in 1987 United Kingdom general election , 1992 United Kingdom general election and 1997 United Kingdom general election before retiring from Parliament in 2001 United Kingdom general election ) ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: National elections held on 13 May 2001 returned Berlusconi to power at the head of the five-party center-right House of Freedoms coalition , comprising the Prime Minister 's own party , Forza Italia , the National Alliance , the Lega Nord , the Christian Democratic Center and the United Christian Democrats .",
+    "answer": "{\"entities\":[[\"Berlusconi\",\"politician\"],[\"Christian Democratic Center\",\"politicalparty\"],[\"Forza Italia\",\"politicalparty\"],[\"House of Freedoms\",\"politicalparty\"],[\"Lega Nord\",\"politicalparty\"],[\"National Alliance\",\"politicalparty\"],[\"United Christian Democrats\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "National elections held on 13 May 2001 returned Berlusconi to power at the head of the five-party center-right House of Freedoms coalition , comprising the Prime Minister 's own party , Forza Italia , the National Alliance , the Lega Nord , the Christian Democratic Center and the United Christian Democrats ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: As agreed with the Allies of World War II at the Tehran Conference in November 1943 and the Yalta Conference in February 1945 , the Soviet Union entered World War II 's Pacific Theater within three months of the end of the war in Europe .",
+    "answer": "{\"entities\":[[\"Allies of World War II\",\"organisation\"],[\"Europe\",\"location\"],[\"Soviet Union\",\"country\"],[\"Tehran Conference\",\"event\"],[\"World War II 's Pacific Theater\",\"event\"],[\"Yalta Conference\",\"event\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "As agreed with the Allies of World War II at the Tehran Conference in November 1943 and the Yalta Conference in February 1945 , the Soviet Union entered World War II 's Pacific Theater within three months of the end of the war in Europe ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: The Prime Minister , Robert Menzies , adroitly used the defection of a Soviet official to his advantage , and his coalition of the Liberal and National Party of Australia parties was returned in the 1954 Australian federal election with a seven-seat majority .",
+    "answer": "{\"entities\":[[\"1954 Australian federal election\",\"election\"],[\"Liberal\",\"politicalparty\"],[\"National Party of Australia\",\"politicalparty\"],[\"Robert Menzies\",\"politician\"],[\"Soviet\",\"misc\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "The Prime Minister , Robert Menzies , adroitly used the defection of a Soviet official to his advantage , and his coalition of the Liberal and National Party of Australia parties was returned in the 1954 Australian federal election with a seven-seat majority ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Social conservatives often felt that they were being sidelined by officials in the Progressive Conservative Party of Canada and its leadership of so-called Red Tories for the last half of the twentieth century and therefore many eventually made their political home with parties such as the Social Credit Party of Canada and the Reform Party of Canada .",
+    "answer": "{\"entities\":[[\"Progressive Conservative Party of Canada\",\"politicalparty\"],[\"Red Tories\",\"misc\"],[\"Reform Party of Canada\",\"politicalparty\"],[\"Social Credit Party of Canada\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Social conservatives often felt that they were being sidelined by officials in the Progressive Conservative Party of Canada and its leadership of so-called Red Tories for the last half of the twentieth century and therefore many eventually made their political home with parties such as the Social Credit Party of Canada and the Reform Party of Canada ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: It is also the home of Universities at Medway , a tri-partite collaboration of the University of Greenwich , the University of Kent and Canterbury Christ Church University on a single campus in Chatham , together with the University for the Creative Arts , which has a campus in Rochester .",
+    "answer": "{\"entities\":[[\"Canterbury Christ Church University\",\"organisation\"],[\"Rochester\",\"location\"],[\"Universities at Medway\",\"location\"],[\"University for the Creative Arts\",\"organisation\"],[\"University of Greenwich\",\"location\"],[\"University of Kent\",\"organisation\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "It is also the home of Universities at Medway , a tri-partite collaboration of the University of Greenwich , the University of Kent and Canterbury Christ Church University on a single campus in Chatham , together with the University for the Creative Arts , which has a campus in Rochester ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: The Italian Socialist Party , led by Bettino Craxi , became more and more critical of the communists and of the Soviet Union ; Craxi himself pushed in favor of Ronald Reagan ' s positioning of Pershing II missiles in Italy , a move many communists strongly disapproved of .",
+    "answer": "{\"entities\":[[\"Bettino Craxi\",\"politician\"],[\"Craxi\",\"politician\"],[\"Italian Socialist Party\",\"politicalparty\"],[\"Italy\",\"country\"],[\"Pershing II\",\"misc\"],[\"Ronald Reagan\",\"politician\"],[\"Soviet Union\",\"country\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "The Italian Socialist Party , led by Bettino Craxi , became more and more critical of the communists and of the Soviet Union ; Craxi himself pushed in favor of Ronald Reagan ' s positioning of Pershing II missiles in Italy , a move many communists strongly disapproved of ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Roosevelt was James M. Cox ' s running mate on the Democratic Party 's 1920 United States presidential election national ticket , but Cox was defeated by Republican Warren G. Harding .",
+    "answer": "{\"entities\":[[\"1920 United States presidential election\",\"election\"],[\"Cox\",\"politician\"],[\"Democratic Party\",\"politicalparty\"],[\"James M. Cox\",\"politician\"],[\"Republican\",\"misc\"],[\"Roosevelt\",\"politician\"],[\"Warren G. Harding\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Roosevelt was James M. Cox ' s running mate on the Democratic Party 's 1920 United States presidential election national ticket , but Cox was defeated by Republican Warren G. Harding ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: In the beginning , Anawrahta 's principality was a small area - barely 200 miles north to south and about 80 miles from east to west , comprising roughly the present districts of Mandalay , Meiktila , Myingyan , Kyaukse , Yamethin , Magwe , Sagaing and Katha east of the Irrawaddy , and the riverine portions of Minbu and Pakkoku .",
+    "answer": "{\"entities\":[[\"Anawrahta\",\"person\"],[\"Irrawaddy\",\"location\"],[\"Katha\",\"location\"],[\"Kyaukse\",\"location\"],[\"Magwe\",\"location\"],[\"Mandalay\",\"location\"],[\"Meiktila\",\"location\"],[\"Minbu\",\"location\"],[\"Myingyan\",\"location\"],[\"Pakkoku\",\"location\"],[\"Sagaing\",\"location\"],[\"Yamethin\",\"location\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "In the beginning , Anawrahta 's principality was a small area - barely 200 miles north to south and about 80 miles from east to west , comprising roughly the present districts of Mandalay , Meiktila , Myingyan , Kyaukse , Yamethin , Magwe , Sagaing and Katha east of the Irrawaddy , and the riverine portions of Minbu and Pakkoku ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Marxism-Leninism remains the ideology of several communist states around the world and the official ideology of the ruling parties of Communist Party of China , Communist Party of Cuba , Laos and Communist Party of Vietnam .",
+    "answer": "{\"entities\":[[\"Communist Party of China\",\"politicalparty\"],[\"Communist Party of Cuba\",\"politicalparty\"],[\"Communist Party of Vietnam\",\"politicalparty\"],[\"Laos\",\"country\"],[\"Marxism-Leninism\",\"misc\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Marxism-Leninism remains the ideology of several communist states around the world and the official ideology of the ruling parties of Communist Party of China , Communist Party of Cuba , Laos and Communist Party of Vietnam ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: The major political parties at this time were the Polish Socialist Party , National Democracy , various Peasant Parties , Polish Christian Democratic Party , and political groups of ethnic minorities ( German : German Social Democratic Party of Poland , Jewish : General Jewish Labour Bund in Poland , United Jewish Socialist Workers Party , and Ukrainian : Ukrainian National Democratic Alliance ) .",
+    "answer": "{\"entities\":[[\"General Jewish Labour Bund in Poland\",\"politicalparty\"],[\"German\",\"misc\"],[\"German Social Democratic Party of Poland\",\"politicalparty\"],[\"Jewish\",\"misc\"],[\"National Democracy\",\"politicalparty\"],[\"Peasant Parties\",\"politicalparty\"],[\"Polish Christian Democratic Party\",\"politicalparty\"],[\"Polish Socialist Party\",\"politicalparty\"],[\"Ukrainian\",\"misc\"],[\"Ukrainian National Democratic Alliance\",\"politicalparty\"],[\"United Jewish Socialist Workers Party\",\"politicalparty\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "The major political parties at this time were the Polish Socialist Party , National Democracy , various Peasant Parties , Polish Christian Democratic Party , and political groups of ethnic minorities ( German : German Social Democratic Party of Poland , Jewish : General Jewish Labour Bund in Poland , United Jewish Socialist Workers Party , and Ukrainian : Ukrainian National Democratic Alliance ) ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Human rights groups , including Amnesty International , Human Rights Watch and the Center for Constitutional Rights , and U.S. military defense lawyers have criticised the military commissions for lacking due process for a fair trial .",
+    "answer": "{\"entities\":[[\"Amnesty International\",\"organisation\"],[\"Center for Constitutional Rights\",\"organisation\"],[\"Human Rights Watch\",\"organisation\"],[\"U.S.\",\"country\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Human rights groups , including Amnesty International , Human Rights Watch and the Center for Constitutional Rights , and U.S. military defense lawyers have criticised the military commissions for lacking due process for a fair trial ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Rome and Paris became the airline 's third and fourth European destinations , with flights stopping in Mumbai and Cairo to refuel .",
+    "answer": "{\"entities\":[[\"Cairo\",\"location\"],[\"European\",\"location\"],[\"Mumbai\",\"location\"],[\"Paris\",\"location\"],[\"Rome\",\"location\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Rome and Paris became the airline 's third and fourth European destinations , with flights stopping in Mumbai and Cairo to refuel ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: Samuel became a county judge , and the guests at his home included Andrew Jackson , who had already served as a judge and in Congress.Borneman , James learned from the political talk around the dinner table ; both Samuel and Ezekiel were strong supporters of President Thomas Jefferson and opponents of the Federalist Party .",
+    "answer": "{\"entities\":[[\"Andrew Jackson\",\"politician\"],[\"Ezekiel\",\"politician\"],[\"Federalist Party\",\"politicalparty\"],[\"James\",\"politician\"],[\"Samuel\",\"politician\"],[\"Thomas Jefferson\",\"politician\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "Samuel became a county judge , and the guests at his home included Andrew Jackson , who had already served as a judge and in Congress.Borneman , James learned from the political talk around the dinner table ; both Samuel and Ezekiel were strong supporters of President Thomas Jefferson and opponents of the Federalist Party ."
+  },
+  {
+    "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician\nText: It is generally estimated that over 3 million people marched in Rome , between one and two million in London , more than 600,000 in Madrid , 300,000 in Berlin , as well as in Damascus , Paris , New York , Oslo , Stockholm , Brussels , Johannesburg , Montreal - more than 600 cities in all , worldwide .",
+    "answer": "{\"entities\":[[\"Berlin\",\"location\"],[\"Brussels\",\"location\"],[\"Damascus\",\"location\"],[\"Johannesburg\",\"location\"],[\"London\",\"country\"],[\"Madrid\",\"location\"],[\"Montreal\",\"location\"],[\"New York\",\"location\"],[\"Oslo\",\"location\"],[\"Paris\",\"location\"],[\"Rome\",\"country\"],[\"Stockholm\",\"location\"]]}",
+    "allowed_types": [
+      "country",
+      "election",
+      "event",
+      "location",
+      "misc",
+      "organisation",
+      "person",
+      "politicalparty",
+      "politician"
+    ],
+    "text": "It is generally estimated that over 3 million people marched in Rome , between one and two million in London , more than 600,000 in Madrid , 300,000 in Berlin , as well as in Damascus , Paris , New York , Oslo , Stockholm , Brussels , Johannesburg , Montreal - more than 600 cities in all , worldwide ."
+  }
+]

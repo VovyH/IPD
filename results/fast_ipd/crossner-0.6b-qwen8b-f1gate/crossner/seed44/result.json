@@ -1,0 +1,92 @@
+{
+  "domain": "crossner",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.108973060563095,
+    "conll2003": 0.3273809523809524
+  },
+  "domain_mean_percent": 21.817700647202372,
+  "timing": {
+    "prompt_evolution_sec": 59.297411943785846,
+    "distill_sec": 233.69879538333043,
+    "end_to_end_train_sec": 304.02471386035904,
+    "eval_sec": 81.0531488400884
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.",
+        "helpful": 20,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "politics": "Prioritize political entities like 'politician' and 'politicalparty' over generic types like 'organisation' or 'event'.",
+      "science": "Use precise types like 'scientist' and 'university' instead of generic ones like 'organisation' or 'misc'.",
+      "music": "Identify specific types like 'location' and 'event' for venues and seasons, avoid 'band' or 'musicalartist' when uncertain.",
+      "literature": "Use exact types like 'book', 'poem', and 'writer' over 'misc' or 'organisation' when context supports it."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Page returned to cabinet after the 1934 Australian federal election , when the Country Party entered",
+          "answer": "```json\n{\"entities\": [[\"Page\", \"organisation\"], [\"1934 Australian federal election\", \"election\"], [\"Country Party\", \"pol"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: After winning the 1979 United Kingdom general election , Margaret Thatcher appointed Keith Joseph , t",
+          "answer": "```json\n{\"entities\": [[\"Margaret Thatcher\", \"politician\"], [\"Keith Joseph\", \"politicalparty\"], [\"Hayekian Centre for Pol"
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "{\"entities\": [[\"Sagan\", \"person\"], [\"NASA Distinguished Public Service Medal\", \"award\"], [\"National Academy of Sciences"
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Extreme , Red Hot Chili Peppers , Living Colour , Jane 's Addiction",
+          "answer": "```json\n{\"entities\": [[\"Red Hot Chili Peppers\", \"band\"], [\"Living Colour\", \"band\"], [\"Jane 's Addiction\", \"band\"], [\"Pri"
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: A sleeper hit in United Kingdom , the record eventually hit the top",
+          "answer": "```json\n{\"entities\": [[\"United Kingdom\", \"country\"], [\"Official Charts Company\", \"event\"], [\"top three\", \"event\"], [\"pla"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Nin was a friend , and in some cases lover , of many literary figures , including Henry",
+          "answer": "```json\n{\"entities\": [[\"Nin\", \"person\"], [\"Henry Miller\", \"writer\"], [\"John Steinbeck\", \"writer\"], [\"Antonin Artaud\", \"w"
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Also in 2007 he provided consulting services to Silver Pictures on the film adaptation",
+          "answer": "```json\n{\"entities\": [[\"Silver Pictures\", \"organisation\"], [\"Altered Carbon\", \"book\"], [\"Richard K. Morgan\", \"writer\"]]}"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n\nTask-specific rule (politics): Prioritize political entities like 'politician' and 'politicalparty' over generic types like 'organisation' or 'event'.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n\nTask-specific rule (science): Use precise types like 'scientist' and 'university' instead of generic ones like 'organisation' or 'misc'.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n\nTask-specific rule (music): Identify specific types like 'location' and 'event' for venues and seasons, avoid 'band' or 'musicalartist' when uncertain.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- For entity types, prefer specific categories like 'organisation' over generic ones like 'event' when context indicates it.\n- When ambiguous, prioritize 'person' and 'organisation' over 'misc' or 'event' based on common domain usage.\n\nTask-specific rule (literature): Use exact types like 'book', 'poem', and 'writer' over 'misc' or 'organisation' when context supports it."
+    }
+  }
+}

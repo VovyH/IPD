@@ -1,0 +1,116 @@
+{
+  "domain": "crossner",
+  "seed": 42,
+  "K": 60,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.4726735598227474,
+    "conll2003": 0.6480186480186481
+  },
+  "domain_mean_percent": 56.03461039206977,
+  "timing": {
+    "prompt_evolution_sec": 121.01837369799614,
+    "distill_sec": 727.6554711898789,
+    "end_to_end_train_sec": 881.8732655253261,
+    "eval_sec": 87.41111250175163
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 2,
+        "text": "Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.",
+        "helpful": 56,
+        "harmful": 4
+      },
+      {
+        "id": 1,
+        "text": "Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.",
+        "helpful": 56,
+        "harmful": 4
+      },
+      {
+        "id": 4,
+        "text": "Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.",
+        "helpful": 38,
+        "harmful": 2
+      },
+      {
+        "id": 3,
+        "text": "Emit raw JSON only; never use markdown code fences or extra text.",
+        "helpful": 38,
+        "harmful": 2
+      },
+      {
+        "id": 6,
+        "text": "Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.",
+        "helpful": 30,
+        "harmful": 0
+      },
+      {
+        "id": 5,
+        "text": "Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.",
+        "helpful": 30,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "politics": "Full election spans with dates/country; label parties and abbreviations politicalparty, candidates politician; include all candidate names.",
+      "science": "Scientific researchers scientist; universities/institutes university; preserve full institution and award names; non-scientists person.",
+      "music": "Never empty; named genres/subgenres musicgenre; exact album titles album; bands band; performers musicalartist; cited non-performers person.",
+      "literature": "Preserve full award/work/poem titles; poem titles poem; genre words literarygenre; writers writer; nationality adjectives misc; include all names."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: It is generally estimated that over 3 million people marched in Rome , between one and two million in",
+          "answer": "{\"entities\":[[\"Rome\",\"location\"],[\"London\",\"location\"],[\"Madrid\",\"location\"],[\"Berlin\",\"location\"],[\"Damascus\",\"location"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Its continued use by the Southern Army 's post-war veterans groups , the United Confederate Veterans",
+          "answer": "{\"entities\":[[\"Southern Army\",\"organisation\"],[\"United Confederate Veterans\",\"organisation\"],[\"U.C.V.\",\"organisation\"],["
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "```json\n{\"entities\": [[\"Institute of Tropical Medicine Antwerp\", \"organisation\"], [\"University of Antwerp\", \"university\""
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: For the 2008 / 2009 season , he played Captain Hook at the Milton K",
+          "answer": "{\"entities\":[[\"2008 / 2009\",\"misc\"],[\"Milton Keynes Theatre\",\"location\"],[\"2009 / 2010\",\"misc\"],[\"2009 / 2010\",\"misc\"],["
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: This style emerged in the United States in the early and mid-1980s",
+          "answer": "{\"entities\":[[\"Queensrÿche\",\"band\"],[\"Fates Warning\",\"band\"],[\"Dream Theater\",\"band\"]]}"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Arrian , Anabasis Alexandri 1.12.1 , Cicero , Pro Archia Poeta 24 .",
+          "answer": "{\"entities\":[[\"Arrian\", \"writer\"], [\"Anabasis Alexandri\", \"book\"], [\"Cicero\", \"writer\"], [\"Pro Archia Poeta\", \"book\"]]}"
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: He also gave a lecture at the Beethovensaal in Berlin on 13 October 1922 , which appear",
+          "answer": "{\"entities\":[[\"Beethovensaal\",\"location\"],[\"Berlin\",\"location\"],[\"Neue Rundschau\",\"magazine\"],[\"Novalis\",\"writer\"],[\"Wal"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.\n- Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.\n- Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.\n- Emit raw JSON only; never use markdown code fences or extra text.\n- Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.\n- Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.\n\nTask-specific rule (politics): Full election spans with dates/country; label parties and abbreviations politicalparty, candidates politician; include all candidate names.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.\n- Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.\n- Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.\n- Emit raw JSON only; never use markdown code fences or extra text.\n- Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.\n- Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.\n\nTask-specific rule (science): Scientific researchers scientist; universities/institutes university; preserve full institution and award names; non-scientists person.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.\n- Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.\n- Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.\n- Emit raw JSON only; never use markdown code fences or extra text.\n- Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.\n- Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.\n\nTask-specific rule (music): Never empty; named genres/subgenres musicgenre; exact album titles album; bands band; performers musicalartist; cited non-performers person.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed label when context clearly supports it (politician, politicalparty, university, protein, song, event, organisation); otherwise use person or misc.\n- Emit only a JSON object {\"entities\":[[\"text\",\"type\"],...]} with every named entity; no markdown, comments, or extra text.\n- Use exact allowed label spellings (e.g., musicgenre, politician, writer) and full official entity names.\n- Emit raw JSON only; never use markdown code fences or extra text.\n- Include every named entity in the input; never return an empty list when proper nouns, titles, awards, places, or named concepts occur.\n- Return entities strictly as [text,type] arrays; never use objects, duplicate truncated names, code fences, or malformed brackets.\n\nTask-specific rule (literature): Preserve full award/work/poem titles; poem titles poem; genre words literarygenre; writers writer; nationality adjectives misc; include all names."
+    }
+  }
+}

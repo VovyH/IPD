@@ -1,0 +1,104 @@
+{
+  "domain": "crossner",
+  "seed": 43,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.15558299523725524,
+    "conll2003": 0.2909245122985581
+  },
+  "domain_mean_percent": 22.325375376790667,
+  "timing": {
+    "prompt_evolution_sec": 55.5522577278316,
+    "distill_sec": 225.25152208423242,
+    "end_to_end_train_sec": 291.7709680129774,
+    "eval_sec": 94.85871472489089
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Ensure entity types match the allowed list strictly for each task.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "Use exact entity names from the gold standard to avoid prediction errors.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "politics": "Use exact gold-standard names; match entity types strictly to allowed list.",
+      "science": "Use exact gold-standard names; match entity types strictly to allowed list.",
+      "music": "Use exact gold-standard names; match entity types strictly to allowed list.",
+      "literature": "Use exact gold-standard names; match entity types strictly to allowed list."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Genscher was one of the FDP 's driving forces when , in 1982 , the party switched sides from its coal",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Genscher\", \"person\"],\n    [\"FDP\", \"politicalparty\"],\n    [\"SPD\", \"politicalparty\"],"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Rome and Paris became the airline 's third and fourth European destinations , with flights stopping i",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Mumbai\", \"location\"],\n    [\"Cairo\", \"location\"],\n    [\"Rome\", \"location\"],\n    [\"Paris\","
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"A30\", \"road\"],\n    [\"Retew\", \"location\"],\n    [\"Trevishoe\", \"location\"],\n    [\"Redmoor\","
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Folk music\", \"musicgenre\"],\n    [\"funk\", \"musicalinstrument\"],\n    [\"Soul music\", \"music"
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: In September 2007 , Boney M. ' s last four original albums , Boonoo",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Boonoonoonoos\", \"album\"],\n    [\"Ten Thousand Lightyears\", \"album\"],\n    [\"Kalimba de Lun"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Under the succeeding Han dynasty and Tang dynasty dynasties , Confucian ideas gained ev",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Confucian ideas\", \"literarygenre\"],\n    [\"Han dynasty\", \"country\"],\n    [\"Tang dynasty\","
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Baron Cohen was educated at The Haberdashers ' Aske 's Boys ' School , an independent s",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"The Haberdashers ' Aske 's Boys ' School\", \"organisation\"],\n    [\"Elstree\", \"location\"],"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.\n- 1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.\n\nTask-specific rule (politics): Use exact gold-standard names; match entity types strictly to allowed list.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.\n- 1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.\n\nTask-specific rule (science): Use exact gold-standard names; match entity types strictly to allowed list.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.\n- 1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.\n\nTask-specific rule (music): Use exact gold-standard names; match entity types strictly to allowed list.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.\n- 1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.\n\nTask-specific rule (literature): Use exact gold-standard names; match entity types strictly to allowed list."
+    }
+  }
+}

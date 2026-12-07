@@ -1,0 +1,315 @@
+[
+  {
+    "elapsed_sec": 4.612291226629168,
+    "raw_delta": {
+      "add_rules": [
+        "Never emit allowed type names such as book, album, person, or event as entities; extract only exact text spans and assign the most specific allowed type.",
+        "Classify by context and specificity: political figures=politician, parties=politicalparty, universities=university, institutes/agencies=organisation, works=book/album/song/award."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Extract named political entities only; label people politician and parties politicalparty, never output type words as entities.",
+        "science": "Use university for colleges/universities and organisation for institutes/agencies; never academicjournal for institutions. Preserve exact spans.",
+        "music": "Separate award category from album title; label award names award, albums album, songs song; include all mentioned entities.",
+        "literature": "Extract full work titles as book/poem, people as writer/person; never output type words or split titles into entities."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Never emit allowed type names such as book, album, person, or event as entities; extract only exact text spans and assign the most specific allowed type.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Classify by context and specificity: political figures=politician, parties=politicalparty, universities=university, institutes/agencies=organisation, works=book/album/song/award.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Extract named political entities only; label people politician and parties politicalparty, never output type words as entities.",
+        "science": "Use university for colleges/universities and organisation for institutes/agencies; never academicjournal for institutions. Preserve exact spans.",
+        "music": "Separate award category from album title; label award names award, albums album, songs song; include all mentioned entities.",
+        "literature": "Extract full work titles as book/poem, people as writer/person; never output type words or split titles into entities."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 0,
+        "music": 0,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [],
+        "music": [],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Never emit allowed type names such as book, album, person, or event as entities; extract only exact text spans and assign the most specific allowed type.\n- Classify by context and specificity: political figures=politician, parties=politicalparty, universities=university, institutes/agencies=organisation, works=book/album/song/award.\n\nTask-specific rule (politics): Extract named political entities only; label people politician and parties politicalparty, never output type words as entities.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Never emit allowed type names such as book, album, person, or event as entities; extract only exact text spans and assign the most specific allowed type.\n- Classify by context and specificity: political figures=politician, parties=politicalparty, universities=university, institutes/agencies=organisation, works=book/album/song/award.\n\nTask-specific rule (science): Use university for colleges/universities and organisation for institutes/agencies; never academicjournal for institutions. Preserve exact spans.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Never emit allowed type names such as book, album, person, or event as entities; extract only exact text spans and assign the most specific allowed type.\n- Classify by context and specificity: political figures=politician, parties=politicalparty, universities=university, institutes/agencies=organisation, works=book/album/song/award.\n\nTask-specific rule (music): Separate award category from album title; label award names award, albums album, songs song; include all mentioned entities.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Never emit allowed type names such as book, album, person, or event as entities; extract only exact text spans and assign the most specific allowed type.\n- Classify by context and specificity: political figures=politician, parties=politicalparty, universities=university, institutes/agencies=organisation, works=book/album/song/award.\n\nTask-specific rule (literature): Extract full work titles as book/poem, people as writer/person; never output type words or split titles into entities."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0,
+    "playbook_accepted": true,
+    "total_evolve_sec": 47.9804007508792
+  },
+  {
+    "elapsed_sec": 13.143930903170258,
+    "raw_delta": {
+      "add_rules": [
+        "Return only a raw JSON object: {\"entities\":[[span,type],...]}; never wrap in markdown/code fences or output type names as entities.",
+        "Use the most specific allowed label: political people=politician, universities=university, institutes/agencies=organisation, award categories=award, full work titles=book/poem."
+      ],
+      "prune_ids": [
+        1,
+        2
+      ],
+      "task_hints": {
+        "politics": "Label political figures (governors-general, judges, presidents) politician, not person; parties politicalparty; exact spans only; never emit type words; raw JSON only.",
+        "science": "Return raw JSON only; universities=university, institutes/agencies=organisation, people=person; never academicjournal for institutions; preserve exact spans.",
+        "music": "Separate award category from work title: award category=award, album title=album, song=song; include all mentioned spans; raw JSON only.",
+        "literature": "Keep full work titles as one book/poem span; label real authors writer/person; do not split titles or emit type words; raw JSON only."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 3,
+          "text": "Return only a raw JSON object: {\"entities\":[[span,type],...]}; never wrap in markdown/code fences or output type names as entities.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 4,
+          "text": "Use the most specific allowed label: political people=politician, universities=university, institutes/agencies=organisation, award categories=award, full work titles=book/poem.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Label political figures (governors-general, judges, presidents) politician, not person; parties politicalparty; exact spans only; never emit type words; raw JSON only.",
+        "science": "Return raw JSON only; universities=university, institutes/agencies=organisation, people=person; never academicjournal for institutions; preserve exact spans.",
+        "music": "Separate award category from work title: award category=award, album title=album, song=song; include all mentioned spans; raw JSON only.",
+        "literature": "Keep full work titles as one book/poem span; label real authors writer/person; do not split titles or emit type words; raw JSON only."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 1,
+        "music": 1,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Examples of such professional groups include Straight No Chaser , P",
+            "answer": "```json\n{\"entities\": [[\"Straight No Chaser\", \"band\"], [\"Pentatonix\", \"band\"], [\"The House Jacks\", \"band\"], [\"Rockapella\""
+          }
+        ],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Return only a raw JSON object: {\"entities\":[[span,type],...]}; never wrap in markdown/code fences or output type names as entities.\n- Use the most specific allowed label: political people=politician, universities=university, institutes/agencies=organisation, award categories=award, full work titles=book/poem.\n\nTask-specific rule (politics): Label political figures (governors-general, judges, presidents) politician, not person; parties politicalparty; exact spans only; never emit type words; raw JSON only.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Return only a raw JSON object: {\"entities\":[[span,type],...]}; never wrap in markdown/code fences or output type names as entities.\n- Use the most specific allowed label: political people=politician, universities=university, institutes/agencies=organisation, award categories=award, full work titles=book/poem.\n\nTask-specific rule (science): Return raw JSON only; universities=university, institutes/agencies=organisation, people=person; never academicjournal for institutions; preserve exact spans.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Return only a raw JSON object: {\"entities\":[[span,type],...]}; never wrap in markdown/code fences or output type names as entities.\n- Use the most specific allowed label: political people=politician, universities=university, institutes/agencies=organisation, award categories=award, full work titles=book/poem.\n\nTask-specific rule (music): Separate award category from work title: award category=award, album title=album, song=song; include all mentioned spans; raw JSON only.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Return only a raw JSON object: {\"entities\":[[span,type],...]}; never wrap in markdown/code fences or output type names as entities.\n- Use the most specific allowed label: political people=politician, universities=university, institutes/agencies=organisation, award categories=award, full work titles=book/poem.\n\nTask-specific rule (literature): Keep full work titles as one book/poem span; label real authors writer/person; do not split titles or emit type words; raw JSON only."
+      }
+    },
+    "step": 6,
+    "teacher_updated": true,
+    "mon_tea_acc": 0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0.0625,
+    "playbook_accepted": true,
+    "total_evolve_sec": 39.40355772804469
+  },
+  {
+    "elapsed_sec": 25.145418966189027,
+    "raw_delta": {
+      "add_rules": [
+        "Return only a raw JSON object {\"entities\":[[span,type],...]}; no fences, prose, trailing text, malformed fragments, or allowed type names as entities.",
+        "Use exact text spans and the most specific allowed label: elections=election, places=location, political figures=politician, institutions=university/organisation, titles=book/poem."
+      ],
+      "prune_ids": [
+        3,
+        4
+      ],
+      "task_hints": {
+        "politics": "Full election names = election; places = location; named politicians = politician; never emit type words; exact spans; raw JSON no fences.",
+        "science": "Universities = university; institutes/companies/hospitals = organisation; chemicals = chemicalcompound; never emit schema/type words; exact spans; raw JSON.",
+        "music": "Genres = musicgenre; bands = band; artists = musicalartist; albums = album; songs = song; include all valid spans; no type words; raw JSON.",
+        "literature": "Authors exact spacing = writer; full work titles = book/poem; literary genres = literarygenre; no type words as entities; raw JSON only."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 5,
+          "text": "Return only a raw JSON object {\"entities\":[[span,type],...]}; no fences, prose, trailing text, malformed fragments, or allowed type names as entities.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 6,
+          "text": "Use exact text spans and the most specific allowed label: elections=election, places=location, political figures=politician, institutions=university/organisation, titles=book/poem.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Full election names = election; places = location; named politicians = politician; never emit type words; exact spans; raw JSON no fences.",
+        "science": "Universities = university; institutes/companies/hospitals = organisation; chemicals = chemicalcompound; never emit schema/type words; exact spans; raw JSON.",
+        "music": "Genres = musicgenre; bands = band; artists = musicalartist; albums = album; songs = song; include all valid spans; no type words; raw JSON.",
+        "literature": "Authors exact spacing = writer; full work titles = book/poem; literary genres = literarygenre; no type words as entities; raw JSON only."
+      },
+      "solved_counts": {
+        "politics": 1,
+        "science": 1,
+        "music": 2,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He was the former president of the American Political Science Association and a member of the America",
+            "answer": "{\"entities\": [[\"American Political Science Association\", \"organisation\"], [\"American Academy of Arts and Sciences\", \"org"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Examples of such professional groups include Straight No Chaser , P",
+            "answer": "```json\n{\"entities\": [[\"Straight No Chaser\", \"band\"], [\"Pentatonix\", \"band\"], [\"The House Jacks\", \"band\"], [\"Rockapella\""
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The band also released three full-length albums dubbed ( and later",
+            "answer": "```json\n{\"entities\": [[\"The Trilogy\", \"album\"], [\"The Maggot\", \"album\"], [\"The Bootlicker\", \"album\"], [\"The Crybaby\", \"a"
+          }
+        ],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Return only a raw JSON object {\"entities\":[[span,type],...]}; no fences, prose, trailing text, malformed fragments, or allowed type names as entities.\n- Use exact text spans and the most specific allowed label: elections=election, places=location, political figures=politician, institutions=university/organisation, titles=book/poem.\n\nTask-specific rule (politics): Full election names = election; places = location; named politicians = politician; never emit type words; exact spans; raw JSON no fences.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Return only a raw JSON object {\"entities\":[[span,type],...]}; no fences, prose, trailing text, malformed fragments, or allowed type names as entities.\n- Use exact text spans and the most specific allowed label: elections=election, places=location, political figures=politician, institutions=university/organisation, titles=book/poem.\n\nTask-specific rule (science): Universities = university; institutes/companies/hospitals = organisation; chemicals = chemicalcompound; never emit schema/type words; exact spans; raw JSON.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Return only a raw JSON object {\"entities\":[[span,type],...]}; no fences, prose, trailing text, malformed fragments, or allowed type names as entities.\n- Use exact text spans and the most specific allowed label: elections=election, places=location, political figures=politician, institutions=university/organisation, titles=book/poem.\n\nTask-specific rule (music): Genres = musicgenre; bands = band; artists = musicalartist; albums = album; songs = song; include all valid spans; no type words; raw JSON.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Return only a raw JSON object {\"entities\":[[span,type],...]}; no fences, prose, trailing text, malformed fragments, or allowed type names as entities.\n- Use exact text spans and the most specific allowed label: elections=election, places=location, political figures=politician, institutions=university/organisation, titles=book/poem.\n\nTask-specific rule (literature): Authors exact spacing = writer; full work titles = book/poem; literary genres = literarygenre; no type words as entities; raw JSON only."
+      }
+    },
+    "step": 11,
+    "teacher_updated": true,
+    "mon_tea_acc": 0,
+    "old_pb_acc": 0.0625,
+    "new_pb_acc": 0.0625,
+    "playbook_accepted": true,
+    "total_evolve_sec": 50.70098953694105
+  },
+  {
+    "elapsed_sec": 8.725845678709447,
+    "raw_delta": {
+      "add_rules": [
+        "Return one raw JSON object only, no fences/prose; never emit type/schema words as entities; use complete exact spans, never truncated fragments.",
+        "Prefer full named mentions: elections, awards, work titles and institutions as whole spans; omit non-entity words and map to the most specific allowed type."
+      ],
+      "prune_ids": [
+        5,
+        6
+      ],
+      "task_hints": {
+        "politics": "Use full election names=election, party full names=politicalparty, politicians=politician; no type words; complete spans; raw JSON only.",
+        "science": "Enzymes=enzyme, proteins=protein, actual journals=academicjournal, tests/procedures=misc; no type words; exact complete spans; raw JSON only.",
+        "music": "Awards=full award name, artists=musicalartist, places=location; never emit types like album/band as entities; complete spans; raw JSON only.",
+        "literature": "Authors=writer, full work titles=book/poem, awards=full award names, other people=person; no type words; complete spans; raw JSON only."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 7,
+          "text": "Return one raw JSON object only, no fences/prose; never emit type/schema words as entities; use complete exact spans, never truncated fragments.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 8,
+          "text": "Prefer full named mentions: elections, awards, work titles and institutions as whole spans; omit non-entity words and map to the most specific allowed type.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use full election names=election, party full names=politicalparty, politicians=politician; no type words; complete spans; raw JSON only.",
+        "science": "Enzymes=enzyme, proteins=protein, actual journals=academicjournal, tests/procedures=misc; no type words; exact complete spans; raw JSON only.",
+        "music": "Awards=full award name, artists=musicalartist, places=location; never emit types like album/band as entities; complete spans; raw JSON only.",
+        "literature": "Authors=writer, full work titles=book/poem, awards=full award names, other people=person; no type words; complete spans; raw JSON only."
+      },
+      "solved_counts": {
+        "politics": 2,
+        "science": 1,
+        "music": 2,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Communi",
+            "answer": "{\"entities\": [[\"2016 CELAC summit\", \"event\"], [\"IV CELAC summit\", \"event\"], [\"Community of Latin American and Caribbean"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882",
+            "answer": "{\"entities\": [[\"Toronto\", \"location\"], [\"Montreal\", \"location\"], [\"Berlin\", \"location\"]]}"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The band also released three full-length albums dubbed ( and later",
+            "answer": "```json\n{\"entities\": [[\"The Trilogy\", \"album\"], [\"The Maggot\", \"album\"], [\"The Bootlicker\", \"album\"], [\"The Crybaby\", \"a"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: As a group , the Spice Girls have received a number of notable awar",
+            "answer": "```json\n{\"entities\": [[\"Spice Girls\", \"band\"], [\"Brit Awards\", \"award\"], [\"American Music Awards\", \"award\"], [\"MTV Europ"
+          }
+        ],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Return one raw JSON object only, no fences/prose; never emit type/schema words as entities; use complete exact spans, never truncated fragments.\n- Prefer full named mentions: elections, awards, work titles and institutions as whole spans; omit non-entity words and map to the most specific allowed type.\n\nTask-specific rule (politics): Use full election names=election, party full names=politicalparty, politicians=politician; no type words; complete spans; raw JSON only.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Return one raw JSON object only, no fences/prose; never emit type/schema words as entities; use complete exact spans, never truncated fragments.\n- Prefer full named mentions: elections, awards, work titles and institutions as whole spans; omit non-entity words and map to the most specific allowed type.\n\nTask-specific rule (science): Enzymes=enzyme, proteins=protein, actual journals=academicjournal, tests/procedures=misc; no type words; exact complete spans; raw JSON only.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Return one raw JSON object only, no fences/prose; never emit type/schema words as entities; use complete exact spans, never truncated fragments.\n- Prefer full named mentions: elections, awards, work titles and institutions as whole spans; omit non-entity words and map to the most specific allowed type.\n\nTask-specific rule (music): Awards=full award name, artists=musicalartist, places=location; never emit types like album/band as entities; complete spans; raw JSON only.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Return one raw JSON object only, no fences/prose; never emit type/schema words as entities; use complete exact spans, never truncated fragments.\n- Prefer full named mentions: elections, awards, work titles and institutions as whole spans; omit non-entity words and map to the most specific allowed type.\n\nTask-specific rule (literature): Authors=writer, full work titles=book/poem, awards=full award names, other people=person; no type words; complete spans; raw JSON only."
+      }
+    },
+    "step": 18,
+    "teacher_updated": true,
+    "mon_tea_acc": 0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0.0625,
+    "playbook_accepted": true,
+    "total_evolve_sec": 36.872821632772684
+  }
+]

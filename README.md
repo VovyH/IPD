@@ -114,3 +114,12 @@ python3 run.py summarize                                               # 汇总�
 | **Default (`Qwen3.5-4B`)** | `50.60%` | `39.27%` | **`91.58%`** | `21.00%` |
 | **Fast-IPD (DeepSeek-v4-flash)** | `59.28%` *(s42)* · `58.76%` *(s43)* | **`74.78%`** *(3-seed)* | `90.92%` *(s42)* | **`23.23%`** *(3-seed)* |
 | **Fast-IPD (GPT-6.1-sol medium)** | — | **`74.84%`** *(3-seed)* | — | `23.10%` *(s42)* |
+
+### 4. CrossNER 跨子域实体抽取与消融实验（`ai` & `conll2003` Micro-F1）
+
+演化提示词保存于 [prompts/fast_ipd/crossner/](prompts/fast_ipd/crossner/)，实验记录归档于 [results/fast_ipd/](results/fast_ipd/)。
+
+- **Qwen3-0.6B（3-Seed 均值，`--steps 20`）**：`Default 18.79%` → `Fast-IPD (Qwen3-8B, F1>=0.5) 22.37%`（`+3.58%`，`5.00m/seed`）→ **`Fast-IPD (DeepSeek-v4-flash, F1>=0.5) 23.65%`**（**`+4.86%`**，`4.72m/seed`）。
+- **Qwen3.5-4B + DeepSeek-v4-flash 消融（`seed 42`，`Default = 45.74%`）**：
+  - 步数消融（`shots=2`）：`step=20` **`50.19%`**（`+4.45%`） / `step=40` `44.04%` / `step=60` **`56.03%`**（**`+10.29%`**，`ai: 30.64% → 47.27%`）
+  - 示例数消融（`step=20`）：`shots=2` **`50.19%`** / `shots=4` `41.40%` / `shots=8` `48.98%`

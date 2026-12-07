@@ -1,0 +1,322 @@
+[
+  {
+    "elapsed_sec": 16.516681533306837,
+    "raw_delta": {
+      "add_rules": [
+        "Ensure entity types strictly match allowed types and use correct formatting.",
+        "Use exact entity names from gold standards to avoid prediction mismatches."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Use exact entity names from gold standard; avoid ambiguous or incorrect entity types.",
+        "science": "Ensure organisation and university names are correctly formatted and match gold standards.",
+        "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Ensure entity types strictly match allowed types and use correct formatting.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Use exact entity names from gold standards to avoid prediction mismatches.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use exact entity names from gold standard; avoid ambiguous or incorrect entity types.",
+        "science": "Ensure organisation and university names are correctly formatted and match gold standards.",
+        "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 0,
+        "music": 0,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [],
+        "music": [],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting.\n- Use exact entity names from gold standards to avoid prediction mismatches.\n\nTask-specific rule (politics): Use exact entity names from gold standard; avoid ambiguous or incorrect entity types.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting.\n- Use exact entity names from gold standards to avoid prediction mismatches.\n\nTask-specific rule (science): Ensure organisation and university names are correctly formatted and match gold standards.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting.\n- Use exact entity names from gold standards to avoid prediction mismatches.\n\nTask-specific rule (music): Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting.\n- Use exact entity names from gold standards to avoid prediction mismatches.\n\nTask-specific rule (literature): Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0,
+    "playbook_accepted": true,
+    "total_evolve_sec": 58.90506452228874
+  },
+  {
+    "elapsed_sec": 15.733710206113756,
+    "raw_delta": {
+      "add_rules": [
+        "1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.",
+        "1-2: Ensure entity types strictly match allowed types and use correct formatting."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "science": "Ensure organisation and university names match gold standards; use correct entity types.",
+        "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Ensure entity types strictly match allowed types and use correct formatting.",
+          "helpful": 1,
+          "harmful": 4
+        },
+        {
+          "id": 2,
+          "text": "Use exact entity names from gold standards to avoid prediction mismatches.",
+          "helpful": 1,
+          "harmful": 4
+        },
+        {
+          "id": 3,
+          "text": "1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 4,
+          "text": "1-2: Ensure entity types strictly match allowed types and use correct formatting.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "science": "Ensure organisation and university names match gold standards; use correct entity types.",
+        "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 1,
+        "music": 1,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+            "answer": "{\"entities\": [[\"Folk music\", \"musicgenre\"], [\"funk\", \"musicgenre\"], [\"Soul music\", \"musicgenre\"], [\"Hip hop music\", \"mus"
+          }
+        ],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting.\n- Use exact entity names from gold standards to avoid prediction mismatches.\n- 1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (politics): Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting.\n- Use exact entity names from gold standards to avoid prediction mismatches.\n- 1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (science): Ensure organisation and university names match gold standards; use correct entity types.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting.\n- Use exact entity names from gold standards to avoid prediction mismatches.\n- 1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (music): Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting.\n- Use exact entity names from gold standards to avoid prediction mismatches.\n- 1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (literature): Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      }
+    },
+    "step": 6,
+    "teacher_updated": true,
+    "mon_tea_acc": 0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0,
+    "playbook_accepted": true,
+    "total_evolve_sec": 58.0376016641967
+  },
+  {
+    "elapsed_sec": 15.837723239790648,
+    "raw_delta": {
+      "add_rules": [
+        "1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.",
+        "1-2: Ensure entity types strictly match allowed types and use correct formatting."
+      ],
+      "prune_ids": [
+        3,
+        4
+      ],
+      "task_hints": {
+        "politics": "Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "science": "Ensure organisation and university names match gold standards; use correct entity types.",
+        "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 5,
+          "text": "1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 6,
+          "text": "1-2: Ensure entity types strictly match allowed types and use correct formatting.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "science": "Ensure organisation and university names match gold standards; use correct entity types.",
+        "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      },
+      "solved_counts": {
+        "politics": 1,
+        "science": 1,
+        "music": 1,
+        "literature": 1
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Communi",
+            "answer": "{\"entities\": [[\"2016 CELAC summit\", \"event\"], [\"IV CELAC summit\", \"event\"], [\"Community of Latin American and Caribbean"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+            "answer": "{\"entities\": [[\"Folk music\", \"musicgenre\"], [\"funk\", \"musicgenre\"], [\"Soul music\", \"musicgenre\"], [\"Hip hop music\", \"mus"
+          }
+        ],
+        "literature": [
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: With the publications of Sense and Sensibility ( 1811 ) , Pride and Prejudice ( 1813 )",
+            "answer": "```json\n{\"entities\": [[\"Pride and Prejudice\", \"book\"], [\"Mansfield Park\", \"book\"], [\"Emma\", \"book\"], [\"Sense and Sensibi"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (politics): Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (science): Ensure organisation and university names match gold standards; use correct entity types.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (music): Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standards; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (literature): Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      }
+    },
+    "step": 11,
+    "teacher_updated": true,
+    "mon_tea_acc": 0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0,
+    "playbook_accepted": true,
+    "total_evolve_sec": 58.60935446526855
+  },
+  {
+    "elapsed_sec": 15.785870236810297,
+    "raw_delta": {
+      "add_rules": [
+        "1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "1-2: Ensure entity types strictly match allowed types and use correct formatting."
+      ],
+      "prune_ids": [
+        5,
+        6
+      ],
+      "task_hints": {
+        "politics": "Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "science": "Ensure organisation and university names match gold standards; use correct entity types.",
+        "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 7,
+          "text": "1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 8,
+          "text": "1-2: Ensure entity types strictly match allowed types and use correct formatting.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "science": "Ensure organisation and university names match gold standards; use correct entity types.",
+        "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      },
+      "solved_counts": {
+        "politics": 1,
+        "science": 1,
+        "music": 1,
+        "literature": 1
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Communi",
+            "answer": "{\"entities\": [[\"2016 CELAC summit\", \"event\"], [\"IV CELAC summit\", \"event\"], [\"Community of Latin American and Caribbean"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+            "answer": "{\"entities\": [[\"Folk music\", \"musicgenre\"], [\"funk\", \"musicgenre\"], [\"Soul music\", \"musicgenre\"], [\"Hip hop music\", \"mus"
+          }
+        ],
+        "literature": [
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: With the publications of Sense and Sensibility ( 1811 ) , Pride and Prejudice ( 1813 )",
+            "answer": "```json\n{\"entities\": [[\"Pride and Prejudice\", \"book\"], [\"Mansfield Park\", \"book\"], [\"Emma\", \"book\"], [\"Sense and Sensibi"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (politics): Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (science): Ensure organisation and university names match gold standards; use correct entity types.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (music): Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (literature): Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+      }
+    },
+    "step": 16,
+    "teacher_updated": true,
+    "mon_tea_acc": 0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0,
+    "playbook_accepted": true,
+    "total_evolve_sec": 24.69899226492271
+  }
+]

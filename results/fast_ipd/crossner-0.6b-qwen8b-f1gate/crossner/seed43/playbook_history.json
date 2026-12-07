@@ -1,0 +1,172 @@
+[
+  {
+    "elapsed_sec": 18.194502437021583,
+    "raw_delta": {
+      "add_rules": [
+        "Ensure entity types match the allowed list strictly for each task.",
+        "Use exact entity names from the gold standard to avoid prediction errors."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Ensure entity types match allowed list; use exact names from gold standard.",
+        "science": "Validate entity types against allowed list; use exact names from gold standard.",
+        "music": "Ensure entity types match allowed list; use exact names from gold standard.",
+        "literature": "Validate entity types against allowed list; use exact names from gold standard."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Ensure entity types match the allowed list strictly for each task.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Use exact entity names from the gold standard to avoid prediction errors.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Ensure entity types match allowed list; use exact names from gold standard.",
+        "science": "Validate entity types against allowed list; use exact names from gold standard.",
+        "music": "Ensure entity types match allowed list; use exact names from gold standard.",
+        "literature": "Validate entity types against allowed list; use exact names from gold standard."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 0,
+        "music": 0,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [],
+        "music": [],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n\nTask-specific rule (politics): Ensure entity types match allowed list; use exact names from gold standard.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n\nTask-specific rule (science): Validate entity types against allowed list; use exact names from gold standard.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n\nTask-specific rule (music): Ensure entity types match allowed list; use exact names from gold standard.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n\nTask-specific rule (literature): Validate entity types against allowed list; use exact names from gold standard."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0,
+    "old_pb_acc": 0.1875,
+    "new_pb_acc": 0.25,
+    "playbook_accepted": true,
+    "total_evolve_sec": 29.22877342486754
+  },
+  {
+    "elapsed_sec": 17.672560853883624,
+    "raw_delta": {
+      "add_rules": [
+        "1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.",
+        "1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Use exact gold-standard names; match entity types strictly to allowed list.",
+        "science": "Use exact gold-standard names; match entity types strictly to allowed list.",
+        "music": "Use exact gold-standard names; match entity types strictly to allowed list.",
+        "literature": "Use exact gold-standard names; match entity types strictly to allowed list."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Ensure entity types match the allowed list strictly for each task.",
+          "helpful": 9,
+          "harmful": 1
+        },
+        {
+          "id": 2,
+          "text": "Use exact entity names from the gold standard to avoid prediction errors.",
+          "helpful": 9,
+          "harmful": 1
+        },
+        {
+          "id": 3,
+          "text": "1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 4,
+          "text": "1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use exact gold-standard names; match entity types strictly to allowed list.",
+        "science": "Use exact gold-standard names; match entity types strictly to allowed list.",
+        "music": "Use exact gold-standard names; match entity types strictly to allowed list.",
+        "literature": "Use exact gold-standard names; match entity types strictly to allowed list."
+      },
+      "solved_counts": {
+        "politics": 2,
+        "science": 1,
+        "music": 2,
+        "literature": 2
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882",
+            "answer": "```json\n{\"entities\": [[\"Toronto\", \"location\"], [\"Montreal\", \"location\"], [\"Berlin\", \"location\"]]}\n```"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: This resulted in significant breakthroughs at the 2013 United Kingdom local elections , 2014 European",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"2013 United Kingdom local elections\", \"election\"],\n    [\"2014 European Parliament electi"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"A30\", \"road\"],\n    [\"Retew\", \"location\"],\n    [\"Trevishoe\", \"location\"],\n    [\"Redmoor\","
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Staind has recorded seven studio albums : Tormented ( 1996 ) , Dysf",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Staind\", \"band\"],\n    [\"Studio Album\", \"album\"],\n    [\"Tormented\", \"album\"],\n    [\"Dysfu"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Their music has a particular rumba flamenca style , with Pop music",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"rumba flamenca\", \"musicgenre\"],\n    [\"Pop music\", \"musicgenre\"],\n    [\"salsa\", \"musicgen"
+          }
+        ],
+        "literature": [
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: He then went to live at Chalcedon , whence in 367 he was banished to Mauretania for har",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Chalcedon\", \"location\"],\n    [\"Mauretania\", \"country\"],\n    [\"Procopius\", \"person\"]\n  ]"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: His most famous poem is The Airs of Palestine .",
+            "answer": "```json\n{\"entities\": [[\"The Airs of Palestine\", \"poem\"]]}\n```"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.\n- 1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.\n\nTask-specific rule (politics): Use exact gold-standard names; match entity types strictly to allowed list.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.\n- 1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.\n\nTask-specific rule (science): Use exact gold-standard names; match entity types strictly to allowed list.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.\n- 1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.\n\nTask-specific rule (music): Use exact gold-standard names; match entity types strictly to allowed list.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'crossner' domain, prioritize exact entity names from gold standard over predicted ones for all tasks.\n- 1-2: Ensure entity types strictly match allowed lists for all tasks in 'crossner' domain.\n\nTask-specific rule (literature): Use exact gold-standard names; match entity types strictly to allowed list."
+      }
+    },
+    "step": 11,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.3125,
+    "old_pb_acc": 0.5,
+    "new_pb_acc": 0.5,
+    "playbook_accepted": true,
+    "total_evolve_sec": 26.32348430296406
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "domain": "crossner",
+  "method": "ace_ipd",
+  "seeds": [
+    42
+  ],
+  "mean_percent": 44.03968207683967,
+  "std_percent": 0.0,
+  "mean_e2e_train_min": 9.394112077200164,
+  "per_seed": [
+    {
+      "domain": "crossner",
+      "seed": 42,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "ai": 0.28268809349890434,
+        "conll2003": 0.5981055480378891
+      },
+      "domain_mean_percent": 44.03968207683967,
+      "timing": {
+        "prompt_evolution_sec": 69.37876415764913,
+        "distill_sec": 472.0674748932943,
+        "end_to_end_train_sec": 563.6467246320099,
+        "eval_sec": 79.16316917538643
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Always output one JSON object: {\"entities\":[[exact_span,allowed_type],...]}; no markdown, prose, or extra keys.",
+            "helpful": 40,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Use the most specific allowed type (politician, scientist, writer, musicalartist, band, politicalparty) instead of generic person/organisation; include every mention.",
+            "helpful": 40,
+            "harmful": 0
+          },
+          {
+            "id": 3,
+            "text": "Use only allowed types exactly; never invent labels. For uncertain spans use misc. Include every mention with full exact surface span, never split multiword names/events/awards/albums.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Prefer specific labels: politician for political figures, scientist for researchers, writer for authors, band/musicalartist for music acts, album for albums, song for songs, poem for poems; dynasties as country.",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "politics": "Output strict JSON. Use politician/politicalparty, full election spans (e.g., '1994 European Parliament election in Ireland'); Dublin/Leinster location; include all names.",
+          "science": "Output strict JSON. Use only allowed types; scientist/university/enzyme/misc; full award titles (e.g., '45th Annual Grammy Awards'), never invalid labels like scholastic_jouralist.",
+          "music": "Output strict JSON. Classify albums as album, songs as song, acts as band/musicalartist; capture full album/award titles; e.g., 'Boonoonoonoos' album, not song.",
+          "literature": "Output strict JSON. Use writer for authors/poets, poem for poem titles, misc for ideas; classify dynasties like Han/Tang as country, not award."
+        },
+        "solved_counts": {
+          "politics": 2,
+          "science": 1,
+          "music": 2,
+          "literature": 2
+        },
+        "solved_pool": {
+          "politics": [
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He was the former president of the American Political Science Association and a member of the America",
+              "answer": "{\"entities\":[[\"American Political Science Association\",\"organisation\"],[\"American Academy of Arts and Sciences\",\"organis"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Formed by the Social Democratic Party ( SDP ) and the Liberal Party , the SDP-Liberal Alliance was es",
+              "answer": "{\"entities\":[[\"Social Democratic Party\",\"politicalparty\"],[\"Liberal Party\",\"politicalparty\"],[\"SDP-Liberal Alliance\",\"po"
+            }
+          ],
+          "science": [
+            {
+              "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+              "answer": "```json\n{\"entities\": [[\"Heidelberg University\", \"university\"], [\"All Souls College\", \"university\"], [\"Oxford\", \"universi"
+            }
+          ],
+          "music": [
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Christian alternative music has its roots in the early 1980s , as t",
+              "answer": "{\"entities\":[[\"Andy McCarroll\",\"musicalartist\"],[\"Moral Support\",\"band\"],[\"Undercover\",\"band\"],[\"the 77s\",\"band\"],[\"Stev"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: By the end of World War II , mountaineer string band music known as",
+              "answer": "{\"entities\":[[\"World War II\",\"event\"],[\"Bluegrass music\",\"musicgenre\"],[\"Bill Monroe\",\"musicalartist\"],[\"Lester Flatt\",\""
+            }
+          ],
+          "literature": [
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: He then went to live at Chalcedon , whence in 367 he was banished to Mauretania for har",
+              "answer": "{\"entities\":[[\"Chalcedon\", \"location\"], [\"Mauretania\", \"country\"]]}"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Most notably , she was the food editor of The New York Times Magazine , the editor of T",
+              "answer": "{\"entities\":[[\"The New York Times Magazine\",\"magazine\"],[\"T Living\",\"misc\"],[\"The New York Times\",\"misc\"],[\"The Essentia"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "politics": "You are a helpful assistant.\n\nGuidelines:\n- Always output one JSON object: {\"entities\":[[exact_span,allowed_type],...]}; no markdown, prose, or extra keys.\n- Use the most specific allowed type (politician, scientist, writer, musicalartist, band, politicalparty) instead of generic person/organisation; include every mention.\n- Use only allowed types exactly; never invent labels. For uncertain spans use misc. Include every mention with full exact surface span, never split multiword names/events/awards/albums.\n- Prefer specific labels: politician for political figures, scientist for researchers, writer for authors, band/musicalartist for music acts, album for albums, song for songs, poem for poems; dynasties as country.\n\nTask-specific rule (politics): Output strict JSON. Use politician/politicalparty, full election spans (e.g., '1994 European Parliament election in Ireland'); Dublin/Leinster location; include all names.",
+          "science": "You are a helpful assistant.\n\nGuidelines:\n- Always output one JSON object: {\"entities\":[[exact_span,allowed_type],...]}; no markdown, prose, or extra keys.\n- Use the most specific allowed type (politician, scientist, writer, musicalartist, band, politicalparty) instead of generic person/organisation; include every mention.\n- Use only allowed types exactly; never invent labels. For uncertain spans use misc. Include every mention with full exact surface span, never split multiword names/events/awards/albums.\n- Prefer specific labels: politician for political figures, scientist for researchers, writer for authors, band/musicalartist for music acts, album for albums, song for songs, poem for poems; dynasties as country.\n\nTask-specific rule (science): Output strict JSON. Use only allowed types; scientist/university/enzyme/misc; full award titles (e.g., '45th Annual Grammy Awards'), never invalid labels like scholastic_jouralist.",
+          "music": "You are a helpful assistant.\n\nGuidelines:\n- Always output one JSON object: {\"entities\":[[exact_span,allowed_type],...]}; no markdown, prose, or extra keys.\n- Use the most specific allowed type (politician, scientist, writer, musicalartist, band, politicalparty) instead of generic person/organisation; include every mention.\n- Use only allowed types exactly; never invent labels. For uncertain spans use misc. Include every mention with full exact surface span, never split multiword names/events/awards/albums.\n- Prefer specific labels: politician for political figures, scientist for researchers, writer for authors, band/musicalartist for music acts, album for albums, song for songs, poem for poems; dynasties as country.\n\nTask-specific rule (music): Output strict JSON. Classify albums as album, songs as song, acts as band/musicalartist; capture full album/award titles; e.g., 'Boonoonoonoos' album, not song.",
+          "literature": "You are a helpful assistant.\n\nGuidelines:\n- Always output one JSON object: {\"entities\":[[exact_span,allowed_type],...]}; no markdown, prose, or extra keys.\n- Use the most specific allowed type (politician, scientist, writer, musicalartist, band, politicalparty) instead of generic person/organisation; include every mention.\n- Use only allowed types exactly; never invent labels. For uncertain spans use misc. Include every mention with full exact surface span, never split multiword names/events/awards/albums.\n- Prefer specific labels: politician for political figures, scientist for researchers, writer for authors, band/musicalartist for music acts, album for albums, song for songs, poem for poems; dynasties as country.\n\nTask-specific rule (literature): Output strict JSON. Use writer for authors/poets, poem for poem titles, misc for ideas; classify dynasties like Han/Tang as country, not award."
+        }
+      }
+    }
+  ]
+}

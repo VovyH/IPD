@@ -1,0 +1,92 @@
+{
+  "domain": "crossner",
+  "seed": 43,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.15122040741420445,
+    "conll2003": 0.324032403240324
+  },
+  "domain_mean_percent": 23.762640532726422,
+  "timing": {
+    "prompt_evolution_sec": 37.49200162431225,
+    "distill_sec": 227.04333861544728,
+    "end_to_end_train_sec": 275.70096017606556,
+    "eval_sec": 82.9360763928853
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "politics": "Political officeholders=politician; cities/destinations=location. Emit only exact [text,type] pairs in JSON, no extra text.",
+      "science": "Gene/protein symbols=protein or misc; academic institutions=university; military bases=organisation; cities/states=location. Avoid concatenated spans.",
+      "music": "Full award names only; fictional characters=misc, not band. Theatres=location; seasons=event. Output valid JSON entities array.",
+      "literature": "Extract actual named entities; never label bare words like 'writer'/'book'/'event'. People=writer/person, ideology=misc, venues=location."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: More recent Governors-General in this category include Lord Casey , Paul Hasluck , Sir John Kerr , Ni",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Lord Casey\", \"politician\"],\n    [\"Paul Hasluck\", \"politician\"],\n    [\"Sir John Kerr\", \"p"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Rome and Paris became the airline 's third and fourth European destinations , with flights stopping i",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Mumbai\", \"location\"],\n    [\"Cairo\", \"location\"]\n  ]\n}"
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"A30\", \"road\"],\n    [\"Retew\", \"location\"],\n    [\"Trevishoe\", \"location\"],\n    [\"Redmoor\","
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Folk music\", \"musicgenre\"],\n    [\"funk\", \"musicalinstrument\"],\n    [\"Soul music\", \"music"
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: In September 2007 , Boney M. ' s last four original albums , Boonoo",
+          "answer": "```json\n{\n  \"entities\": [\n    [\"Boonoonoonoos\", \"album\"],\n    [\"Ten Thousand Lightyears\", \"album\"],\n    [\"Kalimba de Lun"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Under the succeeding Han dynasty and Tang dynasty dynasties , Confucian ideas gained ev",
+          "answer": "```json\n{\"entities\": [[\"Confucian ideas\", \"misc\"]]}\n```"
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Swift is remembered for works such as A Tale of a Tub ( 1704 ) , An Argument Against Ab",
+          "answer": "```json\n{\"entities\": [[\"A Tale of a Tub\", \"book\"], [\"An Argument Against Abolishing Christianity\", \"book\"], [\"Gulliver's"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.\n- Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.\n\nTask-specific rule (politics): Political officeholders=politician; cities/destinations=location. Emit only exact [text,type] pairs in JSON, no extra text.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.\n- Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.\n\nTask-specific rule (science): Gene/protein symbols=protein or misc; academic institutions=university; military bases=organisation; cities/states=location. Avoid concatenated spans.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.\n- Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.\n\nTask-specific rule (music): Full award names only; fictional characters=misc, not band. Theatres=location; seasons=event. Output valid JSON entities array.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.\n- Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.\n\nTask-specific rule (literature): Extract actual named entities; never label bare words like 'writer'/'book'/'event'. People=writer/person, ideology=misc, venues=location."
+    }
+  }
+}

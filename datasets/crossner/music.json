@@ -1,0 +1,1002 @@
+[
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Since then there has been a renaissance in Sacred Harp singing , with annual conventions popping up in United States and in a number of European countries recently , including the United Kingdom , Germany , Ireland and Poland , as well as in Australia .",
+    "answer": "{\"entities\":[[\"Australia\",\"country\"],[\"European\",\"misc\"],[\"Germany\",\"country\"],[\"Ireland\",\"country\"],[\"Poland\",\"country\"],[\"Sacred Harp\",\"musicgenre\"],[\"United Kingdom\",\"country\"],[\"United States\",\"country\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Since then there has been a renaissance in Sacred Harp singing , with annual conventions popping up in United States and in a number of European countries recently , including the United Kingdom , Germany , Ireland and Poland , as well as in Australia ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: The band also released three full-length albums dubbed ( and later packaged together as ) The Trilogy : The Maggot , The Bootlicker , and The Crybaby .",
+    "answer": "{\"entities\":[[\"The Bootlicker\",\"album\"],[\"The Crybaby\",\"album\"],[\"The Maggot\",\"album\"],[\"The Trilogy\",\"album\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "The band also released three full-length albums dubbed ( and later packaged together as ) The Trilogy : The Maggot , The Bootlicker , and The Crybaby ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: The shows were later taken into Europe , and featured such stars as Johnny Cash , Dolly Parton , Tammy Wynette , David Allan Coe , Emmylou Harris , Boxcar Willie , Johnny Russell and Jerry Lee Lewis .",
+    "answer": "{\"entities\":[[\"Boxcar Willie\",\"musicalartist\"],[\"David Allan Coe\",\"musicalartist\"],[\"Dolly Parton\",\"musicalartist\"],[\"Emmylou Harris\",\"musicalartist\"],[\"Europe\",\"location\"],[\"Jerry Lee Lewis\",\"musicalartist\"],[\"Johnny Cash\",\"musicalartist\"],[\"Johnny Russell\",\"musicalartist\"],[\"Tammy Wynette\",\"musicalartist\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "The shows were later taken into Europe , and featured such stars as Johnny Cash , Dolly Parton , Tammy Wynette , David Allan Coe , Emmylou Harris , Boxcar Willie , Johnny Russell and Jerry Lee Lewis ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Their music has a particular rumba flamenca style , with Pop music influences ; many songs of the Gipsy Kings fit social dance s , such as salsa and Rhumba .",
+    "answer": "{\"entities\":[[\"Gipsy Kings\",\"band\"],[\"Pop music\",\"musicgenre\"],[\"Rhumba\",\"musicgenre\"],[\"rumba flamenca\",\"musicgenre\"],[\"salsa\",\"musicgenre\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Their music has a particular rumba flamenca style , with Pop music influences ; many songs of the Gipsy Kings fit social dance s , such as salsa and Rhumba ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: For Mirrors , instead of working with previous producers Sandy Pearlman ( who instead went on to manage Black Sabbath ) and Murray Krugman , Blue Öyster Cult chose Tom Werman , who had worked with acts such as Cheap Trick and Ted Nugent .",
+    "answer": "{\"entities\":[[\"Black Sabbath\",\"band\"],[\"Blue Öyster Cult\",\"band\"],[\"Cheap Trick\",\"band\"],[\"Mirrors\",\"album\"],[\"Murray Krugman\",\"person\"],[\"Sandy Pearlman\",\"person\"],[\"Ted Nugent\",\"musicalartist\"],[\"Tom Werman\",\"person\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "For Mirrors , instead of working with previous producers Sandy Pearlman ( who instead went on to manage Black Sabbath ) and Murray Krugman , Blue Öyster Cult chose Tom Werman , who had worked with acts such as Cheap Trick and Ted Nugent ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: The Stone Roses ' influences included garage rock , electronic dance music , Krautrock , Northern soul , punk rock , reggae , Soul music and artists such as the Beatles ,",
+    "answer": "{\"entities\":[[\"Krautrock\",\"musicgenre\"],[\"Northern soul\",\"musicgenre\"],[\"Soul music\",\"musicgenre\"],[\"The Stone Roses\",\"band\"],[\"electronic dance music\",\"musicgenre\"],[\"garage rock\",\"musicgenre\"],[\"punk rock\",\"musicgenre\"],[\"reggae\",\"musicgenre\"],[\"the Beatles\",\"band\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "The Stone Roses ' influences included garage rock , electronic dance music , Krautrock , Northern soul , punk rock , reggae , Soul music and artists such as the Beatles ,"
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: In addition , the film won the BAFTA Award for Best Film , BAFTA Award for Best Direction ( Nichols ) , BAFTA Award for Most Promising Newcomer to Leading Film Roles ( Hoffman ) , the BAFTA Award for Best Editing ( Sam O 'Steen ) .",
+    "answer": "{\"entities\":[[\"BAFTA Award for Best Direction\",\"award\"],[\"BAFTA Award for Best Editing\",\"award\"],[\"BAFTA Award for Best Film\",\"award\"],[\"BAFTA Award for Most Promising Newcomer to Leading Film Roles\",\"award\"],[\"Hoffman\",\"person\"],[\"Nichols\",\"person\"],[\"Sam O 'Steen\",\"person\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "In addition , the film won the BAFTA Award for Best Film , BAFTA Award for Best Direction ( Nichols ) , BAFTA Award for Most Promising Newcomer to Leading Film Roles ( Hoffman ) , the BAFTA Award for Best Editing ( Sam O 'Steen ) ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: In addition , a vintage siren , just as the original Boston Garden had used , was added to replace the end-of-period horn for hockey only , a feature of the Montreal Canadiens , the Bruins ' arch-rivals , at the Montreal Forum ( now the Pepsi Forum shopping centre ) and the current Bell Centre .",
+    "answer": "{\"entities\":[[\"Bell Centre\",\"location\"],[\"Boston Garden\",\"location\"],[\"Bruins\",\"misc\"],[\"Montreal Canadiens\",\"misc\"],[\"Montreal Forum\",\"location\"],[\"Pepsi Forum\",\"location\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "In addition , a vintage siren , just as the original Boston Garden had used , was added to replace the end-of-period horn for hockey only , a feature of the Montreal Canadiens , the Bruins ' arch-rivals , at the Montreal Forum ( now the Pepsi Forum shopping centre ) and the current Bell Centre ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Depeche Mode contributed their cover of the U2 song So Cruel to the tribute album AHK-toong BAY-bi Covered honouring the 20th anniversary of Achtung Baby , a 1991 album by U2 .",
+    "answer": "{\"entities\":[[\"AHK-toong BAY-bi Covered\",\"album\"],[\"Achtung Baby\",\"album\"],[\"Depeche\",\"band\"],[\"So Cruel\",\"song\"],[\"U2\",\"band\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Depeche Mode contributed their cover of the U2 song So Cruel to the tribute album AHK-toong BAY-bi Covered honouring the 20th anniversary of Achtung Baby , a 1991 album by U2 ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: He toured with his band Les Mistigris ( not related to Mistigris ) in Germany , Belgium , France and Turkey until 1967 .",
+    "answer": "{\"entities\":[[\"Belgium\",\"country\"],[\"France\",\"country\"],[\"Germany\",\"country\"],[\"Les Mistigris\",\"band\"],[\"Mistigris\",\"organisation\"],[\"Turkey\",\"country\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "He toured with his band Les Mistigris ( not related to Mistigris ) in Germany , Belgium , France and Turkey until 1967 ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Bands sponsored by factories include The Black Dyke Mills Band , Yorkshire Imperial Band ( originally the Yorkshire Copperworks Band ) , Foden 's sponsored by the truck manufacturer , Fairey Band sponsored by the aircraft manufacturer , and Leyland Band sponsored by the vehicle manufacturer .",
+    "answer": "{\"entities\":[[\"Black Dyke Mills Band\",\"band\"],[\"Fairey Band\",\"band\"],[\"Foden 's\",\"band\"],[\"Leyland Band\",\"band\"],[\"Yorkshire Copperworks Band\",\"band\"],[\"Yorkshire Imperial Band\",\"band\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Bands sponsored by factories include The Black Dyke Mills Band , Yorkshire Imperial Band ( originally the Yorkshire Copperworks Band ) , Foden 's sponsored by the truck manufacturer , Fairey Band sponsored by the aircraft manufacturer , and Leyland Band sponsored by the vehicle manufacturer ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Staind has recorded seven studio albums : Tormented ( 1996 ) , Dysfunction ( 1999 ) , Break the Cycle ( 2001 ) , 14 Shades of Grey ( 2003 ) , Chapter V ( 2005 ) , The Illusion of Progress ( 2008 ) , and Staind ( 2011 ) .",
+    "answer": "{\"entities\":[[\"14 Shades of Grey\",\"album\"],[\"Break the Cycle\",\"album\"],[\"Chapter V\",\"album\"],[\"Dysfunction\",\"album\"],[\"Staind\",\"album\"],[\"Staind\",\"musicalartist\"],[\"The Illusion of Progress\",\"album\"],[\"Tormented\",\"album\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Staind has recorded seven studio albums : Tormented ( 1996 ) , Dysfunction ( 1999 ) , Break the Cycle ( 2001 ) , 14 Shades of Grey ( 2003 ) , Chapter V ( 2005 ) , The Illusion of Progress ( 2008 ) , and Staind ( 2011 ) ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: He has musically encompassed Folk music , funk , Soul music , Hip hop music , Electronic music , alternative rock , Country music , and psychedelia .",
+    "answer": "{\"entities\":[[\"Country music\",\"musicgenre\"],[\"Electronic music\",\"musicgenre\"],[\"Folk music\",\"musicgenre\"],[\"Hip hop music\",\"musicgenre\"],[\"Soul music\",\"musicgenre\"],[\"alternative rock\",\"musicgenre\"],[\"funk\",\"musicgenre\"],[\"psychedelia\",\"musicgenre\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "He has musically encompassed Folk music , funk , Soul music , Hip hop music , Electronic music , alternative rock , Country music , and psychedelia ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: The album experimented with a diverse number of genres , including contemporary R & B , deep house , Swing music , Hip hop music , Rock music , and Pop music , with Billboard describing each as being delivered with consummate skill and passion .",
+    "answer": "{\"entities\":[[\"Billboard\",\"misc\"],[\"Hip hop music\",\"musicgenre\"],[\"Pop music\",\"musicgenre\"],[\"Rock music\",\"musicgenre\"],[\"Swing music\",\"musicgenre\"],[\"contemporary R & B\",\"musicgenre\"],[\"deep house\",\"musicgenre\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "The album experimented with a diverse number of genres , including contemporary R & B , deep house , Swing music , Hip hop music , Rock music , and Pop music , with Billboard describing each as being delivered with consummate skill and passion ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: In Paris , he performed at the Stade de France for Saint Patrick 's Day , in AccorHotels Arena , the Bataclan , the Casino de Paris and the Théâtre de la Ville with guest singers Mari Boine and Karen Matheson as well as Donald Shaw .",
+    "answer": "{\"entities\":[[\"AccorHotels Arena\",\"location\"],[\"Bataclan\",\"location\"],[\"Casino de Paris\",\"location\"],[\"Donald Shaw\",\"musicalartist\"],[\"Karen Matheson\",\"musicalartist\"],[\"Mari Boine\",\"musicalartist\"],[\"Paris\",\"location\"],[\"Saint Patrick 's Day\",\"event\"],[\"Stade de France\",\"location\"],[\"Théâtre de la Ville\",\"location\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "In Paris , he performed at the Stade de France for Saint Patrick 's Day , in AccorHotels Arena , the Bataclan , the Casino de Paris and the Théâtre de la Ville with guest singers Mari Boine and Karen Matheson as well as Donald Shaw ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Christian alternative music has its roots in the early 1980s , as the earliest efforts at Christian punk and new wave were recorded by artists like Andy McCarroll and Moral Support , Undercover , the 77s , Steve Scott , Adam Again , Quickflight , Daniel Amos , Youth Choir ( later renamed the Choir ) , Lifesavers Underground , Michael Knott , the Prayer Chain , Altar Boys , Breakfast with Amy , Steve Taylor , 4-4-1 , David Edwards and Vector .",
+    "answer": "{\"entities\":[[\"4-4-1\",\"band\"],[\"Adam Again\",\"band\"],[\"Altar Boys\",\"band\"],[\"Andy McCarroll\",\"band\"],[\"Breakfast with Amy\",\"band\"],[\"Christian alternative music\",\"musicgenre\"],[\"Christian punk\",\"musicgenre\"],[\"Daniel Amos\",\"band\"],[\"David Edwards\",\"musicalartist\"],[\"Lifesavers Underground\",\"band\"],[\"Michael Knott\",\"musicalartist\"],[\"Moral Support\",\"band\"],[\"Quickflight\",\"band\"],[\"Steve Scott\",\"musicalartist\"],[\"Steve Taylor\",\"musicalartist\"],[\"Undercover\",\"band\"],[\"Vector\",\"musicalartist\"],[\"Youth Choir\",\"band\"],[\"new wave\",\"musicgenre\"],[\"the 77s\",\"band\"],[\"the Choir\",\"band\"],[\"the Prayer Chain\",\"band\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Christian alternative music has its roots in the early 1980s , as the earliest efforts at Christian punk and new wave were recorded by artists like Andy McCarroll and Moral Support , Undercover , the 77s , Steve Scott , Adam Again , Quickflight , Daniel Amos , Youth Choir ( later renamed the Choir ) , Lifesavers Underground , Michael Knott , the Prayer Chain , Altar Boys , Breakfast with Amy , Steve Taylor , 4-4-1 , David Edwards and Vector ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Coldcut returned with the single Everything Is Under Control at the end of 2005 , featuring Jon Spencer ( of Jon Spencer Blues Explosion ) and Mike Ladd .",
+    "answer": "{\"entities\":[[\"Coldcut\",\"band\"],[\"Everything Is Under Control\",\"song\"],[\"Jon Spencer\",\"musicalartist\"],[\"Jon Spencer Blues Explosion\",\"band\"],[\"Mike Ladd\",\"musicalartist\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Coldcut returned with the single Everything Is Under Control at the end of 2005 , featuring Jon Spencer ( of Jon Spencer Blues Explosion ) and Mike Ladd ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Following the end of Nirvana , Novoselic worked on completing the With the Lights Out box set and From the Muddy Banks of the Wishkah album , as well as pushing for release of a Nevermind .",
+    "answer": "{\"entities\":[[\"From the Muddy Banks of the Wishkah\",\"album\"],[\"Nevermind\",\"album\"],[\"Nirvana\",\"band\"],[\"Novoselic\",\"musicalartist\"],[\"With the Lights Out\",\"album\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Following the end of Nirvana , Novoselic worked on completing the With the Lights Out box set and From the Muddy Banks of the Wishkah album , as well as pushing for release of a Nevermind ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: She released her first Spanish language album , Mi Plan , in 2009 , which won her a Latin Grammy Award for Latin Grammy Award for Best Female Pop Vocal Album .",
+    "answer": "{\"entities\":[[\"Latin Grammy Award for Latin Grammy Award for Best Female Pop Vocal Album\",\"award\"],[\"Mi Plan\",\"album\"],[\"Spanish\",\"misc\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "She released her first Spanish language album , Mi Plan , in 2009 , which won her a Latin Grammy Award for Latin Grammy Award for Best Female Pop Vocal Album ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: In 2018 , Buckingham was fired from the band and was replaced by Mike Campbell , formerly of Tom Petty and the Heartbreakers , and Neil Finn of Split Enz and Crowded House .",
+    "answer": "{\"entities\":[[\"Buckingham\",\"musicalartist\"],[\"Crowded House\",\"band\"],[\"Mike Campbell\",\"musicalartist\"],[\"Neil Finn\",\"musicalartist\"],[\"Split Enz\",\"band\"],[\"Tom Petty and the Heartbreakers\",\"band\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "In 2018 , Buckingham was fired from the band and was replaced by Mike Campbell , formerly of Tom Petty and the Heartbreakers , and Neil Finn of Split Enz and Crowded House ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: In 1983 , the lineup of Verni , Skates , Ellsworth , and Gustafson released the Power in Black demo , a recording that made as much impact in the underground tape trading circuit as demos by up-and-coming Bay Area thrash metal bands such as Exodus and Testament .",
+    "answer": "{\"entities\":[[\"Bay Area\",\"location\"],[\"Ellsworth\",\"musicalartist\"],[\"Exodus\",\"band\"],[\"Gustafson\",\"musicalartist\"],[\"Power in Black\",\"album\"],[\"Skates\",\"musicalartist\"],[\"Testament\",\"band\"],[\"Verni\",\"musicalartist\"],[\"thrash metal\",\"musicgenre\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "In 1983 , the lineup of Verni , Skates , Ellsworth , and Gustafson released the Power in Black demo , a recording that made as much impact in the underground tape trading circuit as demos by up-and-coming Bay Area thrash metal bands such as Exodus and Testament ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: It started with pop music singers like Glen Campbell , Bobbie Gentry , John Denver , Olivia Newton-John , Anne Murray , B. J. Thomas , The Bellamy Brothers , and Linda Ronstadt having hits on the country charts .",
+    "answer": "{\"entities\":[[\"Anne Murray\",\"musicalartist\"],[\"B. J. Thomas\",\"musicalartist\"],[\"Bobbie Gentry\",\"person\"],[\"Glen Campbell\",\"person\"],[\"John Denver\",\"person\"],[\"Linda Ronstadt\",\"musicalartist\"],[\"Olivia Newton-John\",\"person\"],[\"The Bellamy Brothers\",\"band\"],[\"pop music\",\"musicgenre\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "It started with pop music singers like Glen Campbell , Bobbie Gentry , John Denver , Olivia Newton-John , Anne Murray , B. J. Thomas , The Bellamy Brothers , and Linda Ronstadt having hits on the country charts ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Extreme , Red Hot Chili Peppers , Living Colour , Jane 's Addiction , Prince , Primus , Fishbone , Faith No More , Rage Against the Machine , Infectious Grooves , and Incubus spread the approach and styles garnered from funk pioneers to new audiences in the mid-to-late 1980s and the 1990s .",
+    "answer": "{\"entities\":[[\"Extreme\",\"band\"],[\"Faith No More\",\"band\"],[\"Fishbone\",\"band\"],[\"Incubus\",\"band\"],[\"Infectious Grooves\",\"band\"],[\"Jane 's Addiction\",\"band\"],[\"Living Colour\",\"band\"],[\"Primus\",\"band\"],[\"Prince\",\"musicalartist\"],[\"Rage Against the Machine\",\"band\"],[\"Red Hot Chili Peppers\",\"band\"],[\"funk\",\"misc\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Extreme , Red Hot Chili Peppers , Living Colour , Jane 's Addiction , Prince , Primus , Fishbone , Faith No More , Rage Against the Machine , Infectious Grooves , and Incubus spread the approach and styles garnered from funk pioneers to new audiences in the mid-to-late 1980s and the 1990s ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: The musical was an immediate hit , winning Tony Award s for Tony Award for Best Musical , Tony Award for Best Actress in a Musical ( for Lawrence ) and Tony Award for Best Featured Actor in a Musical ( for Brynner ) .",
+    "answer": "{\"entities\":[[\"Brynner\",\"musicalartist\"],[\"Lawrence\",\"musicalartist\"],[\"Tony Award\",\"award\"],[\"Tony Award for Best Actress in a Musical\",\"award\"],[\"Tony Award for Best Featured Actor in a Musical\",\"award\"],[\"Tony Award for Best Musical\",\"award\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "The musical was an immediate hit , winning Tony Award s for Tony Award for Best Musical , Tony Award for Best Actress in a Musical ( for Lawrence ) and Tony Award for Best Featured Actor in a Musical ( for Brynner ) ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Attracting over 200,000 fans , Black Sabbath appeared alongside popular 1970s rock and pop bands Deep Purple , Eagles , Emerson , Lake & Palmer , Rare Earth , Seals and Crofts , Black Oak Arkansas , and Earth , Wind & Fire .",
+    "answer": "{\"entities\":[[\"Black Oak Arkansas\",\"band\"],[\"Black Sabbath\",\"band\"],[\"Deep Purple\",\"band\"],[\"Eagles\",\"band\"],[\"Earth , Wind & Fire\",\"band\"],[\"Emerson , Lake & Palmer\",\"band\"],[\"Rare Earth\",\"band\"],[\"Seals and Crofts\",\"band\"],[\"pop\",\"musicgenre\"],[\"rock\",\"musicgenre\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Attracting over 200,000 fans , Black Sabbath appeared alongside popular 1970s rock and pop bands Deep Purple , Eagles , Emerson , Lake & Palmer , Rare Earth , Seals and Crofts , Black Oak Arkansas , and Earth , Wind & Fire ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: According to the band 's biographer Dave Lewis , while the barnstorming effect of the early era was now levelling off , and though devoid of the electricity of Zeppelin I and Led Zeppelin II , the sheer diversity of Led Zeppelin III , and lacking the classic status of Led Zeppelin IV , Houses of the Holy nevertheless found its rightful niche .",
+    "answer": "{\"entities\":[[\"Dave Lewis\",\"musicalartist\"],[\"Houses of the Holy\",\"album\"],[\"Led Zeppelin II\",\"album\"],[\"Led Zeppelin III\",\"album\"],[\"Led Zeppelin IV\",\"album\"],[\"Zeppelin I\",\"album\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "According to the band 's biographer Dave Lewis , while the barnstorming effect of the early era was now levelling off , and though devoid of the electricity of Zeppelin I and Led Zeppelin II , the sheer diversity of Led Zeppelin III , and lacking the classic status of Led Zeppelin IV , Houses of the Holy nevertheless found its rightful niche ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Today there are Celtic-influenced subgenres of virtually every type of popular music including electronica , Celtic rock , Celtic metal , Celtic punk , Hip hop music , reggae , New-age music , Latin , Andean and Pop music .",
+    "answer": "{\"entities\":[[\"Andean\",\"musicgenre\"],[\"Celtic metal\",\"musicgenre\"],[\"Celtic punk\",\"musicgenre\"],[\"Celtic rock\",\"musicgenre\"],[\"Hip hop music\",\"musicgenre\"],[\"Latin\",\"musicgenre\"],[\"New-age music\",\"musicgenre\"],[\"Pop music\",\"musicgenre\"],[\"electronica\",\"musicgenre\"],[\"reggae\",\"musicgenre\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Today there are Celtic-influenced subgenres of virtually every type of popular music including electronica , Celtic rock , Celtic metal , Celtic punk , Hip hop music , reggae , New-age music , Latin , Andean and Pop music ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: He has won Top New Male Vocalist from Billboard in 1992 and from Academy of Country Music in 1993 , and Vocal Event of the Year from the Country Music Association in 2007 .",
+    "answer": "{\"entities\":[[\"Academy of Country Music\",\"organisation\"],[\"Billboard\",\"organisation\"],[\"Country Music Association\",\"organisation\"],[\"Top New Male Vocalist\",\"award\"],[\"Vocal Event of the Year\",\"event\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "He has won Top New Male Vocalist from Billboard in 1992 and from Academy of Country Music in 1993 , and Vocal Event of the Year from the Country Music Association in 2007 ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: The group has been nominated for 20 Grammy awards and has won five of them with Best Alternative Album for Dookie , Best Rock Album for American Idiot and 21st Century Breakdown , Record of the Year for Boulevard of Broken Dreams , and Best Musical Show Album for American Idiot : The Original Broadway Cast Recording .",
+    "answer": "{\"entities\":[[\"21st Century Breakdown\",\"album\"],[\"American Idiot\",\"album\"],[\"Best Alternative Album\",\"award\"],[\"Best Musical Show Album\",\"award\"],[\"Best Rock Album\",\"award\"],[\"Boulevard of Broken Dreams\",\"album\"],[\"Dookie\",\"album\"],[\"Grammy awards\",\"award\"],[\"Record of the Year\",\"award\"],[\"The Original Broadway Cast Recording\",\"album\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "The group has been nominated for 20 Grammy awards and has won five of them with Best Alternative Album for Dookie , Best Rock Album for American Idiot and 21st Century Breakdown , Record of the Year for Boulevard of Broken Dreams , and Best Musical Show Album for American Idiot : The Original Broadway Cast Recording ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: By the end of World War II , mountaineer string band music known as Bluegrass music had emerged when Bill Monroe joined with Lester Flatt and Earl Scruggs , introduced by Roy Acuff at the Grand Ole Opry .",
+    "answer": "{\"entities\":[[\"Bill Monroe\",\"musicalartist\"],[\"Bluegrass music\",\"musicgenre\"],[\"Earl Scruggs\",\"musicalartist\"],[\"Grand Ole Opry\",\"location\"],[\"Lester Flatt\",\"musicalartist\"],[\"Roy Acuff\",\"musicalartist\"],[\"World War II\",\"event\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "By the end of World War II , mountaineer string band music known as Bluegrass music had emerged when Bill Monroe joined with Lester Flatt and Earl Scruggs , introduced by Roy Acuff at the Grand Ole Opry ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: With the influence of Tropicalismo , Traditional Samba and Bossa Nova , MPB ( Música popular brasileira ) , or Brazilian Popular Music , became highly singer-songwriter based .",
+    "answer": "{\"entities\":[[\"Bossa Nova\",\"musicgenre\"],[\"Brazilian Popular Music\",\"musicgenre\"],[\"MPB\",\"musicgenre\"],[\"Música popular brasileira\",\"musicgenre\"],[\"Samba\",\"musicgenre\"],[\"Tropicalismo\",\"musicgenre\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "With the influence of Tropicalismo , Traditional Samba and Bossa Nova , MPB ( Música popular brasileira ) , or Brazilian Popular Music , became highly singer-songwriter based ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: In 1995 , Dookie won the Grammy Award for Grammy Award for Best Alternative Music Album and the band was nominated for nine MTV Video Music Award s including Video of the Year .",
+    "answer": "{\"entities\":[[\"Dookie\",\"album\"],[\"Grammy Award\",\"award\"],[\"Grammy Award for Best Alternative Music Album\",\"award\"],[\"MTV Video Music Award\",\"award\"],[\"Video of the Year\",\"award\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "In 1995 , Dookie won the Grammy Award for Grammy Award for Best Alternative Music Album and the band was nominated for nine MTV Video Music Award s including Video of the Year ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Examples of such professional groups include Straight No Chaser , Pentatonix , The House Jacks , Rockapella , Mosaic , Home Free and M-pact .",
+    "answer": "{\"entities\":[[\"Home Free\",\"band\"],[\"M-pact\",\"band\"],[\"Mosaic\",\"band\"],[\"Pentatonix\",\"band\"],[\"Rockapella\",\"band\"],[\"Straight No Chaser\",\"band\"],[\"The House Jacks\",\"band\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Examples of such professional groups include Straight No Chaser , Pentatonix , The House Jacks , Rockapella , Mosaic , Home Free and M-pact ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: The Righteous Brothers , Bobby Hatfield and Bill Medley , also guest-starred in different episodes .",
+    "answer": "{\"entities\":[[\"Bill Medley\",\"musicalartist\"],[\"Bobby Hatfield\",\"musicalartist\"],[\"The Righteous Brothers\",\"band\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "The Righteous Brothers , Bobby Hatfield and Bill Medley , also guest-starred in different episodes ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: As a group , the Spice Girls have received a number of notable awards including five Brit Awards , three American Music Awards , three MTV Europe Music Awards , one MTV Video Music Award and three World Music Awards .",
+    "answer": "{\"entities\":[[\"American Music Awards\",\"award\"],[\"Brit Awards\",\"award\"],[\"MTV Europe Music Awards\",\"award\"],[\"MTV Video Music Award\",\"award\"],[\"Spice Girls\",\"band\"],[\"World Music Awards\",\"award\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "As a group , the Spice Girls have received a number of notable awards including five Brit Awards , three American Music Awards , three MTV Europe Music Awards , one MTV Video Music Award and three World Music Awards ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: The Benedictines and their offshoots ( Cistercians and Trappists among them ) , the Premonstratensians , and the military orders distinguish between conventual and simple or obedientiary priories .",
+    "answer": "{\"entities\":[[\"Benedictines\",\"organisation\"],[\"Cistercians\",\"organisation\"],[\"Premonstratensians\",\"organisation\"],[\"Trappists\",\"organisation\"],[\"military orders\",\"organisation\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "The Benedictines and their offshoots ( Cistercians and Trappists among them ) , the Premonstratensians , and the military orders distinguish between conventual and simple or obedientiary priories ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Outside the south , the accordion ( predominantly the piano accordion ) is used in almost all styles of Forró ( in particular in the subgenres of Xote and Baião ) as the principal instrument , Luiz Gonzaga ( the King of the Baião ) and Dominguinhos being among the notable musicians in this style from the northeast .",
+    "answer": "{\"entities\":[[\"Baião\",\"musicgenre\"],[\"Dominguinhos\",\"musicalartist\"],[\"Forró\",\"musicgenre\"],[\"King of the Baião\",\"misc\"],[\"Luiz Gonzaga\",\"musicalartist\"],[\"Xote\",\"musicgenre\"],[\"piano accordion\",\"musicalinstrument\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Outside the south , the accordion ( predominantly the piano accordion ) is used in almost all styles of Forró ( in particular in the subgenres of Xote and Baião ) as the principal instrument , Luiz Gonzaga ( the King of the Baião ) and Dominguinhos being among the notable musicians in this style from the northeast ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Barney Bubbles directed several videos , including the Specials ' Ghost Town , Squeeze ' s Is That Love and Tempted , Elvis Costello ' s Clubland and New Lace Sleeves , and Fun Boy Three ' s The Lunatics ( Have Taken Over the Asylum ) .",
+    "answer": "{\"entities\":[[\"Barney Bubbles\",\"person\"],[\"Clubland\",\"song\"],[\"Elvis Costello\",\"musicalartist\"],[\"Fun Boy Three\",\"band\"],[\"Ghost Town\",\"band\"],[\"Is That Love\",\"song\"],[\"New Lace Sleeves\",\"song\"],[\"Squeeze\",\"band\"],[\"Tempted\",\"song\"],[\"The Lunatics ( Have Taken Over the Asylum )\",\"song\"],[\"the Specials\",\"band\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Barney Bubbles directed several videos , including the Specials ' Ghost Town , Squeeze ' s Is That Love and Tempted , Elvis Costello ' s Clubland and New Lace Sleeves , and Fun Boy Three ' s The Lunatics ( Have Taken Over the Asylum ) ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Parton received nominations for Drama Desk Award for Outstanding Music and Drama Desk Award for Outstanding Lyrics , as well as a nomination for Tony Award for Best Original Score .",
+    "answer": "{\"entities\":[[\"Drama Desk Award for Outstanding Lyrics\",\"award\"],[\"Drama Desk Award for Outstanding Music\",\"award\"],[\"Parton\",\"musicalartist\"],[\"Tony Award for Best Original Score\",\"award\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Parton received nominations for Drama Desk Award for Outstanding Music and Drama Desk Award for Outstanding Lyrics , as well as a nomination for Tony Award for Best Original Score ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Simon has won 12 Grammy Award s ( one of them a Grammy Lifetime Achievement Award ) and five Grammy Award for Album of the Year Grammy nominations , the most recent for You 're the One in 2001 .",
+    "answer": "{\"entities\":[[\"Grammy Award for Album of the Year Grammy nominations\",\"award\"],[\"Grammy Award s\",\"award\"],[\"Grammy Lifetime Achievement Award\",\"award\"],[\"Simon\",\"musicalartist\"],[\"You 're the One\",\"song\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Simon has won 12 Grammy Award s ( one of them a Grammy Lifetime Achievement Award ) and five Grammy Award for Album of the Year Grammy nominations , the most recent for You 're the One in 2001 ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: A sleeper hit in United Kingdom , the record eventually hit the top three in the Official Charts Company and received platinum certifications from British Phonographic Industry , Recording Industry Association of America and ARIA .",
+    "answer": "{\"entities\":[[\"ARIA\",\"organisation\"],[\"British Phonographic Industry\",\"organisation\"],[\"Official Charts Company\",\"organisation\"],[\"Recording Industry Association of America\",\"organisation\"],[\"United Kingdom\",\"country\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "A sleeper hit in United Kingdom , the record eventually hit the top three in the Official Charts Company and received platinum certifications from British Phonographic Industry , Recording Industry Association of America and ARIA ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Flood has been certified platinum and their children 's music albums Here Come the ABCs , Here Come the 123s , and Here Comes Science have all been certified gold .",
+    "answer": "{\"entities\":[[\"Flood\",\"album\"],[\"Here Come the 123s\",\"album\"],[\"Here Come the ABCs\",\"album\"],[\"Here Comes Science\",\"album\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Flood has been certified platinum and their children 's music albums Here Come the ABCs , Here Come the 123s , and Here Comes Science have all been certified gold ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: For the 2008 / 2009 season , he played Captain Hook at the Milton Keynes Theatre and donned the hook once again for the 2009 / 2010 panto season at the Liverpool Empire Theatre .",
+    "answer": "{\"entities\":[[\"Captain Hook\",\"misc\"],[\"Liverpool Empire Theatre\",\"location\"],[\"Milton Keynes Theatre\",\"location\"],[\"panto season\",\"event\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "For the 2008 / 2009 season , he played Captain Hook at the Milton Keynes Theatre and donned the hook once again for the 2009 / 2010 panto season at the Liverpool Empire Theatre ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: He has won numerous accolades for his work , including an Academy Award for Best Adapted Screenplay , a Student Academy Award , a BAFTA Award for Best Adapted Screenplay , two Emmy Awards , two Peabody Award s , and the Cannes Grand Prix .",
+    "answer": "{\"entities\":[[\"Academy Award for Best Adapted Screenplay\",\"award\"],[\"BAFTA Award for Best Adapted Screenplay\",\"award\"],[\"Cannes Grand Prix\",\"award\"],[\"Emmy Awards\",\"award\"],[\"Peabody Award\",\"award\"],[\"Student Academy Award\",\"award\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "He has won numerous accolades for his work , including an Academy Award for Best Adapted Screenplay , a Student Academy Award , a BAFTA Award for Best Adapted Screenplay , two Emmy Awards , two Peabody Award s , and the Cannes Grand Prix ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Despite this , The Godfather Part III went on to gather 7 Academy Awards nominations , including Academy Award for Best Director and Academy Award for Best Picture .",
+    "answer": "{\"entities\":[[\"Academy Award for Best Director\",\"award\"],[\"Academy Award for Best Picture\",\"award\"],[\"Academy Awards\",\"award\"],[\"The Godfather Part III\",\"misc\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Despite this , The Godfather Part III went on to gather 7 Academy Awards nominations , including Academy Award for Best Director and Academy Award for Best Picture ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: At these labels , Bubbles created more designs for Elvis Costello , as well as other artists such as Nick Lowe , Carlene Carter and Clive Langer & amp ; The Boxes .",
+    "answer": "{\"entities\":[[\"Bubbles\",\"person\"],[\"Carlene Carter\",\"musicalartist\"],[\"Clive Langer & amp ; The Boxes\",\"band\"],[\"Elvis Costello\",\"musicalartist\"],[\"Nick Lowe\",\"musicalartist\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "At these labels , Bubbles created more designs for Elvis Costello , as well as other artists such as Nick Lowe , Carlene Carter and Clive Langer & amp ; The Boxes ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: The self-titled record was an instant success both critically and commercially , led by the official theme song for UAAP Season 71 of the UAAP - Puso ( trans : Heart ) .",
+    "answer": "{\"entities\":[[\"Heart\",\"song\"],[\"Puso\",\"song\"],[\"UAAP\",\"organisation\"],[\"UAAP Season 71\",\"event\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "The self-titled record was an instant success both critically and commercially , led by the official theme song for UAAP Season 71 of the UAAP - Puso ( trans : Heart ) ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: Poland has always been a very open country to new music genres and even before the fall of the communism , music styles like rock , Heavy metal music , jazz , Electronic music , and New wave music were well-known .",
+    "answer": "{\"entities\":[[\"Electronic music\",\"musicgenre\"],[\"Heavy metal music\",\"musicgenre\"],[\"New wave music\",\"musicgenre\"],[\"Poland\",\"country\"],[\"fall of the communism\",\"event\"],[\"jazz\",\"musicgenre\"],[\"rock\",\"musicgenre\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "Poland has always been a very open country to new music genres and even before the fall of the communism , music styles like rock , Heavy metal music , jazz , Electronic music , and New wave music were well-known ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: This style emerged in the United States in the early and mid-1980s , with innovators such as Queensrÿche , Fates Warning , and Dream Theater .",
+    "answer": "{\"entities\":[[\"Dream Theater\",\"band\"],[\"Fates Warning\",\"band\"],[\"Queensrÿche\",\"band\"],[\"United States\",\"country\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "This style emerged in the United States in the early and mid-1980s , with innovators such as Queensrÿche , Fates Warning , and Dream Theater ."
+  },
+  {
+    "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song\nText: In September 2007 , Boney M. ' s last four original albums , Boonoonoonoos , Ten Thousand Lightyears , Kalimba de Luna - 16 Happy Songs and Eye Dance were reissued on compact disc in Europe and the United States , all including bonus tracks .",
+    "answer": "{\"entities\":[[\"Boney M.\",\"band\"],[\"Boonoonoonoos\",\"album\"],[\"Europe\",\"location\"],[\"Eye Dance\",\"album\"],[\"Kalimba de Luna - 16 Happy Songs\",\"album\"],[\"Ten Thousand Lightyears\",\"album\"],[\"United States\",\"country\"],[\"bonus tracks\",\"misc\"],[\"compact disc\",\"misc\"]]}",
+    "allowed_types": [
+      "album",
+      "award",
+      "band",
+      "country",
+      "event",
+      "location",
+      "misc",
+      "musicalartist",
+      "musicalinstrument",
+      "musicgenre",
+      "organisation",
+      "person",
+      "song"
+    ],
+    "text": "In September 2007 , Boney M. ' s last four original albums , Boonoonoonoos , Ten Thousand Lightyears , Kalimba de Luna - 16 Happy Songs and Eye Dance were reissued on compact disc in Europe and the United States , all including bonus tracks ."
+  }
+]

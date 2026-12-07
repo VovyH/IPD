@@ -1,0 +1,326 @@
+[
+  {
+    "elapsed_sec": 6.766298404894769,
+    "raw_delta": {
+      "add_rules": [
+        "Return only valid JSON object with 'entities' array of [span,type] pairs; no markdown/prose. Use exact allowed type labels and maximal entity spans.",
+        "Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "For politicians use 'politician'; parties 'politicalparty'; organizations 'organisation'. Include full names/titles, don't classify FBA/FRHistS as event.",
+        "science": "Use scientist, university, enzyme, protein, misc precisely; e.g. Mechnikov=scientist, Odessa University=university, Liver function test=misc, GGT=protein. Output only JSON.",
+        "music": "Classify works by exact role: Dookie=album, Grammy Award=award, Captain Hook=misc (not band); locations=location, panto season=event. Avoid using type names as spans.",
+        "literature": "Authors=writer, titles=book, poems=poem; keep multiword titles intact (This Immortal=book). Split organisation/country correctly (Amnesty International=organisation, Denmark=country)."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Return only valid JSON object with 'entities' array of [span,type] pairs; no markdown/prose. Use exact allowed type labels and maximal entity spans.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "For politicians use 'politician'; parties 'politicalparty'; organizations 'organisation'. Include full names/titles, don't classify FBA/FRHistS as event.",
+        "science": "Use scientist, university, enzyme, protein, misc precisely; e.g. Mechnikov=scientist, Odessa University=university, Liver function test=misc, GGT=protein. Output only JSON.",
+        "music": "Classify works by exact role: Dookie=album, Grammy Award=award, Captain Hook=misc (not band); locations=location, panto season=event. Avoid using type names as spans.",
+        "literature": "Authors=writer, titles=book, poems=poem; keep multiword titles intact (This Immortal=book). Split organisation/country correctly (Amnesty International=organisation, Denmark=country)."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 0,
+        "music": 0,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [],
+        "music": [],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Return only valid JSON object with 'entities' array of [span,type] pairs; no markdown/prose. Use exact allowed type labels and maximal entity spans.\n- Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.\n\nTask-specific rule (politics): For politicians use 'politician'; parties 'politicalparty'; organizations 'organisation'. Include full names/titles, don't classify FBA/FRHistS as event.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Return only valid JSON object with 'entities' array of [span,type] pairs; no markdown/prose. Use exact allowed type labels and maximal entity spans.\n- Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.\n\nTask-specific rule (science): Use scientist, university, enzyme, protein, misc precisely; e.g. Mechnikov=scientist, Odessa University=university, Liver function test=misc, GGT=protein. Output only JSON.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Return only valid JSON object with 'entities' array of [span,type] pairs; no markdown/prose. Use exact allowed type labels and maximal entity spans.\n- Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.\n\nTask-specific rule (music): Classify works by exact role: Dookie=album, Grammy Award=award, Captain Hook=misc (not band); locations=location, panto season=event. Avoid using type names as spans.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Return only valid JSON object with 'entities' array of [span,type] pairs; no markdown/prose. Use exact allowed type labels and maximal entity spans.\n- Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.\n\nTask-specific rule (literature): Authors=writer, titles=book, poems=poem; keep multiword titles intact (This Immortal=book). Split organisation/country correctly (Amnesty International=organisation, Denmark=country)."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0,
+    "playbook_accepted": true,
+    "total_evolve_sec": 49.81676560360938
+  },
+  {
+    "elapsed_sec": 11.580840365961194,
+    "raw_delta": {
+      "add_rules": [
+        "Return JSON entities array as [span,type] pairs; span first, type second; allowed labels only; no type names or years as spans.",
+        "Classify the named entity itself, not surrounding role/title (FDP not 'FDP chairman'); omit years/dates unless an allowed date type exists."
+      ],
+      "prune_ids": [
+        1
+      ],
+      "task_hints": {
+        "politics": "People=politician; party names=politicalparty (FDP, not 'FDP chairman'); societies=organisation; keep exact spans; never use unlisted types.",
+        "science": "People=scientist (Mechnikov); institutions=university; GGT=protein; tests/scans=misc, not chemicalcompound. Output only JSON span-type pairs.",
+        "music": "Dookie=album, Grammy Award=award, Captain Hook=misc, panto season=event, venues=location; output [[span,type]] only, never type as span.",
+        "literature": "Roger Zelazny=writer, This Immortal=book, Ikke Bødlen=poem, Amnesty International=organisation; split country; no year entity; keep titles intact."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 2,
+          "text": "Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.",
+          "helpful": 2,
+          "harmful": 3
+        },
+        {
+          "id": 3,
+          "text": "Return JSON entities array as [span,type] pairs; span first, type second; allowed labels only; no type names or years as spans.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 4,
+          "text": "Classify the named entity itself, not surrounding role/title (FDP not 'FDP chairman'); omit years/dates unless an allowed date type exists.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "People=politician; party names=politicalparty (FDP, not 'FDP chairman'); societies=organisation; keep exact spans; never use unlisted types.",
+        "science": "People=scientist (Mechnikov); institutions=university; GGT=protein; tests/scans=misc, not chemicalcompound. Output only JSON span-type pairs.",
+        "music": "Dookie=album, Grammy Award=award, Captain Hook=misc, panto season=event, venues=location; output [[span,type]] only, never type as span.",
+        "literature": "Roger Zelazny=writer, This Immortal=book, Ikke Bødlen=poem, Amnesty International=organisation; split country; no year entity; keep titles intact."
+      },
+      "solved_counts": {
+        "politics": 1,
+        "science": 1,
+        "music": 1,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He was the former president of the American Political Science Association and a member of the America",
+            "answer": "{\"entities\": [[\"American Political Science Association\", \"organisation\"], [\"American Academy of Arts and Sciences\", \"org"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "{\"entities\": [[\"Jan Baptist van Helmont\", \"scientist\"], [\"Robert Boyle\", \"scientist\"], [\"Isaac Newton\", \"scientist\"]]}"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+            "answer": "{\"entities\": [[\"Folk music\", \"musicgenre\"], [\"funk\", \"musicgenre\"], [\"Soul music\", \"musicgenre\"], [\"Hip hop music\", \"mus"
+          }
+        ],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.\n- Return JSON entities array as [span,type] pairs; span first, type second; allowed labels only; no type names or years as spans.\n- Classify the named entity itself, not surrounding role/title (FDP not 'FDP chairman'); omit years/dates unless an allowed date type exists.\n\nTask-specific rule (politics): People=politician; party names=politicalparty (FDP, not 'FDP chairman'); societies=organisation; keep exact spans; never use unlisted types.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.\n- Return JSON entities array as [span,type] pairs; span first, type second; allowed labels only; no type names or years as spans.\n- Classify the named entity itself, not surrounding role/title (FDP not 'FDP chairman'); omit years/dates unless an allowed date type exists.\n\nTask-specific rule (science): People=scientist (Mechnikov); institutions=university; GGT=protein; tests/scans=misc, not chemicalcompound. Output only JSON span-type pairs.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.\n- Return JSON entities array as [span,type] pairs; span first, type second; allowed labels only; no type names or years as spans.\n- Classify the named entity itself, not surrounding role/title (FDP not 'FDP chairman'); omit years/dates unless an allowed date type exists.\n\nTask-specific rule (music): Dookie=album, Grammy Award=award, Captain Hook=misc, panto season=event, venues=location; output [[span,type]] only, never type as span.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Prefer most specific allowed type (e.g., scientist/university/politicalparty/enzyme/album/book/award over person/organisation/misc), and use context to disambiguate role vs work vs event.\n- Return JSON entities array as [span,type] pairs; span first, type second; allowed labels only; no type names or years as spans.\n- Classify the named entity itself, not surrounding role/title (FDP not 'FDP chairman'); omit years/dates unless an allowed date type exists.\n\nTask-specific rule (literature): Roger Zelazny=writer, This Immortal=book, Ikke Bødlen=poem, Amnesty International=organisation; split country; no year entity; keep titles intact."
+      }
+    },
+    "step": 6,
+    "teacher_updated": true,
+    "mon_tea_acc": 0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0,
+    "playbook_accepted": true,
+    "total_evolve_sec": 54.83142547309399
+  },
+  {
+    "elapsed_sec": 22.634543790947646,
+    "raw_delta": {
+      "add_rules": [
+        "Output only JSON object with entities [[span,type]]; omit years and never use allowed type names/placeholder labels as spans; keep full award/event titles.",
+        "People with titles like Lord X=politician, not country; sovereign states=country; universities=university; medals/awards=award; generic genre words=literarygenre/musicgenre."
+      ],
+      "prune_ids": [
+        2,
+        3,
+        4
+      ],
+      "task_hints": {
+        "politics": "People incl. Lord X=politician; sovereign states=country; conferences/wars=event; output JSON object entities [[span,type]] with full spans.",
+        "science": "Awards/medals=award; colleges/universities=university; output JSON object entities [[span,type]] only, never object fields or type labels as spans.",
+        "music": "Full award category titles=award; artists=musicalartist; albums=album; language names=misc; generic 'song' not musicgenre; output entities [[span,type]] only.",
+        "literature": "Named works=book/poem; generic 'poem'=literarygenre; people=person; 'Performance'=misc; output JSON object entities [[span,type]] only; never type labels as spans."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 5,
+          "text": "Output only JSON object with entities [[span,type]]; omit years and never use allowed type names/placeholder labels as spans; keep full award/event titles.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 6,
+          "text": "People with titles like Lord X=politician, not country; sovereign states=country; universities=university; medals/awards=award; generic genre words=literarygenre/musicgenre.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "People incl. Lord X=politician; sovereign states=country; conferences/wars=event; output JSON object entities [[span,type]] with full spans.",
+        "science": "Awards/medals=award; colleges/universities=university; output JSON object entities [[span,type]] only, never object fields or type labels as spans.",
+        "music": "Full award category titles=award; artists=musicalartist; albums=album; language names=misc; generic 'song' not musicgenre; output entities [[span,type]] only.",
+        "literature": "Named works=book/poem; generic 'poem'=literarygenre; people=person; 'Performance'=misc; output JSON object entities [[span,type]] only; never type labels as spans."
+      },
+      "solved_counts": {
+        "politics": 1,
+        "science": 1,
+        "music": 2,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He was the former president of the American Political Science Association and a member of the America",
+            "answer": "{\"entities\": [[\"American Political Science Association\", \"organisation\"], [\"American Academy of Arts and Sciences\", \"org"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "{\"entities\": [[\"Jan Baptist van Helmont\", \"scientist\"], [\"Robert Boyle\", \"scientist\"], [\"Isaac Newton\", \"scientist\"]]}"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+            "answer": "{\"entities\": [[\"Folk music\", \"musicgenre\"], [\"funk\", \"musicgenre\"], [\"Soul music\", \"musicgenre\"], [\"Hip hop music\", \"mus"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The band also released three full-length albums dubbed ( and later",
+            "answer": "{\"entities\": [[\"The Trilogy\", \"album\"], [\"The Maggot\", \"album\"], [\"The Bootlicker\", \"album\"], [\"The Crybaby\", \"album\"]]}"
+          }
+        ],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Output only JSON object with entities [[span,type]]; omit years and never use allowed type names/placeholder labels as spans; keep full award/event titles.\n- People with titles like Lord X=politician, not country; sovereign states=country; universities=university; medals/awards=award; generic genre words=literarygenre/musicgenre.\n\nTask-specific rule (politics): People incl. Lord X=politician; sovereign states=country; conferences/wars=event; output JSON object entities [[span,type]] with full spans.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Output only JSON object with entities [[span,type]]; omit years and never use allowed type names/placeholder labels as spans; keep full award/event titles.\n- People with titles like Lord X=politician, not country; sovereign states=country; universities=university; medals/awards=award; generic genre words=literarygenre/musicgenre.\n\nTask-specific rule (science): Awards/medals=award; colleges/universities=university; output JSON object entities [[span,type]] only, never object fields or type labels as spans.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Output only JSON object with entities [[span,type]]; omit years and never use allowed type names/placeholder labels as spans; keep full award/event titles.\n- People with titles like Lord X=politician, not country; sovereign states=country; universities=university; medals/awards=award; generic genre words=literarygenre/musicgenre.\n\nTask-specific rule (music): Full award category titles=award; artists=musicalartist; albums=album; language names=misc; generic 'song' not musicgenre; output entities [[span,type]] only.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Output only JSON object with entities [[span,type]]; omit years and never use allowed type names/placeholder labels as spans; keep full award/event titles.\n- People with titles like Lord X=politician, not country; sovereign states=country; universities=university; medals/awards=award; generic genre words=literarygenre/musicgenre.\n\nTask-specific rule (literature): Named works=book/poem; generic 'poem'=literarygenre; people=person; 'Performance'=misc; output JSON object entities [[span,type]] only; never type labels as spans."
+      }
+    },
+    "step": 11,
+    "teacher_updated": true,
+    "mon_tea_acc": 0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0,
+    "playbook_accepted": true,
+    "total_evolve_sec": 65.46694662189111
+  },
+  {
+    "elapsed_sec": 7.469318107236177,
+    "raw_delta": {
+      "add_rules": [
+        "Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.",
+        "Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country."
+      ],
+      "prune_ids": [
+        5,
+        6
+      ],
+      "task_hints": {
+        "politics": "JSON object entities [[span,type]] only; full spans; Belgrade=location not 'Belgrade mayor'; parties=politicalparty; omit standalone years and type labels.",
+        "science": "Entities array only; never echo type names or placeholders; named committees/associations=organisation; full award titles=award; scientists=scientist/person.",
+        "music": "Never output allowed type names as spans; full award category titles=award; chart/industry bodies=organisation; countries=country; albums/songs only real titles.",
+        "literature": "Never echo type labels/placeholders; named works=book/poem, generic 'poem'=literarygenre, writers=person/writer; spans verbatim from text."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 7,
+          "text": "Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 8,
+          "text": "Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "JSON object entities [[span,type]] only; full spans; Belgrade=location not 'Belgrade mayor'; parties=politicalparty; omit standalone years and type labels.",
+        "science": "Entities array only; never echo type names or placeholders; named committees/associations=organisation; full award titles=award; scientists=scientist/person.",
+        "music": "Never output allowed type names as spans; full award category titles=award; chart/industry bodies=organisation; countries=country; albums/songs only real titles.",
+        "literature": "Never echo type labels/placeholders; named works=book/poem, generic 'poem'=literarygenre, writers=person/writer; spans verbatim from text."
+      },
+      "solved_counts": {
+        "politics": 2,
+        "science": 1,
+        "music": 2,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Communi",
+            "answer": "```json\n{\"entities\": [[\"2016 CELAC summit\", \"event\"], [\"IV CELAC summit\", \"event\"], [\"Community of Latin American and Ca"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882",
+            "answer": "```json\n{\"entities\": [[\"Toronto\", \"location\"], [\"Montreal\", \"location\"], [\"Berlin\", \"location\"]]}\n```"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "{\"entities\": [[\"Jan Baptist van Helmont\", \"scientist\"], [\"Robert Boyle\", \"scientist\"], [\"Isaac Newton\", \"scientist\"]]}"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+            "answer": "{\"entities\": [[\"Folk music\", \"musicgenre\"], [\"funk\", \"musicgenre\"], [\"Soul music\", \"musicgenre\"], [\"Hip hop music\", \"mus"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The band also released three full-length albums dubbed ( and later",
+            "answer": "{\"entities\": [[\"The Trilogy\", \"album\"], [\"The Maggot\", \"album\"], [\"The Bootlicker\", \"album\"], [\"The Crybaby\", \"album\"]]}"
+          }
+        ],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.\n- Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.\n\nTask-specific rule (politics): JSON object entities [[span,type]] only; full spans; Belgrade=location not 'Belgrade mayor'; parties=politicalparty; omit standalone years and type labels.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.\n- Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.\n\nTask-specific rule (science): Entities array only; never echo type names or placeholders; named committees/associations=organisation; full award titles=award; scientists=scientist/person.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.\n- Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.\n\nTask-specific rule (music): Never output allowed type names as spans; full award category titles=award; chart/industry bodies=organisation; countries=country; albums/songs only real titles.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Never use allowed type names, JSON keys, or placeholders as spans; spans must be verbatim non-empty text from input, excluding standalone years unless part of a title.\n- Infer entity type from full context: parties=politicalparty, states=country, universities=university/organisation, awards=full title award, Lord/people=politician/person never country.\n\nTask-specific rule (literature): Never echo type labels/placeholders; named works=book/poem, generic 'poem'=literarygenre, writers=person/writer; spans verbatim from text."
+      }
+    },
+    "step": 16,
+    "teacher_updated": true,
+    "mon_tea_acc": 0,
+    "old_pb_acc": 0,
+    "new_pb_acc": 0,
+    "playbook_accepted": true,
+    "total_evolve_sec": 50.854499279055744
+  }
+]

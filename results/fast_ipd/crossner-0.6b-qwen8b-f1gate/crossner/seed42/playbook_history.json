@@ -1,0 +1,172 @@
+[
+  {
+    "elapsed_sec": 17.244285848923028,
+    "raw_delta": {
+      "add_rules": [
+        "Ensure entity types strictly match allowed types and use correct formatting for nested lists.",
+        "Use exact entity names from gold standards and avoid partial or incorrect matches."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+        "science": "Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+        "music": "Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+        "literature": "Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Ensure entity types strictly match allowed types and use correct formatting for nested lists.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Use exact entity names from gold standards and avoid partial or incorrect matches.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+        "science": "Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+        "music": "Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+        "literature": "Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 0,
+        "music": 0,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [],
+        "music": [],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n\nTask-specific rule (politics): Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n\nTask-specific rule (science): Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n\nTask-specific rule (music): Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n\nTask-specific rule (literature): Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0,
+    "old_pb_acc": 0.0625,
+    "new_pb_acc": 0.0625,
+    "playbook_accepted": true,
+    "total_evolve_sec": 28.430647059343755
+  },
+  {
+    "elapsed_sec": 16.489215832203627,
+    "raw_delta": {
+      "add_rules": [
+        "1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.",
+        "1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+        "science": "Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+        "music": "Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+        "literature": "Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Ensure entity types strictly match allowed types and use correct formatting for nested lists.",
+          "helpful": 10,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Use exact entity names from gold standards and avoid partial or incorrect matches.",
+          "helpful": 10,
+          "harmful": 0
+        },
+        {
+          "id": 3,
+          "text": "1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 4,
+          "text": "1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+        "science": "Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+        "music": "Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+        "literature": "Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+      },
+      "solved_counts": {
+        "politics": 2,
+        "science": 1,
+        "music": 2,
+        "literature": 2
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He attended an academy run by the crown prince 's ethics tutor in Tokyo , and briefly studied at Keio",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"crown prince\", \"politicalparty\"],\n    [\"ethics tutor\", \"organization\"],\n    [\"Tokyo\", \"l"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Page returned to cabinet after the 1934 Australian federal election , when the Country Party entered",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Page\", \"event\"],\n    [\"cabinet\", \"location\"],\n    [\"1934 Australian federal election\", \""
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"University of Antwerp\", \"university\"], [\"clinical microbiology\", \"discipline\"], [\"Institute of T"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: In Paris , he performed at the Stade de France for Saint Patrick 's",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Saint Patrick's Day\", \"event\"],\n    [\"Stade de France\", \"location\"],\n    [\"AccorHotels A"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: In September 2007 , Boney M. ' s last four original albums , Boonoo",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Boney M.\", \"band\"],\n    [\"Boonoonoonoos\", \"album\"],\n    [\"Ten Thousand Lightyears\", \"alb"
+          }
+        ],
+        "literature": [
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Also in 2007 he provided consulting services to Silver Pictures on the film adaptation",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Altered Carbon\", \"book\"],\n    [\"Silver Pictures\", \"organisation\"],\n    [\"Richard K. Morg"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: To Dolapdere , he sarcastically gave the name Cholera ( Kolera in Turkish ) in Ağır Rom",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Cholera (Kolera in Turkish)\", \"poem\"],\n    [\"Ağır Roman\", \"book\"],\n    [\"Adam Mickiewicz"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (politics): Use exact entity names and ensure all entities match allowed types, including 'politician' and 'politicalparty'.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (science): Ensure entities match allowed types like 'organisation', 'university', and avoid incorrect classifications like 'academicjournal'.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (music): Identify exact album, award, and artist names, and ensure proper formatting of nested lists.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types strictly match allowed types and use correct formatting for nested lists.\n- Use exact entity names from gold standards and avoid partial or incorrect matches.\n- 1-2: Ensure entity types strictly match allowed types and use exact names from gold standards.\n- 1-2: Avoid partial matches and ensure nested lists are properly formatted with correct entity types.\n\nTask-specific rule (literature): Use correct book and writer names, and ensure entities match allowed types like 'book' and 'writer'."
+      }
+    },
+    "step": 11,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.125,
+    "old_pb_acc": 0.375,
+    "new_pb_acc": 0.375,
+    "playbook_accepted": true,
+    "total_evolve_sec": 27.748565482906997
+  }
+]

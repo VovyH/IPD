@@ -1,0 +1,260 @@
+[
+  {
+    "elapsed_sec": 5.87711177719757,
+    "raw_delta": {
+      "add_rules": [
+        "Output only valid JSON with schema {\"entities\":[[entity,type],...]}; include all relevant spans without truncation or markdown.",
+        "Use only allowed entity types and task conventions: politicians as politician, writers as writer, awards as award, not generic person or organisation."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Use politician for politicians and politicalparty for parties; output complete valid JSON with all allowed-type entities.",
+        "science": "Do not leave entities empty; extract astronomical objects and other named concepts using astronomicalobject/misc as allowed.",
+        "music": "Label awards as award, albums as album, groups as organisation/band; extract all named works, awards, and artists without truncation.",
+        "literature": "Label writers as writer, books as book, genres as literarygenre; include all named works/awards in valid JSON only."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Output only valid JSON with schema {\"entities\":[[entity,type],...]}; include all relevant spans without truncation or markdown.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Use only allowed entity types and task conventions: politicians as politician, writers as writer, awards as award, not generic person or organisation.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use politician for politicians and politicalparty for parties; output complete valid JSON with all allowed-type entities.",
+        "science": "Do not leave entities empty; extract astronomical objects and other named concepts using astronomicalobject/misc as allowed.",
+        "music": "Label awards as award, albums as album, groups as organisation/band; extract all named works, awards, and artists without truncation.",
+        "literature": "Label writers as writer, books as book, genres as literarygenre; include all named works/awards in valid JSON only."
+      },
+      "solved_counts": {
+        "politics": 1,
+        "science": 1,
+        "music": 2,
+        "literature": 2
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: After winning the 1979 United Kingdom general election , Margaret Thatcher appointed Keith Joseph , t",
+            "answer": "```json\n{\"entities\": [[\"United Kingdom\", \"country\"], [\"1979\", \"misc\"], [\"general election\", \"election\"], [\"Margaret That"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"Oak Ridge Institute for Science and Education\", \"organisation\"], [\"Oak Ridge Associated Universi"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The self-titled record was an instant success both critically and c",
+            "answer": "```json\n{\"entities\": [[\"UAAP Season 71\", \"event\"], [\"UAAP\", \"organisation\"], [\"Puso\", \"song\"]]}\n```"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: This style emerged in the United States in the early and mid-1980s",
+            "answer": "```json\n{\"entities\": [[\"Queensrÿche\", \"band\"], [\"Fates Warning\", \"band\"], [\"Dream Theater\", \"band\"]]}\n```"
+          }
+        ],
+        "literature": [
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: The illustrated and audio adventure is titled Winnie-the-Pooh Meets the Queen , and has",
+            "answer": "```json\n{\"entities\": [[\"Winnie-the-Pooh Meets the Queen\", \"book\"], [\"Jim Broadbent\", \"person\"]]}\n```"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: In 1960 , aged 42 , he approached Aleksandr Tvardovsky , a poet and the chief editor of",
+            "answer": "```json\n{\"entities\": [[\"Aleksandr Tvardovsky\", \"person\"], [\"Novy Mir\", \"magazine\"], [\"One Day in the Life of Ivan Deniso"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Output only valid JSON with schema {\"entities\":[[entity,type],...]}; include all relevant spans without truncation or markdown.\n- Use only allowed entity types and task conventions: politicians as politician, writers as writer, awards as award, not generic person or organisation.\n\nTask-specific rule (politics): Use politician for politicians and politicalparty for parties; output complete valid JSON with all allowed-type entities.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Output only valid JSON with schema {\"entities\":[[entity,type],...]}; include all relevant spans without truncation or markdown.\n- Use only allowed entity types and task conventions: politicians as politician, writers as writer, awards as award, not generic person or organisation.\n\nTask-specific rule (science): Do not leave entities empty; extract astronomical objects and other named concepts using astronomicalobject/misc as allowed.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Output only valid JSON with schema {\"entities\":[[entity,type],...]}; include all relevant spans without truncation or markdown.\n- Use only allowed entity types and task conventions: politicians as politician, writers as writer, awards as award, not generic person or organisation.\n\nTask-specific rule (music): Label awards as award, albums as album, groups as organisation/band; extract all named works, awards, and artists without truncation.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Output only valid JSON with schema {\"entities\":[[entity,type],...]}; include all relevant spans without truncation or markdown.\n- Use only allowed entity types and task conventions: politicians as politician, writers as writer, awards as award, not generic person or organisation.\n\nTask-specific rule (literature): Label writers as writer, books as book, genres as literarygenre; include all named works/awards in valid JSON only."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.5,
+    "old_pb_acc": 0.5625,
+    "new_pb_acc": 0.5,
+    "playbook_accepted": false,
+    "total_evolve_sec": 16.10115915397182
+  },
+  {
+    "elapsed_sec": 5.5083703440614045,
+    "raw_delta": {
+      "add_rules": [
+        "Use only allowed labels with exact spelling; prefer the most specific type (politician over person, album over song, university over location, writer over person, organisation not organization).",
+        "Always output a single strict JSON object {\"entities\":[[mention,type],...]} with no prose or markdown, and include every valid named mention from the text."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Use politician for named political people, politicalparty for parties; output exact JSON entities list; include every named politician.",
+        "science": "Use university for colleges/universities, location only geographic places; astronomicalobject for planets; always emit strict JSON even for short/truncated text.",
+        "music": "Use album for records/albums, song for songs, award for awards; organisation spelling; output exact JSON with all entities.",
+        "literature": "Use writer for authors, book for titles, award for awards, literarygenre for genres; exact JSON; include all valid mentions."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Use only allowed labels with exact spelling; prefer the most specific type (politician over person, album over song, university over location, writer over person, organisation not organization).",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Always output a single strict JSON object {\"entities\":[[mention,type],...]} with no prose or markdown, and include every valid named mention from the text.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Use politician for named political people, politicalparty for parties; output exact JSON entities list; include every named politician.",
+        "science": "Use university for colleges/universities, location only geographic places; astronomicalobject for planets; always emit strict JSON even for short/truncated text.",
+        "music": "Use album for records/albums, song for songs, award for awards; organisation spelling; output exact JSON with all entities.",
+        "literature": "Use writer for authors, book for titles, award for awards, literarygenre for genres; exact JSON; include all valid mentions."
+      },
+      "solved_counts": {
+        "politics": 8,
+        "science": 1,
+        "music": 8,
+        "literature": 8
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Rome and Paris became the airline 's third and fourth European destinations , with flights stopping i",
+            "answer": "```json\n{\"entities\":[[\"Rome\",\"location\"],[\"Paris\",\"location\"],[\"Mumbai\",\"location\"],[\"Cairo\",\"location\"]]}\n```"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: It is also the home of Universities at Medway , a tri-partite collaboration of the University of Gree",
+            "answer": "```json\n{\"entities\": [[\"Universities at Medway\", \"organisation\"], [\"University of Greenwich\", \"organisation\"], [\"Univers"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Though Roosevelt won the backing of Treasury Secretary William Gibbs McAdoo and Governor Martin H. Gl",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"William Gibbs McAdoo\", \"politician\"],\n    [\"Martin H. Glynn\", \"politician\"],\n    [\"James"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Communi",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"IV CELAC summit\", \"event\"],\n    [\"2016 CELAC summit\", \"event\"],\n    [\"Community of Latin"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Kristol was a fellow of the American Academy of Arts and Sciences , a member of the Council on Foreig",
+            "answer": "```json\n{\"entities\": [[\"American Academy of Arts and Sciences\", \"organisation\"], [\"Council on Foreign Relations\", \"organ"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Page returned to cabinet after the 1934 Australian federal election , when the Country Party entered",
+            "answer": "```json\n{\"entities\": [[\"1934 Australian federal election\", \"election\"], [\"Country Party\", \"politicalparty\"], [\"Joseph Ly"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He was the former president of the American Political Science Association and a member of the America",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"American Political Science Association\", \"organisation\"],\n    [\"American Academy of Arts"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He attended an academy run by the crown prince 's ethics tutor in Tokyo , and briefly studied at Keio",
+            "answer": "```json\n{\"entities\": [[\"Tokyo\", \"location\"], [\"Keio University\", \"organisation\"], [\"Tokyo Physics School\", \"organisation"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\"entities\": [[\"Oak Ridge Institute for Science and Education\", \"organisation\"], [\"Oak Ridge Associated Universi"
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Staind has recorded seven studio albums : Tormented ( 1996 ) , Dysf",
+            "answer": "```json\n{\"entities\": [[\"Staind\", \"band\"], [\"Tormented\", \"album\"], [\"Dysfunction\", \"album\"], [\"Break the Cycle\", \"album\"]"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Depeche Mode contributed their cover of the U2 song So Cruel to the",
+            "answer": "```json\n{\"entities\": [[\"Depeche Mode\", \"band\"], [\"U2\", \"band\"], [\"So Cruel\", \"song\"], [\"AHK-toong BAY-bi Covered\", \"albu"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Poland has always been a very open country to new music genres and",
+            "answer": "```json\n{\"entities\": [[\"Heavy metal music\", \"musicgenre\"], [\"jazz\", \"musicgenre\"], [\"Electronic music\", \"musicgenre\"], ["
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: According to the band 's biographer Dave Lewis , while the barnstor",
+            "answer": "```json\n{\"entities\": [[\"Dave Lewis\", \"person\"], [\"Led Zeppelin\", \"band\"], [\"Led Zeppelin I\", \"album\"], [\"Led Zeppelin II"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has won Top New Male Vocalist from Billboard in 1992 and from Ac",
+            "answer": "```json\n{\"entities\": [[\"Billboard\", \"organisation\"], [\"1992\", \"misc\"], [\"Academy of Country Music\", \"organisation\"], [\"1"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The Stone Roses ' influences included garage rock , electronic danc",
+            "answer": "```json\n{\"entities\": [[\"Stone Roses\", \"band\"], [\"garage rock\", \"musicgenre\"], [\"electronic dance music\", \"musicgenre\"],"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: In Paris , he performed at the Stade de France for Saint Patrick 's",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Paris\", \"location\"],\n    [\"Stade de France\", \"location\"],\n    [\"Saint Patrick's Day\", \"e"
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: In September 2007 , Boney M. ' s last four original albums , Boonoo",
+            "answer": "```json\n{\"entities\": [[\"Boney M.\", \"band\"], [\"Boonoonoonoos\", \"album\"], [\"Ten Thousand Lightyears\", \"album\"], [\"Kalimba"
+          }
+        ],
+        "literature": [
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: United States poets such as John Ashbery , Marilyn Hacker , Donald Justice ( Pantoum of",
+            "answer": "```json\n{\"entities\": [[\"John Ashbery\", \"writer\"], [\"Marilyn Hacker\", \"writer\"], [\"Donald Justice\", \"writer\"], [\"Caitrion"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: The following year they collaborated on a musical film version of The Little Prince , b",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"The Little Prince\", \"book\"],\n    [\"children 's tale\", \"literarygenre\"],\n    [\"Antoine de"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Most notably , she was the food editor of The New York Times Magazine , the editor of T",
+            "answer": "```json\n{\"entities\": [[\"The New York Times Magazine\", \"magazine\"], [\"T Living\", \"misc\"], [\"The New York Times\", \"organis"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: The film 's soundtrack often forms a major component of the narrative , just as with ot",
+            "answer": "```json\n{\"entities\": [[\"Donald Cammell\", \"person\"], [\"Nicolas Roeg\", \"person\"]]}\n```"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Darkness at Noon for the New Statesman in 1941 , saying :",
+            "answer": "```json\n{\"entities\": [[\"Darkness at Noon\", \"book\"]]}\n```"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: In an article for The Atlantic , film critic Ty Burr deemed The Birth of a Nation the m",
+            "answer": "```json\n{\"entities\": [[\"The Atlantic\", \"magazine\"], [\"Ty Burr\", \"person\"], [\"The Birth of a Nation\", \"poem\"]]}\n```"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Also in 2007 he provided consulting services to Silver Pictures on the film adaptation",
+            "answer": "```json\n{\"entities\": [[\"Silver Pictures\", \"organisation\"], [\"Richard K. Morgan\", \"person\"], [\"Altered Carbon\", \"book\"]]}"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: To Dolapdere , he sarcastically gave the name Cholera ( Kolera in Turkish ) in Ağır Rom",
+            "answer": "```json\n{\"entities\": [[\"Dolapdere\", \"location\"], [\"Cholera\", \"misc\"], [\"Ağır Roman\", \"book\"], [\"Poland\", \"country\"], [\"A"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Use only allowed labels with exact spelling; prefer the most specific type (politician over person, album over song, university over location, writer over person, organisation not organization).\n- Always output a single strict JSON object {\"entities\":[[mention,type],...]} with no prose or markdown, and include every valid named mention from the text.\n\nTask-specific rule (politics): Use politician for named political people, politicalparty for parties; output exact JSON entities list; include every named politician.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Use only allowed labels with exact spelling; prefer the most specific type (politician over person, album over song, university over location, writer over person, organisation not organization).\n- Always output a single strict JSON object {\"entities\":[[mention,type],...]} with no prose or markdown, and include every valid named mention from the text.\n\nTask-specific rule (science): Use university for colleges/universities, location only geographic places; astronomicalobject for planets; always emit strict JSON even for short/truncated text.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Use only allowed labels with exact spelling; prefer the most specific type (politician over person, album over song, university over location, writer over person, organisation not organization).\n- Always output a single strict JSON object {\"entities\":[[mention,type],...]} with no prose or markdown, and include every valid named mention from the text.\n\nTask-specific rule (music): Use album for records/albums, song for songs, award for awards; organisation spelling; output exact JSON with all entities.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Use only allowed labels with exact spelling; prefer the most specific type (politician over person, album over song, university over location, writer over person, organisation not organization).\n- Always output a single strict JSON object {\"entities\":[[mention,type],...]} with no prose or markdown, and include every valid named mention from the text.\n\nTask-specific rule (literature): Use writer for authors, book for titles, award for awards, literarygenre for genres; exact JSON; include all valid mentions."
+      }
+    },
+    "step": 11,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.625,
+    "old_pb_acc": 0.625,
+    "new_pb_acc": 0.5625,
+    "playbook_accepted": false,
+    "total_evolve_sec": 16.142938973847777
+  }
+]

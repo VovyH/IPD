@@ -1,0 +1,163 @@
+{
+  "domain": "crossner",
+  "method": "ace_ipd",
+  "seeds": [
+    42
+  ],
+  "mean_percent": 48.977416445372214,
+  "std_percent": 0.0,
+  "mean_e2e_train_min": 5.519196044863202,
+  "per_seed": [
+    {
+      "domain": "crossner",
+      "seed": 42,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "ai": 0.33869885982562037,
+        "conll2003": 0.6408494690818238
+      },
+      "domain_mean_percent": 48.977416445372214,
+      "timing": {
+        "prompt_evolution_sec": 32.2440981278196,
+        "distill_sec": 286.5085436794907,
+        "end_to_end_train_sec": 331.1517626917921,
+        "eval_sec": 120.98637830791995
+      },
+      "final_playbook": {
+        "rules": [],
+        "task_hints": {
+          "politics": "",
+          "science": "",
+          "music": "",
+          "literature": ""
+        },
+        "solved_counts": {
+          "politics": 8,
+          "science": 1,
+          "music": 8,
+          "literature": 8
+        },
+        "solved_pool": {
+          "politics": [
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: More recent Governors-General in this category include Lord Casey , Paul Hasluck , Sir John Kerr , Ni",
+              "answer": "```json\n{\"entities\": [[\"Lord Casey\", \"politician\"], [\"Paul Hasluck\", \"politician\"], [\"Sir John Kerr\", \"politician\"], [\"N"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: National elections held on 13 May 2001 returned Berlusconi to power at the head of the five-party cen",
+              "answer": "```json\n{\"entities\": [[\"National elections\", \"election\"], [\"13 May 2001\", \"event\"], [\"Berlusconi\", \"person\"], [\"House of"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He was the former president of the American Political Science Association and a member of the America",
+              "answer": "```json\n{\"entities\": [[\"American Political Science Association\", \"organisation\"], [\"American Academy of Arts and Science"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: It is also the home of Universities at Medway , a tri-partite collaboration of the University of Gree",
+              "answer": "```json\n{\"entities\": [[\"Universities at Medway\", \"organisation\"], [\"University of Greenwich\", \"organisation\"], [\"Univers"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: After winning the 1979 United Kingdom general election , Margaret Thatcher appointed Keith Joseph , t",
+              "answer": "```json\n{\"entities\": [[\"United Kingdom\", \"country\"], [\"general election\", \"election\"], [\"Margaret Thatcher\", \"politician"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: In the beginning , Anawrahta 's principality was a small area - barely 200 miles north to south and a",
+              "answer": "```json\n{\"entities\":[[\"Mandalay\",\"location\"],[\"Meiktila\",\"location\"],[\"Myingyan\",\"location\"],[\"Kyaukse\",\"location\"],[\"Ya"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Zappa set excerpts from the PMRC hearings to Synclavier music in his composition Porn Wars on the 198",
+              "answer": "```json\n{\"entities\": [[\"PMRC hearings\", \"event\"], [\"1985\", \"misc\"], [\"Frank Zappa Meets the Mothers of Prevention\", \"mis"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Marxism-Leninism remains the ideology of several communist states around the world and the official i",
+              "answer": "```json\n{\"entities\": [[\"Communist Party of China\", \"politicalparty\"], [\"Communist Party of Cuba\", \"politicalparty\"], [\"L"
+            }
+          ],
+          "science": [
+            {
+              "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+              "answer": "```json\n{\"entities\": [[\"Oak Ridge Institute for Science and Education\", \"organisation\"], [\"Oak Ridge Associated Universi"
+            }
+          ],
+          "music": [
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: In Paris , he performed at the Stade de France for Saint Patrick 's",
+              "answer": "```json\n{\"entities\": [[\"Paris\", \"location\"], [\"Stade de France\", \"location\"], [\"Saint Patrick's Day\", \"event\"], [\"AccorH"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: This style emerged in the United States in the early and mid-1980s",
+              "answer": "```json\n{\"entities\": [[\"Queensrÿche\", \"band\"], [\"Fates Warning\", \"band\"], [\"Dream Theater\", \"band\"]]}\n```"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: At these labels , Bubbles created more designs for Elvis Costello ,",
+              "answer": "```json\n{\"entities\": [[\"Bubbles\", \"musicalartist\"], [\"Elvis Costello\", \"musicalartist\"], [\"Nick Lowe\", \"musicalartist\"],"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Poland has always been a very open country to new music genres and",
+              "answer": "```json\n{\"entities\": [[\"Poland\", \"country\"], [\"rock\", \"musicgenre\"], [\"Heavy metal music\", \"musicgenre\"], [\"jazz\", \"musi"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Their music has a particular rumba flamenca style , with Pop music",
+              "answer": "```json\n{\"entities\": [[\"Gipsy Kings\", \"band\"], [\"salsa\", \"musicgenre\"], [\"Rhumba\", \"musicgenre\"]]}\n```"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The Stone Roses ' influences included garage rock , electronic danc",
+              "answer": "```json\n{\"entities\": [[\"The Stone Roses\", \"band\"], [\"garage rock\", \"musicgenre\"], [\"electronic dance music\", \"musicgenre"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Flood has been certified platinum and their children 's music album",
+              "answer": "```json\n{\"entities\": [[\"Flood\", \"band\"], [\"Here Come the ABCs\", \"album\"], [\"Here Come the 123s\", \"album\"], [\"Here Comes"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The shows were later taken into Europe , and featured such stars as",
+              "answer": "```json\n{\"entities\": [[\"Johnny Cash\", \"musicalartist\"], [\"Dolly Parton\", \"musicalartist\"], [\"Tammy Wynette\", \"musicalart"
+            }
+          ],
+          "literature": [
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Dickens has been praised by many of his fellow writers - from Leo Tolstoy to George Orw",
+              "answer": "```json\n{\"entities\": [[\"Leo Tolstoy\", \"writer\"], [\"George Orwell\", \"writer\"], [\"G. K. Chesterton\", \"writer\"], [\"Tom Wolf"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: In response to what at least appeared to be a blatant snub by his own countrymen , the",
+              "answer": "```json\n{\"entities\": [[\"Sidney Lumet\", \"person\"], [\"Kurosawa\", \"person\"], [\"Oscar nomination\", \"award\"], [\"Academy Award"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: His interest in space , however , was his primary focus , especially after reading scie",
+              "answer": "```json\n{\"entities\": [[\"H. G. Wells\", \"writer\"], [\"Edgar Rice Burroughs\", \"writer\"], [\"Mars\", \"location\"]]}\n```"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Augustine was born in the year 354 AD in the municipium of Thagaste ( now Souk Ahras ,",
+              "answer": "```json\n{\"entities\": [[\"Augustine\", \"person\"], [\"Thagaste\", \"location\"], [\"Souk Ahras\", \"location\"], [\"Algeria\", \"locati"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: His most famous poem is The Airs of Palestine .",
+              "answer": "```json\n{\"entities\": [[\"The Airs of Palestine\", \"poem\"]]}\n```"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Swift is remembered for works such as A Tale of a Tub ( 1704 ) , An Argument Against Ab",
+              "answer": "```json\n{\"entities\": [[\"Swift\", \"person\"], [\"A Tale of a Tub\", \"book\"], [\"A Tale of a Tub\", \"misc\"], [\"An Argument Again"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: To Dolapdere , he sarcastically gave the name Cholera ( Kolera in Turkish ) in Ağır Rom",
+              "answer": "```json\n{\"entities\": [[\"Dolapdere\", \"location\"], [\"Cholera\", \"misc\"], [\"Kolera\", \"misc\"], [\"Ağır Roman\", \"book\"], [\"Pola"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: 1789 ) with the addition of five of his poems : the Introduction and The Divine Image f",
+              "answer": "```json\n{\"entities\": [[\"The Divine Image\", \"poem\"], [\"The Tyger\", \"poem\"], [\"A Divine Image\", \"poem\"], [\"A Cradle Song\","
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "politics": "You are a helpful assistant.",
+          "science": "You are a helpful assistant.",
+          "music": "You are a helpful assistant.",
+          "literature": "You are a helpful assistant."
+        }
+      }
+    }
+  ]
+}

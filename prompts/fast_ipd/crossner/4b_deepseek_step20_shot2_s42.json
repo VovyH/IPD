@@ -1,0 +1,47 @@
+{
+  "tag": "4b_deepseek_step20_shot2_s42",
+  "domain": "crossner",
+  "score_percent": 50.19,
+  "task_scores": {
+    "ai": 35.58,
+    "conll2003": 64.8
+  },
+  "rules": [
+    {
+      "id": 1,
+      "text": "Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.",
+      "helpful": 20,
+      "harmful": 0
+    },
+    {
+      "id": 2,
+      "text": "Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.",
+      "helpful": 20,
+      "harmful": 0
+    },
+    {
+      "id": 3,
+      "text": "Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).",
+      "helpful": 10,
+      "harmful": 0
+    },
+    {
+      "id": 4,
+      "text": "Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.",
+      "helpful": 10,
+      "harmful": 0
+    }
+  ],
+  "task_hints": {
+    "politics": "Output only valid JSON, no code fences. Label titled officeholders/Governors-General as politician, named parties as politicalparty; include truncated names.",
+    "science": "Output only valid JSON. Universities/colleges are 'university'; planets are 'astronomicalobject'; groups like Greeks 'misc'; include countries and people.",
+    "music": "Output only valid JSON, no fences. Use 'album', 'award', 'song', 'event', 'organisation' (British spelling); ignore generic descriptions like 'self-titled record'.",
+    "literature": "Output only valid JSON. Authors are 'writer', named prizes 'award', genres 'literarygenre', works 'book'; include all named entities."
+  },
+  "rendered_system_prompts": {
+    "politics": "You are a helpful assistant.\n\nGuidelines:\n- Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.\n- Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.\n- Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).\n- Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.\n\nTask-specific rule (politics): Output only valid JSON, no code fences. Label titled officeholders/Governors-General as politician, named parties as politicalparty; include truncated names.",
+    "science": "You are a helpful assistant.\n\nGuidelines:\n- Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.\n- Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.\n- Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).\n- Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.\n\nTask-specific rule (science): Output only valid JSON. Universities/colleges are 'university'; planets are 'astronomicalobject'; groups like Greeks 'misc'; include countries and people.",
+    "music": "You are a helpful assistant.\n\nGuidelines:\n- Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.\n- Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.\n- Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).\n- Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.\n\nTask-specific rule (music): Output only valid JSON, no fences. Use 'album', 'award', 'song', 'event', 'organisation' (British spelling); ignore generic descriptions like 'self-titled record'.",
+    "literature": "You are a helpful assistant.\n\nGuidelines:\n- Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.\n- Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.\n- Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).\n- Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.\n\nTask-specific rule (literature): Output only valid JSON. Authors are 'writer', named prizes 'award', genres 'literarygenre', works 'book'; include all named entities."
+  }
+}

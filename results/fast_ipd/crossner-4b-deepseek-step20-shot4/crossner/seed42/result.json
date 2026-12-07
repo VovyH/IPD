@@ -1,0 +1,104 @@
+{
+  "domain": "crossner",
+  "seed": 42,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.24796447076239822,
+    "conll2003": 0.580110497237569
+  },
+  "domain_mean_percent": 41.40374839999836,
+  "timing": {
+    "prompt_evolution_sec": 33.07521234638989,
+    "distill_sec": 255.77851603226736,
+    "end_to_end_train_sec": 301.248239075765,
+    "eval_sec": 81.96672092285007
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Prefer task-specific types (politician, writer, scientist, album, award, astronomicalobject) over generic person/organisation/song, and include every allowed-type mention.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "Always emit complete JSON {\"entities\":[[\"surface\",\"type\"],...]} with no markdown fences or prose; never return empty when entities exist.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "Map each mention to the most specific allowed type: people to politician/writer/scientist, institutions to university, planets to astronomicalobject, albums to album, awards to award.",
+        "helpful": 9,
+        "harmful": 1
+      },
+      {
+        "id": 4,
+        "text": "Label only full named spans, not bare roles/descriptions (county judge, record); include all entities and output complete exact JSON without fences.",
+        "helpful": 9,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "politics": "Label every named person, including governors-general and judges, as politician; parties as politicalparty; include all; output exact JSON, no fences.",
+      "science": "Label colleges/institutes university, peoples/nationalities misc, planets astronomicalobject; scan all named entities; exact JSON, never empty.",
+      "music": "Label albums album, songs song, Grammy/awards award, bands band; never mark albums as songs; include all awards; exact JSON.",
+      "literature": "Label authors/critics writer, works book, prizes/awards award, genres literarygenre; include award and genre mentions; exact JSON, no prose."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He was the former president of the American Political Science Association and a member of the America",
+          "answer": "{\"entities\": [[\"American Political Science Association\", \"organisation\"], [\"American Academy of Arts and Sciences\", \"org"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: It is also the home of Universities at Medway , a tri-partite collaboration of the University of Gree",
+          "answer": "{\"entities\":[[\"Universities at Medway\",\"organisation\"],[\"University of Greenwich\",\"organisation\"],[\"University of Kent\","
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "```json\n{\"entities\": [[\"Oak Ridge Institute for Science and Education\", \"organisation\"], [\"Oak Ridge Associated Universi"
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Flood has been certified platinum and their children 's music album",
+          "answer": "{\"entities\":[[\"Flood\",\"person\"],[\"Here Come the ABCs\",\"album\"],[\"Here Come the 123s\",\"album\"],[\"Here Comes Science\",\"alb"
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The shows were later taken into Europe , and featured such stars as",
+          "answer": "{\"entities\": [[\"Johnny Cash\", \"musicalartist\"], [\"Dolly Parton\", \"musicalartist\"], [\"Tammy Wynette\", \"musicalartist\"], ["
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: His most famous poem is The Airs of Palestine .",
+          "answer": "{\"entities\":[[\"The Airs of Palestine\",\"poem\"]]}"
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Swift is remembered for works such as A Tale of a Tub ( 1704 ) , An Argument Against Ab",
+          "answer": "{\"entities\": [[\"Swift\", \"writer\"], [\"A Tale of a Tub\", \"book\"], [\"An Argument Against Abolishing Christianity\", \"book\"],"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- Prefer task-specific types (politician, writer, scientist, album, award, astronomicalobject) over generic person/organisation/song, and include every allowed-type mention.\n- Always emit complete JSON {\"entities\":[[\"surface\",\"type\"],...]} with no markdown fences or prose; never return empty when entities exist.\n- Map each mention to the most specific allowed type: people to politician/writer/scientist, institutions to university, planets to astronomicalobject, albums to album, awards to award.\n- Label only full named spans, not bare roles/descriptions (county judge, record); include all entities and output complete exact JSON without fences.\n\nTask-specific rule (politics): Label every named person, including governors-general and judges, as politician; parties as politicalparty; include all; output exact JSON, no fences.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- Prefer task-specific types (politician, writer, scientist, album, award, astronomicalobject) over generic person/organisation/song, and include every allowed-type mention.\n- Always emit complete JSON {\"entities\":[[\"surface\",\"type\"],...]} with no markdown fences or prose; never return empty when entities exist.\n- Map each mention to the most specific allowed type: people to politician/writer/scientist, institutions to university, planets to astronomicalobject, albums to album, awards to award.\n- Label only full named spans, not bare roles/descriptions (county judge, record); include all entities and output complete exact JSON without fences.\n\nTask-specific rule (science): Label colleges/institutes university, peoples/nationalities misc, planets astronomicalobject; scan all named entities; exact JSON, never empty.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- Prefer task-specific types (politician, writer, scientist, album, award, astronomicalobject) over generic person/organisation/song, and include every allowed-type mention.\n- Always emit complete JSON {\"entities\":[[\"surface\",\"type\"],...]} with no markdown fences or prose; never return empty when entities exist.\n- Map each mention to the most specific allowed type: people to politician/writer/scientist, institutions to university, planets to astronomicalobject, albums to album, awards to award.\n- Label only full named spans, not bare roles/descriptions (county judge, record); include all entities and output complete exact JSON without fences.\n\nTask-specific rule (music): Label albums album, songs song, Grammy/awards award, bands band; never mark albums as songs; include all awards; exact JSON.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- Prefer task-specific types (politician, writer, scientist, album, award, astronomicalobject) over generic person/organisation/song, and include every allowed-type mention.\n- Always emit complete JSON {\"entities\":[[\"surface\",\"type\"],...]} with no markdown fences or prose; never return empty when entities exist.\n- Map each mention to the most specific allowed type: people to politician/writer/scientist, institutions to university, planets to astronomicalobject, albums to album, awards to award.\n- Label only full named spans, not bare roles/descriptions (county judge, record); include all entities and output complete exact JSON without fences.\n\nTask-specific rule (literature): Label authors/critics writer, works book, prizes/awards award, genres literarygenre; include award and genre mentions; exact JSON, no prose."
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "domain": "crossner",
+  "seed": 43,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.09542321965011485,
+    "conll2003": 0.3141794129805705
+  },
+  "domain_mean_percent": 20.480131631534267,
+  "timing": {
+    "prompt_evolution_sec": 233.55570244090632,
+    "distill_sec": 739.8164937454276,
+    "end_to_end_train_sec": 1059.112590963021,
+    "eval_sec": 156.80322161875665
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Ensure entity types match the allowed list strictly for each task.",
+        "helpful": 8,
+        "harmful": 12
+      },
+      {
+        "id": 2,
+        "text": "Use exact entity names from the gold standard to avoid prediction errors.",
+        "helpful": 8,
+        "harmful": 12
+      },
+      {
+        "id": 7,
+        "text": "1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.",
+        "helpful": 1,
+        "harmful": 4
+      },
+      {
+        "id": 8,
+        "text": "1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.",
+        "helpful": 1,
+        "harmful": 4
+      }
+    ],
+    "task_hints": {
+      "politics": "Use exact gold-standard names for politicians, parties, and events; avoid generic terms.",
+      "science": "Label scientists and awards precisely using gold-standard names; avoid ambiguous labels.",
+      "music": "Use exact band and genre names from gold standard; match allowed entity types strictly.",
+      "literature": "Use exact award and person names from gold standard; match allowed entity types strictly."
+    },
+    "solved_counts": {
+      "politics": 0,
+      "science": 1,
+      "music": 2,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Examples of such professional groups include Straight No Chaser , P",
+          "answer": "```json\n{\"entities\": [[\"Straight No Chaser\", \"band\"], [\"Pentatonix\", \"band\"], [\"The House Jacks\", \"band\"], [\"Rockapella\""
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: As a group , the Spice Girls have received a number of notable awar",
+          "answer": "```json\n{\"entities\": [[\"Spice Girls\", \"band\"], [\"Brit Awards\", \"award\"], [\"American Music Awards\", \"award\"], [\"MTV Europ"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Dickens has been praised by many of his fellow writers - from Leo Tolstoy to George Orw",
+          "answer": "```json\n{\"entities\": [[\"Dickens\", \"writer\"], [\"Leo Tolstoy\", \"writer\"], [\"George Orwell\", \"writer\"], [\"G. K. Chesterton\""
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: In Beyond Good and Evil and On the Genealogy of Morality , Nietzsche 's genealogical ac",
+          "answer": "```json\n{\"entities\": [[\"Nietzsche\", \"writer\"], [\"On the Genealogy of Morality\", \"book\"], [\"Beyond Good and Evil\", \"book\""
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.\n- 1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.\n\nTask-specific rule (politics): Use exact gold-standard names for politicians, parties, and events; avoid generic terms.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.\n- 1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.\n\nTask-specific rule (science): Label scientists and awards precisely using gold-standard names; avoid ambiguous labels.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.\n- 1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.\n\nTask-specific rule (music): Use exact band and genre names from gold standard; match allowed entity types strictly.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.\n- 1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.\n\nTask-specific rule (literature): Use exact award and person names from gold standard; match allowed entity types strictly."
+    }
+  }
+}

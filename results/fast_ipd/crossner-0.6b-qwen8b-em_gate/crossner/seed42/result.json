@@ -1,0 +1,88 @@
+{
+  "domain": "crossner",
+  "seed": 42,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.06778488673698772,
+    "conll2003": 0.3075651095494006
+  },
+  "domain_mean_percent": 18.767499814319414,
+  "timing": {
+    "prompt_evolution_sec": 200.2510129166767,
+    "distill_sec": 690.932846960146,
+    "end_to_end_train_sec": 978.0006298879161,
+    "eval_sec": 145.998386179097
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 7,
+        "text": "1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+        "helpful": 1,
+        "harmful": 4
+      },
+      {
+        "id": 8,
+        "text": "1-2: Ensure entity types strictly match allowed types and use correct formatting.",
+        "helpful": 1,
+        "harmful": 4
+      }
+    ],
+    "task_hints": {
+      "politics": "Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+      "science": "Ensure organisation and university names match gold standards; use correct entity types.",
+      "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+      "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 1,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Communi",
+          "answer": "{\"entities\": [[\"2016 CELAC summit\", \"event\"], [\"IV CELAC summit\", \"event\"], [\"Community of Latin American and Caribbean"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He was the former president of the American Political Science Association and a member of the America",
+          "answer": "{\"entities\": [[\"American Political Science Association\", \"organisation\"], [\"American Academy of Arts and Sciences\", \"org"
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+          "answer": "{\"entities\": [[\"Folk music\", \"musicgenre\"], [\"funk\", \"musicgenre\"], [\"Soul music\", \"musicgenre\"], [\"Hip hop music\", \"mus"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: With the publications of Sense and Sensibility ( 1811 ) , Pride and Prejudice ( 1813 )",
+          "answer": "```json\n{\"entities\": [[\"Pride and Prejudice\", \"book\"], [\"Mansfield Park\", \"book\"], [\"Emma\", \"book\"], [\"Sense and Sensibi"
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Dickens has been praised by many of his fellow writers - from Leo Tolstoy to George Orw",
+          "answer": "```json\n{\"entities\": [[\"Dickens\", \"writer\"], [\"Leo Tolstoy\", \"writer\"], [\"George Orwell\", \"writer\"], [\"G. K. Chesterton\""
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (politics): Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (science): Ensure organisation and university names match gold standards; use correct entity types.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (music): Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (literature): Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+    }
+  }
+}

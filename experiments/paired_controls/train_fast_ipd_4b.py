@@ -32,8 +32,8 @@ PROJECT2 = Path("/data/wuyuhang/projects/project-2")
 REPO = PROJECT2 / "IPD"
 sys.path[:0] = [str(REPO), str(REPO / "experiments/vendor/reference")]
 
-DOMAINS = ("amazon", "medmcqa", "bigbench", "grounding")
-DOMAIN_DIRS = dict(zip(DOMAINS, ("review_analysis", "medical", "reasoning", "grounding")))
+DOMAINS = ("amazon", "medmcqa", "bigbench", "grounding", "crossner")
+DOMAIN_DIRS = dict(zip(DOMAINS, ("review_analysis", "medical", "reasoning", "grounding", "crossner")))
 DEFAULT_PROMPTS = json.loads((REPO / "prompts/grpo/default-prompts.json").read_text())
 S0 = DEFAULT_PROMPTS["system"]
 BASE_06B = Path("/data/wuyuhang/projects/models/backbone/Qwen3.5-4B")
@@ -70,8 +70,8 @@ def runpath(domain: str, seed: int) -> Path:
 
 
 def dataset_dir(domain: str) -> Path:
-    if domain == "amazon":
-        return REPO / "datasets/amazon"
+    if domain in ("amazon", "crossner"):
+        return REPO / "datasets" / domain
     return PROJECT2 / "backup/in-domain-benchmark/datasets" / domain
 
 
@@ -86,6 +86,23 @@ def load_rows(domain: str, seed: int, mode: str):
     from src.tasks import get_task
 
     src_dir = dataset_dir(domain)
+    if domain == "crossner":
+        sub_tasks = ["politics", "science", "music", "literature"] if mode == "train" else ["ai", "conll2003"]
+        result = {}
+        for task in sub_tasks:
+            rows = read_json(src_dir / f"{task}.json")
+            if mode == "train":
+                random.Random(seed).shuffle(rows)
+            cls = get_task(task)
+
+            class LoadedTask(cls):
+                def _get_dataset(self, selected_rows=rows):
+                    self.train_dataset = selected_rows if mode == "train" else []
+                    self.test_dataset = selected_rows if mode == "test" else []
+
+            impl = LoadedTask(task_name=task, train_size=50, test_size=500, seed=seed)
+            result[task] = (impl, rows)
+        return result
     manifest = read_json(runpath(domain, seed) / "data_manifest.json")
     key, split = ("train_and_selection", "train") if mode == "train" else ("test", "test")
     result = {}
@@ -139,12 +156,13 @@ def gold_text(label) -> str:
 class Playbook:
     """ACE-style structured incremental Playbook (shared rules + per-task hints + few-shot pool)."""
 
-    def __init__(self, domain: str, task_names: list[str]):
+    def __init__(self, domain: str, task_names: list[str], max_shots: int = 2):
         self.domain = domain
         self.task_names = task_names
         self.next_id = 1
         self.rules: list[dict] = []  # {id, text, helpful, harmful}
         self.task_hints: dict[str, str] = {t: "" for t in task_names}
+        self.max_shots = max_shots
         self.solved_pool: dict[str, list[tuple[str, str]]] = {t: [] for t in task_names}
 
     def add_solved(self, task: str, question: str, answer_text: str):
@@ -154,7 +172,7 @@ class Playbook:
         if any(q_short == existing[0] for existing in pool):
             return
         pool.append((q_short, a_short))
-        if len(pool) > 2:
+        if len(pool) > self.max_shots:
             pool.pop(0)
 
     def render_system(self, task: str) -> str:
@@ -442,7 +460,7 @@ def batched_kl_chunk(model, pad_id: int, seqs_a: list[list[int]], seqs_b: list[l
     return [float(x.item()) for x in losses]
 
 
-def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, base_model, api_cfg: dict | None = None, hard_replay: bool = False, steps_override: int | None = 20, paired_budget: bool = False):
+def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, base_model, api_cfg: dict | None = None, hard_replay: bool = False, steps_override: int | None = 20, paired_budget: bool = False, max_shots: int = 2):
     out = OUT_ROOT / domain / f"seed{seed}"
     if (out / "result.json").is_file():
         print(f"[ACE-IPD {domain} s{seed}] already complete, skipping.", flush=True)
@@ -452,7 +470,7 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, base_model, ap
     random.seed(seed)
 
     k = get_k_steps(domain, seed) if paired_budget else (steps_override if steps_override is not None else 20)
-    cap = 64 if domain == "amazon" else 512
+    cap = 64 if domain == "amazon" else (128 if domain == "crossner" else 512)
     initial_adapter = runpath(domain, seed) / "adapters/initial"
     tasks = load_rows(domain, seed, "train")
     task_names = list(tasks.keys())
@@ -475,10 +493,22 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, base_model, ap
             lookup[(task, h)] = item
             all_train_items.append(item)
 
-    raw_batches = read_json(
-        REPO / "results/lora/Qwen3-0.6B/domain" / DOMAIN_DIRS[domain] / f"seed{seed}" / "source_batches.json"
-    )[:k]
-    paired = [[(t, h) for i, t in enumerate(task_names) for h in b[4 * i : 4 * i + 4]] for b in raw_batches]
+    sb_path = REPO / "results/lora/Qwen3-0.6B/domain" / DOMAIN_DIRS[domain] / f"seed{seed}" / "source_batches.json"
+    if sb_path.is_file():
+        raw_batches = read_json(sb_path)[:k]
+        paired = [[(t, h) for i, t in enumerate(task_names) for h in b[4 * i : 4 * i + 4]] for b in raw_batches]
+    else:
+        rng_b = random.Random(seed)
+        task_orders = {}
+        for t in task_names:
+            hs = [it["hash"] for it in all_train_items if it["task"] == t]
+            order = []
+            while len(order) < k * 4:
+                chunk = hs[:]
+                rng_b.shuffle(chunk)
+                order.extend(chunk)
+            task_orders[t] = order[: k * 4]
+        paired = [[(t, task_orders[t][4 * step + j]) for t in task_names for j in range(4)] for step in range(k)]
 
     # Balanced 16-question monitor slice (4 per task) for monotonic teacher lock
     mon_slice = []
@@ -504,7 +534,7 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, base_model, ap
     opt = torch.optim.AdamW(params, lr=LR, weight_decay=0.0)
     student = model
 
-    playbook = Playbook(domain, task_names)
+    playbook = Playbook(domain, task_names, max_shots=max_shots)
     errors_by_task = collections.defaultdict(list)
     seen_hashes = {t: set() for t in task_names}
     hard_pool = {t: [] for t in task_names}
@@ -771,8 +801,12 @@ def run_seed(domain: str, seed: int, writer, writer_tok, stu_tok, base_model, ap
         prefixes = [encode_chat(stu_tok, S0, impl.initial_prompt.replace("{question}", r["question"])) for r in rows]
         _, preds = hf_generate(model, stu_tok, prefixes, "student", cap, 0.0, 42)
         golds = [r.get("answer", r.get("answers")) for r in rows]
-        correct = list(map(int, impl.cal_correct(impl.batch_clean_responses(preds), golds)))
-        task_scores[tname] = sum(correct) / len(correct)
+        cleaned = impl.batch_clean_responses(preds)
+        if domain == "crossner" and hasattr(impl, "cal_metric"):
+            task_scores[tname] = float(impl.cal_metric(cleaned, golds))
+        else:
+            correct = list(map(int, impl.cal_correct(cleaned, golds)))
+            task_scores[tname] = sum(correct) / len(correct)
     eval_sec = time.monotonic() - t_eval
     domain_mean = mean(task_scores.values())
 
@@ -823,6 +857,7 @@ def main():
     p.add_argument("--hard-replay", action="store_true", help="After covering all 50 questions/task, replay 100% unresolved student errors")
     p.add_argument("--steps", type=int, default=20, help="Fixed distillation steps per seed across all domains (default: 20, ~1.6 epochs over 50-question/task train set)")
     p.add_argument("--paired-budget", action="store_true", help="Legacy: match Original IPD v1 per-seed retained_steps instead of fixed --steps")
+    p.add_argument("--max-shots", type=int, default=2, help="Max few-shot solved examples per task in Playbook (default: 2)")
     p.add_argument("--eval-default", action="store_true", help="Evaluate untrained Default baseline (S0, U0) and exit")
     args = p.parse_args()
 
@@ -840,7 +875,7 @@ def main():
         print(f"=== Evaluating Default {BASE_06B.name} on domain={args.domain}, out={out} ===", flush=True)
         base_model = Qwen3_5ForCausalLM.from_pretrained(str(BASE_06B), dtype=torch.bfloat16, attn_implementation="sdpa", local_files_only=True).cuda()
         base_model.eval()
-        cap = 64 if args.domain == "amazon" else 512
+        cap = 64 if args.domain == "amazon" else (128 if args.domain == "crossner" else 512)
         t0 = time.monotonic()
         test_tasks = load_rows(args.domain, 42, "test")
         task_scores = {}
@@ -868,8 +903,12 @@ def main():
                     if eos_id in ans: ans = ans[: ans.index(eos_id) + 1]
                     preds[orig_i] = stu_tok.decode(ans, skip_special_tokens=True)
             golds = [r.get("answer", r.get("answers")) for r in rows]
-            correct = list(map(int, impl.cal_correct(impl.batch_clean_responses(preds), golds)))
-            task_scores[tname] = sum(correct) / len(correct)
+            cleaned = impl.batch_clean_responses(preds)
+            if args.domain == "crossner" and hasattr(impl, "cal_metric"):
+                task_scores[tname] = float(impl.cal_metric(cleaned, golds))
+            else:
+                correct = list(map(int, impl.cal_correct(cleaned, golds)))
+                task_scores[tname] = sum(correct) / len(correct)
         domain_mean = mean(task_scores.values())
         res = {"domain": args.domain, "method": "default", "student": BASE_06B.name, "task_scores": task_scores, "domain_mean_percent": domain_mean * 100.0, "eval_sec": time.monotonic() - t0}
         save_json(out / "result.json", res)
@@ -883,7 +922,7 @@ def main():
     results = []
     for s in args.seeds:
         base_model = Qwen3_5ForCausalLM.from_pretrained(str(BASE_06B), dtype=torch.bfloat16, attn_implementation="sdpa", local_files_only=True).cuda()
-        results.append(run_seed(args.domain, s, writer, writer_tok, stu_tok, base_model, api_cfg=api_cfg, hard_replay=args.hard_replay, steps_override=args.steps, paired_budget=args.paired_budget))
+        results.append(run_seed(args.domain, s, writer, writer_tok, stu_tok, base_model, api_cfg=api_cfg, hard_replay=args.hard_replay, steps_override=args.steps, paired_budget=args.paired_budget, max_shots=args.max_shots))
         del base_model
         torch.cuda.empty_cache()
     scores = [r["domain_mean_percent"] for r in results]

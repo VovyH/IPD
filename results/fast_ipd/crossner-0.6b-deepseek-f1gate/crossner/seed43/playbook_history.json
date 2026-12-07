@@ -1,0 +1,160 @@
+[
+  {
+    "elapsed_sec": 7.10724626109004,
+    "raw_delta": {
+      "add_rules": [
+        "Use the most specific allowed type: officeholders politician, authors writer, proteins protein, cities location, institutes university; avoid generic person/country/misc when a specific type fits.",
+        "Output only actual entities as [[text,type],...] in valid JSON; never echo the type list or emit 'none', and drop leading 'The' from band names."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Return JSON pairs; label political officeholders as politician, cities/capitals as location; include all mentioned persons, not generic person.",
+        "science": "Return JSON pairs; genes/proteins as protein, cities/states location, named institutes university, military bases organisation; do not echo allowed types.",
+        "music": "Return JSON pairs; use full award titles not generic 'BAFTA Award', drop leading 'The' in band names, include all persons.",
+        "literature": "Return JSON pairs; authors/biographers as writer, other named people person, ideologies/adjectives misc; never output type names or 'none'."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Use the most specific allowed type: officeholders politician, authors writer, proteins protein, cities location, institutes university; avoid generic person/country/misc when a specific type fits.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Output only actual entities as [[text,type],...] in valid JSON; never echo the type list or emit 'none', and drop leading 'The' from band names.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Return JSON pairs; label political officeholders as politician, cities/capitals as location; include all mentioned persons, not generic person.",
+        "science": "Return JSON pairs; genes/proteins as protein, cities/states location, named institutes university, military bases organisation; do not echo allowed types.",
+        "music": "Return JSON pairs; use full award titles not generic 'BAFTA Award', drop leading 'The' in band names, include all persons.",
+        "literature": "Return JSON pairs; authors/biographers as writer, other named people person, ideologies/adjectives misc; never output type names or 'none'."
+      },
+      "solved_counts": {
+        "politics": 0,
+        "science": 0,
+        "music": 0,
+        "literature": 0
+      },
+      "solved_pool": {
+        "politics": [],
+        "science": [],
+        "music": [],
+        "literature": []
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed type: officeholders politician, authors writer, proteins protein, cities location, institutes university; avoid generic person/country/misc when a specific type fits.\n- Output only actual entities as [[text,type],...] in valid JSON; never echo the type list or emit 'none', and drop leading 'The' from band names.\n\nTask-specific rule (politics): Return JSON pairs; label political officeholders as politician, cities/capitals as location; include all mentioned persons, not generic person.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed type: officeholders politician, authors writer, proteins protein, cities location, institutes university; avoid generic person/country/misc when a specific type fits.\n- Output only actual entities as [[text,type],...] in valid JSON; never echo the type list or emit 'none', and drop leading 'The' from band names.\n\nTask-specific rule (science): Return JSON pairs; genes/proteins as protein, cities/states location, named institutes university, military bases organisation; do not echo allowed types.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed type: officeholders politician, authors writer, proteins protein, cities location, institutes university; avoid generic person/country/misc when a specific type fits.\n- Output only actual entities as [[text,type],...] in valid JSON; never echo the type list or emit 'none', and drop leading 'The' from band names.\n\nTask-specific rule (music): Return JSON pairs; use full award titles not generic 'BAFTA Award', drop leading 'The' in band names, include all persons.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- Use the most specific allowed type: officeholders politician, authors writer, proteins protein, cities location, institutes university; avoid generic person/country/misc when a specific type fits.\n- Output only actual entities as [[text,type],...] in valid JSON; never echo the type list or emit 'none', and drop leading 'The' from band names.\n\nTask-specific rule (literature): Return JSON pairs; authors/biographers as writer, other named people person, ideologies/adjectives misc; never output type names or 'none'."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.0,
+    "old_pb_acc": 0.1875,
+    "new_pb_acc": 0.0625,
+    "playbook_accepted": false,
+    "total_evolve_sec": 18.11965465033427
+  },
+  {
+    "elapsed_sec": 8.308665677905083,
+    "raw_delta": {
+      "add_rules": [
+        "For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.",
+        "Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "politics": "Political officeholders=politician; cities/destinations=location. Emit only exact [text,type] pairs in JSON, no extra text.",
+        "science": "Gene/protein symbols=protein or misc; academic institutions=university; military bases=organisation; cities/states=location. Avoid concatenated spans.",
+        "music": "Full award names only; fictional characters=misc, not band. Theatres=location; seasons=event. Output valid JSON entities array.",
+        "literature": "Extract actual named entities; never label bare words like 'writer'/'book'/'event'. People=writer/person, ideology=misc, venues=location."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "politics": "Political officeholders=politician; cities/destinations=location. Emit only exact [text,type] pairs in JSON, no extra text.",
+        "science": "Gene/protein symbols=protein or misc; academic institutions=university; military bases=organisation; cities/states=location. Avoid concatenated spans.",
+        "music": "Full award names only; fictional characters=misc, not band. Theatres=location; seasons=event. Output valid JSON entities array.",
+        "literature": "Extract actual named entities; never label bare words like 'writer'/'book'/'event'. People=writer/person, ideology=misc, venues=location."
+      },
+      "solved_counts": {
+        "politics": 2,
+        "science": 1,
+        "music": 2,
+        "literature": 2
+      },
+      "solved_pool": {
+        "politics": [
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Kissinger - along with William Perry , Sam Nunn , and George Shultz - has called upon governments to",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Kissinger\", \"politician\"],\n    [\"William Perry\", \"politician\"],\n    [\"Sam Nunn\", \"politi"
+          },
+          {
+            "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882",
+            "answer": "```json\n{\"entities\": [[\"Toronto\", \"location\"], [\"Montreal\", \"location\"], [\"Berlin\", \"location\"]]}\n```"
+          }
+        ],
+        "science": [
+          {
+            "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"A30\", \"road\"],\n    [\"Retew\", \"location\"],\n    [\"Trevishoe\", \"location\"],\n    [\"Redmoor\","
+          }
+        ],
+        "music": [
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Attracting over 200,000 fans , Black Sabbath appeared alongside pop",
+            "answer": "```json\n{\"entities\": [[\"Black Sabbath\", \"band\"], [\"Deep Purple\", \"band\"], [\"Eagles\", \"band\"], [\"Emerson, Lake & Palmer\","
+          },
+          {
+            "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Their music has a particular rumba flamenca style , with Pop music",
+            "answer": "```json\n{\n  \"entities\": [\n    [\"Gipsy Kings\", \"band\"],\n    [\"rumba flamenca\", \"musicalinstrument\"],\n    [\"Pop music\", \"m"
+          }
+        ],
+        "literature": [
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: United States poets such as John Ashbery , Marilyn Hacker , Donald Justice ( Pantoum of",
+            "answer": "```json\n{\"entities\": [[\"John Ashbery\", \"writer\"], [\"Marilyn Hacker\", \"writer\"], [\"Donald Justice\", \"writer\"], [\"David Tr"
+          },
+          {
+            "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: His most famous poem is The Airs of Palestine .",
+            "answer": "```json\n{\"entities\": [[\"The Airs of Palestine\", \"poem\"]]}\n```"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "politics": "You are a helpful assistant.\n\nGuidelines:\n- For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.\n- Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.\n\nTask-specific rule (politics): Political officeholders=politician; cities/destinations=location. Emit only exact [text,type] pairs in JSON, no extra text.",
+        "science": "You are a helpful assistant.\n\nGuidelines:\n- For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.\n- Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.\n\nTask-specific rule (science): Gene/protein symbols=protein or misc; academic institutions=university; military bases=organisation; cities/states=location. Avoid concatenated spans.",
+        "music": "You are a helpful assistant.\n\nGuidelines:\n- For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.\n- Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.\n\nTask-specific rule (music): Full award names only; fictional characters=misc, not band. Theatres=location; seasons=event. Output valid JSON entities array.",
+        "literature": "You are a helpful assistant.\n\nGuidelines:\n- For political roles (Governors-General, officials) use politician; for cities and destinations use location, not country or person.\n- Extract exact mentions only: no bare type words, no concatenated phrases; use university for academic institutions, misc for fictional characters/ideologies.\n\nTask-specific rule (literature): Extract actual named entities; never label bare words like 'writer'/'book'/'event'. People=writer/person, ideology=misc, venues=location."
+      }
+    },
+    "step": 11,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.25,
+    "old_pb_acc": 0.25,
+    "new_pb_acc": 0.25,
+    "playbook_accepted": true,
+    "total_evolve_sec": 19.372346973977983
+  }
+]

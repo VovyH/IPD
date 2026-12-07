@@ -1,0 +1,952 @@
+[
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Due to pressure by fans on Asimov to write another book in his Foundation series , he did so with Foundation 's Edge ( 1982 ) and Foundation and Earth ( 1986 ) , and then went back to before the original trilogy with Prelude to Foundation ( 1988 ) and Forward the Foundation ( 1992 ) , his last novel .",
+    "answer": "{\"entities\":[[\"Asimov\",\"writer\"],[\"Forward the Foundation\",\"book\"],[\"Foundation 's Edge\",\"book\"],[\"Foundation and Earth\",\"book\"],[\"Foundation series\",\"misc\"],[\"Prelude to Foundation\",\"book\"],[\"novel\",\"literarygenre\"],[\"trilogy\",\"misc\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Due to pressure by fans on Asimov to write another book in his Foundation series , he did so with Foundation 's Edge ( 1982 ) and Foundation and Earth ( 1986 ) , and then went back to before the original trilogy with Prelude to Foundation ( 1988 ) and Forward the Foundation ( 1992 ) , his last novel ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In 1952 , Capp and his characters graced the covers of both Life and TV Guide .",
+    "answer": "{\"entities\":[[\"Capp\",\"writer\"],[\"Life\",\"magazine\"],[\"TV Guide\",\"magazine\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In 1952 , Capp and his characters graced the covers of both Life and TV Guide ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Augustine was born in the year 354 AD in the municipium of Thagaste ( now Souk Ahras , Algeria ) in the Roman province of Numidia .",
+    "answer": "{\"entities\":[[\"Algeria\",\"country\"],[\"Augustine\",\"person\"],[\"Roman province of Numidia\",\"location\"],[\"Souk Ahras\",\"location\"],[\"Thagaste\",\"location\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Augustine was born in the year 354 AD in the municipium of Thagaste ( now Souk Ahras , Algeria ) in the Roman province of Numidia ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Nin was a friend , and in some cases lover , of many literary figures , including Henry Miller , John Steinbeck , Antonin Artaud , Edmund Wilson , Gore Vidal , James Agee , James Leo Herlihy , and Lawrence Durrell .",
+    "answer": "{\"entities\":[[\"Antonin Artaud\",\"writer\"],[\"Edmund Wilson\",\"writer\"],[\"Gore Vidal\",\"writer\"],[\"Henry Miller\",\"writer\"],[\"James Agee\",\"writer\"],[\"James Leo Herlihy\",\"writer\"],[\"John Steinbeck\",\"writer\"],[\"Lawrence Durrell\",\"writer\"],[\"Nin\",\"writer\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Nin was a friend , and in some cases lover , of many literary figures , including Henry Miller , John Steinbeck , Antonin Artaud , Edmund Wilson , Gore Vidal , James Agee , James Leo Herlihy , and Lawrence Durrell ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In an article for The Atlantic , film critic Ty Burr deemed The Birth of a Nation the most influential film in history while criticizing its portrayal of black men as savage .",
+    "answer": "{\"entities\":[[\"The Atlantic\",\"magazine\"],[\"The Birth of a Nation\",\"misc\"],[\"Ty Burr\",\"person\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In an article for The Atlantic , film critic Ty Burr deemed The Birth of a Nation the most influential film in history while criticizing its portrayal of black men as savage ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: 1789 ) with the addition of five of his poems : the Introduction and The Divine Image from the Songs of Innocence ( 1789 ) , The Tyger and A Divine Image from the Songs of Experience ( 1789-1794 ) , and A Cradle Song from his Note-book ( Manuscript Dante Gabriel Rossetti , 1793 ) .",
+    "answer": "{\"entities\":[[\"A Cradle Song\",\"poem\"],[\"A Divine Image\",\"poem\"],[\"Dante Gabriel Rossetti\",\"writer\"],[\"Songs of Experience\",\"book\"],[\"Songs of Innocence\",\"book\"],[\"The Divine Image\",\"poem\"],[\"The Tyger\",\"poem\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "1789 ) with the addition of five of his poems : the Introduction and The Divine Image from the Songs of Innocence ( 1789 ) , The Tyger and A Divine Image from the Songs of Experience ( 1789-1794 ) , and A Cradle Song from his Note-book ( Manuscript Dante Gabriel Rossetti , 1793 ) ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: The illustrated and audio adventure is titled Winnie-the-Pooh Meets the Queen , and has been narrated by actor Jim Broadbent .",
+    "answer": "{\"entities\":[[\"Jim Broadbent\",\"person\"],[\"Winnie-the-Pooh Meets the Queen\",\"book\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "The illustrated and audio adventure is titled Winnie-the-Pooh Meets the Queen , and has been narrated by actor Jim Broadbent ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: A late ( 1890s ) reference to the urban legend of the murderous barber can be found in the poem by the Australian bush poet Banjo Paterson - The Man from Ironbark .",
+    "answer": "{\"entities\":[[\"Australian\",\"misc\"],[\"Banjo Paterson\",\"person\"],[\"The Man from Ironbark\",\"poem\"],[\"poem\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "A late ( 1890s ) reference to the urban legend of the murderous barber can be found in the poem by the Australian bush poet Banjo Paterson - The Man from Ironbark ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: To Dolapdere , he sarcastically gave the name Cholera ( Kolera in Turkish ) in Ağır Roman , thereby recalling both its shabbiness and the fact that the great Poland poet Adam Mickiewicz died there from the cholera in 1855 .",
+    "answer": "{\"entities\":[[\"Adam Mickiewicz\",\"writer\"],[\"Ağır Roman\",\"book\"],[\"Cholera\",\"misc\"],[\"Dolapdere\",\"location\"],[\"Kolera\",\"misc\"],[\"Poland\",\"country\"],[\"Turkish\",\"misc\"],[\"cholera\",\"misc\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "To Dolapdere , he sarcastically gave the name Cholera ( Kolera in Turkish ) in Ağır Roman , thereby recalling both its shabbiness and the fact that the great Poland poet Adam Mickiewicz died there from the cholera in 1855 ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: The following year they collaborated on a musical film version of The Little Prince , based on the classic children 's tale by Antoine de Saint-Exupéry .",
+    "answer": "{\"entities\":[[\"Antoine de Saint-Exupéry\",\"writer\"],[\"The Little Prince\",\"book\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "The following year they collaborated on a musical film version of The Little Prince , based on the classic children 's tale by Antoine de Saint-Exupéry ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: With the publications of Sense and Sensibility ( 1811 ) , Pride and Prejudice ( 1813 ) , Mansfield Park ( 1814 ) and Emma ( 1816 ) , she achieved success as a published writer .",
+    "answer": "{\"entities\":[[\"Emma\",\"book\"],[\"Mansfield Park\",\"book\"],[\"Pride and Prejudice\",\"book\"],[\"Sense and Sensibility\",\"book\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "With the publications of Sense and Sensibility ( 1811 ) , Pride and Prejudice ( 1813 ) , Mansfield Park ( 1814 ) and Emma ( 1816 ) , she achieved success as a published writer ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Baron Cohen was educated at The Haberdashers ' Aske 's Boys ' School , an independent school in Elstree , Hertfordshire , While a member of the Cambridge University Amateur Dramatic Club , Baron Cohen performed in plays such as Fiddler on the Roof and Cyrano de Bergerac , as well as in Habonim Dror Jewish theatre .",
+    "answer": "{\"entities\":[[\"Baron Cohen\",\"person\"],[\"Cambridge University Amateur Dramatic Club\",\"organisation\"],[\"Cyrano de Bergerac\",\"misc\"],[\"Elstree\",\"location\"],[\"Fiddler on the Roof\",\"misc\"],[\"Habonim Dror Jewish theatre\",\"location\"],[\"Hertfordshire\",\"location\"],[\"The Haberdashers ' Aske 's Boys ' School\",\"organisation\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Baron Cohen was educated at The Haberdashers ' Aske 's Boys ' School , an independent school in Elstree , Hertfordshire , While a member of the Cambridge University Amateur Dramatic Club , Baron Cohen performed in plays such as Fiddler on the Roof and Cyrano de Bergerac , as well as in Habonim Dror Jewish theatre ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Paul Christopher , J. D. Salinger ' s Holden Caulfield , and J. P. Donleavy ' s Sebastion Dangerfield in The Ginger Man ( 1955 ) are among the post-World War II literary heroes who have stymied Hollywood efforts to depict them.see J.P. Donnelley , 91 , Author Who Stirred Controversy With ' Ginger Man , ' Dies , The New York Times , September 14 , 2017 .",
+    "answer": "{\"entities\":[[\"Ginger Man\",\"book\"],[\"Holden Caulfield\",\"person\"],[\"Hollywood\",\"organisation\"],[\"J. D. Salinger\",\"writer\"],[\"J. P. Donleavy\",\"writer\"],[\"J.P. Donnelley\",\"writer\"],[\"Paul Christopher\",\"writer\"],[\"Sebastion Dangerfield\",\"person\"],[\"The Ginger Man\",\"book\"],[\"The New York Times\",\"organisation\"],[\"post-World War II literary\",\"misc\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Paul Christopher , J. D. Salinger ' s Holden Caulfield , and J. P. Donleavy ' s Sebastion Dangerfield in The Ginger Man ( 1955 ) are among the post-World War II literary heroes who have stymied Hollywood efforts to depict them.see J.P. Donnelley , 91 , Author Who Stirred Controversy With ' Ginger Man , ' Dies , The New York Times , September 14 , 2017 ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: United States poets such as John Ashbery , Marilyn Hacker , Donald Justice ( Pantoum of the Great Depression ) , and David Trinidad have done work in this form , as has Irish poet Caitriona O 'Reilly .",
+    "answer": "{\"entities\":[[\"Caitriona O 'Reilly\",\"writer\"],[\"David Trinidad\",\"writer\"],[\"Donald Justice\",\"writer\"],[\"Irish\",\"misc\"],[\"John Ashbery\",\"writer\"],[\"Marilyn Hacker\",\"writer\"],[\"Pantoum of the Great Depression\",\"book\"],[\"United States\",\"country\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "United States poets such as John Ashbery , Marilyn Hacker , Donald Justice ( Pantoum of the Great Depression ) , and David Trinidad have done work in this form , as has Irish poet Caitriona O 'Reilly ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Dickens has been praised by many of his fellow writers - from Leo Tolstoy to George Orwell , G. K. Chesterton , and Tom Wolfe - for his realism , comedy , prose style , unique characterisations , and social criticism .",
+    "answer": "{\"entities\":[[\"Dickens\",\"writer\"],[\"G. K. Chesterton\",\"writer\"],[\"George Orwell\",\"writer\"],[\"Leo Tolstoy\",\"writer\"],[\"Tom Wolfe\",\"writer\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Dickens has been praised by many of his fellow writers - from Leo Tolstoy to George Orwell , G. K. Chesterton , and Tom Wolfe - for his realism , comedy , prose style , unique characterisations , and social criticism ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Lindbergh 's Pulitzer Prize -winning biographer , A. Scott Berg , contended that Lindbergh was not so much a supporter of the Nazi regime as someone so stubborn in his convictions and relatively inexperienced in political maneuvering that he easily allowed rivals to portray him as one .",
+    "answer": "{\"entities\":[[\"A. Scott Berg\",\"writer\"],[\"Lindbergh\",\"person\"],[\"Nazi\",\"misc\"],[\"Pulitzer Prize\",\"award\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Lindbergh 's Pulitzer Prize -winning biographer , A. Scott Berg , contended that Lindbergh was not so much a supporter of the Nazi regime as someone so stubborn in his convictions and relatively inexperienced in political maneuvering that he easily allowed rivals to portray him as one ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Swift is remembered for works such as A Tale of a Tub ( 1704 ) , An Argument Against Abolishing Christianity ( 1712 ) , Gulliver 's Travels ( 1726 ) , and A Modest Proposal ( 1729 ) .",
+    "answer": "{\"entities\":[[\"A Modest Proposal\",\"book\"],[\"A Tale of a Tub\",\"book\"],[\"An Argument Against Abolishing Christianity\",\"book\"],[\"Gulliver 's Travels\",\"book\"],[\"Swift\",\"writer\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Swift is remembered for works such as A Tale of a Tub ( 1704 ) , An Argument Against Abolishing Christianity ( 1712 ) , Gulliver 's Travels ( 1726 ) , and A Modest Proposal ( 1729 ) ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In 2012 , Nichols won the Best Direction of a Play Tony Award Award for Arthur Miller ' s Death of a Salesman .",
+    "answer": "{\"entities\":[[\"Arthur Miller\",\"writer\"],[\"Death of a Salesman\",\"book\"],[\"Nichols\",\"person\"],[\"Tony Award\",\"award\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In 2012 , Nichols won the Best Direction of a Play Tony Award Award for Arthur Miller ' s Death of a Salesman ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: The poems he had written during his time in prison were so effective that Dudley Randall , a poet and owner of Broadside Press , published Knight 's first volume of verse , Poems from Prison , and hailed Knight as one of the major poets of the Black Arts Movement .",
+    "answer": "{\"entities\":[[\"Black Arts Movement\",\"event\"],[\"Broadside Press\",\"organisation\"],[\"Dudley Randall\",\"writer\"],[\"Knight 's first volume of verse\",\"misc\"],[\"Poems from Prison\",\"poem\"],[\"poems\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "The poems he had written during his time in prison were so effective that Dudley Randall , a poet and owner of Broadside Press , published Knight 's first volume of verse , Poems from Prison , and hailed Knight as one of the major poets of the Black Arts Movement ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: He also gave a lecture at the Beethovensaal in Berlin on 13 October 1922 , which appeared in Neue Rundschau in November 1922 in which he developed his eccentric defence of the Republic , based on extensive close readings of Novalis and Walt Whitman .",
+    "answer": "{\"entities\":[[\"Beethovensaal\",\"location\"],[\"Berlin\",\"location\"],[\"Neue Rundschau\",\"magazine\"],[\"Novalis\",\"writer\"],[\"Walt Whitman\",\"writer\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "He also gave a lecture at the Beethovensaal in Berlin on 13 October 1922 , which appeared in Neue Rundschau in November 1922 in which he developed his eccentric defence of the Republic , based on extensive close readings of Novalis and Walt Whitman ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: 7th Century CE ) , author of Shishupala Vadha , an epic famous for its linguistic ingenuity , and Śrīharṣa ( 12th century CE ) , author of Naishadha Charita ( Naiṣadhīya-carita ) .",
+    "answer": "{\"entities\":[[\"Naishadha Charita\",\"poem\"],[\"Naiṣadhīya-carita\",\"poem\"],[\"Shishupala Vadha\",\"poem\"],[\"Śrīharṣa\",\"writer\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "7th Century CE ) , author of Shishupala Vadha , an epic famous for its linguistic ingenuity , and Śrīharṣa ( 12th century CE ) , author of Naishadha Charita ( Naiṣadhīya-carita ) ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Also in 2007 he provided consulting services to Silver Pictures on the film adaptation of Richard K. Morgan ' s hardboiled cyberpunk science-fiction novel Altered Carbon ( 2002 ) .",
+    "answer": "{\"entities\":[[\"Altered Carbon\",\"book\"],[\"Richard K. Morgan\",\"writer\"],[\"Silver Pictures\",\"organisation\"],[\"science-fiction novel\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Also in 2007 he provided consulting services to Silver Pictures on the film adaptation of Richard K. Morgan ' s hardboiled cyberpunk science-fiction novel Altered Carbon ( 2002 ) ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In 2012 , when the Nobel Prize Records were opened after 50 years , it was revealed that Durrell had been on a shortlist of authors considered for the 1962 Nobel Prize in Literature , along with American John Steinbeck ( winner ) , British poet Robert Graves , French writer Jean Anouilh , and the Danish Karen Blixen .",
+    "answer": "{\"entities\":[[\"American\",\"misc\"],[\"British\",\"misc\"],[\"Danish\",\"misc\"],[\"Durrell\",\"writer\"],[\"French\",\"misc\"],[\"Jean Anouilh\",\"writer\"],[\"John Steinbeck\",\"writer\"],[\"Karen Blixen\",\"writer\"],[\"Nobel Prize Records\",\"misc\"],[\"Nobel Prize in Literature\",\"award\"],[\"Robert Graves\",\"writer\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In 2012 , when the Nobel Prize Records were opened after 50 years , it was revealed that Durrell had been on a shortlist of authors considered for the 1962 Nobel Prize in Literature , along with American John Steinbeck ( winner ) , British poet Robert Graves , French writer Jean Anouilh , and the Danish Karen Blixen ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Seymour Hersh , Nixon 's Last Cover-Up : The Tapes He Wants the Archives to Suppress ; The New Yorker , December 14 , 1992 , pp. 80-81 In passing sentence in February 1972 , the judge rejected the D.A. ' s motion that Capp agree to undergo psychiatric treatment .",
+    "answer": "{\"entities\":[[\"Capp\",\"writer\"],[\"D.A.\",\"misc\"],[\"Last Cover-Up : The Tapes He Wants the Archives to Suppress\",\"misc\"],[\"Nixon\",\"person\"],[\"Seymour Hersh\",\"writer\"],[\"The New Yorker\",\"magazine\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Seymour Hersh , Nixon 's Last Cover-Up : The Tapes He Wants the Archives to Suppress ; The New Yorker , December 14 , 1992 , pp. 80-81 In passing sentence in February 1972 , the judge rejected the D.A. ' s motion that Capp agree to undergo psychiatric treatment ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: One of his poems , Ikke Bødlen , was featured as one of the best poems on Human Rights on a 1979 book published by Amnesty International Denmark , and would be later translated into the first verse of Roger Waters ' song Each Small Candle .",
+    "answer": "{\"entities\":[[\"Amnesty International\",\"organisation\"],[\"Denmark\",\"country\"],[\"Each Small Candle\",\"misc\"],[\"Ikke Bødlen\",\"poem\"],[\"Roger Waters\",\"writer\"],[\"poems\",\"literarygenre\"],[\"verse\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "One of his poems , Ikke Bødlen , was featured as one of the best poems on Human Rights on a 1979 book published by Amnesty International Denmark , and would be later translated into the first verse of Roger Waters ' song Each Small Candle ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: She is known for her two best-selling novels , The Fountainhead and Atlas Shrugged , and for developing a philosophical system she named Objectivism .",
+    "answer": "{\"entities\":[[\"Atlas Shrugged\",\"book\"],[\"Objectivism\",\"misc\"],[\"The Fountainhead\",\"book\"],[\"novels\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "She is known for her two best-selling novels , The Fountainhead and Atlas Shrugged , and for developing a philosophical system she named Objectivism ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: He was influenced by the Marxist playwright Bertolt Brecht and was invited by Brecht to be his assistant at the East Berlin State Opera but turned down the offer .",
+    "answer": "{\"entities\":[[\"Bertolt Brecht\",\"writer\"],[\"Brecht\",\"writer\"],[\"East Berlin State Opera\",\"location\"],[\"Marxist\",\"misc\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "He was influenced by the Marxist playwright Bertolt Brecht and was invited by Brecht to be his assistant at the East Berlin State Opera but turned down the offer ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Under the succeeding Han dynasty and Tang dynasty dynasties , Confucian ideas gained even more widespread prominence .",
+    "answer": "{\"entities\":[[\"Confucian ideas\",\"misc\"],[\"Han dynasty\",\"country\"],[\"Tang dynasty\",\"country\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Under the succeeding Han dynasty and Tang dynasty dynasties , Confucian ideas gained even more widespread prominence ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: See Gubbinal and Nuances of a Theme by Williams for comparisons .",
+    "answer": "{\"entities\":[[\"Gubbinal\",\"poem\"],[\"Nuances of a Theme by Williams\",\"poem\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "See Gubbinal and Nuances of a Theme by Williams for comparisons ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: He then went to live at Chalcedon , whence in 367 he was banished to Mauretania for harbouring the rebel Procopius .",
+    "answer": "{\"entities\":[[\"Chalcedon\",\"location\"],[\"Mauretania\",\"country\"],[\"Procopius\",\"writer\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "He then went to live at Chalcedon , whence in 367 he was banished to Mauretania for harbouring the rebel Procopius ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Most notably , she was the food editor of The New York Times Magazine , the editor of T Living , a quarterly publication of The New York Times , author of The Essential New York Times Cookbook which was a New York Times bestseller , and co-founder and CEO of Food52 .",
+    "answer": "{\"entities\":[[\"Food52\",\"organisation\"],[\"New York Times\",\"organisation\"],[\"T Living\",\"magazine\"],[\"The Essential New York Times Cookbook\",\"book\"],[\"The New York Times\",\"organisation\"],[\"The New York Times Magazine\",\"magazine\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Most notably , she was the food editor of The New York Times Magazine , the editor of T Living , a quarterly publication of The New York Times , author of The Essential New York Times Cookbook which was a New York Times bestseller , and co-founder and CEO of Food52 ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In 1990 , he published the last Rabbit novel , Rabbit at Rest , which won the Pulitzer Prize and the National Book Critics Circle Award .",
+    "answer": "{\"entities\":[[\"National Book Critics Circle Award\",\"award\"],[\"Pulitzer Prize\",\"award\"],[\"Rabbit at Rest\",\"book\"],[\"Rabbit novel\",\"misc\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In 1990 , he published the last Rabbit novel , Rabbit at Rest , which won the Pulitzer Prize and the National Book Critics Circle Award ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: This uses the words of war poet Wilfred Owen ' s At a Calvary near the Ancre .",
+    "answer": "{\"entities\":[[\"At a Calvary near the Ancre\",\"poem\"],[\"Wilfred Owen\",\"writer\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "This uses the words of war poet Wilfred Owen ' s At a Calvary near the Ancre ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In 2009 , Erdrich was a Pulitzer Prize finalist for The Plague of Doves The Plague of Doves focuses on the historical lynching of four Native people wrongly accused of murdering a Caucasian family , and the effect of this injustice on the current generations .",
+    "answer": "{\"entities\":[[\"Caucasian\",\"misc\"],[\"Erdrich\",\"writer\"],[\"Pulitzer Prize\",\"award\"],[\"The Plague of Doves\",\"book\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In 2009 , Erdrich was a Pulitzer Prize finalist for The Plague of Doves The Plague of Doves focuses on the historical lynching of four Native people wrongly accused of murdering a Caucasian family , and the effect of this injustice on the current generations ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: His interest in space , however , was his primary focus , especially after reading science fiction stories by writers such as H. G. Wells and Edgar Rice Burroughs , which stirred his imagination about life on other planets such as Mars .",
+    "answer": "{\"entities\":[[\"Edgar Rice Burroughs\",\"writer\"],[\"H. G. Wells\",\"writer\"],[\"Mars\",\"misc\"],[\"science fiction stories\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "His interest in space , however , was his primary focus , especially after reading science fiction stories by writers such as H. G. Wells and Edgar Rice Burroughs , which stirred his imagination about life on other planets such as Mars ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Charles spent time outdoors , but also read voraciously , including the picaresque novel s of Tobias Smollett and Henry Fielding , as well as Robinson Crusoe and Gil Blas .",
+    "answer": "{\"entities\":[[\"Charles\",\"writer\"],[\"Gil Blas\",\"book\"],[\"Henry Fielding\",\"writer\"],[\"Robinson Crusoe\",\"book\"],[\"Tobias Smollett\",\"writer\"],[\"picaresque novel\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Charles spent time outdoors , but also read voraciously , including the picaresque novel s of Tobias Smollett and Henry Fielding , as well as Robinson Crusoe and Gil Blas ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: For example , Russ criticized Ursula K. Le Guin ' s 1969 The Left Hand of Darkness , which won both the 1969 Nebula Award for Best Novel and 1970 Hugo Award for Best Novel awards for best science fiction novel , arguing that gender discriminations that permeated science fiction by men showed up just as frequently in science fiction by women .",
+    "answer": "{\"entities\":[[\"Hugo Award for Best Novel\",\"award\"],[\"Nebula Award for Best Novel\",\"award\"],[\"Russ\",\"writer\"],[\"The Left Hand of Darkness\",\"book\"],[\"Ursula K. Le Guin\",\"writer\"],[\"science fiction\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "For example , Russ criticized Ursula K. Le Guin ' s 1969 The Left Hand of Darkness , which won both the 1969 Nebula Award for Best Novel and 1970 Hugo Award for Best Novel awards for best science fiction novel , arguing that gender discriminations that permeated science fiction by men showed up just as frequently in science fiction by women ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: His most famous poem is The Airs of Palestine .",
+    "answer": "{\"entities\":[[\"The Airs of Palestine\",\"poem\"],[\"poem\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "His most famous poem is The Airs of Palestine ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: The film 's soundtrack often forms a major component of the narrative , just as with other important arthouse films of the era such as Donald Cammell and Nicolas Roeg ' s Performance .",
+    "answer": "{\"entities\":[[\"Donald Cammell\",\"person\"],[\"Nicolas Roeg\",\"person\"],[\"Performance\",\"misc\"],[\"arthouse films\",\"misc\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "The film 's soundtrack often forms a major component of the narrative , just as with other important arthouse films of the era such as Donald Cammell and Nicolas Roeg ' s Performance ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In 1960 , aged 42 , he approached Aleksandr Tvardovsky , a poet and the chief editor of the Novy Mir magazine , with the manuscript of One Day in the Life of Ivan Denisovich .",
+    "answer": "{\"entities\":[[\"Aleksandr Tvardovsky\",\"writer\"],[\"Novy Mir\",\"magazine\"],[\"One Day in the Life of Ivan Denisovich\",\"book\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In 1960 , aged 42 , he approached Aleksandr Tvardovsky , a poet and the chief editor of the Novy Mir magazine , with the manuscript of One Day in the Life of Ivan Denisovich ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In Far from the Madding Crowd , Hardy first introduced the idea of calling the region in the west of England , where his novels are set , Wessex .",
+    "answer": "{\"entities\":[[\"England\",\"country\"],[\"Far from the Madding Crowd\",\"book\"],[\"Hardy\",\"writer\"],[\"Wessex\",\"country\"],[\"novels\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In Far from the Madding Crowd , Hardy first introduced the idea of calling the region in the west of England , where his novels are set , Wessex ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In response to what at least appeared to be a blatant snub by his own countrymen , the director Sidney Lumet led a successful campaign to have Kurosawa receive an Oscar nomination for Academy Award for Best Director that year ( Sydney Pollack ultimately won the award for directing Out of Africa ) .",
+    "answer": "{\"entities\":[[\"Academy Award for Best Director\",\"award\"],[\"Kurosawa\",\"person\"],[\"Oscar\",\"award\"],[\"Out of Africa\",\"misc\"],[\"Sidney Lumet\",\"person\"],[\"Sydney Pollack\",\"person\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In response to what at least appeared to be a blatant snub by his own countrymen , the director Sidney Lumet led a successful campaign to have Kurosawa receive an Oscar nomination for Academy Award for Best Director that year ( Sydney Pollack ultimately won the award for directing Out of Africa ) ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In Beyond Good and Evil and On the Genealogy of Morality , Nietzsche 's genealogical account of the development of modern moral systems occupies a central place .",
+    "answer": "{\"entities\":[[\"Beyond Good and Evil\",\"book\"],[\"Nietzsche\",\"writer\"],[\"On the Genealogy of Morality\",\"book\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In Beyond Good and Evil and On the Genealogy of Morality , Nietzsche 's genealogical account of the development of modern moral systems occupies a central place ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Arrian , Anabasis Alexandri 1.12.1 , Cicero , Pro Archia Poeta 24 .",
+    "answer": "{\"entities\":[[\"Anabasis Alexandri\",\"book\"],[\"Arrian\",\"writer\"],[\"Cicero\",\"writer\"],[\"Pro Archia Poeta\",\"book\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Arrian , Anabasis Alexandri 1.12.1 , Cicero , Pro Archia Poeta 24 ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: In The Crisis magazine in 1943 , Harold Preece criticized Hurston for her perpetuation of Negro primitivism in order to advance her own literary career .",
+    "answer": "{\"entities\":[[\"Harold Preece\",\"writer\"],[\"Hurston\",\"writer\"],[\"Negro primitivism\",\"literarygenre\"],[\"The Crisis\",\"magazine\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "In The Crisis magazine in 1943 , Harold Preece criticized Hurston for her perpetuation of Negro primitivism in order to advance her own literary career ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: After a 1995 staging at the La Jolla Playhouse , he retained David Mamet to help rework the book before its relaunch on the Chicago Goodman Theatre mainstage in 1996 .",
+    "answer": "{\"entities\":[[\"Chicago Goodman Theatre\",\"location\"],[\"David Mamet\",\"writer\"],[\"La Jolla Playhouse\",\"location\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "After a 1995 staging at the La Jolla Playhouse , he retained David Mamet to help rework the book before its relaunch on the Chicago Goodman Theatre mainstage in 1996 ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: To please his wife , Diederichs agreed to publish Hesse 's collection of prose entitled One Hour After Midnight in 1898 ( although it is dated 1899 ) .Freedman ( 1978 ) pp. 78-80 .",
+    "answer": "{\"entities\":[[\".Freedman\",\"book\"],[\"Diederichs\",\"person\"],[\"Hesse\",\"writer\"],[\"One Hour After Midnight\",\"poem\"],[\"prose\",\"literarygenre\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "To please his wife , Diederichs agreed to publish Hesse 's collection of prose entitled One Hour After Midnight in 1898 ( although it is dated 1899 ) .Freedman ( 1978 ) pp. 78-80 ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: Darkness at Noon for the New Statesman in 1941 , saying :",
+    "answer": "{\"entities\":[[\"Darkness at Noon\",\"book\"],[\"New Statesman\",\"magazine\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "Darkness at Noon for the New Statesman in 1941 , saying :"
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: A tribute show to Wilson , organized by Coldcut and Mixmaster Morris and performed in London as a part of the Ether 7 Festival held at the Queen Elizabeth Hall on March 18 , 2007 , also included Ken Campbell , Bill Drummond and Alan Moore .",
+    "answer": "{\"entities\":[[\"Alan Moore\",\"writer\"],[\"Bill Drummond\",\"writer\"],[\"Coldcut\",\"person\"],[\"Ether 7 Festival\",\"event\"],[\"Ken Campbell\",\"writer\"],[\"London\",\"location\"],[\"Mixmaster Morris\",\"person\"],[\"Queen Elizabeth Hall\",\"location\"],[\"Wilson\",\"writer\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "A tribute show to Wilson , organized by Coldcut and Mixmaster Morris and performed in London as a part of the Ether 7 Festival held at the Queen Elizabeth Hall on March 18 , 2007 , also included Ken Campbell , Bill Drummond and Alan Moore ."
+  },
+  {
+    "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer\nText: It tied with Roger Zelazny ' s This Immortal for the Hugo Award in 1966 ,",
+    "answer": "{\"entities\":[[\"Hugo Award\",\"award\"],[\"Roger Zelazny\",\"writer\"],[\"This Immortal\",\"book\"]]}",
+    "allowed_types": [
+      "award",
+      "book",
+      "country",
+      "event",
+      "literarygenre",
+      "location",
+      "magazine",
+      "misc",
+      "organisation",
+      "person",
+      "poem",
+      "writer"
+    ],
+    "text": "It tied with Roger Zelazny ' s This Immortal for the Hugo Award in 1966 ,"
+  }
+]

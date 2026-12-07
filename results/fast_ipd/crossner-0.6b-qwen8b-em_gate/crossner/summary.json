@@ -1,0 +1,291 @@
+{
+  "domain": "crossner",
+  "method": "ace_ipd",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "mean_percent": 19.528519812332746,
+  "std_percent": 0.872078475288798,
+  "mean_e2e_train_min": 16.623956353188905,
+  "per_seed": [
+    {
+      "domain": "crossner",
+      "seed": 42,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "ai": 0.06778488673698772,
+        "conll2003": 0.3075651095494006
+      },
+      "domain_mean_percent": 18.767499814319414,
+      "timing": {
+        "prompt_evolution_sec": 200.2510129166767,
+        "distill_sec": 690.932846960146,
+        "end_to_end_train_sec": 978.0006298879161,
+        "eval_sec": 145.998386179097
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 7,
+            "text": "1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+            "helpful": 1,
+            "harmful": 4
+          },
+          {
+            "id": 8,
+            "text": "1-2: Ensure entity types strictly match allowed types and use correct formatting.",
+            "helpful": 1,
+            "harmful": 4
+          }
+        ],
+        "task_hints": {
+          "politics": "Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+          "science": "Ensure organisation and university names match gold standards; use correct entity types.",
+          "music": "Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+          "literature": "Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+        },
+        "solved_counts": {
+          "politics": 2,
+          "science": 1,
+          "music": 1,
+          "literature": 2
+        },
+        "solved_pool": {
+          "politics": [
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: The IV CELAC summit or 2016 CELAC summit was the fourth ordinary heads of state summit of the Communi",
+              "answer": "{\"entities\": [[\"2016 CELAC summit\", \"event\"], [\"IV CELAC summit\", \"event\"], [\"Community of Latin American and Caribbean"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: He was the former president of the American Political Science Association and a member of the America",
+              "answer": "{\"entities\": [[\"American Political Science Association\", \"organisation\"], [\"American Academy of Arts and Sciences\", \"org"
+            }
+          ],
+          "science": [
+            {
+              "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+              "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+            }
+          ],
+          "music": [
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: He has musically encompassed Folk music , funk , Soul music , Hip h",
+              "answer": "{\"entities\": [[\"Folk music\", \"musicgenre\"], [\"funk\", \"musicgenre\"], [\"Soul music\", \"musicgenre\"], [\"Hip hop music\", \"mus"
+            }
+          ],
+          "literature": [
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: With the publications of Sense and Sensibility ( 1811 ) , Pride and Prejudice ( 1813 )",
+              "answer": "```json\n{\"entities\": [[\"Pride and Prejudice\", \"book\"], [\"Mansfield Park\", \"book\"], [\"Emma\", \"book\"], [\"Sense and Sensibi"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Dickens has been praised by many of his fellow writers - from Leo Tolstoy to George Orw",
+              "answer": "```json\n{\"entities\": [[\"Dickens\", \"writer\"], [\"Leo Tolstoy\", \"writer\"], [\"George Orwell\", \"writer\"], [\"G. K. Chesterton\""
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "politics": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (politics): Use exact entity names from gold standard; avoid generic terms or incorrect types.",
+          "science": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (science): Ensure organisation and university names match gold standards; use correct entity types.",
+          "music": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (music): Use exact album and award names from gold standard; avoid generic terms like 'album'.",
+          "literature": "You are a helpful assistant.\n\nGuidelines:\n- 1-2: Use exact entity names from gold standard; avoid generic terms or incorrect types.\n- 1-2: Ensure entity types strictly match allowed types and use correct formatting.\n\nTask-specific rule (literature): Use exact book and writer names from gold standard; avoid generic terms like 'book'."
+        }
+      }
+    },
+    {
+      "domain": "crossner",
+      "seed": 43,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "ai": 0.09542321965011485,
+        "conll2003": 0.3141794129805705
+      },
+      "domain_mean_percent": 20.480131631534267,
+      "timing": {
+        "prompt_evolution_sec": 233.55570244090632,
+        "distill_sec": 739.8164937454276,
+        "end_to_end_train_sec": 1059.112590963021,
+        "eval_sec": 156.80322161875665
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Ensure entity types match the allowed list strictly for each task.",
+            "helpful": 8,
+            "harmful": 12
+          },
+          {
+            "id": 2,
+            "text": "Use exact entity names from the gold standard to avoid prediction errors.",
+            "helpful": 8,
+            "harmful": 12
+          },
+          {
+            "id": 7,
+            "text": "1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.",
+            "helpful": 1,
+            "harmful": 4
+          },
+          {
+            "id": 8,
+            "text": "1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.",
+            "helpful": 1,
+            "harmful": 4
+          }
+        ],
+        "task_hints": {
+          "politics": "Use exact gold-standard names for politicians, parties, and events; avoid generic terms.",
+          "science": "Label scientists and awards precisely using gold-standard names; avoid ambiguous labels.",
+          "music": "Use exact band and genre names from gold standard; match allowed entity types strictly.",
+          "literature": "Use exact award and person names from gold standard; match allowed entity types strictly."
+        },
+        "solved_counts": {
+          "politics": 0,
+          "science": 1,
+          "music": 2,
+          "literature": 2
+        },
+        "solved_pool": {
+          "politics": [],
+          "science": [
+            {
+              "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+              "answer": "```json\n{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}\n```"
+            }
+          ],
+          "music": [
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Examples of such professional groups include Straight No Chaser , P",
+              "answer": "```json\n{\"entities\": [[\"Straight No Chaser\", \"band\"], [\"Pentatonix\", \"band\"], [\"The House Jacks\", \"band\"], [\"Rockapella\""
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: As a group , the Spice Girls have received a number of notable awar",
+              "answer": "```json\n{\"entities\": [[\"Spice Girls\", \"band\"], [\"Brit Awards\", \"award\"], [\"American Music Awards\", \"award\"], [\"MTV Europ"
+            }
+          ],
+          "literature": [
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Dickens has been praised by many of his fellow writers - from Leo Tolstoy to George Orw",
+              "answer": "```json\n{\"entities\": [[\"Dickens\", \"writer\"], [\"Leo Tolstoy\", \"writer\"], [\"George Orwell\", \"writer\"], [\"G. K. Chesterton\""
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: In Beyond Good and Evil and On the Genealogy of Morality , Nietzsche 's genealogical ac",
+              "answer": "```json\n{\"entities\": [[\"Nietzsche\", \"writer\"], [\"On the Genealogy of Morality\", \"book\"], [\"Beyond Good and Evil\", \"book\""
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "politics": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.\n- 1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.\n\nTask-specific rule (politics): Use exact gold-standard names for politicians, parties, and events; avoid generic terms.",
+          "science": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.\n- 1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.\n\nTask-specific rule (science): Label scientists and awards precisely using gold-standard names; avoid ambiguous labels.",
+          "music": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.\n- 1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.\n\nTask-specific rule (music): Use exact band and genre names from gold standard; match allowed entity types strictly.",
+          "literature": "You are a helpful assistant.\n\nGuidelines:\n- Ensure entity types match the allowed list strictly for each task.\n- Use exact entity names from the gold standard to avoid prediction errors.\n- 1-2: For 'politics' tasks, use gold-standard names for events and parties; avoid generic terms.\n- 1-2: For 'science' tasks, prioritize gold-standard names for scientists and awards; avoid ambiguous labels.\n\nTask-specific rule (literature): Use exact award and person names from gold standard; match allowed entity types strictly."
+        }
+      }
+    },
+    {
+      "domain": "crossner",
+      "seed": 44,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "ai": 0.07300017056114617,
+        "conll2003": 0.313758389261745
+      },
+      "domain_mean_percent": 19.337927991144557,
+      "timing": {
+        "prompt_evolution_sec": 208.36865601921454,
+        "distill_sec": 660.4150973823853,
+        "end_to_end_train_sec": 955.1989227230661,
+        "eval_sec": 145.2688385997899
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 6,
+            "text": "For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.",
+            "helpful": 3,
+            "harmful": 7
+          },
+          {
+            "id": 7,
+            "text": "For political events, prefer 'event' over generic types when context specifies a political gathering.",
+            "helpful": 1,
+            "harmful": 4
+          },
+          {
+            "id": 8,
+            "text": "For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.",
+            "helpful": 1,
+            "harmful": 4
+          }
+        ],
+        "task_hints": {
+          "politics": "Use 'politician' for historical figures with political roles, 'politicalparty' for political organizations, and avoid generic types.",
+          "science": "Use 'scientist' for individuals, 'university' for educational institutions, and 'award' for academic awards, avoiding generic types.",
+          "music": "Identify specific types like 'event' for performances, 'location' for venues, and avoid generic types.",
+          "literature": "Use 'book', 'poem', and 'writer' when context supports them, and avoid generic types like 'misc'."
+        },
+        "solved_counts": {
+          "politics": 2,
+          "science": 1,
+          "music": 2,
+          "literature": 1
+        },
+        "solved_pool": {
+          "politics": [
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: More recent Governors-General in this category include Lord Casey , Paul Hasluck , Sir John Kerr , Ni",
+              "answer": "```json\n{\"entities\": [[\"Lord Casey\", \"politician\"], [\"Paul Hasluck\", \"politician\"], [\"Sir John Kerr\", \"politician\"], [\"N"
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: In 1875 , a lodge was established in Toronto , followed soon after by another in Montreal and in 1882",
+              "answer": "```json\n{\"entities\": [[\"Toronto\", \"location\"], [\"Montreal\", \"location\"], [\"Berlin\", \"location\"]]}\n```"
+            }
+          ],
+          "science": [
+            {
+              "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+              "answer": "{\"entities\": [[\"University of Würzburg\", \"university\"], [\"University of Bonn\", \"university\"]]}"
+            }
+          ],
+          "music": [
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The band also released three full-length albums dubbed ( and later",
+              "answer": "```json\n{\"entities\": [[\"The Trilogy\", \"album\"], [\"The Maggot\", \"album\"], [\"The Bootlicker\", \"album\"], [\"The Crybaby\", \"a"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: As a group , the Spice Girls have received a number of notable awar",
+              "answer": "```json\n{\"entities\": [[\"Spice Girls\", \"band\"], [\"Brit Awards\", \"award\"], [\"American Music Awards\", \"award\"], [\"MTV Europ"
+            }
+          ],
+          "literature": [
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: With the publications of Sense and Sensibility ( 1811 ) , Pride and Prejudice ( 1813 )",
+              "answer": "```json\n{\n  \"entities\": [\n    [\"Sense and Sensibility\", \"book\"],\n    [\"Pride and Prejudice\", \"book\"],\n    [\"Mansfield Pa"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "politics": "You are a helpful assistant.\n\nGuidelines:\n- For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.\n- For political events, prefer 'event' over generic types when context specifies a political gathering.\n- For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (politics): Use 'politician' for historical figures with political roles, 'politicalparty' for political organizations, and avoid generic types.",
+          "science": "You are a helpful assistant.\n\nGuidelines:\n- For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.\n- For political events, prefer 'event' over generic types when context specifies a political gathering.\n- For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (science): Use 'scientist' for individuals, 'university' for educational institutions, and 'award' for academic awards, avoiding generic types.",
+          "music": "You are a helpful assistant.\n\nGuidelines:\n- For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.\n- For political events, prefer 'event' over generic types when context specifies a political gathering.\n- For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (music): Identify specific types like 'event' for performances, 'location' for venues, and avoid generic types.",
+          "literature": "You are a helpful assistant.\n\nGuidelines:\n- For academic awards, prioritize 'award' over generic types like 'organisation' or 'misc' when context supports it.\n- For political events, prefer 'event' over generic types when context specifies a political gathering.\n- For academic awards, prioritize 'award' over 'organisation' or 'misc' when context supports it.\n\nTask-specific rule (literature): Use 'book', 'poem', and 'writer' when context supports them, and avoid generic types like 'misc'."
+        }
+      }
+    }
+  ]
+}

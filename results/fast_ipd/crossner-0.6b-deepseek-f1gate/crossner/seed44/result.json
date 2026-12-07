@@ -1,0 +1,104 @@
+{
+  "domain": "crossner",
+  "seed": 44,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.14381121994657167,
+    "conll2003": 0.3490178163544998
+  },
+  "domain_mean_percent": 24.64145181505357,
+  "timing": {
+    "prompt_evolution_sec": 39.45984004158527,
+    "distill_sec": 239.84399175271392,
+    "end_to_end_train_sec": 290.6136807478033,
+    "eval_sec": 75.32017651107162
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Output only {\"entities\":[[\"span\",\"type\"],...]} using exact text spans; never split multiword names and never emit type labels as entities.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 2,
+        "text": "Use task-specific fine-grained allowed types (e.g., politician, scientist, university, writer, poem, album, award); avoid defaulting to generic person/organisation/event.",
+        "helpful": 20,
+        "harmful": 0
+      },
+      {
+        "id": 3,
+        "text": "Return raw JSON only, no code fences or schema keys such as entity_text; every type must be in the task's allowed list, and skip roles, years, and adjectives outside mentions.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 4,
+        "text": "Label people by task-specific role when supported (scientist/writer/politician); classify enzymes/proteins/chemicals separately and never tag generic words like album/award/band/event as entities.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "politics": "Strip roles/titles: tag FDP, not 'FDP chairman'; academies/societies→organisation, elected people→politician; raw JSON only.",
+      "science": "Researchers→scientist, universities→university; enzymes→enzyme, proteins→protein; don't use chemicalcompound for proteins; raw JSON, no fences.",
+      "music": "Tag actual names only: albums→album, awards→award, venues→location, events→event; never output schema words; raw JSON, no fences.",
+      "literature": "Keep titles intact; writers/poets→writer, poems→poem, genres→literarygenre; organisations/countries exact; no year or person for poem titles; raw JSON."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Page returned to cabinet after the 1934 Australian federal election , when the Country Party entered",
+          "answer": "```json\n{\"entities\": [[\"Page\", \"organisation\"], [\"1934 Australian federal election\", \"election\"], [\"Country Party\", \"pol"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: After winning the 1979 United Kingdom general election , Margaret Thatcher appointed Keith Joseph , t",
+          "answer": "```json\n{\"entities\": [[\"Margaret Thatcher\", \"politician\"], [\"Keith Joseph\", \"politician\"], [\"Hayekian Centre for Policy"
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "{\"entities\": [[\"Mechnikov\", \"person\"], [\"Odessa University\", \"university\"]]}"
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Extreme , Red Hot Chili Peppers , Living Colour , Jane 's Addiction",
+          "answer": "```json\n{\"entities\": [[\"Extreme\", \"band\"], [\"Red Hot Chili Peppers\", \"musicalartist\"], [\"Living Colour\", \"band\"], [\"Jane"
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: As a group , the Spice Girls have received a number of notable awar",
+          "answer": "{\"entities\": [[\"Spice Girls\", \"band\"], [\"Brit Awards\", \"award\"], [\"American Music Awards\", \"award\"], [\"MTV Europe Music"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Swift is remembered for works such as A Tale of a Tub ( 1704 ) , An Argument Against Ab",
+          "answer": "```json\n{\"entities\": [[\"A Tale of a Tub\", \"book\"], [\"An Argument Against Abolishing Christianity\", \"book\"], [\"Gulliver's"
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Nin was a friend , and in some cases lover , of many literary figures , including Henry",
+          "answer": "```json\n{\"entities\": [[\"Nin\", \"person\"], [\"Henry Miller\", \"writer\"], [\"John Steinbeck\", \"writer\"], [\"Antonin Artaud\", \"w"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- Output only {\"entities\":[[\"span\",\"type\"],...]} using exact text spans; never split multiword names and never emit type labels as entities.\n- Use task-specific fine-grained allowed types (e.g., politician, scientist, university, writer, poem, album, award); avoid defaulting to generic person/organisation/event.\n- Return raw JSON only, no code fences or schema keys such as entity_text; every type must be in the task's allowed list, and skip roles, years, and adjectives outside mentions.\n- Label people by task-specific role when supported (scientist/writer/politician); classify enzymes/proteins/chemicals separately and never tag generic words like album/award/band/event as entities.\n\nTask-specific rule (politics): Strip roles/titles: tag FDP, not 'FDP chairman'; academies/societies→organisation, elected people→politician; raw JSON only.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- Output only {\"entities\":[[\"span\",\"type\"],...]} using exact text spans; never split multiword names and never emit type labels as entities.\n- Use task-specific fine-grained allowed types (e.g., politician, scientist, university, writer, poem, album, award); avoid defaulting to generic person/organisation/event.\n- Return raw JSON only, no code fences or schema keys such as entity_text; every type must be in the task's allowed list, and skip roles, years, and adjectives outside mentions.\n- Label people by task-specific role when supported (scientist/writer/politician); classify enzymes/proteins/chemicals separately and never tag generic words like album/award/band/event as entities.\n\nTask-specific rule (science): Researchers→scientist, universities→university; enzymes→enzyme, proteins→protein; don't use chemicalcompound for proteins; raw JSON, no fences.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- Output only {\"entities\":[[\"span\",\"type\"],...]} using exact text spans; never split multiword names and never emit type labels as entities.\n- Use task-specific fine-grained allowed types (e.g., politician, scientist, university, writer, poem, album, award); avoid defaulting to generic person/organisation/event.\n- Return raw JSON only, no code fences or schema keys such as entity_text; every type must be in the task's allowed list, and skip roles, years, and adjectives outside mentions.\n- Label people by task-specific role when supported (scientist/writer/politician); classify enzymes/proteins/chemicals separately and never tag generic words like album/award/band/event as entities.\n\nTask-specific rule (music): Tag actual names only: albums→album, awards→award, venues→location, events→event; never output schema words; raw JSON, no fences.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- Output only {\"entities\":[[\"span\",\"type\"],...]} using exact text spans; never split multiword names and never emit type labels as entities.\n- Use task-specific fine-grained allowed types (e.g., politician, scientist, university, writer, poem, album, award); avoid defaulting to generic person/organisation/event.\n- Return raw JSON only, no code fences or schema keys such as entity_text; every type must be in the task's allowed list, and skip roles, years, and adjectives outside mentions.\n- Label people by task-specific role when supported (scientist/writer/politician); classify enzymes/proteins/chemicals separately and never tag generic words like album/award/band/event as entities.\n\nTask-specific rule (literature): Keep titles intact; writers/poets→writer, poems→poem, genres→literarygenre; organisations/countries exact; no year or person for poem titles; raw JSON."
+    }
+  }
+}

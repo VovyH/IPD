@@ -1,0 +1,116 @@
+{
+  "domain": "crossner",
+  "method": "ace_ipd",
+  "seeds": [
+    42
+  ],
+  "mean_percent": 50.186421424922,
+  "std_percent": 0.0,
+  "mean_e2e_train_min": 5.597752037085593,
+  "per_seed": [
+    {
+      "domain": "crossner",
+      "seed": 42,
+      "K": 20,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "ai": 0.35577235772357724,
+        "conll2003": 0.6479560707748627
+      },
+      "domain_mean_percent": 50.186421424922,
+      "timing": {
+        "prompt_evolution_sec": 39.59096410032362,
+        "distill_sec": 284.1176771558821,
+        "end_to_end_train_sec": 335.86512222513556,
+        "eval_sec": 105.10436813905835
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 1,
+            "text": "Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 2,
+            "text": "Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 3,
+            "text": "Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "politics": "Output only valid JSON, no code fences. Label titled officeholders/Governors-General as politician, named parties as politicalparty; include truncated names.",
+          "science": "Output only valid JSON. Universities/colleges are 'university'; planets are 'astronomicalobject'; groups like Greeks 'misc'; include countries and people.",
+          "music": "Output only valid JSON, no fences. Use 'album', 'award', 'song', 'event', 'organisation' (British spelling); ignore generic descriptions like 'self-titled record'.",
+          "literature": "Output only valid JSON. Authors are 'writer', named prizes 'award', genres 'literarygenre', works 'book'; include all named entities."
+        },
+        "solved_counts": {
+          "politics": 2,
+          "science": 1,
+          "music": 2,
+          "literature": 2
+        },
+        "solved_pool": {
+          "politics": [
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Zappa set excerpts from the PMRC hearings to Synclavier music in his composition Porn Wars on the 198",
+              "answer": "```json\n{\n  \"entities\": [\n    [\"1985\", \"misc\"],\n    [\"Frank Zappa Meets the Mothers of Prevention\", \"misc\"],\n    [\"2010\""
+            },
+            {
+              "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Marxism-Leninism remains the ideology of several communist states around the world and the official i",
+              "answer": "```json\n{\"entities\": [[\"Marxism-Leninism\", \"politicalparty\"], [\"Communist Party of China\", \"politicalparty\"], [\"Communis"
+            }
+          ],
+          "science": [
+            {
+              "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+              "answer": "```json\n{\"entities\": [[\"Oak Ridge Institute for Science and Education\", \"organisation\"], [\"Oak Ridge Associated Universi"
+            }
+          ],
+          "music": [
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The shows were later taken into Europe , and featured such stars as",
+              "answer": "```json\n{\"entities\": [[\"Johnny Cash\", \"musicalartist\"], [\"Dolly Parton\", \"musicalartist\"], [\"Tammy Wynette\", \"musicalart"
+            },
+            {
+              "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: The Stone Roses ' influences included garage rock , electronic danc",
+              "answer": "{\"entities\": [[\"The Stone Roses\", \"band\"], [\"garage rock\", \"musicgenre\"], [\"electronic dance music\", \"musicgenre\"], [\"Kr"
+            }
+          ],
+          "literature": [
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: To please his wife , Diederichs agreed to publish Hesse 's collection of prose entitled",
+              "answer": "{\"entities\": [[\"Diederichs\", \"person\"], [\"Hesse\", \"writer\"], [\"One Hour After Midnight\", \"book\"]]}"
+            },
+            {
+              "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: 1789 ) with the addition of five of his poems : the Introduction and The Divine Image f",
+              "answer": "{\"entities\": [[\"Introduction\", \"poem\"], [\"The Divine Image\", \"poem\"], [\"Songs of Innocence\", \"book\"], [\"The Tyger\", \"poe"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "politics": "You are a helpful assistant.\n\nGuidelines:\n- Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.\n- Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.\n- Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).\n- Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.\n\nTask-specific rule (politics): Output only valid JSON, no code fences. Label titled officeholders/Governors-General as politician, named parties as politicalparty; include truncated names.",
+          "science": "You are a helpful assistant.\n\nGuidelines:\n- Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.\n- Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.\n- Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).\n- Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.\n\nTask-specific rule (science): Output only valid JSON. Universities/colleges are 'university'; planets are 'astronomicalobject'; groups like Greeks 'misc'; include countries and people.",
+          "music": "You are a helpful assistant.\n\nGuidelines:\n- Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.\n- Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.\n- Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).\n- Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.\n\nTask-specific rule (music): Output only valid JSON, no fences. Use 'album', 'award', 'song', 'event', 'organisation' (British spelling); ignore generic descriptions like 'self-titled record'.",
+          "literature": "You are a helpful assistant.\n\nGuidelines:\n- Prefer the most specific allowed type: politician over person, writer over person, album over song, award over organisation.\n- Include every entity mentioned, even if the text is truncated; avoid empty outputs when entities are present.\n- Emit exactly one valid JSON object with no markdown fences or extra text; close every array/object and use exact allowed type spellings (e.g., organisation, not organization).\n- Apply specific labels: titled officeholders as 'politician', political parties 'politicalparty', colleges 'university', planets 'astronomicalobject', awards 'award', authors 'writer', albums 'album'.\n\nTask-specific rule (literature): Output only valid JSON. Authors are 'writer', named prizes 'award', genres 'literarygenre', works 'book'; include all named entities."
+        }
+      }
+    }
+  ]
+}
