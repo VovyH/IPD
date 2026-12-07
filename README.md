@@ -123,3 +123,12 @@ python3 run.py summarize                                               # 汇总�
 - **Qwen3.5-4B + DeepSeek-v4-flash 消融（`seed 42`，`Default = 45.74%`）**：
   - 步数消融（`shots=2`）：`step=20` **`50.19%`**（`+4.45%`） / `step=40` `44.04%` / `step=60` **`56.03%`**（**`+10.29%`**，`ai: 30.64% → 47.27%`）
   - 示例数消融（`step=20`）：`shots=2` **`50.19%`** / `shots=4` `41.40%` / `shots=8` `48.98%`
+
+### 5. Fast-IPD + SFT vs 直接 SFT 对比（`Qwen3-0.6B`, `seed 42`, 20 步同批次 SFT）
+
+对比脚本见 [run_sft20_paired.py](experiments/paired_controls/run_sft20_paired.py)，结果归档于 [results/fast_ipd/fast-ipd-qwen8b-sft20-0.6b/](results/fast_ipd/fast-ipd-qwen8b-sft20-0.6b/)：
+
+| 方法 (`seed 42`) | `medmcqa` | `amazon` | `bigbench` | **Avg** | 平均训练 Loss (`amazon / bigbench / medmcqa`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Direct SFT20** *(从零直接 20 步 SFT)* | `30.34%` | `74.13%` | `44.92%` | `49.80%` | `0.1484 / 0.5157 / 0.4844` |
+| **Fast-IPD + SFT20** *(Fast-IPD 初始化后 20 步 SFT)* | **`31.25%`** | **`75.40%`** | **`45.67%`** | **`50.77%`** | **`0.0883 / 0.4436 / 0.4591`** |

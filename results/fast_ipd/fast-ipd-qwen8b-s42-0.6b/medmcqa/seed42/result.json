@@ -1,0 +1,110 @@
+{
+  "domain": "medmcqa",
+  "seed": 42,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "dental": 0.332,
+    "anatomy": 0.358974358974359,
+    "surgery": 0.2899728997289973,
+    "pediatrics": 0.27350427350427353
+  },
+  "domain_mean_percent": 31.361288305190747,
+  "timing": {
+    "prompt_evolution_sec": 59.91272083250806,
+    "distill_sec": 60.538782621733844,
+    "end_to_end_train_sec": 124.6545353368856,
+    "eval_sec": 28.180726550053805
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Ovulation typically occurs around day 14 in a 28-day cycle, but can vary based on cycle length.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "In pericarditis, the visceral layer of serous pericardium is sensitive to pain, while the fibrous pericardium is not.",
+        "helpful": 19,
+        "harmful": 1
+      },
+      {
+        "id": 5,
+        "text": "Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.",
+        "helpful": 10,
+        "harmful": 0
+      },
+      {
+        "id": 6,
+        "text": "Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.",
+        "helpful": 10,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "ob_gyn": "Ovulation timing follows standard 28-day cycle; answer based on day 14 ovulation.",
+      "medicine": "Pericardial pain sensitivity: fibrous pericardium is insensitive, others are sensitive.",
+      "pharmacology": "D-tubocurarine acts as a competitive, nondepolarizing neuromuscular blocker.",
+      "pathology": "Myxoma is the most common heart tumor; lipoma and rhabdomyoma are less common."
+    },
+    "solved_counts": {
+      "ob_gyn": 2,
+      "medicine": 2,
+      "pharmacology": 2,
+      "pathology": 2
+    },
+    "solved_pool": {
+      "ob_gyn": [
+        {
+          "question": "M/c cause of APH is (A) Placenta pre (B) Abruptio placenta (C) Vasa pre (D) Placenta accreta",
+          "answer": "<answer>(B) Abruptio placenta</answer>"
+        },
+        {
+          "question": "Which of the following regarding cardiovascular changes in pregnancy is not true? (A) Increased Blood volume (B) Increased Heart rate (C) Increased cardiac output (D) Increased blood viscosity",
+          "answer": "<answer>D</answer>"
+        }
+      ],
+      "medicine": [
+        {
+          "question": "A 58 years old woman, who had backache and recurrent chest infections for 6 months, develops sudden weakness of the legs and urinary retention. His investigations show a hemoglobin of 7.3 gm/dl, serum calcium 12.6 mg/dl,",
+          "answer": "<answer> (C) Multiple myeloma </answer>"
+        },
+        {
+          "question": "Strontium ranelate is approved for treatment of: (A) Asthma (B) Cystic fibrosis (C) UTI (D) Osteoporosis",
+          "answer": "<answer>(D) Osteoporosis</answer>"
+        }
+      ],
+      "pharmacology": [
+        {
+          "question": "Ethosuximide can be used for the treatment of: (A) Generalized tonic clonic seizures (B) Absence seizures (C) Complex seizures (D) Myoclonic seizures",
+          "answer": "<answer>B. Absence seizures</answer>"
+        },
+        {
+          "question": "Adverse effects that limit the use of adrenoceptor blockers include: (A) Bronchoconstriction from α blocking agents (B) Heart failure exacerbation from β blockers (C) Impaired blood sugar response with α blockers (D) Inc",
+          "answer": "<answer>B</answer>"
+        }
+      ],
+      "pathology": [
+        {
+          "question": "Which of the following chemical mediators of inflammation is an example of a C-X-C or alpha chemokine? (A) Lipoxin LXA4 (B) Interleukin IL-8 (C) Interleukin IL-6 (D) Monocyte chemoattractant protein MCP-1",
+          "answer": "<answer>B) Interleukin IL-8</answer>"
+        },
+        {
+          "question": "Warm antibody hemolytic anemia is seen in all expect- (A) Methyl dopa (B) Penicillin (C) Quinidine (D) Stibophen",
+          "answer": "<answer>D) Stibophen</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation typically occurs around day 14 in a 28-day cycle, but can vary based on cycle length.\n- In pericarditis, the visceral layer of serous pericardium is sensitive to pain, while the fibrous pericardium is not.\n- Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.\n- Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.\n\nTask-specific rule (ob_gyn): Ovulation timing follows standard 28-day cycle; answer based on day 14 ovulation.",
+      "medicine": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation typically occurs around day 14 in a 28-day cycle, but can vary based on cycle length.\n- In pericarditis, the visceral layer of serous pericardium is sensitive to pain, while the fibrous pericardium is not.\n- Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.\n- Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.\n\nTask-specific rule (medicine): Pericardial pain sensitivity: fibrous pericardium is insensitive, others are sensitive.",
+      "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation typically occurs around day 14 in a 28-day cycle, but can vary based on cycle length.\n- In pericarditis, the visceral layer of serous pericardium is sensitive to pain, while the fibrous pericardium is not.\n- Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.\n- Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.\n\nTask-specific rule (pharmacology): D-tubocurarine acts as a competitive, nondepolarizing neuromuscular blocker.",
+      "pathology": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation typically occurs around day 14 in a 28-day cycle, but can vary based on cycle length.\n- In pericarditis, the visceral layer of serous pericardium is sensitive to pain, while the fibrous pericardium is not.\n- Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.\n- Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.\n\nTask-specific rule (pathology): Myxoma is the most common heart tumor; lipoma and rhabdomyoma are less common."
+    }
+  }
+}

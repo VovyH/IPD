@@ -1,0 +1,97 @@
+{
+  "domain": "bigbench",
+  "seed": 42,
+  "K": 20,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "object_counting": 0.34,
+    "reasoning_colored_objects": 0.48,
+    "epistemic": 0.56
+  },
+  "domain_mean_percent": 46.0,
+  "timing": {
+    "prompt_evolution_sec": 38.64883076772094,
+    "distill_sec": 306.4380420744419,
+    "end_to_end_train_sec": 347.7715037302114,
+    "eval_sec": 14.818999237846583
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Ensure the answer is the position of the object as per the question's exact wording.",
+        "helpful": 9,
+        "harmful": 1
+      },
+      {
+        "id": 2,
+        "text": "Verify that all constraints are satisfied before finalizing the answer.",
+        "helpful": 9,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "logic_grid_puzzle": "Identify the correct position based on all constraints and match the exact format.",
+      "tracking_shuffled_objects": "Track the sequence of objects and match the exact format for the answer.",
+      "logical_deduction": "Deduce the correct position based on all clues and match the exact format.",
+      "temporal_sequences": "Determine the time range based on all events and match the exact format."
+    },
+    "solved_counts": {
+      "logic_grid_puzzle": 2,
+      "tracking_shuffled_objects": 2,
+      "logical_deduction": 2,
+      "temporal_sequences": 2
+    },
+    "solved_pool": {
+      "logic_grid_puzzle": [
+        {
+          "question": "Q: There are 5 houses in a row, numbered 1 on the left to 5 on the right. There is one person living in each house. The people in these houses have different characteristics:  - Each person has a different kind of car: o",
+          "answer": "<answer>4</answer>"
+        },
+        {
+          "question": "Q: There are 2 houses next to each other, numbered 1 on the left and 2 on the right. There is one person living in each house. The people in these houses have different characteristics:  - Each person ate something diffe",
+          "answer": "<answer>2</answer>"
+        }
+      ],
+      "tracking_shuffled_objects": [
+        {
+          "question": "Alice, Bob, Claire, Dave, Eve, Fred, and Gertrude are playing a game. At the start of the game, they are each holding a ball: Alice has a purple ball, Bob has a black ball, Claire has a pink ball, Dave has a white ball,",
+          "answer": "<answer>G</answer>"
+        },
+        {
+          "question": "Alice, Bob, and Claire are friends and avid readers who occasionally trade books. At the start of the semester, they each buy one new book: Alice gets Hound of the Baskervilles, Bob gets Frankenstein, and Claire gets The",
+          "answer": "<answer>A</answer>"
+        }
+      ],
+      "logical_deduction": [
+        {
+          "question": "The following paragraphs each describe a set of three objects arranged in a fixed order. The statements are logically consistent within each paragraph.  In an antique car show, there are three vehicles: a convertible, a",
+          "answer": "<answer>C</answer>"
+        },
+        {
+          "question": "The following paragraphs each describe a set of three objects arranged in a fixed order. The statements are logically consistent within each paragraph.  On a shelf, there are three books: an orange book, a blue book, and",
+          "answer": "<answer>(C) The yellow book is the rightmost.</answer>"
+        }
+      ],
+      "temporal_sequences": [
+        {
+          "question": "Today, Susan went to the coffee shop. Between what times could they have gone? We know that:  Susan woke up at 6am. Susan saw Susan walking in the garden from 6am to 7am. Richard saw Susan working out at the gym from 7am",
+          "answer": "<answer>A</answer>"
+        },
+        {
+          "question": "Today, Emily went to the orchestra hall. Between what times could they have gone? We know that:  Emily woke up at 5am. William saw Emily waiting at the train station from 5am to 7am. Linda saw Emily sitting on a rooftop",
+          "answer": "<answer>5am to 7am</answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "logic_grid_puzzle": "You are a helpful assistant.\n\nGuidelines:\n- Ensure the answer is the position of the object as per the question's exact wording.\n- Verify that all constraints are satisfied before finalizing the answer.\n\nTask-specific rule (logic_grid_puzzle): Identify the correct position based on all constraints and match the exact format.",
+      "tracking_shuffled_objects": "You are a helpful assistant.\n\nGuidelines:\n- Ensure the answer is the position of the object as per the question's exact wording.\n- Verify that all constraints are satisfied before finalizing the answer.\n\nTask-specific rule (tracking_shuffled_objects): Track the sequence of objects and match the exact format for the answer.",
+      "logical_deduction": "You are a helpful assistant.\n\nGuidelines:\n- Ensure the answer is the position of the object as per the question's exact wording.\n- Verify that all constraints are satisfied before finalizing the answer.\n\nTask-specific rule (logical_deduction): Deduce the correct position based on all clues and match the exact format.",
+      "temporal_sequences": "You are a helpful assistant.\n\nGuidelines:\n- Ensure the answer is the position of the object as per the question's exact wording.\n- Verify that all constraints are satisfied before finalizing the answer.\n\nTask-specific rule (temporal_sequences): Determine the time range based on all events and match the exact format."
+    }
+  }
+}

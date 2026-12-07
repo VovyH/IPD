@@ -1,0 +1,192 @@
+[
+  {
+    "elapsed_sec": 17.152086068876088,
+    "raw_delta": {
+      "add_rules": [
+        "For beauty products, prioritize consistency and non-greasy feel in positive reviews.",
+        "For gaming products, emphasize user experience and satisfaction with performance."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "beauty": "Focus on texture, application, and comfort in reviews. Prioritize positive feedback on non-greasy feel.",
+        "game": "Highlight performance, user preference, and satisfaction with gameplay experience.",
+        "baby": "Emphasize product condition, usability, and safety in reviews. Prioritize positive feedback on functionality.",
+        "office": "Focus on usability, durability, and effectiveness in reviews. Prioritize positive feedback on practicality."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "For beauty products, prioritize consistency and non-greasy feel in positive reviews.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "For gaming products, emphasize user experience and satisfaction with performance.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "beauty": "Focus on texture, application, and comfort in reviews. Prioritize positive feedback on non-greasy feel.",
+        "game": "Highlight performance, user preference, and satisfaction with gameplay experience.",
+        "baby": "Emphasize product condition, usability, and safety in reviews. Prioritize positive feedback on functionality.",
+        "office": "Focus on usability, durability, and effectiveness in reviews. Prioritize positive feedback on practicality."
+      },
+      "solved_counts": {
+        "beauty": 1,
+        "game": 1,
+        "baby": 2,
+        "office": 2
+      },
+      "solved_pool": {
+        "beauty": [
+          {
+            "question": "title: Gillette Fusion Proglide Limited Edition 1 Razor 2 Cartridges Kit text: Over the years I have purchased my share of this company product, including their shaving gel. When it comes down to it, I do get a nice shav",
+            "answer": "<answer>4</answer>"
+          }
+        ],
+        "game": [
+          {
+            "question": "title: Five Stars text: PERFECT",
+            "answer": "<answer>5</answer>"
+          }
+        ],
+        "baby": [
+          {
+            "question": "title: Absolutely no leaks! text: My twins are 9 months old so we've been working on learning how to drink from sippy cups.  This trainer cup is the best we've found.  They naturally suck on it like they do a bottle and",
+            "answer": "<answer>5</answer>"
+          },
+          {
+            "question": "title: Nice alternative to Moleskine brand text: I love the quality of this R/B Notebook. It has a nice hard cover, pages are a decent thickness - slightly see through, but not overly so, I can see many uses for this typ",
+            "answer": "<answer>5</answer>"
+          }
+        ],
+        "office": [
+          {
+            "question": "title: Quick Dry text: I have been a fan of Ink Joy pens for a while, but this is my first time with their gel pens. I have been very impressed. They really are quick drying! As soon as I finished writing something, I wo",
+            "answer": "<answer>5</answer>"
+          },
+          {
+            "question": "title: Lovely and writes well text: These were great. They looked really nice. I really liked the crystal in them. I thought it was so pretty.<br /><br />They also wrote really well. I thought it was better than a lot of",
+            "answer": "<answer>5</answer>"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "beauty": "You are a helpful assistant.\n\nGuidelines:\n- For beauty products, prioritize consistency and non-greasy feel in positive reviews.\n- For gaming products, emphasize user experience and satisfaction with performance.\n\nTask-specific rule (beauty): Focus on texture, application, and comfort in reviews. Prioritize positive feedback on non-greasy feel.",
+        "game": "You are a helpful assistant.\n\nGuidelines:\n- For beauty products, prioritize consistency and non-greasy feel in positive reviews.\n- For gaming products, emphasize user experience and satisfaction with performance.\n\nTask-specific rule (game): Highlight performance, user preference, and satisfaction with gameplay experience.",
+        "baby": "You are a helpful assistant.\n\nGuidelines:\n- For beauty products, prioritize consistency and non-greasy feel in positive reviews.\n- For gaming products, emphasize user experience and satisfaction with performance.\n\nTask-specific rule (baby): Emphasize product condition, usability, and safety in reviews. Prioritize positive feedback on functionality.",
+        "office": "You are a helpful assistant.\n\nGuidelines:\n- For beauty products, prioritize consistency and non-greasy feel in positive reviews.\n- For gaming products, emphasize user experience and satisfaction with performance.\n\nTask-specific rule (office): Focus on usability, durability, and effectiveness in reviews. Prioritize positive feedback on practicality."
+      }
+    },
+    "step": 1,
+    "teacher_updated": true,
+    "mon_tea_acc": 0.375,
+    "old_pb_acc": 0.3125,
+    "new_pb_acc": 0.25,
+    "playbook_accepted": false,
+    "total_evolve_sec": 18.314998941961676
+  },
+  {
+    "elapsed_sec": 14.55812945170328,
+    "raw_delta": {
+      "add_rules": [
+        "Reward positive sentiment with higher scores for clear, specific praise.",
+        "Penalize negative sentiment with lower scores for vague, general complaints."
+      ],
+      "prune_ids": [],
+      "task_hints": {
+        "beauty": "Focus on product performance and user satisfaction in skincare reviews.",
+        "game": "Highlight gameplay experience and personal preference in gaming reviews.",
+        "baby": "Prioritize product functionality and safety in baby product reviews.",
+        "office": "Emphasize usability and reliability in office supply reviews."
+      }
+    },
+    "playbook": {
+      "rules": [
+        {
+          "id": 1,
+          "text": "Reward positive sentiment with higher scores for clear, specific praise.",
+          "helpful": 0,
+          "harmful": 0
+        },
+        {
+          "id": 2,
+          "text": "Penalize negative sentiment with lower scores for vague, general complaints.",
+          "helpful": 0,
+          "harmful": 0
+        }
+      ],
+      "task_hints": {
+        "beauty": "Focus on product performance and user satisfaction in skincare reviews.",
+        "game": "Highlight gameplay experience and personal preference in gaming reviews.",
+        "baby": "Prioritize product functionality and safety in baby product reviews.",
+        "office": "Emphasize usability and reliability in office supply reviews."
+      },
+      "solved_counts": {
+        "beauty": 2,
+        "game": 2,
+        "baby": 2,
+        "office": 2
+      },
+      "solved_pool": {
+        "beauty": [
+          {
+            "question": "title: How did we live without this? text: I don't know how anyone that does nail art ever lived without this! It's perfect for testing color combinations, stamping, and making decals.",
+            "answer": "<answer>5</answer>"
+          },
+          {
+            "question": "title: Smells great text: The smell is wonderful and bonus it is a milky bath salt. Well worth the wait!",
+            "answer": "<answer>5</answer>"
+          }
+        ],
+        "game": [
+          {
+            "question": "title: bad text: bad quality",
+            "answer": "<answer>3</answer>"
+          },
+          {
+            "question": "title: Love this keyboard! text: Very cool keyboard! I love that it lights up with all the colors & also comes with the orange key caps too! It has some cool patterns you can change the backlights to do. I also love that",
+            "answer": "<answer>5</answer>"
+          }
+        ],
+        "baby": [
+          {
+            "question": "title: Totally easy to assemble and the toys are enjoyable for the little ones text: This walker is very easy to assemble you might not even need to read the instruction manual! My little one loved playing with the toys.",
+            "answer": "<answer>4</answer>"
+          },
+          {
+            "question": "title: Really a great diaper brand. Grandson now on size 5 text: I got these for my grandson. He is just learning to walk so he’s moving a lot and these diapers really hold up to all that he can dish out! It’s always har",
+            "answer": "<answer>5</answer>."
+          }
+        ],
+        "office": [
+          {
+            "question": "title: Good Storage Option text: These project cases are nicely-made and perform as advertised. Perhaps a bit overpriced, but they’re a pretty good buy if you need to protect papers, etc.",
+            "answer": "<answer>4</answer>"
+          },
+          {
+            "question": "title: Perfect! text: These labels were absolutely perfect for what we needed them for. We are almost out. Time to buy more.",
+            "answer": "<answer>5</answer>"
+          }
+        ]
+      },
+      "rendered_system_prompts": {
+        "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n\nTask-specific rule (beauty): Focus on product performance and user satisfaction in skincare reviews.",
+        "game": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n\nTask-specific rule (game): Highlight gameplay experience and personal preference in gaming reviews.",
+        "baby": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n\nTask-specific rule (baby): Prioritize product functionality and safety in baby product reviews.",
+        "office": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n\nTask-specific rule (office): Emphasize usability and reliability in office supply reviews."
+      }
+    },
+    "step": 11,
+    "teacher_updated": false,
+    "mon_tea_acc": 0.375,
+    "old_pb_acc": 0.1875,
+    "new_pb_acc": 0.25,
+    "playbook_accepted": true,
+    "total_evolve_sec": 15.68554364470765
+  }
+]
