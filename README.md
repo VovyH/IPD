@@ -41,31 +41,77 @@ Across 10 held-out targets spanning **Medical QA**, **Review Analysis**, and **R
 | **IPD (Qwen3-8B)** | White-box | 36.75 | 27.35 | 34.00 | 29.54 | 75.60 | 68.00 | 72.40 | **33.00** | **48.50** | 56.00 | 48.11 | 12.2m |
 | **IPD (DeepSeek)** | White-box | **37.61** | **28.63** | **37.20** | **30.08** | **77.40** | **70.80** | **74.80** | 32.50 | 47.75 | 56.25 | **49.30** | **9.0m** |
 
+### Structured Entity Extraction (CrossNER, Qwen3.5-4B)
+
+On zero-shot cross-domain NER (`CrossNER`, `seed 42`), IPD lifts held-out entity F1 by **+10.29 points** over the unadapted default prompt:
+
+| Setting (Qwen3.5-4B) | AI (F1) | CoNLL-2003 (F1) | **Avg. F1** | **Time** |
+| :--- | :---: | :---: | :---: | :---: |
+| Default (no adaptation) | 30.64 | 60.84 | 45.74 | -- |
+| IPD ($T=20$, $k=2$) | 35.58 | **64.80** | 50.19 | 5.60m |
+| **IPD ($T=60$, $k=2$)** | **47.27** | **64.80** | **56.03** | 14.70m |
+
 ---
 
 ## Quick Start
 
 ### 1. Environment Setup
 ```bash
+git clone https://github.com/VovyH/IPD.git
+cd IPD
 pip install torch transformers peft vllm
 ```
 
-### 2. Run IPD
-Using a local prompt optimizer (e.g., `Qwen3-8B`) on `Qwen3-0.6B`:
-```bash
-python -u experiments/paired_controls/train_fast_ipd.py amazon --seeds 42 --steps 20
-```
-
-Using an API prompt optimizer (e.g., DeepSeek):
+### 2. Run IPD with an Open-Source Optimizer (e.g., `Qwen3-8B`)
+Run a single domain (`amazon`, `medmcqa`, `bigbench`, or `crossner`) with a local `Qwen3-8B` prompt optimizer:
 ```bash
 python -u experiments/paired_controls/train_fast_ipd.py amazon \
+  --student-model /path/to/Qwen3-0.6B \
+  --optimizer-model /path/to/Qwen3-8B \
+  --seeds 42 43 44 \
+  --steps 20 \
+  --max-shots 2 \
+  --out-dir runs/ipd-qwen8b-0.6b
+```
+
+Run all three main domains sequentially:
+```bash
+for d in amazon medmcqa bigbench; do
+  python -u experiments/paired_controls/train_fast_ipd.py "$d" \
+    --student-model /path/to/Qwen3-0.6B \
+    --optimizer-model /path/to/Qwen3-8B \
+    --seeds 42 \
+    --steps 20 \
+    --out-dir runs/ipd-qwen8b-0.6b
+done
+```
+
+### 3. Run IPD on `Qwen3.5-4B` (CrossNER / Main Domains)
+```bash
+python -u experiments/paired_controls/train_fast_ipd_4b.py crossner \
+  --student-model /path/to/Qwen3.5-4B \
+  --optimizer-model /path/to/Qwen3-8B \
+  --seeds 42 \
+  --steps 60 \
+  --max-shots 2 \
+  --out-dir runs/ipd-qwen8b-4b-crossner
+```
+
+### 4. Run IPD with an API Optimizer (e.g., DeepSeek)
+```bash
+export OPENAI_API_KEY="your-api-key"
+python -u experiments/paired_controls/train_fast_ipd.py amazon \
+  --student-model /path/to/Qwen3-0.6B \
   --seeds 42 --steps 20 \
   --api-model deepseek-chat \
   --api-base https://api.deepseek.com/v1 \
-  --api-key $OPENAI_API_KEY
+  --out-dir runs/ipd-deepseek-0.6b
 ```
 
-Supported domains: `amazon` (Review Analysis), `medmcqa` (Medical QA), `bigbench` (Reasoning), `crossner` (Entity Extraction).
+### 5. Run Step-Matched GRPO Baseline
+```bash
+python -u experiments/paired_controls/train_grpo.py amazon --seeds 42
+```
 
 ---
 
