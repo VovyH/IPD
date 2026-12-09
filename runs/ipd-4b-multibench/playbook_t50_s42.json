@@ -1,0 +1,91 @@
+{
+  "rules": [
+    {
+      "id": 1,
+      "text": "Output valid, fully-closed JSON in the requested schema; copy spans completely—never truncate, duplicate, or invent labels outside the allowed list.",
+      "helpful": 39,
+      "harmful": 11
+    },
+    {
+      "id": 2,
+      "text": "Scan the entire text for all entities/relations, including implicit ones (e.g., drug adverse effects); prefer extraction over empty output.",
+      "helpful": 39,
+      "harmful": 11
+    },
+    {
+      "id": 3,
+      "text": "Never return empty entities/triples when the text contains a plausible allowed-type mention; extract the best candidate rather than abstaining.",
+      "helpful": 33,
+      "harmful": 7
+    },
+    {
+      "id": 4,
+      "text": "Use only exact allowed label strings; if a relation like nationality is absent, map to a listed relation or omit—never invent labels or duplicate spans.",
+      "helpful": 33,
+      "harmful": 7
+    },
+    {
+      "id": 5,
+      "text": "Before finalizing, ensure the JSON parses and arrays are closed; use exact complete spans, deduplicate identical [span,type] pairs, and never output empty when a plausible allowed mention exists.",
+      "helpful": 25,
+      "harmful": 5
+    },
+    {
+      "id": 6,
+      "text": "Never invent relation labels outside the allowed list (e.g., nationality); omit unsupported triples rather than emitting invalid relations, and include implied adverse-effect triples.",
+      "helpful": 25,
+      "harmful": 5
+    }
+  ],
+  "task_hints": {
+    "crossner": "Return {\"entities\":[[span,type],...]}; exact complete spans, no duplicates; extract all plausible allowed-type mentions, never empty if a candidate exists.",
+    "banking77": "Pick one exact intent; unknown merchant charge = card_payment_not_recognised; job wages direct deposit = receiving_money; do not choose charged_twice or direct_debit.",
+    "instructuie_re": "Return {\"triples\":[[subj,relation,obj],...]}; only allowed relation strings, correct direction; infer drug adverse-effect triples; omit unsupported triples, never invent nationality or return empty."
+  },
+  "solved_counts": {
+    "crossner": 2,
+    "banking77": 3,
+    "instructuie_re": 2
+  },
+  "solved_pool": {
+    "crossner": [
+      {
+        "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Manuel Zelaya of the Liberal Party of Honduras ( Partido Liberal de Honduras : PLH ) won , with Porfi",
+        "answer": "{\n  \"entities\": [\n    [\"Manuel Zelaya\", \"person\"],\n    [\"Liberal Party of Honduras\", \"politicalparty\"],\n    [\"Honduras\","
+      },
+      {
+        "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: Nin was a friend , and in some cases lover , of many literary figures , including Henry",
+        "answer": "{\n  \"entities\": [\n    [\"Henry Miller\", \"writer\"],\n    [\"John Steinbeck\", \"writer\"],\n    [\"Antonin Artaud\", \"writer\"],"
+      }
+    ],
+    "banking77": [
+      {
+        "question": "Do you accept Mastercard?",
+        "answer": "supported_cards_and_currencies"
+      },
+      {
+        "question": "Will I be charged for exchanging foreign currencies?",
+        "answer": "exchange_charge"
+      },
+      {
+        "question": "I haven't received my PIN yet. Do I need to get it from you?",
+        "answer": "get_physical_card"
+      }
+    ],
+    "instructuie_re": [
+      {
+        "question": "Allowed relation types: Organization based in, Located in, Live in, Work for, Kill Text: Ray , 60 , was sentenced to 99 years in prison in 1969 when he pleaded guilty to shooting and killing King as the civil rights lead",
+        "answer": "{\"triples\": [[\"Ray\", \"Kill\", \"King\"]]}"
+      },
+      {
+        "question": "Allowed relation types: residence, twinned administrative body, cast member, league, located on astronomical body Text: Endymion is a lunar crater that lies near the northeast limb of the Moon .",
+        "answer": "{\n  \"triples\": [\n    [\n      \"Endymion\",\n      \"located on astronomical body\",\n      \"Moon\"\n    ]\n  ]\n}"
+      }
+    ]
+  },
+  "rendered_system_prompts": {
+    "crossner": "You are a helpful assistant.\n\nGuidelines:\n- Output valid, fully-closed JSON in the requested schema; copy spans completely—never truncate, duplicate, or invent labels outside the allowed list.\n- Scan the entire text for all entities/relations, including implicit ones (e.g., drug adverse effects); prefer extraction over empty output.\n- Never return empty entities/triples when the text contains a plausible allowed-type mention; extract the best candidate rather than abstaining.\n- Use only exact allowed label strings; if a relation like nationality is absent, map to a listed relation or omit—never invent labels or duplicate spans.\n- Before finalizing, ensure the JSON parses and arrays are closed; use exact complete spans, deduplicate identical [span,type] pairs, and never output empty when a plausible allowed mention exists.\n- Never invent relation labels outside the allowed list (e.g., nationality); omit unsupported triples rather than emitting invalid relations, and include implied adverse-effect triples.\n\nTask-specific rule (crossner): Return {\"entities\":[[span,type],...]}; exact complete spans, no duplicates; extract all plausible allowed-type mentions, never empty if a candidate exists.",
+    "banking77": "You are a helpful assistant.\n\nGuidelines:\n- Output valid, fully-closed JSON in the requested schema; copy spans completely—never truncate, duplicate, or invent labels outside the allowed list.\n- Scan the entire text for all entities/relations, including implicit ones (e.g., drug adverse effects); prefer extraction over empty output.\n- Never return empty entities/triples when the text contains a plausible allowed-type mention; extract the best candidate rather than abstaining.\n- Use only exact allowed label strings; if a relation like nationality is absent, map to a listed relation or omit—never invent labels or duplicate spans.\n- Before finalizing, ensure the JSON parses and arrays are closed; use exact complete spans, deduplicate identical [span,type] pairs, and never output empty when a plausible allowed mention exists.\n- Never invent relation labels outside the allowed list (e.g., nationality); omit unsupported triples rather than emitting invalid relations, and include implied adverse-effect triples.\n\nTask-specific rule (banking77): Pick one exact intent; unknown merchant charge = card_payment_not_recognised; job wages direct deposit = receiving_money; do not choose charged_twice or direct_debit.",
+    "instructuie_re": "You are a helpful assistant.\n\nGuidelines:\n- Output valid, fully-closed JSON in the requested schema; copy spans completely—never truncate, duplicate, or invent labels outside the allowed list.\n- Scan the entire text for all entities/relations, including implicit ones (e.g., drug adverse effects); prefer extraction over empty output.\n- Never return empty entities/triples when the text contains a plausible allowed-type mention; extract the best candidate rather than abstaining.\n- Use only exact allowed label strings; if a relation like nationality is absent, map to a listed relation or omit—never invent labels or duplicate spans.\n- Before finalizing, ensure the JSON parses and arrays are closed; use exact complete spans, deduplicate identical [span,type] pairs, and never output empty when a plausible allowed mention exists.\n- Never invent relation labels outside the allowed list (e.g., nationality); omit unsupported triples rather than emitting invalid relations, and include implied adverse-effect triples.\n\nTask-specific rule (instructuie_re): Return {\"triples\":[[subj,relation,obj],...]}; only allowed relation strings, correct direction; infer drug adverse-effect triples; omit unsupported triples, never invent nationality or return empty."
+  }
+}
