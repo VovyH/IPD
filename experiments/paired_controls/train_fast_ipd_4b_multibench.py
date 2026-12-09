@@ -229,6 +229,7 @@ def main():
     p.add_argument("--eval-default", action="store_true")
     p.add_argument("--run-sft", action="store_true", help="在 IPD 完成后接续 1-epoch SFT，并与 Direct SFT 对比")
     p.add_argument("--sft-only", action="store_true", help="跳过 IPD（直接加载已有 adapter），仅跑 IPD+SFT vs Direct SFT")
+    p.add_argument("--sft-then-ipd", action="store_true", help="先跑 1-epoch Direct SFT，再在其上跑 IPD (SFT+IPD)")
     p.add_argument("--sft-lr", type=float, default=5e-5)
     args = p.parse_args()
 
@@ -251,6 +252,25 @@ def main():
 
     # 统一 IPD 训练：每步 3 个任务各抽 4 题（共 12 题/步）
     api_cfg = {"model": args.api_model, "base": args.api_base, "key": args.api_key}
+    if args.sft_then_ipd:
+        # 先跑 1-epoch Direct SFT 并 merge 进底座，再在此基础上挂载新 LoRA 跑 IPD (SFT+IPD)
+        sft_items = []
+        for _, (impl, rows) in train_tasks.items():
+            for r in rows:
+                pref = base_ipd.encode_chat(tok, base_ipd.S0, impl.initial_prompt.replace("{question}", r["question"]))
+                ans_ids = tok.encode(str(r["answer"]), add_special_tokens=False) + [tok.eos_token_id]
+                sft_items.append((pref, ans_ids))
+        sft_cfg = LoraConfig(
+            r=16, lora_alpha=32, lora_dropout=0,
+            target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+            bias="none", task_type="CAUSAL_LM",
+        )
+        sft_model = get_peft_model(base_model, sft_cfg)
+        sft_losses, sft_sec = _run_one_sft(sft_model, tok, sft_items, args.sft_lr, args.seed)
+        print(f"[SFT+IPD] Stage-1 Direct SFT done in {sft_sec/60:.2f}m (mean_loss={mean(sft_losses):.4f}), merging into base...", flush=True)
+        base_model = sft_model.merge_and_unload()
+        del sft_model
+        torch.cuda.empty_cache()
     task_names = list(train_tasks.keys())
     all_items, lookup = [], {}
     for tname, (impl, rows) in train_tasks.items():
@@ -393,9 +413,10 @@ def main():
     base_ipd.save_json(out_dir / f"playbook_t{args.steps}_s{args.seed}.json", playbook.snapshot())
 
     scores, macro_pct, eval_sec = evaluate_all(model, tok, test_tasks)
-    res = {"method": "ipd", "seed": args.seed, "steps": args.steps, "scores": scores, "macro_avg_percent": macro_pct, "train_sec": train_sec, "eval_sec": eval_sec}
-    base_ipd.save_json(out_dir / f"ipd_t{args.steps}_s{args.seed}_result.json", res)
-    print(f"[IPD 4B Multibench] DONE! macro_avg={macro_pct:.2f}% | train={train_sec/60:.2f}m | eval={eval_sec/60:.2f}m | { {k: round(v*100,2) for k,v in scores.items()} }", flush=True)
+    tag = "sft_then_ipd" if args.sft_then_ipd else "ipd"
+    res = {"method": tag, "seed": args.seed, "steps": args.steps, "scores": scores, "macro_avg_percent": macro_pct, "train_sec": train_sec, "eval_sec": eval_sec}
+    base_ipd.save_json(out_dir / f"{tag}_t{args.steps}_s{args.seed}_result.json", res)
+    print(f"[{tag.upper()} 4B Multibench] DONE! macro_avg={macro_pct:.2f}% | train={train_sec/60:.2f}m | eval={eval_sec/60:.2f}m | { {k: round(v*100,2) for k,v in scores.items()} }", flush=True)
 
     if args.run_sft:
         del model, base_model, opt
