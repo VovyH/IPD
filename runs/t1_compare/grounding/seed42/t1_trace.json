@@ -1,0 +1,67 @@
+[
+  {
+    "step": 1,
+    "updated": true,
+    "T1": 0.027424308611898596,
+    "J_B_before": -4.892895221710205,
+    "J_B_after": -4.882623672485352,
+    "delta_J_B": 0.010271549224853516,
+    "grad_J_norm": 37.51216400312841,
+    "delta_norm": 0.01171834994404456,
+    "grad_norm_train": 19.7999324798584,
+    "verified_teacher_fixes": 1,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare/grounding/seed42/t1_states/step-001.pt"
+  },
+  {
+    "step": 4,
+    "updated": true,
+    "T1": 0.032740203574659565,
+    "J_B_before": -4.882623672485352,
+    "J_B_after": -4.914194107055664,
+    "delta_J_B": -0.0315704345703125,
+    "grad_J_norm": 37.75051994026366,
+    "delta_norm": 0.010529749916494673,
+    "grad_norm_train": 26.843244552612305,
+    "verified_teacher_fixes": 1,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare/grounding/seed42/t1_states/step-004.pt"
+  },
+  {
+    "step": 6,
+    "updated": true,
+    "T1": 0.03412553998324275,
+    "J_B_before": -4.914194107055664,
+    "J_B_after": -4.872546672821045,
+    "delta_J_B": 0.04164743423461914,
+    "grad_J_norm": 37.97502679485269,
+    "delta_norm": 0.008795333587954582,
+    "grad_norm_train": 60.158958435058594,
+    "verified_teacher_fixes": 1,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare/grounding/seed42/t1_states/step-006.pt"
+  },
+  {
+    "step": 7,
+    "updated": true,
+    "T1": 0.03834827365560589,
+    "J_B_before": -4.872546672821045,
+    "J_B_after": -4.897858142852783,
+    "delta_J_B": -0.02531147003173828,
+    "grad_J_norm": 37.085592749639545,
+    "delta_norm": 0.008249743212669603,
+    "grad_norm_train": 25.192659378051758,
+    "verified_teacher_fixes": 1,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare/grounding/seed42/t1_states/step-007.pt"
+  },
+  {
+    "step": 10,
+    "updated": true,
+    "T1": 0.04314883795269786,
+    "J_B_before": -4.897858142852783,
+    "J_B_after": -4.829165935516357,
+    "delta_J_B": 0.06869220733642578,
+    "grad_J_norm": 37.66966792246141,
+    "delta_norm": 0.008080892423715806,
+    "grad_norm_train": 38.28718566894531,
+    "verified_teacher_fixes": 1,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare/grounding/seed42/t1_states/step-010.pt"
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "domain": "crossner",
+  "seed": 42,
+  "K": 100,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "ai": 0.4951425885302413,
+    "conll2003": 0.6486153846153846
+  },
+  "domain_mean_percent": 57.18789865728129,
+  "timing": {
+    "prompt_evolution_sec": 206.32009984599426,
+    "distill_sec": 1514.5608675042167,
+    "end_to_end_train_sec": 1790.9830503487028,
+    "eval_sec": 98.86382444016635
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 2,
+        "text": "Use the narrowest allowed type for each mention (politician/politicalparty, writer, song/band/musicalartist, protein/enzyme) and extract every entity even from short snippets.",
+        "helpful": 99,
+        "harmful": 1
+      },
+      {
+        "id": 1,
+        "text": "Always output one valid JSON object with an entities array of [text,type] pairs; never truncate, omit brackets, or invent types.",
+        "helpful": 99,
+        "harmful": 1
+      },
+      {
+        "id": 4,
+        "text": "Do not classify bases/institutions as organisation when location fits; parties are politicalparty, authors writer, scientists scientist, performers musicalartist.",
+        "helpful": 69,
+        "harmful": 1
+      },
+      {
+        "id": 3,
+        "text": "Before emitting, rescan the full snippet for omitted named entities—events, awards, parties, people, songs, bases—and include each with its exact allowed type.",
+        "helpful": 69,
+        "harmful": 1
+      },
+      {
+        "id": 6,
+        "text": "Label countries as country, exact award titles as award, enzymes as enzyme not protein; skip bare dates/years and use misc for generic biomolecules.",
+        "helpful": 49,
+        "harmful": 1
+      },
+      {
+        "id": 5,
+        "text": "Always output complete valid JSON with closed braces/brackets even when the snippet is truncated or empty; include only entities visible in the snippet.",
+        "helpful": 49,
+        "harmful": 1
+      }
+    ],
+    "task_hints": {
+      "politics": "Extract every full election title/year, full party names, Congress/institutions as organisation, ethnic adjectives as misc; avoid fragments/duplicates; close JSON.",
+      "science": "Label product/material names chemicalcompound, degree-granting institutes university, agencies organisation; no invented entities; exact types; close JSON.",
+      "music": "Include full exact award titles without duplicated prefixes; deduplicate; label singers musicalartist; list all genres/bands; close JSON.",
+      "literature": "Use [text,type] arrays only; label poems poem, characters person, newspapers organisation; never merge 'See' into titles; close JSON."
+    },
+    "solved_counts": {
+      "politics": 2,
+      "science": 1,
+      "music": 2,
+      "literature": 2
+    },
+    "solved_pool": {
+      "politics": [
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: The People 's Party , led by Aznar , won the most parliamentary seats at the 1996 Spanish general ele",
+          "answer": "{\"entities\": [[\"People's Party\", \"politicalparty\"], [\"Aznar\", \"politician\"], [\"1996 Spanish general election\", \"election"
+        },
+        {
+          "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: Though Roosevelt won the backing of Treasury Secretary William Gibbs McAdoo and Governor Martin H. Gl",
+          "answer": "{\"entities\": [[\"William Gibbs McAdoo\", \"person\"], [\"Martin H. Glynn\", \"politician\"], [\"James W. Gerard\", \"politician\"]]}"
+        }
+      ],
+      "science": [
+        {
+          "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+          "answer": "```json\n{\"entities\": [[\"Earth\", \"astronomicalobject\"], [\"Venus\", \"astronomicalobject\"], [\"Jupiter\", \"astronomicalobject\""
+        }
+      ],
+      "music": [
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: In 1983 , the lineup of Verni , Skates , Ellsworth , and Gustafson",
+          "answer": "{\"entities\": [[\"Verni\", \"musicalartist\"], [\"Skates\", \"band\"], [\"Ellsworth\", \"musicalartist\"], [\"Gustafson\", \"musicalarti"
+        },
+        {
+          "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Today there are Celtic-influenced subgenres of virtually every type",
+          "answer": "{\"entities\": [[\"electronica\", \"musicgenre\"], [\"Celtic rock\", \"musicgenre\"], [\"Celtic metal\", \"musicgenre\"], [\"Celtic pun"
+        }
+      ],
+      "literature": [
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: The illustrated and audio adventure is titled Winnie-the-Pooh Meets the Queen , and has",
+          "answer": "{\"entities\": [[\"Winnie-the-Pooh Meets the Queen\", \"book\"], [\"Jim Broadbent\", \"person\"]]}"
+        },
+        {
+          "question": "Allowed entity types: award, book, country, event, literarygenre, location, magazine, misc, organisation, person, poem, writer Text: In 2012 , when the Nobel Prize Records were opened after 50 years , it was revealed tha",
+          "answer": "{\"entities\": [[\"Durrell\", \"writer\"], [\"John Steinbeck\", \"writer\"], [\"Robert Graves\", \"writer\"], [\"Jean Anouilh\", \"writer"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "politics": "You are a helpful assistant.\n\nGuidelines:\n- Use the narrowest allowed type for each mention (politician/politicalparty, writer, song/band/musicalartist, protein/enzyme) and extract every entity even from short snippets.\n- Always output one valid JSON object with an entities array of [text,type] pairs; never truncate, omit brackets, or invent types.\n- Do not classify bases/institutions as organisation when location fits; parties are politicalparty, authors writer, scientists scientist, performers musicalartist.\n- Before emitting, rescan the full snippet for omitted named entities—events, awards, parties, people, songs, bases—and include each with its exact allowed type.\n- Label countries as country, exact award titles as award, enzymes as enzyme not protein; skip bare dates/years and use misc for generic biomolecules.\n- Always output complete valid JSON with closed braces/brackets even when the snippet is truncated or empty; include only entities visible in the snippet.\n\nTask-specific rule (politics): Extract every full election title/year, full party names, Congress/institutions as organisation, ethnic adjectives as misc; avoid fragments/duplicates; close JSON.",
+      "science": "You are a helpful assistant.\n\nGuidelines:\n- Use the narrowest allowed type for each mention (politician/politicalparty, writer, song/band/musicalartist, protein/enzyme) and extract every entity even from short snippets.\n- Always output one valid JSON object with an entities array of [text,type] pairs; never truncate, omit brackets, or invent types.\n- Do not classify bases/institutions as organisation when location fits; parties are politicalparty, authors writer, scientists scientist, performers musicalartist.\n- Before emitting, rescan the full snippet for omitted named entities—events, awards, parties, people, songs, bases—and include each with its exact allowed type.\n- Label countries as country, exact award titles as award, enzymes as enzyme not protein; skip bare dates/years and use misc for generic biomolecules.\n- Always output complete valid JSON with closed braces/brackets even when the snippet is truncated or empty; include only entities visible in the snippet.\n\nTask-specific rule (science): Label product/material names chemicalcompound, degree-granting institutes university, agencies organisation; no invented entities; exact types; close JSON.",
+      "music": "You are a helpful assistant.\n\nGuidelines:\n- Use the narrowest allowed type for each mention (politician/politicalparty, writer, song/band/musicalartist, protein/enzyme) and extract every entity even from short snippets.\n- Always output one valid JSON object with an entities array of [text,type] pairs; never truncate, omit brackets, or invent types.\n- Do not classify bases/institutions as organisation when location fits; parties are politicalparty, authors writer, scientists scientist, performers musicalartist.\n- Before emitting, rescan the full snippet for omitted named entities—events, awards, parties, people, songs, bases—and include each with its exact allowed type.\n- Label countries as country, exact award titles as award, enzymes as enzyme not protein; skip bare dates/years and use misc for generic biomolecules.\n- Always output complete valid JSON with closed braces/brackets even when the snippet is truncated or empty; include only entities visible in the snippet.\n\nTask-specific rule (music): Include full exact award titles without duplicated prefixes; deduplicate; label singers musicalartist; list all genres/bands; close JSON.",
+      "literature": "You are a helpful assistant.\n\nGuidelines:\n- Use the narrowest allowed type for each mention (politician/politicalparty, writer, song/band/musicalartist, protein/enzyme) and extract every entity even from short snippets.\n- Always output one valid JSON object with an entities array of [text,type] pairs; never truncate, omit brackets, or invent types.\n- Do not classify bases/institutions as organisation when location fits; parties are politicalparty, authors writer, scientists scientist, performers musicalartist.\n- Before emitting, rescan the full snippet for omitted named entities—events, awards, parties, people, songs, bases—and include each with its exact allowed type.\n- Label countries as country, exact award titles as award, enzymes as enzyme not protein; skip bare dates/years and use misc for generic biomolecules.\n- Always output complete valid JSON with closed braces/brackets even when the snippet is truncated or empty; include only entities visible in the snippet.\n\nTask-specific rule (literature): Use [text,type] arrays only; label poems poem, characters person, newspapers organisation; never merge 'See' into titles; close JSON."
+    }
+  }
+}

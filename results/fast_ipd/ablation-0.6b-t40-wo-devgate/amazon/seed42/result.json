@@ -1,0 +1,121 @@
+{
+  "domain": "amazon",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.04,
+  "task_scores": {
+    "electronics": 0.752,
+    "pet": 0.686,
+    "sports": 0.738
+  },
+  "domain_mean_percent": 72.53333333333333,
+  "timing": {
+    "prompt_evolution_sec": 100.74328995868564,
+    "distill_sec": 82.31558196572587,
+    "end_to_end_train_sec": 187.34890550514683,
+    "eval_sec": 19.72451212676242
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 2,
+        "text": "For gaming products, emphasize user experience and satisfaction with performance.",
+        "helpful": 36,
+        "harmful": 4
+      },
+      {
+        "id": 1,
+        "text": "For beauty products, prioritize consistency and non-greasy feel in positive reviews.",
+        "helpful": 36,
+        "harmful": 4
+      },
+      {
+        "id": 4,
+        "text": "For gaming products, highlight performance and user satisfaction in gameplay.",
+        "helpful": 26,
+        "harmful": 4
+      },
+      {
+        "id": 3,
+        "text": "For beauty products, emphasize non-greasy texture and comfort in positive reviews.",
+        "helpful": 26,
+        "harmful": 4
+      },
+      {
+        "id": 11,
+        "text": "beauty: Highlight non-greasy texture and comfort in positive reviews.",
+        "helpful": 1,
+        "harmful": 0
+      },
+      {
+        "id": 12,
+        "text": "game: Emphasize performance and user satisfaction in gameplay feedback.",
+        "helpful": 1,
+        "harmful": 0
+      }
+    ],
+    "task_hints": {
+      "beauty": "Focus on non-greasy texture and comfort. Prioritize positive feedback on application.",
+      "game": "Highlight performance and user satisfaction. Prioritize positive feedback on gameplay.",
+      "baby": "Emphasize product condition and safety. Prioritize positive feedback on usability.",
+      "office": "Focus on durability and effectiveness. Prioritize positive feedback on practicality."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: Five Stars text: Very good powerful",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Way to thin ! text: These are a cute design but they are very thin, bent soon as I put them on. Didn’t even last an hour.",
+          "answer": "<answer>1</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: Five Stars text: As described",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Small, fast, and lightweight text: I prefer bigger heavier mice, but my wife has gotten the gaming bug and she's much more inclined to a smaller more agile tool, and this is it.  We haven't used any Roccat gear, s",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Booster text: This booster already comes mostly assembled. The only things to put together are the grey stands on the front and back feet and the latch to keep the tray up. Other than that, it's ready to go out of",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Five Stars text: Good buy.",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: Got FAST and got the kind I wanted... text: Is it more money than going to the P.O.?  Yes, but I can get the image I want and get it fast, so it's a win-win for me.  I don't go through a ton of stamps, so it's wor",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Great for organizers (and the traveling person.) text: Avoid becoming a comedian, and needing to tell jokes, just because your organizer looses its business cards.  And, avoid cutting the larger sheets down to org",
+          "answer": "<answer> 5 </answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- For gaming products, emphasize user experience and satisfaction with performance.\n- For beauty products, prioritize consistency and non-greasy feel in positive reviews.\n- For gaming products, highlight performance and user satisfaction in gameplay.\n- For beauty products, emphasize non-greasy texture and comfort in positive reviews.\n- beauty: Highlight non-greasy texture and comfort in positive reviews.\n- game: Emphasize performance and user satisfaction in gameplay feedback.\n\nTask-specific rule (beauty): Focus on non-greasy texture and comfort. Prioritize positive feedback on application.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- For gaming products, emphasize user experience and satisfaction with performance.\n- For beauty products, prioritize consistency and non-greasy feel in positive reviews.\n- For gaming products, highlight performance and user satisfaction in gameplay.\n- For beauty products, emphasize non-greasy texture and comfort in positive reviews.\n- beauty: Highlight non-greasy texture and comfort in positive reviews.\n- game: Emphasize performance and user satisfaction in gameplay feedback.\n\nTask-specific rule (game): Highlight performance and user satisfaction. Prioritize positive feedback on gameplay.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- For gaming products, emphasize user experience and satisfaction with performance.\n- For beauty products, prioritize consistency and non-greasy feel in positive reviews.\n- For gaming products, highlight performance and user satisfaction in gameplay.\n- For beauty products, emphasize non-greasy texture and comfort in positive reviews.\n- beauty: Highlight non-greasy texture and comfort in positive reviews.\n- game: Emphasize performance and user satisfaction in gameplay feedback.\n\nTask-specific rule (baby): Emphasize product condition and safety. Prioritize positive feedback on usability.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- For gaming products, emphasize user experience and satisfaction with performance.\n- For beauty products, prioritize consistency and non-greasy feel in positive reviews.\n- For gaming products, highlight performance and user satisfaction in gameplay.\n- For beauty products, emphasize non-greasy texture and comfort in positive reviews.\n- beauty: Highlight non-greasy texture and comfort in positive reviews.\n- game: Emphasize performance and user satisfaction in gameplay feedback.\n\nTask-specific rule (office): Focus on durability and effectiveness. Prioritize positive feedback on practicality."
+    }
+  }
+}

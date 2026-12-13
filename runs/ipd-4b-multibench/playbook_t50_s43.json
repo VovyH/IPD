@@ -1,0 +1,87 @@
+{
+  "rules": [
+    {
+      "id": 2,
+      "text": "Never invent relation arguments: both head and tail must be grounded verbatim in the text; pick the most specific intent label.",
+      "helpful": 29,
+      "harmful": 11
+    },
+    {
+      "id": 1,
+      "text": "Extract all eligible spans, not just salient ones; keep exact surface text and allowed label (nested award titles each count).",
+      "helpful": 29,
+      "harmful": 11
+    },
+    {
+      "id": 4,
+      "text": "For relations, require explicit textual evidence for the exact head-tail pair; do not infer from mere co-occurrence or nearby entities.",
+      "helpful": 22,
+      "harmful": 8
+    },
+    {
+      "id": 3,
+      "text": "For long lists or text, enumerate every allowed mention through the end; never truncate, and include both parent award and nested award spans.",
+      "helpful": 22,
+      "harmful": 8
+    },
+    {
+      "id": 6,
+      "text": "For relations, verify both arguments appear in the same supporting clause; output only the exact pair, not a co-occurring substitute.",
+      "helpful": 16,
+      "harmful": 4
+    },
+    {
+      "id": 5,
+      "text": "For nested awards, emit each distinct award title as its own span; never merge them into one combined award string.",
+      "helpful": 16,
+      "harmful": 4
+    }
+  ],
+  "task_hints": {
+    "crossner": "Enumerate every list item to the end as separate verbatim spans; classify countries=country, companies=organisation, generic terms=misc; valid JSON only.",
+    "banking77": "Disposable virtual card rejected/not working => virtual_card_not_working; only request/obtain => get_disposable_virtual_card; contactless only if explicit.",
+    "instructuie_re": "Output only JSON triples; exact head-tail must be explicitly supported in same clause; reject nearby co-occurring substitutes."
+  },
+  "solved_counts": {
+    "crossner": 2,
+    "banking77": 2,
+    "instructuie_re": 2
+  },
+  "solved_pool": {
+    "crossner": [
+      {
+        "question": "Allowed entity types: academicjournal, astronomicalobject, award, chemicalcompound, chemicalelement, country, discipline, enzyme, event, location, misc, organisation, person, protein, scientist, theory, university Text:",
+        "answer": "{\"entities\":[[\"Gustav Kirchhoff\",\"scientist\"],[\"Hermann von Helmholtz\",\"scientist\"],[\"Lord Kelvin\",\"scientist\"],[\"Marqui"
+      },
+      {
+        "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: It is generally estimated that over 3 million people marched in Rome , between one and two million in",
+        "answer": "{\"entities\":[[\"Berlin\",\"location\"],[\"Brussels\",\"location\"],[\"Damascus\",\"location\"],[\"Johannesburg\",\"location\"],[\"Ladson\""
+      }
+    ],
+    "banking77": [
+      {
+        "question": "What are your supported countries?",
+        "answer": "country_support"
+      },
+      {
+        "question": "What do I need to do to perform identity checks?",
+        "answer": "verify_my_identity"
+      }
+    ],
+    "instructuie_re": [
+      {
+        "question": "Allowed relation types: continent, performer, owned by, producer, replaces Text: Michaels former caporegime , Frank Pentangeli ( Michael V. Gazzo ) , is scheduled to testify against Michael at the hearing .",
+        "answer": "{\"triples\": [[\"Frank Pentangeli\", \"performer\", \"Michael V. Gazzo\"]]}"
+      },
+      {
+        "question": "Allowed relation types: contains administrative territorial entity, field of work, spouse, located on terrain feature, distributed by Text: The first video game to use the term \" high score \" was Midway 's \" Sea Wolf \" (",
+        "answer": "{\"triples\": [[\"Sea Wolf\", \"distributed by\", \"Midway\"]]}"
+      }
+    ]
+  },
+  "rendered_system_prompts": {
+    "crossner": "You are a helpful assistant.\n\nGuidelines:\n- Never invent relation arguments: both head and tail must be grounded verbatim in the text; pick the most specific intent label.\n- Extract all eligible spans, not just salient ones; keep exact surface text and allowed label (nested award titles each count).\n- For relations, require explicit textual evidence for the exact head-tail pair; do not infer from mere co-occurrence or nearby entities.\n- For long lists or text, enumerate every allowed mention through the end; never truncate, and include both parent award and nested award spans.\n- For relations, verify both arguments appear in the same supporting clause; output only the exact pair, not a co-occurring substitute.\n- For nested awards, emit each distinct award title as its own span; never merge them into one combined award string.\n\nTask-specific rule (crossner): Enumerate every list item to the end as separate verbatim spans; classify countries=country, companies=organisation, generic terms=misc; valid JSON only.",
+    "banking77": "You are a helpful assistant.\n\nGuidelines:\n- Never invent relation arguments: both head and tail must be grounded verbatim in the text; pick the most specific intent label.\n- Extract all eligible spans, not just salient ones; keep exact surface text and allowed label (nested award titles each count).\n- For relations, require explicit textual evidence for the exact head-tail pair; do not infer from mere co-occurrence or nearby entities.\n- For long lists or text, enumerate every allowed mention through the end; never truncate, and include both parent award and nested award spans.\n- For relations, verify both arguments appear in the same supporting clause; output only the exact pair, not a co-occurring substitute.\n- For nested awards, emit each distinct award title as its own span; never merge them into one combined award string.\n\nTask-specific rule (banking77): Disposable virtual card rejected/not working => virtual_card_not_working; only request/obtain => get_disposable_virtual_card; contactless only if explicit.",
+    "instructuie_re": "You are a helpful assistant.\n\nGuidelines:\n- Never invent relation arguments: both head and tail must be grounded verbatim in the text; pick the most specific intent label.\n- Extract all eligible spans, not just salient ones; keep exact surface text and allowed label (nested award titles each count).\n- For relations, require explicit textual evidence for the exact head-tail pair; do not infer from mere co-occurrence or nearby entities.\n- For long lists or text, enumerate every allowed mention through the end; never truncate, and include both parent award and nested award spans.\n- For relations, verify both arguments appear in the same supporting clause; output only the exact pair, not a co-occurring substitute.\n- For nested awards, emit each distinct award title as its own span; never merge them into one combined award string.\n\nTask-specific rule (instructuie_re): Output only JSON triples; exact head-tail must be explicitly supported in same clause; reject nearby co-occurring substitutes."
+  }
+}

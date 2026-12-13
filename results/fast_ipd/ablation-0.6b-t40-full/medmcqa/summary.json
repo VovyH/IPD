@@ -1,0 +1,122 @@
+{
+  "domain": "medmcqa",
+  "method": "ace_ipd",
+  "seeds": [
+    42
+  ],
+  "mean_percent": 32.08180112570357,
+  "std_percent": 0.0,
+  "mean_e2e_train_min": 3.6832771074802926,
+  "per_seed": [
+    {
+      "domain": "medmcqa",
+      "seed": 42,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.04,
+      "task_scores": {
+        "dental": 0.348,
+        "anatomy": 0.3717948717948718,
+        "surgery": 0.2899728997289973,
+        "pediatrics": 0.27350427350427353
+      },
+      "domain_mean_percent": 32.08180112570357,
+      "timing": {
+        "prompt_evolution_sec": 98.361368955113,
+        "distill_sec": 116.32986301416531,
+        "end_to_end_train_sec": 220.99662644881755,
+        "eval_sec": 28.825711620040238
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 5,
+            "text": "Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.",
+            "helpful": 28,
+            "harmful": 2
+          },
+          {
+            "id": 6,
+            "text": "Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.",
+            "helpful": 28,
+            "harmful": 2
+          },
+          {
+            "id": 9,
+            "text": "PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small follicles.",
+            "helpful": 9,
+            "harmful": 1
+          },
+          {
+            "id": 10,
+            "text": "Pericarditis pain is mediated by visceral and parietal layers, while fibrous pericardium is insensitive.",
+            "helpful": 9,
+            "harmful": 1
+          }
+        ],
+        "task_hints": {
+          "ob_gyn": "PCOD diagnosis via sonography includes enlarged ovaries and multiple small follicles; answer based on standard criteria.",
+          "medicine": "Pericarditis pain sensitivity: visceral and parietal layers are sensitive, fibrous pericardium is not.",
+          "pharmacology": "D-tubocurarine acts as a competitive, nondepolarizing neuromuscular blocker.",
+          "pathology": "Myxoma is the most common heart tumor; lipoma and rhabdomyoma are less common."
+        },
+        "solved_counts": {
+          "ob_gyn": 2,
+          "medicine": 2,
+          "pharmacology": 2,
+          "pathology": 2
+        },
+        "solved_pool": {
+          "ob_gyn": [
+            {
+              "question": "Suitable mode of delivery in a pregnant lady with Cervical carcinoma is : (A) Classical cesarean section (B) Lower segment cesarean section (C) Normal vaginal delivery (D) Forceps application",
+              "answer": "<answer> (A) Classical cesarean section </answer>"
+            },
+            {
+              "question": "M/c cause of APH is (A) Placenta pre (B) Abruptio placenta (C) Vasa pre (D) Placenta accreta",
+              "answer": "<answer> (B) Abruptio placenta </answer>"
+            }
+          ],
+          "medicine": [
+            {
+              "question": "A patient on amphotericin B develops hypokalemia of 2.3 meq/1. K+ supplementation required:(AIIMS November 2013, Nov 2012) (A) 40 mEq over 24 hours (B) 60 mEq over 24 hours (C) 80 mEq over 24 hours (D) 120-160 mEq over 2",
+              "answer": "<answer>D</answer>"
+            },
+            {
+              "question": "Which of the following is the most commonly used site for Deep Brain Stimulation to reduce frequency of Parkinsonism symptoms (A) Striatus (B) Globus Pallidus (C) Subthalamic Nucleus (D) Putamen",
+              "answer": "<answer>C</answer>"
+            }
+          ],
+          "pharmacology": [
+            {
+              "question": "All of the following antibacterial agents act by inhibiting cell wall synthesis, except : (A) Carbapenems (B) Monobactams (C) Cephalosporins (D) Nitrofurantoin",
+              "answer": "<answer>D) Nitrofurantoin</answer>"
+            },
+            {
+              "question": "Mosapride produces its gastrokinetic effects by acting as an agonist at which of the following receptor? (A) 5HT1 (B) 5HT2 (C) 5HT3 (D) 5HT4",
+              "answer": "<answer>D) 5HT4</answer>"
+            }
+          ],
+          "pathology": [
+            {
+              "question": "Which of the following is the most common tumours of hea? (A) Myxoma (B) Lipoma (C) Rhabdomyoma (D) None of the above",
+              "answer": "<answer> (A) Myxoma </answer>"
+            },
+            {
+              "question": "Endogenous wear and tear pigment is (A) Melanin (B) Haemosiderin (C) Bilirubin (D) Lipofuscin",
+              "answer": "<answer> (D) Lipofuscin </answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.\n- Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.\n- PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small follicles.\n- Pericarditis pain is mediated by visceral and parietal layers, while fibrous pericardium is insensitive.\n\nTask-specific rule (ob_gyn): PCOD diagnosis via sonography includes enlarged ovaries and multiple small follicles; answer based on standard criteria.",
+          "medicine": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.\n- Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.\n- PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small follicles.\n- Pericarditis pain is mediated by visceral and parietal layers, while fibrous pericardium is insensitive.\n\nTask-specific rule (medicine): Pericarditis pain sensitivity: visceral and parietal layers are sensitive, fibrous pericardium is not.",
+          "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.\n- Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.\n- PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small follicles.\n- Pericarditis pain is mediated by visceral and parietal layers, while fibrous pericardium is insensitive.\n\nTask-specific rule (pharmacology): D-tubocurarine acts as a competitive, nondepolarizing neuromuscular blocker.",
+          "pathology": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation timing follows the standard 28-day cycle with ovulation around day 14, adjusting for cycle length variations.\n- Fibrous pericardium is insensitive to pain, while visceral and parietal layers are sensitive to pain.\n- PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small follicles.\n- Pericarditis pain is mediated by visceral and parietal layers, while fibrous pericardium is insensitive.\n\nTask-specific rule (pathology): Myxoma is the most common heart tumor; lipoma and rhabdomyoma are less common."
+        }
+      }
+    }
+  ]
+}

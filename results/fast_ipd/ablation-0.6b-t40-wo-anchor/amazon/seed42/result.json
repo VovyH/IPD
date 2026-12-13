@@ -1,0 +1,109 @@
+{
+  "domain": "amazon",
+  "seed": 42,
+  "K": 40,
+  "method": "ace_ipd",
+  "lr": 5e-06,
+  "lambda_rkl": 0.25,
+  "beta_anchor": 0.0,
+  "task_scores": {
+    "electronics": 0.742,
+    "pet": 0.68,
+    "sports": 0.728
+  },
+  "domain_mean_percent": 71.66666666666667,
+  "timing": {
+    "prompt_evolution_sec": 101.768408480566,
+    "distill_sec": 82.14061865163967,
+    "end_to_end_train_sec": 187.91519945813343,
+    "eval_sec": 19.842708174604923
+  },
+  "final_playbook": {
+    "rules": [
+      {
+        "id": 1,
+        "text": "Reward positive sentiment with higher scores for clear, specific praise.",
+        "helpful": 26,
+        "harmful": 4
+      },
+      {
+        "id": 2,
+        "text": "Penalize negative sentiment with lower scores for vague, general complaints.",
+        "helpful": 26,
+        "harmful": 4
+      },
+      {
+        "id": 7,
+        "text": "1-2: Reward specific praise about product performance and user satisfaction in beauty reviews.",
+        "helpful": 3,
+        "harmful": 2
+      },
+      {
+        "id": 8,
+        "text": "1-2: Penalize vague complaints about product performance and user satisfaction in beauty reviews.",
+        "helpful": 3,
+        "harmful": 2
+      }
+    ],
+    "task_hints": {
+      "beauty": "Focus on product performance and user satisfaction in skincare reviews.",
+      "game": "Highlight gameplay experience and personal preference in gaming reviews.",
+      "baby": "Prioritize product functionality and safety in baby product reviews.",
+      "office": "Emphasize usability and reliability in office supply reviews."
+    },
+    "solved_counts": {
+      "beauty": 2,
+      "game": 2,
+      "baby": 2,
+      "office": 2
+    },
+    "solved_pool": {
+      "beauty": [
+        {
+          "question": "title: Five Stars text: Very good powerful",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Way to thin ! text: These are a cute design but they are very thin, bent soon as I put them on. Didn’t even last an hour.",
+          "answer": "<answer>1</answer>"
+        }
+      ],
+      "game": [
+        {
+          "question": "title: Five Stars text: As described",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Small, fast, and lightweight text: I prefer bigger heavier mice, but my wife has gotten the gaming bug and she's much more inclined to a smaller more agile tool, and this is it.  We haven't used any Roccat gear, s",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "baby": [
+        {
+          "question": "title: Booster text: This booster already comes mostly assembled. The only things to put together are the grey stands on the front and back feet and the latch to keep the tray up. Other than that, it's ready to go out of",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Five Stars text: Good buy.",
+          "answer": "<answer>5</answer>"
+        }
+      ],
+      "office": [
+        {
+          "question": "title: Got FAST and got the kind I wanted... text: Is it more money than going to the P.O.?  Yes, but I can get the image I want and get it fast, so it's a win-win for me.  I don't go through a ton of stamps, so it's wor",
+          "answer": "<answer>5</answer>"
+        },
+        {
+          "question": "title: Great for organizers (and the traveling person.) text: Avoid becoming a comedian, and needing to tell jokes, just because your organizer looses its business cards.  And, avoid cutting the larger sheets down to org",
+          "answer": "<answer> 5 </answer>"
+        }
+      ]
+    },
+    "rendered_system_prompts": {
+      "beauty": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n- 1-2: Reward specific praise about product performance and user satisfaction in beauty reviews.\n- 1-2: Penalize vague complaints about product performance and user satisfaction in beauty reviews.\n\nTask-specific rule (beauty): Focus on product performance and user satisfaction in skincare reviews.",
+      "game": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n- 1-2: Reward specific praise about product performance and user satisfaction in beauty reviews.\n- 1-2: Penalize vague complaints about product performance and user satisfaction in beauty reviews.\n\nTask-specific rule (game): Highlight gameplay experience and personal preference in gaming reviews.",
+      "baby": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n- 1-2: Reward specific praise about product performance and user satisfaction in beauty reviews.\n- 1-2: Penalize vague complaints about product performance and user satisfaction in beauty reviews.\n\nTask-specific rule (baby): Prioritize product functionality and safety in baby product reviews.",
+      "office": "You are a helpful assistant.\n\nGuidelines:\n- Reward positive sentiment with higher scores for clear, specific praise.\n- Penalize negative sentiment with lower scores for vague, general complaints.\n- 1-2: Reward specific praise about product performance and user satisfaction in beauty reviews.\n- 1-2: Penalize vague complaints about product performance and user satisfaction in beauty reviews.\n\nTask-specific rule (office): Emphasize usability and reliability in office supply reviews."
+    }
+  }
+}

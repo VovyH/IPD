@@ -1,0 +1,122 @@
+[
+  {
+    "step": 1,
+    "updated": true,
+    "T1": -0.10620949309304706,
+    "J_B_before": -8.323929786682129,
+    "J_B_after": -8.381836891174316,
+    "delta_J_B": -0.0579071044921875,
+    "grad_J_norm": 144.71777750511,
+    "delta_norm": 0.011720650162366786,
+    "grad_norm_train": 2.2102267742156982,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-001.pt"
+  },
+  {
+    "step": 2,
+    "updated": true,
+    "T1": 0.005773300629754452,
+    "J_B_before": -8.381836891174316,
+    "J_B_after": -8.302506446838379,
+    "delta_J_B": 0.0793304443359375,
+    "grad_J_norm": 144.03902986702528,
+    "delta_norm": 0.010394589304966239,
+    "grad_norm_train": 1.36527681350708,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-002.pt"
+  },
+  {
+    "step": 3,
+    "updated": true,
+    "T1": -0.037101567765903454,
+    "J_B_before": -8.302506446838379,
+    "J_B_after": -8.333102226257324,
+    "delta_J_B": -0.030595779418945312,
+    "grad_J_norm": 147.63730980778254,
+    "delta_norm": 0.009225913088120236,
+    "grad_norm_train": 2.023547410964966,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-003.pt"
+  },
+  {
+    "step": 4,
+    "updated": true,
+    "T1": 0.006259616260250844,
+    "J_B_before": -8.333102226257324,
+    "J_B_after": -8.264601707458496,
+    "delta_J_B": 0.06850051879882812,
+    "grad_J_norm": 144.8033092362203,
+    "delta_norm": 0.008463788266662437,
+    "grad_norm_train": 1.8777393102645874,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-004.pt"
+  },
+  {
+    "step": 5,
+    "updated": true,
+    "T1": 0.0071291773352673005,
+    "J_B_before": -8.264601707458496,
+    "J_B_after": -8.34595775604248,
+    "delta_J_B": -0.08135604858398438,
+    "grad_J_norm": 145.59970299891512,
+    "delta_norm": 0.008000352065849606,
+    "grad_norm_train": 1.0395854711532593,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-005.pt"
+  },
+  {
+    "step": 6,
+    "updated": true,
+    "T1": -0.02098549196004651,
+    "J_B_before": -8.34595775604248,
+    "J_B_after": -8.330187797546387,
+    "delta_J_B": 0.01576995849609375,
+    "grad_J_norm": 145.33949746335622,
+    "delta_norm": 0.00836182373722551,
+    "grad_norm_train": 2.0834009647369385,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-006.pt"
+  },
+  {
+    "step": 7,
+    "updated": true,
+    "T1": -0.037517321964150696,
+    "J_B_before": -8.330187797546387,
+    "J_B_after": -8.356961250305176,
+    "delta_J_B": -0.026773452758789062,
+    "grad_J_norm": 144.87499960834376,
+    "delta_norm": 0.008217380417824187,
+    "grad_norm_train": 1.477471947669983,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-007.pt"
+  },
+  {
+    "step": 8,
+    "updated": true,
+    "T1": -0.03173061847852665,
+    "J_B_before": -8.356961250305176,
+    "J_B_after": -8.41867733001709,
+    "delta_J_B": -0.06171607971191406,
+    "grad_J_norm": 144.74504097538147,
+    "delta_norm": 0.00837517853938438,
+    "grad_norm_train": 1.6330738067626953,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-008.pt"
+  },
+  {
+    "step": 9,
+    "updated": true,
+    "T1": -0.04413446229728635,
+    "J_B_before": -8.41867733001709,
+    "J_B_after": -8.376509666442871,
+    "delta_J_B": 0.04216766357421875,
+    "grad_J_norm": 147.18548236426173,
+    "delta_norm": 0.009021854573791987,
+    "grad_norm_train": 2.3574378490448,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-009.pt"
+  },
+  {
+    "step": 10,
+    "updated": true,
+    "T1": -0.051809510277767146,
+    "J_B_before": -8.376509666442871,
+    "J_B_after": -8.339259147644043,
+    "delta_J_B": 0.037250518798828125,
+    "grad_J_norm": 146.5728969032355,
+    "delta_norm": 0.008236001066365253,
+    "grad_norm_train": 1.4409818649291992,
+    "state_file": "/data/wuyuhang/projects/project-2/IPD/runs/t1_compare_grpo/grpo/bigbench/seed42/t1_states/step-010.pt"
+  }
+]

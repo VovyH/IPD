@@ -1,0 +1,15 @@
+{
+  "method": "sft_then_ipd",
+  "seed": 43,
+  "steps": 50,
+  "scores": {
+    "crossner": 0.6240886868955262,
+    "crossner_ai": 0.6070985356167784,
+    "crossner_conll2003": 0.6410788381742739,
+    "banking77": 0.772,
+    "instructuie_re": 0.3125
+  },
+  "macro_avg_percent": 56.95295622985087,
+  "train_sec": 615.0971959689632,
+  "eval_sec": 206.70195611473173
+}

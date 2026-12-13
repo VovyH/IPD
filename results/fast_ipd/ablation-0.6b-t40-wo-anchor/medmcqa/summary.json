@@ -1,0 +1,134 @@
+{
+  "domain": "medmcqa",
+  "method": "ace_ipd",
+  "seeds": [
+    42
+  ],
+  "mean_percent": 31.72220137585991,
+  "std_percent": 0.0,
+  "mean_e2e_train_min": 3.240724502247758,
+  "per_seed": [
+    {
+      "domain": "medmcqa",
+      "seed": 42,
+      "K": 40,
+      "method": "ace_ipd",
+      "lr": 5e-06,
+      "lambda_rkl": 0.25,
+      "beta_anchor": 0.0,
+      "task_scores": {
+        "dental": 0.348,
+        "anatomy": 0.358974358974359,
+        "surgery": 0.2926829268292683,
+        "pediatrics": 0.2692307692307692
+      },
+      "domain_mean_percent": 31.72220137585991,
+      "timing": {
+        "prompt_evolution_sec": 76.03086889116094,
+        "distill_sec": 113.06898301420733,
+        "end_to_end_train_sec": 194.4434701348655,
+        "eval_sec": 27.07669119304046
+      },
+      "final_playbook": {
+        "rules": [
+          {
+            "id": 3,
+            "text": "Ovulation timing varies with cycle length; standard 28-day cycle places ovulation around day 14.",
+            "helpful": 30,
+            "harmful": 0
+          },
+          {
+            "id": 4,
+            "text": "Fibrous pericardium is insensitive to pain; visceral and parietal layers are sensitive.",
+            "helpful": 30,
+            "harmful": 0
+          },
+          {
+            "id": 5,
+            "text": "Ovulation timing in PCOD is diagnosed via sonographic criteria including enlarged ovaries and multiple small cysts.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 6,
+            "text": "Pericarditis pain sensitivity involves the visceral and parietal layers, not the fibrous pericardium.",
+            "helpful": 20,
+            "harmful": 0
+          },
+          {
+            "id": 7,
+            "text": "PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small cysts.",
+            "helpful": 10,
+            "harmful": 0
+          },
+          {
+            "id": 8,
+            "text": "Pericarditis pain is sensed by visceral and parietal layers, not the fibrous pericardium.",
+            "helpful": 10,
+            "harmful": 0
+          }
+        ],
+        "task_hints": {
+          "ob_gyn": "PCOD diagnosis: enlarged ovaries, multiple small cysts; answer based on standard criteria.",
+          "medicine": "Pericarditis pain: visceral and parietal layers are sensitive; fibrous pericardium is not.",
+          "pharmacology": "D-tubocurarine is a competitive, nondepolarizing neuromuscular blocker.",
+          "pathology": "Myxoma is the most common heart tumor; lipoma and rhabdomyoma are less common."
+        },
+        "solved_counts": {
+          "ob_gyn": 2,
+          "medicine": 2,
+          "pharmacology": 2,
+          "pathology": 2
+        },
+        "solved_pool": {
+          "ob_gyn": [
+            {
+              "question": "Normal size but non functioning uterus is usually associated with: (A) Stenosis of the external os (B) Uterine synechiae (C) Partial agenesis of the vagina (D) Complete absence of vagina",
+              "answer": "<answer> (B) Uterine synechiae </answer>"
+            },
+            {
+              "question": "M/c cause of APH is (A) Placenta pre (B) Abruptio placenta (C) Vasa pre (D) Placenta accreta",
+              "answer": "<answer> (B) Abruptio placenta </answer>"
+            }
+          ],
+          "medicine": [
+            {
+              "question": "A patient on amphotericin B develops hypokalemia of 2.3 meq/1. K+ supplementation required:(AIIMS November 2013, Nov 2012) (A) 40 mEq over 24 hours (B) 60 mEq over 24 hours (C) 80 mEq over 24 hours (D) 120-160 mEq over 2",
+              "answer": "<answer>D</answer>"
+            },
+            {
+              "question": "Which of the following is the most commonly used site for Deep Brain Stimulation to reduce frequency of Parkinsonism symptoms (A) Striatus (B) Globus Pallidus (C) Subthalamic Nucleus (D) Putamen",
+              "answer": "<answer>C</answer>"
+            }
+          ],
+          "pharmacology": [
+            {
+              "question": "All of the following antibacterial agents act by inhibiting cell wall synthesis, except : (A) Carbapenems (B) Monobactams (C) Cephalosporins (D) Nitrofurantoin",
+              "answer": "<answer>D</answer>"
+            },
+            {
+              "question": "Mosapride produces its gastrokinetic effects by acting as an agonist at which of the following receptor? (A) 5HT1 (B) 5HT2 (C) 5HT3 (D) 5HT4",
+              "answer": "<answer>D) 5HT4</answer>"
+            }
+          ],
+          "pathology": [
+            {
+              "question": "Which of the following is the most common tumours of hea? (A) Myxoma (B) Lipoma (C) Rhabdomyoma (D) None of the above",
+              "answer": "<answer> (A) Myxoma </answer>"
+            },
+            {
+              "question": "Endogenous wear and tear pigment is (A) Melanin (B) Haemosiderin (C) Bilirubin (D) Lipofuscin",
+              "answer": "<answer> (D) Lipofuscin </answer>"
+            }
+          ]
+        },
+        "rendered_system_prompts": {
+          "ob_gyn": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation timing varies with cycle length; standard 28-day cycle places ovulation around day 14.\n- Fibrous pericardium is insensitive to pain; visceral and parietal layers are sensitive.\n- Ovulation timing in PCOD is diagnosed via sonographic criteria including enlarged ovaries and multiple small cysts.\n- Pericarditis pain sensitivity involves the visceral and parietal layers, not the fibrous pericardium.\n- PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small cysts.\n- Pericarditis pain is sensed by visceral and parietal layers, not the fibrous pericardium.\n\nTask-specific rule (ob_gyn): PCOD diagnosis: enlarged ovaries, multiple small cysts; answer based on standard criteria.",
+          "medicine": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation timing varies with cycle length; standard 28-day cycle places ovulation around day 14.\n- Fibrous pericardium is insensitive to pain; visceral and parietal layers are sensitive.\n- Ovulation timing in PCOD is diagnosed via sonographic criteria including enlarged ovaries and multiple small cysts.\n- Pericarditis pain sensitivity involves the visceral and parietal layers, not the fibrous pericardium.\n- PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small cysts.\n- Pericarditis pain is sensed by visceral and parietal layers, not the fibrous pericardium.\n\nTask-specific rule (medicine): Pericarditis pain: visceral and parietal layers are sensitive; fibrous pericardium is not.",
+          "pharmacology": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation timing varies with cycle length; standard 28-day cycle places ovulation around day 14.\n- Fibrous pericardium is insensitive to pain; visceral and parietal layers are sensitive.\n- Ovulation timing in PCOD is diagnosed via sonographic criteria including enlarged ovaries and multiple small cysts.\n- Pericarditis pain sensitivity involves the visceral and parietal layers, not the fibrous pericardium.\n- PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small cysts.\n- Pericarditis pain is sensed by visceral and parietal layers, not the fibrous pericardium.\n\nTask-specific rule (pharmacology): D-tubocurarine is a competitive, nondepolarizing neuromuscular blocker.",
+          "pathology": "You are a helpful assistant.\n\nGuidelines:\n- Ovulation timing varies with cycle length; standard 28-day cycle places ovulation around day 14.\n- Fibrous pericardium is insensitive to pain; visceral and parietal layers are sensitive.\n- Ovulation timing in PCOD is diagnosed via sonographic criteria including enlarged ovaries and multiple small cysts.\n- Pericarditis pain sensitivity involves the visceral and parietal layers, not the fibrous pericardium.\n- PCOD diagnosis requires sonographic criteria like enlarged ovaries and multiple small cysts.\n- Pericarditis pain is sensed by visceral and parietal layers, not the fibrous pericardium.\n\nTask-specific rule (pathology): Myxoma is the most common heart tumor; lipoma and rhabdomyoma are less common."
+        }
+      }
+    }
+  ]
+}

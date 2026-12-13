@@ -1,0 +1,13 @@
+{
+  "method": "default",
+  "seed": 42,
+  "scores": {
+    "crossner": 0.4420748310784859,
+    "crossner_ai": 0.28770463253221873,
+    "crossner_conll2003": 0.5964450296247531,
+    "banking77": 0.69,
+    "instructuie_re": 0.13026052104208416
+  },
+  "macro_avg_percent": 42.07784507068567,
+  "eval_sec": 218.67588420491666
+}

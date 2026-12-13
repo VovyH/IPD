@@ -1,0 +1,91 @@
+{
+  "rules": [
+    {
+      "id": 2,
+      "text": "Return only the exact requested JSON schema; copy spans verbatim and never invent, truncate, merge, or omit labeled items.",
+      "helpful": 39,
+      "harmful": 11
+    },
+    {
+      "id": 1,
+      "text": "Before answering, parse the full instruction and allowed labels; extract/classify based on semantic content, not surface keywords.",
+      "helpful": 39,
+      "harmful": 11
+    },
+    {
+      "id": 4,
+      "text": "For banking intent, classify by the user's underlying problem, not the requested action; expiring card maps to card_about_to_expire.",
+      "helpful": 31,
+      "harmful": 9
+    },
+    {
+      "id": 3,
+      "text": "Enumerate every explicit entity/relation, including long spans, repeated mentions, and less salient links; never return empty when an allowed relation is stated.",
+      "helpful": 31,
+      "harmful": 9
+    },
+    {
+      "id": 6,
+      "text": "Relation extraction: output every explicitly stated allowed triple, especially 'location contains' and multiple pairs; never return empty when a relation exists.",
+      "helpful": 23,
+      "harmful": 7
+    },
+    {
+      "id": 5,
+      "text": "CrossNER: include every allowed mention verbatim, even long award/election spans, partial surnames like 'Cox', repeated names, and possessives; never omit or trim tokens.",
+      "helpful": 23,
+      "harmful": 7
+    }
+  ],
+  "task_hints": {
+    "crossner": "JSON only: {\"entities\":[[span,type],...]}; include all exact mentions, long award/election spans, partial surnames like Cox, repeats, and politicians/songs.",
+    "banking77": "Output one exact intent label; if a current card is about to expire, choose card_about_to_expire even when asking to order/replace/get spare.",
+    "instructuie_re": "Output only {\"triples\":[[head,relation,tail],...]}; emit every explicit allowed triple, especially every location contains item in enumerations; never empty if stated."
+  },
+  "solved_counts": {
+    "crossner": 2,
+    "banking77": 3,
+    "instructuie_re": 2
+  },
+  "solved_pool": {
+    "crossner": [
+      {
+        "question": "Allowed entity types: country, election, event, location, misc, organisation, person, politicalparty, politician Text: On 12 April 2019 a new Eurosceptic party , the Brexit Party was officially launched by former UK Inde",
+        "answer": "{\"entities\":[[\"Brexit Party\",\"politicalparty\"],[\"UK Independence Party\",\"politicalparty\"],[\"Nigel Farage\",\"politician\"]]"
+      },
+      {
+        "question": "Allowed entity types: album, award, band, country, event, location, misc, musicalartist, musicalinstrument, musicgenre, organisation, person, song Text: Examples of such professional groups include Straight No Chaser , P",
+        "answer": "{\"entities\":[[\"Straight No Chaser\",\"band\"],[\"Pentatonix\",\"band\"],[\"The House Jacks\",\"band\"],[\"Rockapella\",\"band\"],[\"Mosa"
+      }
+    ],
+    "banking77": [
+      {
+        "question": "Is there a limit on making disposable cards?",
+        "answer": "disposable_card_limits"
+      },
+      {
+        "question": "How can I get my card out of the ATM?",
+        "answer": "card_swallowed"
+      },
+      {
+        "question": "Are there specific ATM's that I can draw money from?",
+        "answer": "atm_support"
+      }
+    ],
+    "instructuie_re": [
+      {
+        "question": "Allowed relation types: occupation, creator, residence, twinned administrative body, sports discipline competed in Text: Daniel Hůlka ( born 1 June 1968 ) is a Czech actor and baritone who is known for his performances i",
+        "answer": "{\"triples\": [[ \"Daniel Hůlka\", \"occupation\", \"actor\" ], [ \"Daniel Hůlka\", \"occupation\", \"baritone\" ]]}"
+      },
+      {
+        "question": "Allowed relation types: residence, twinned administrative body, cast member, league, located on astronomical body Text: De Roy is a lunar impact crater that is located on the far side of the Moon , just behind the southw",
+        "answer": "{\"triples\": [[\"De Roy\", \"located on astronomical body\", \"Moon\"]]}"
+      }
+    ]
+  },
+  "rendered_system_prompts": {
+    "crossner": "You are a helpful assistant.\n\nGuidelines:\n- Return only the exact requested JSON schema; copy spans verbatim and never invent, truncate, merge, or omit labeled items.\n- Before answering, parse the full instruction and allowed labels; extract/classify based on semantic content, not surface keywords.\n- For banking intent, classify by the user's underlying problem, not the requested action; expiring card maps to card_about_to_expire.\n- Enumerate every explicit entity/relation, including long spans, repeated mentions, and less salient links; never return empty when an allowed relation is stated.\n- Relation extraction: output every explicitly stated allowed triple, especially 'location contains' and multiple pairs; never return empty when a relation exists.\n- CrossNER: include every allowed mention verbatim, even long award/election spans, partial surnames like 'Cox', repeated names, and possessives; never omit or trim tokens.\n\nTask-specific rule (crossner): JSON only: {\"entities\":[[span,type],...]}; include all exact mentions, long award/election spans, partial surnames like Cox, repeats, and politicians/songs.",
+    "banking77": "You are a helpful assistant.\n\nGuidelines:\n- Return only the exact requested JSON schema; copy spans verbatim and never invent, truncate, merge, or omit labeled items.\n- Before answering, parse the full instruction and allowed labels; extract/classify based on semantic content, not surface keywords.\n- For banking intent, classify by the user's underlying problem, not the requested action; expiring card maps to card_about_to_expire.\n- Enumerate every explicit entity/relation, including long spans, repeated mentions, and less salient links; never return empty when an allowed relation is stated.\n- Relation extraction: output every explicitly stated allowed triple, especially 'location contains' and multiple pairs; never return empty when a relation exists.\n- CrossNER: include every allowed mention verbatim, even long award/election spans, partial surnames like 'Cox', repeated names, and possessives; never omit or trim tokens.\n\nTask-specific rule (banking77): Output one exact intent label; if a current card is about to expire, choose card_about_to_expire even when asking to order/replace/get spare.",
+    "instructuie_re": "You are a helpful assistant.\n\nGuidelines:\n- Return only the exact requested JSON schema; copy spans verbatim and never invent, truncate, merge, or omit labeled items.\n- Before answering, parse the full instruction and allowed labels; extract/classify based on semantic content, not surface keywords.\n- For banking intent, classify by the user's underlying problem, not the requested action; expiring card maps to card_about_to_expire.\n- Enumerate every explicit entity/relation, including long spans, repeated mentions, and less salient links; never return empty when an allowed relation is stated.\n- Relation extraction: output every explicitly stated allowed triple, especially 'location contains' and multiple pairs; never return empty when a relation exists.\n- CrossNER: include every allowed mention verbatim, even long award/election spans, partial surnames like 'Cox', repeated names, and possessives; never omit or trim tokens.\n\nTask-specific rule (instructuie_re): Output only {\"triples\":[[head,relation,tail],...]}; emit every explicit allowed triple, especially every location contains item in enumerations; never empty if stated."
+  }
+}
