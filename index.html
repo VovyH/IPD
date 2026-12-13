@@ -7,7 +7,7 @@
   <meta name="description" content="Iterative-Prompt Distillation (IPD): an input-side online learning framework that turns evolving textual guidance into lightweight LoRA updates with zero inference overhead." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #fafbfc;
@@ -20,10 +20,9 @@
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --accent-border: #bfdbfe;
-      --teal: #0f766e;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.09), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
-      --radius: 14px;
+      --shadow-md: 0 12px 32px -12px rgba(15, 23, 42, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
@@ -32,25 +31,29 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Top Navigation */
+    /* Bilingual visibility */
+    body[data-lang="en"] .lang-zh { display: none !important; }
+    body[data-lang="zh"] .lang-en { display: none !important; }
+
+    /* Sticky Top Nav */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 251, 252, 0.88);
+      background: rgba(250, 251, 252, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1080px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 11px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -75,9 +78,14 @@
       border-radius: 6px;
       letter-spacing: 0.03em;
     }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
     .nav-links a {
@@ -89,14 +97,39 @@
     }
     .nav-links a:hover { color: var(--accent); }
 
-    /* Containers & Sections */
+    /* Language Toggle Pill */
+    .lang-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Layout */
     .container {
-      max-width: 1020px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 0 24px;
     }
     section {
-      padding: 46px 0;
+      padding: 48px 0;
       border-bottom: 1px solid var(--border);
     }
     section:last-of-type { border-bottom: none; }
@@ -105,7 +138,7 @@
     .hero {
       padding: 58px 0 42px;
       text-align: center;
-      background: radial-gradient(900px 340px at 50% -60px, #dbeafe 0%, rgba(250, 251, 252, 0) 70%);
+      background: radial-gradient(920px 360px at 50% -70px, #dbeafe 0%, rgba(250, 251, 252, 0) 72%);
     }
     .venue-pill {
       display: inline-flex;
@@ -121,17 +154,17 @@
       margin-bottom: 18px;
     }
     h1.paper-title {
-      font-family: "Newsreader", Georgia, serif;
+      font-family: "Newsreader", Georgia, "PingFang SC", serif;
       font-size: clamp(2rem, 4.2vw, 3.05rem);
       font-weight: 600;
-      line-height: 1.15;
+      line-height: 1.18;
       letter-spacing: -0.02em;
       margin: 0 auto 20px;
-      max-width: 900px;
+      max-width: 880px;
       color: var(--ink);
     }
     .authors {
-      font-size: 15.5px;
+      font-size: 15.2px;
       font-weight: 500;
       color: var(--ink);
       line-height: 1.85;
@@ -145,7 +178,7 @@
       margin-left: 1px;
     }
     .affiliations {
-      font-size: 13.8px;
+      font-size: 13.6px;
       color: var(--muted);
       line-height: 1.7;
       margin: 0 auto 26px;
@@ -156,7 +189,7 @@
       margin-right: 2px;
     }
 
-    /* Action Buttons */
+    /* Buttons */
     .btn-row {
       display: flex;
       justify-content: center;
@@ -195,13 +228,12 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-top: 8px;
     }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 16px;
+      padding: 18px 14px;
       box-shadow: var(--shadow-sm);
       text-align: center;
     }
@@ -213,10 +245,10 @@
       line-height: 1.2;
     }
     .kpi-label {
-      font-size: 13px;
+      font-size: 13.2px;
       font-weight: 600;
       color: var(--ink);
-      margin-top: 4px;
+      margin-top: 5px;
     }
     .kpi-sub {
       font-size: 12px;
@@ -234,23 +266,17 @@
       margin-bottom: 6px;
     }
     h2 {
-      font-family: "Newsreader", Georgia, serif;
+      font-family: "Newsreader", Georgia, "PingFang SC", serif;
       font-size: 1.95rem;
       font-weight: 600;
       letter-spacing: -0.02em;
       margin: 0 0 14px;
       color: var(--ink);
     }
-    h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 26px 0 10px;
-      color: var(--ink);
-    }
     p.lead {
       color: var(--muted);
-      font-size: 15.8px;
-      margin: 0 0 20px;
+      font-size: 15.6px;
+      margin: 0 0 22px;
     }
     .abstract-box {
       background: var(--surface);
@@ -259,7 +285,7 @@
       border-radius: var(--radius);
       padding: 24px 28px;
       box-shadow: var(--shadow-sm);
-      font-size: 15.5px;
+      font-size: 15.4px;
       color: #1e293b;
       text-align: justify;
     }
@@ -271,7 +297,7 @@
       border-radius: var(--radius);
       padding: 18px 20px 14px;
       box-shadow: var(--shadow-md);
-      margin: 20px 0;
+      margin: 22px 0;
       transition: border-color 0.15s ease;
     }
     .paper-card:hover { border-color: var(--accent-border); }
@@ -289,15 +315,13 @@
       height: auto;
       display: block;
     }
-    .paper-card.narrow img { max-width: 560px; }
-    .paper-card.medium img { max-width: 760px; }
     .paper-caption {
       margin-top: 12px;
       padding-top: 10px;
       border-top: 1px dashed var(--border);
       font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.6;
     }
     .paper-caption strong { color: var(--ink); }
     .zoom-hint {
@@ -307,7 +331,7 @@
       font-weight: 500;
     }
 
-    /* Two-column Grids */
+    /* Grids */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -324,7 +348,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 18px;
+      padding: 18px;
       box-shadow: var(--shadow-sm);
     }
     .pillar-num {
@@ -340,25 +364,15 @@
       font-size: 13px;
       margin-bottom: 10px;
     }
-    .pillar h4 {
-      margin: 0 0 6px;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .pillar p {
-      margin: 0;
-      font-size: 13.8px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+    .pillar h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+    .pillar p { margin: 0; font-size: 13.8px; color: var(--muted); line-height: 1.6; }
 
-    /* Callout */
     .callout {
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       border-radius: 12px;
-      padding: 15px 18px;
-      font-size: 14.5px;
+      padding: 16px 20px;
+      font-size: 14.6px;
       color: #1e3a8a;
       margin: 18px 0;
     }
@@ -391,16 +405,15 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
     .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
 
-    /* Lightbox Modal */
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(15, 23, 42, 0.84);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -433,23 +446,29 @@
     }
   </style>
 </head>
-<body>
+<body data-lang="en">
 
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-badge">IPD</span>
-        <span>Iterative-Prompt Distillation</span>
+        <span class="lang-en">Iterative-Prompt Distillation</span>
+        <span class="lang-zh">迭代提示蒸馏 (IPD)</span>
       </a>
-      <nav class="nav-links">
-        <a href="#abstract">Abstract</a>
-        <a href="#method">Method</a>
-        <a href="#results">Main Results</a>
-        <a href="#scaling">4B &amp; Pre-SFT</a>
-        <a href="#ablations">Ablations</a>
-        <a href="#mechanism">Mechanism</a>
-        <a href="#bibtex">BibTeX</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#abstract"><span class="lang-en">Idea</span><span class="lang-zh">核心思想</span></a>
+          <a href="#method"><span class="lang-en">Method</span><span class="lang-zh">方法</span></a>
+          <a href="#results"><span class="lang-en">Results</span><span class="lang-zh">主结果</span></a>
+          <a href="#scaling"><span class="lang-en">4B &amp; Pre-SFT</span><span class="lang-zh">4B 与预微调</span></a>
+          <a href="#mechanism"><span class="lang-en">Why It Works</span><span class="lang-zh">机理验证</span></a>
+          <a href="#bibtex">BibTeX</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" id="btnEn" type="button">EN</button>
+          <button class="lang-btn" id="btnZh" type="button">中文</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -457,8 +476,16 @@
     <!-- Hero -->
     <div class="hero">
       <div class="container">
-        <div class="venue-pill">Input-Side Online Learning &middot; Zero Inference Overhead</div>
-        <h1 class="paper-title">IPD: Iterative-Prompt Distillation for Online Domain Adaptation</h1>
+        <div class="venue-pill">
+          <span class="lang-en">Input-Side Online Learning &middot; Zero Inference Overhead</span>
+          <span class="lang-zh">输入侧在线学习 &middot; 推理期零额外开销</span>
+        </div>
+
+        <h1 class="paper-title">
+          <span class="lang-en">IPD: Iterative-Prompt Distillation for Online Domain Adaptation</span>
+          <span class="lang-zh">IPD：面向在线领域适配的迭代提示蒸馏</span>
+        </h1>
+
         <div class="authors">
           Yuhang Wu<sup>1</sup>, Bo Wen<sup>1</sup>, Shaohua Li<sup>2</sup>, Henghua Zhang<sup>3</sup>, Yunlong Deng<sup>1</sup>,<br />
           Chengdong Cao<sup>1</sup>, Long Chen<sup>1</sup>, Kaipeng Lu<sup>1</sup>, Yutian Chen<sup>1</sup>, Mengze Li<sup>1</sup>, Yunfeng Liu<sup>1*</sup>
@@ -467,17 +494,20 @@
           <sup>1</sup>Zhuiyi Technology Co., Ltd., Shenzhen &nbsp;&nbsp;&nbsp;
           <sup>2</sup>Institute of High Performance Computing, A*STAR &nbsp;&nbsp;&nbsp;
           <sup>3</sup>NIO Inc.<br />
-          <span><sup>*</sup>Corresponding author</span>
+          <span class="lang-en"><sup>*</sup>Corresponding author</span>
+          <span class="lang-zh"><sup>*</sup>通讯作者</span>
         </div>
 
         <div class="btn-row">
           <a class="btn btn-primary" href="assets/IPD_paper.pdf" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            Paper (PDF)
+            <span class="lang-en">Paper (PDF)</span>
+            <span class="lang-zh">论文 PDF</span>
           </a>
           <a class="btn btn-secondary" href="https://github.com/VovyH/IPD" target="_blank" rel="noopener">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-            Code &amp; Prompts
+            <span class="lang-en">Code &amp; Prompts</span>
+            <span class="lang-zh">开源代码</span>
           </a>
           <a class="btn btn-secondary" href="#bibtex">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -485,59 +515,57 @@
           </a>
         </div>
 
-        <!-- Key Highlights -->
         <div class="kpi-grid">
           <div class="kpi-card">
             <div class="kpi-val">+13–15%</div>
-            <div class="kpi-label">Three-Domain Gain</div>
-            <div class="kpi-sub">Zero extra test-time prompt tokens</div>
+            <div class="kpi-label"><span class="lang-en">Accuracy Gain</span><span class="lang-zh">三领域平均涨点</span></div>
+            <div class="kpi-sub"><span class="lang-en">Zero test-time prompt tokens</span><span class="lang-zh">推理期零额外提示 token</span></div>
           </div>
           <div class="kpi-card">
             <div class="kpi-val">2.01&times;</div>
-            <div class="kpi-label">Wall-Clock Speedup</div>
-            <div class="kpi-sub">Matches GRPO in half the time</div>
+            <div class="kpi-label"><span class="lang-en">Faster than GRPO</span><span class="lang-zh">训练速度翻倍</span></div>
+            <div class="kpi-sub"><span class="lang-en">Comparable accuracy in half the time</span><span class="lang-zh">一半耗时追平 GRPO 精度</span></div>
           </div>
           <div class="kpi-card">
             <div class="kpi-val">4.6–5.3&times;</div>
-            <div class="kpi-label">Fewer Rollouts</div>
-            <div class="kpi-sub">Selective teacher bounded by G &le; 2</div>
+            <div class="kpi-label"><span class="lang-en">Fewer Rollouts</span><span class="lang-zh">采样量大幅削减</span></div>
+            <div class="kpi-sub"><span class="lang-en">Mistake-only teacher (G &le; 2)</span><span class="lang-zh">仅错题触发教师 (G &le; 2)</span></div>
           </div>
           <div class="kpi-card">
             <div class="kpi-val">IPD + SFT</div>
-            <div class="kpi-label">Lower-Loss Basin</div>
-            <div class="kpi-sub">Beats Direct SFT &amp; SFT+IPD on 4B</div>
+            <div class="kpi-label"><span class="lang-en">Better SFT Basin</span><span class="lang-zh">更优 SFT 热启动</span></div>
+            <div class="kpi-sub"><span class="lang-en">Beats Direct SFT &amp; SFT+IPD</span><span class="lang-zh">全面超越 Direct SFT 与 SFT+IPD</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Teaser & Paradigm -->
+    <!-- Paradigm & Abstract -->
     <section id="abstract">
       <div class="container">
-        <div class="sec-tag">Paradigm &amp; Abstract</div>
-        <h2>Moving Online Adaptation to the Input Side</h2>
+        <div class="sec-tag"><span class="lang-en">Core Idea</span><span class="lang-zh">核心思想</span></div>
+        <h2>
+          <span class="lang-en">Moving Online Learning to the Input Side</span>
+          <span class="lang-zh">将在线学习从输出空间搬到输入侧</span>
+        </h2>
 
         <div class="abstract-box">
-          Adapting a general-purpose language model to a vertical domain under tight budgets forces a trade-off: prompt optimization refines input instructions while keeping weights frozen and inflating test-time prompts, whereas online RL such as GRPO fixes the prompt and relies on sparse rewards over costly output rollouts. This paper introduces <strong>Iterative-Prompt Distillation (IPD)</strong>, an input-side online learning framework that turns evolving textual guidance into lightweight LoRA updates. Rather than exploring in output space, IPD revises concise rules and demonstrations from student errors; conditioned on this guidance, a frozen copy of the model acts as a teacher only on mistakes, exposing a dense token-level signal distilled into LoRA before all guidance is discarded at deployment. A first-order Taylor analysis confirms consistently positive gain where 1-bit RL rewards are noisy. Across six benchmarks on Qwen3-0.6B and Qwen3.5-4B, IPD lifts three-domain accuracy by 13&ndash;15% with zero inference overhead, matches GRPO in half the time with 4.6&ndash;5.3&times; fewer rollouts, and improves downstream fine-tuning.
+          <div class="lang-en">
+            Adapting a general-purpose language model to a vertical domain under tight budgets forces a trade-off: prompt optimization refines input instructions while keeping weights frozen and inflating test-time prompts, whereas online RL such as GRPO fixes the prompt and relies on sparse rewards over costly output rollouts. This paper introduces <strong>Iterative-Prompt Distillation (IPD)</strong>, an input-side online learning framework that turns evolving textual guidance into lightweight LoRA updates. Rather than exploring in output space, IPD revises concise rules and demonstrations from student errors; conditioned on this guidance, a frozen copy of the model acts as a teacher only on mistakes, exposing a dense token-level signal distilled into LoRA before all guidance is discarded at deployment. A first-order Taylor analysis confirms consistently positive gain where 1-bit RL rewards are noisy. Across six benchmarks on Qwen3-0.6B and Qwen3.5-4B, IPD lifts three-domain accuracy by 13&ndash;15% with zero inference overhead, matches GRPO in half the time with 4.6&ndash;5.3&times; fewer rollouts, and improves downstream fine-tuning.
+          </div>
+          <div class="lang-zh">
+            在紧凑的算力预算下将通用语言模型适配到垂直领域，目前不得不在两种范式间权衡：提示优化在输入侧改写指令，却保持权重冻结并膨胀测试期提示；而诸如 GRPO 的在线强化学习固定提示不变，依赖高开销的输出采样与稀疏结果奖励进行学习。本文提出<strong>迭代提示蒸馏（IPD）</strong>，一种将演进中的文本引导转化为轻量级 LoRA 权重更新的输入侧在线学习框架。IPD 不再在输出空间盲目探索，而是根据学生错题迭代改写精简规则与示例；以演进引导为条件，同一模型的冻结副本仅在学生出错时充当教师，暴露出高密度的 token 级信号并蒸馏进 LoRA，部署时彻底丢弃全部引导。一阶泰勒分析证实，在 1-bit RL 奖励充满噪声的场景下，这种 token 级信号能提供持续为正的收益。在 Qwen3-0.6B 与 Qwen3.5-4B 的六个基准上，IPD 在零推理开销下将三领域默认提示准确率提升 13&ndash;15%，以约一半的训练时间和减少 4.6&ndash;5.3 倍的 rollout 追平 GRPO，并显著改善下游有监督微调。
+          </div>
         </div>
 
         <div class="paper-card">
           <div class="paper-card-img-wrap" data-zoom="assets/fig1_paradigm.png">
-            <img src="assets/fig1_paradigm.png" alt="Figure 1: Comparison of three adaptation paradigms" />
+            <img src="assets/fig1_paradigm.png" alt="Figure 1: Three adaptation paradigms" />
           </div>
           <div class="paper-caption">
-            <span class="zoom-hint">Click to zoom</span>
-            <strong>Figure 1 (Paper):</strong> Comparison of three adaptation paradigms. <strong>(a)</strong> Prompt optimization refines input instructions while keeping weights frozen. <strong>(b)</strong> Output-side online RL fixes the prompt and explores via sparse output rewards. <strong>(c)</strong> IPD moves the online loop to the input side, distilling evolving guidance into LoRA weights so the deployed student reads only the default prompt.
-          </div>
-        </div>
-
-        <div class="paper-card narrow">
-          <div class="paper-card-img-wrap" data-zoom="assets/tab1_axis.png">
-            <img src="assets/tab1_axis.png" alt="Table 1: Where the adaptation loop lives" />
-          </div>
-          <div class="paper-caption">
-            <span class="zoom-hint">Click to zoom</span>
-            <strong>Table 1 (Paper Screenshot):</strong> Contrast across adaptation axis, weight updates, supervision signal, and test-time prompt overhead.
+            <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
+            <span class="lang-en"><strong>Figure 1:</strong> Prompt optimization keeps weights frozen and inflates test-time prompts; output-side online RL fixes the prompt and pays for heavy rollouts. <strong>IPD</strong> moves the online loop to the input side, internalizing evolving guidance into LoRA weights and deploying under the default prompt alone.</span>
+            <span class="lang-zh"><strong>图 1（三范式对比）：</strong>提示优化冻结权重并在推理期附带长提示；输出侧在线 RL 固定提示词但采样昂贵；<strong>IPD</strong> 将在线循环移至输入侧，把演进引导内化进 LoRA 权重，上线仅用默认提示。</span>
           </div>
         </div>
       </div>
@@ -546,102 +574,103 @@
     <!-- Method -->
     <section id="method">
       <div class="container">
-        <div class="sec-tag">Method</div>
-        <h2>Iterative-Prompt Distillation (IPD)</h2>
-        <p class="lead">
-          A verifier reward only says <em>that</em> an answer is wrong. Conditioning a frozen copy of the student on revised guidance reveals a dense token-level distribution shift showing <em>where</em> and <em>how</em> to change—internalized into LoRA and dropped completely before deployment.
-        </p>
+        <div class="sec-tag"><span class="lang-en">Method</span><span class="lang-zh">方法总览</span></div>
+        <h2>
+          <span class="lang-en">Not Just <em>That</em> It Erred, But <em>Where</em> to Change</span>
+          <span class="lang-zh">不仅告诉学生“错了”，更告诉它“错在哪里”</span>
+        </h2>
 
         <div class="paper-card">
           <div class="paper-card-img-wrap" data-zoom="assets/fig2_method.png">
-            <img src="assets/fig2_method.png" alt="Figure 2: Overview of IPD pipeline and 3-term KL distillation" />
+            <img src="assets/fig2_method.png" alt="Figure 2: Overview of IPD" />
           </div>
           <div class="paper-caption">
-            <span class="zoom-hint">Click to zoom</span>
-            <strong>Figure 2 (Paper):</strong> <strong>(a)</strong> Periodic dev-gated co-evolution of the frozen teacher snapshot &phi;<sub>t</sub> and structured guidance state P<sub>t</sub> = (R<sub>t</sub>, H<sub>t</sub>, E<sub>t</sub>). <strong>(b)</strong> Selective mistake-only teacher invocation and base-anchored bidirectional KL distillation into student LoRA weights.
+            <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
+            <span class="lang-en"><strong>Figure 2:</strong> IPD co-evolves a frozen teacher snapshot &phi;<sub>t</sub> and structured guidance P<sub>t</sub>=(R<sub>t</sub>, H<sub>t</sub>, E<sub>t</sub>) at periodic dev-gated checkpoints, invokes the teacher <em>only</em> on student mistakes, and distills verified corrections via a base-anchored bidirectional KL loss.</span>
+            <span class="lang-zh"><strong>图 2（IPD 框架总览）：</strong>在周期性门控检查点协同更新冻结教师快照 &phi;<sub>t</sub> 与结构化引导 P<sub>t</sub>，仅在学生答错时调用教师生成验证纠错，通过底座锚定的双向 KL 损失更新 LoRA，部署时丢弃一切引导。</span>
           </div>
         </div>
 
         <div class="grid-3">
           <div class="pillar">
             <div class="pillar-num">1</div>
-            <h4>Structured Co-Evolution</h4>
-            <p>Maintains compact rules (&le;6), per-task hints, and 2 solved examples per task. Both teacher snapshot &phi;<sub>t</sub> and guidance edits P<sub>t</sub> are gated on a lightweight 16-query source monitor slice.</p>
+            <h4><span class="lang-en">Drop-in Text Optimizer</span><span class="lang-zh">即插即用文本优化器</span></h4>
+            <p>
+              <span class="lang-en">Revises concise rules (&le;6) &amp; hints purely in text—no teacher logits required—so stronger frontier models plug right in.</span>
+              <span class="lang-zh">仅通过文本反馈演进精简规则（&le;6 条）与任务提示，无需教师 logits，更强闭源模型可直接即插即用。</span>
+            </p>
           </div>
           <div class="pillar">
             <div class="pillar-num">2</div>
-            <h4>Selective Rollouts (G &le; 2)</h4>
-            <p>The student draws one rollout under the default prompt; the frozen guided teacher runs <em>only</em> on student mistakes, cutting sampling by 4.6&ndash;5.3&times; relative to GRPO (G=8).</p>
+            <h4><span class="lang-en">Mistake-Only Sampling (G &le; 2)</span><span class="lang-zh">错题触发采样 (G &le; 2)</span></h4>
+            <p>
+              <span class="lang-en">Student draws 1 rollout; guided teacher runs only when the student fails—cutting sampling 4.6&ndash;5.3&times; vs. GRPO (G=8).</span>
+              <span class="lang-zh">学生先采样 1 次，仅在答错时触发引导教师纠错 1 次，采样开销相比 GRPO (G=8) 减少 4.6&ndash;5.3 倍。</span>
+            </p>
           </div>
           <div class="pillar">
             <div class="pillar-num">3</div>
-            <h4>Three-Term KL &amp; Zero Overhead</h4>
-            <p>Combines Forward KL on verified fixes, Reverse KL (&lambda;=0.25) on wrong student trajectories, and Base Anchor KL (&beta;=0.04) on correct predictions. All guidance is dropped at deployment.</p>
+            <h4><span class="lang-en">Zero-Overhead Deployment</span><span class="lang-zh">零开销上线部署</span></h4>
+            <p>
+              <span class="lang-en">Three-term KL (Forward + Reverse + Base Anchor) distills guidance into LoRA; all rules &amp; teacher snapshots are discarded at test time.</span>
+              <span class="lang-zh">正向 KL + 反向 KL + 底座锚定三项联合损失将引导吃进 LoRA，部署时丢弃所有规则与教师，零额外 token 成本。</span>
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Main Results (0.6B) -->
+    <!-- Main Results -->
     <section id="results">
       <div class="container">
-        <div class="sec-tag">Experiments &middot; Qwen3-0.6B</div>
-        <h2>Main Results &amp; Compute Efficiency</h2>
-        <p class="lead">
-          Evaluated strictly on 10 unseen held-out target tasks across Medical QA, Review Analysis, and Reasoning under the identical default prompt (greedy decoding). Reported runtimes are end-to-end wall-clock minutes including API latency and dev gating.
-        </p>
+        <div class="sec-tag"><span class="lang-en">Main Results &middot; Qwen3-0.6B</span><span class="lang-zh">主实验结果 &middot; Qwen3-0.6B</span></div>
+        <h2>
+          <span class="lang-en">Stronger Generalization in Half the Time</span>
+          <span class="lang-zh">一半训练时间，零提示开销，全面领跑</span>
+        </h2>
 
         <div class="paper-card">
           <div class="paper-card-img-wrap" data-zoom="assets/tab2_main_06b.png">
-            <img src="assets/tab2_main_06b.png" alt="Table 2: Main results across 10 held-out targets on Qwen3-0.6B" />
+            <img src="assets/tab2_main_06b.png" alt="Table 2: Main results on Qwen3-0.6B" />
           </div>
           <div class="paper-caption">
-            <span class="zoom-hint">Click to zoom</span>
-            <strong>Table 2 (Paper Screenshot):</strong> Main results across 10 held-out targets on Qwen3-0.6B (%). IPD (DeepSeek) lifts default accuracy from 37.17% to <strong>49.30%</strong> in <strong>9.0m</strong> (2.01&times; faster than GRPO at 18.1m) while beating MetaSPO and GEPA with zero inference prompt overhead.
+            <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
+            <span class="lang-en"><strong>Table 2 (Paper Screenshot):</strong> Across 10 unseen held-out targets, IPD (DeepSeek) lifts default accuracy from 37.17% to <strong>49.30%</strong> in <strong>9.0m</strong> (including API latency)—2.01&times; faster than GRPO (18.1m) and 6.5&ndash;13&times; faster than MetaSPO/GEPA with zero test-time prompt tokens.</span>
+            <span class="lang-zh"><strong>表 2（论文原表截图）：</strong>在 10 个未见留出目标任务上，IPD（DeepSeek）将默认提示准确率从 37.17% 提至 <strong>49.30%</strong>，端到端耗时仅 <strong>9.0 分钟</strong>（含 API 延迟），比 GRPO（18.1m）快 2.01 倍，并全面超越黑盒提示优化基线。</span>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="paper-card">
-            <div class="paper-card-img-wrap" data-zoom="assets/fig3_pareto.png">
-              <img src="assets/fig3_pareto.png" alt="Figure 3: Accuracy vs training time and rollout efficiency" />
-            </div>
-            <div class="paper-caption">
-              <span class="zoom-hint">Click to zoom</span>
-              <strong>Figure 3 (Paper):</strong> Accuracy vs. end-to-end training time and rollout budget per step on Qwen3-0.6B.
-            </div>
+        <div class="paper-card">
+          <div class="paper-card-img-wrap" data-zoom="assets/fig3_pareto.png">
+            <img src="assets/fig3_pareto.png" alt="Figure 3: Pareto efficiency" />
           </div>
-
-          <div class="paper-card">
-            <div class="paper-card-img-wrap" data-zoom="assets/tab3_optimizers.png">
-              <img src="assets/tab3_optimizers.png" alt="Table 3: Comparison of prompt optimizers" />
-            </div>
-            <div class="paper-caption">
-              <span class="zoom-hint">Click to zoom</span>
-              <strong>Table 3 (Paper Screenshot):</strong> Drop-in prompt optimizer comparison on Qwen3-0.6B. Local Qwen3-8B already delivers strong gains in 12.2m, while frontier APIs (DeepSeek-v4-flash, GPT-6.1) lift performance via text alone without teacher logits.
-            </div>
+          <div class="paper-caption">
+            <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
+            <span class="lang-en"><strong>Figure 3:</strong> Pareto frontier of accuracy vs. wall-clock time (left) and per-step rollout budget (right) on Qwen3-0.6B.</span>
+            <span class="lang-zh"><strong>图 3（效率帕累托前沿）：</strong>IPD 在墙钟训练时间（左）与每步采样次数（右）上全面占据最优前沿。</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4B Scaling & Pre-SFT -->
+    <!-- Scaling & Pre-SFT -->
     <section id="scaling">
       <div class="container">
-        <div class="sec-tag">Scaling &amp; Downstream Value</div>
-        <h2>Scaling to Qwen3.5-4B &amp; Pre-SFT Stage-Order Ablation</h2>
-        <p class="lead">
-          Scaling the backbone restores guided-teacher headroom on knowledge-intensive domains (Medical QA +8.68%) and enables unified multi-benchmark adaptation prior to supervised fine-tuning.
-        </p>
+        <div class="sec-tag"><span class="lang-en">4B Scaling &amp; Pre-SFT Stage-Order</span><span class="lang-zh">4B 缩放与预微调顺序实证</span></div>
+        <h2>
+          <span class="lang-en">Scales to Qwen3.5-4B &amp; Unlocks a Better SFT Basin</span>
+          <span class="lang-zh">平滑扩展至 Qwen3.5-4B，且作为 SFT 前置热启动效果最佳</span>
+        </h2>
 
         <div class="grid-2">
           <div class="paper-card">
             <div class="paper-card-img-wrap" data-zoom="assets/tab4_4b.png">
-              <img src="assets/tab4_4b.png" alt="Table 4: Results on Qwen3.5-4B" />
+              <img src="assets/tab4_4b.png" alt="Table 4: Qwen3.5-4B results" />
             </div>
             <div class="paper-caption">
-              <span class="zoom-hint">Click to zoom</span>
-              <strong>Table 4 (Paper Screenshot):</strong> Qwen3.5-4B three-domain results. IPD lifts Default from 60.48% to <strong>75.16%</strong> in <strong>47.8m</strong> (1.82&times; faster than GRPO at 86.8m).
+              <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
+              <span class="lang-en"><strong>Table 4 (Paper Screenshot):</strong> On Qwen3.5-4B, IPD lifts Default from 60.48% to <strong>75.16%</strong> (+14.68%) in 47.8m—1.82&times; faster than GRPO (86.8m), with Medical QA jumping +8.68%.</span>
+              <span class="lang-zh"><strong>表 4（论文原表截图）：</strong>在 Qwen3.5-4B 上，IPD 20 步将默认基线从 60.48% 提至 <strong>75.16%</strong>（+14.68%），比 GRPO 快 1.82 倍，医疗问答大涨 +8.68%。</span>
             </div>
           </div>
 
@@ -650,126 +679,47 @@
               <img src="assets/tab5_multibench.png" alt="Table 5: Unified 3-benchmark and stage-order ablation" />
             </div>
             <div class="paper-caption">
-              <span class="zoom-hint">Click to zoom</span>
-              <strong>Table 5 (Paper Screenshot):</strong> Unified adaptation across CrossNER, BANKING77, and InstructUIE-RE. <strong>IPD + SFT (54.60%)</strong> beats both Direct SFT (53.61%) and reverse-order SFT + IPD (53.52%) on every benchmark.
-            </div>
-          </div>
-        </div>
-
-        <div class="callout">
-          <strong>Key Finding (Pre-SFT Warm-Start):</strong> Placing IPD <em>before</em> supervised fine-tuning consistently lowers cross-entropy loss from Step 1 onward and improves held-out accuracy across both Qwen3-0.6B (50.77% vs. 49.80%) and unified Qwen3.5-4B (54.60% vs. 53.61%), whereas applying IPD <em>after</em> SFT yields no gain.
-        </div>
-
-        <div class="grid-2">
-          <div class="paper-card">
-            <div class="paper-card-img-wrap" data-zoom="assets/fig4_sft_loss.png">
-              <img src="assets/fig4_sft_loss.png" alt="Figure 4: 20-step supervised LoRA cross-entropy loss on Qwen3-0.6B" />
-            </div>
-            <div class="paper-caption">
-              <span class="zoom-hint">Click to zoom</span>
-              <strong>Figure 4 (Paper):</strong> 20-step LoRA SFT cross-entropy loss on Qwen3-0.6B across Review, Medical, and Reasoning.
-            </div>
-          </div>
-
-          <div class="paper-card">
-            <div class="paper-card-img-wrap" data-zoom="assets/fig6_multibench_loss.png">
-              <img src="assets/fig6_multibench_loss.png" alt="Figure 6: 1-epoch supervised LoRA loss on 4B unified 3-benchmark suite" />
-            </div>
-            <div class="paper-caption">
-              <span class="zoom-hint">Click to zoom</span>
-              <strong>Figure 6 (Paper):</strong> 1-epoch LoRA SFT cross-entropy loss on the unified Qwen3.5-4B three-benchmark suite (mean loss 0.2196 vs. 0.2261).
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ablations & Guidance Evolution -->
-    <section id="ablations">
-      <div class="container">
-        <div class="sec-tag">Ablations &amp; Qualitative Analysis</div>
-        <h2>Horizon, Few-Shot Capacity, Components &amp; Evolved Rules</h2>
-
-        <div class="grid-2">
-          <div class="paper-card">
-            <div class="paper-card-img-wrap" data-zoom="assets/tab6_crossner.png">
-              <img src="assets/tab6_crossner.png" alt="Table 6: CrossNER ablations on T and k" />
-            </div>
-            <div class="paper-caption">
-              <span class="zoom-hint">Click to zoom</span>
-              <strong>Table 6 (Paper Screenshot):</strong> CrossNER ablations on Qwen3.5-4B. Extending horizon to T=100 lifts entity F1 to <strong>57.19%</strong> (+11.45 over Default), while larger k=4/8 dilutes concise rules.
-            </div>
-          </div>
-
-          <div class="paper-card">
-            <div class="paper-card-img-wrap" data-zoom="assets/tab10_component.png">
-              <img src="assets/tab10_component.png" alt="Table 10: Component ablation on Qwen3-0.6B" />
-            </div>
-            <div class="paper-caption">
-              <span class="zoom-hint">Click to zoom</span>
-              <strong>Table 10 (Paper Screenshot):</strong> Component ablation at T=40 on Qwen3-0.6B confirming the necessity of Reverse KL, Base Anchor KL, and Dev-gate compute protection.
+              <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
+              <span class="lang-en"><strong>Table 5 (Paper Screenshot):</strong> Unified multi-benchmark adaptation (CrossNER, BANKING77, InstructUIE-RE). <strong>IPD + SFT (54.60%)</strong> beats both Direct SFT (53.61%) and reverse-order SFT + IPD (53.52%) on every benchmark.</span>
+              <span class="lang-zh"><strong>表 5（论文原表截图）：</strong>跨实体抽取、意图识别与关系抽取的联合适配表明，<strong>先 IPD 后 SFT（54.60%）</strong>全面超越直接 SFT（53.61%），而反序 SFT+IPD（53.52%）无增益，验证 IPD 最佳生态位为 SFT 前热启动。</span>
             </div>
           </div>
         </div>
 
         <div class="paper-card">
-          <div class="paper-card-img-wrap" data-zoom="assets/fig7_dev_evo.png">
-            <img src="assets/fig7_dev_evo.png" alt="Figure 7: Guided teacher validation accuracy across prompt-revision rounds" />
+          <div class="paper-card-img-wrap" data-zoom="assets/fig6_multibench_loss.png">
+            <img src="assets/fig6_multibench_loss.png" alt="Figure 6: 4B unified SFT loss curve" style="max-width: 680px;" />
           </div>
           <div class="paper-caption">
-            <span class="zoom-hint">Click to zoom</span>
-            <strong>Figure 7 (Paper):</strong> Iterative guidance evolution raises guided-teacher monitor accuracy across rounds while Dev-gate filters out noisy candidate rewrites (&times;).
-          </div>
-        </div>
-
-        <div class="paper-card medium">
-          <div class="paper-card-img-wrap" data-zoom="assets/fig9_prompts.png">
-            <img src="assets/fig9_prompts.png" alt="Figure 9: Evolved guidance prompts across iterations" />
-          </div>
-          <div class="paper-caption">
-            <span class="zoom-hint">Click to zoom</span>
-            <strong>Figure 9 (Paper):</strong> Evolved cross-task rules and task hints across Medical QA, Review Analysis, Reasoning, and CrossNER (all discarded prior to deployment).
+            <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
+            <span class="lang-en"><strong>Figure 6:</strong> Continuing 1-epoch LoRA SFT from an IPD checkpoint starts from a markedly lower cross-entropy loss basin than Direct SFT on the exact same batches.</span>
+            <span class="lang-zh"><strong>图 6（4B 下游 SFT 损失曲线）：</strong>从 IPD 权重续训 1-epoch LoRA SFT，从第 1 步起即处于显著更低的交叉熵损失盆地。</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Mechanism Analysis -->
+    <!-- Mechanism -->
     <section id="mechanism">
       <div class="container">
-        <div class="sec-tag">Mechanism Analysis</div>
-        <h2>Why Input-Side Supervision Beats Sparse RL Rollouts</h2>
+        <div class="sec-tag"><span class="lang-en">Why It Works</span><span class="lang-zh">机理验证</span></div>
+        <h2>
+          <span class="lang-en">Consistently Positive First-Order Signal Where RL Is Noisy</span>
+          <span class="lang-zh">一阶泰勒实证：在 RL 奖励充满噪声处稳定输出正向梯度</span>
+        </h2>
         <p class="lead">
-          Expanding the step-wise objective to second order reveals that net progress requires first-order gain <strong>T<sub>1</sub></strong> to exceed second-order Fisher drift <strong>T<sub>2</sub></strong>. IPD triggers updates on far fewer queries (15&ndash;30%) yet achieves consistently positive first-order gain where 1-bit verifier rewards oscillate around zero.
+          <span class="lang-en">Direct first-order gain measurements (T<sub>1</sub> = &eta;&langle;&nabla;J(&theta;), g&#770;&rangle;) show why IPD matches GRPO with 4.6&ndash;5.3&times; fewer rollouts: full-vocabulary KL provides dense, consistently positive directionality where 1-bit verifier rewards oscillate around zero.</span>
+          <span class="lang-zh">对泰勒展开一阶收益（T<sub>1</sub> = &eta;&langle;&nabla;J(&theta;), g&#770;&rangle;）的直接测量揭示了 IPD 高效的根源：当 1-bit 结果奖励在零附近剧烈震荡时，全词表 KL 监督持续提供稳定为正的更新方向。</span>
         </p>
-
-        <div class="paper-card medium">
-          <div class="paper-card-img-wrap" data-zoom="assets/fig5_signals.png">
-            <img src="assets/fig5_signals.png" alt="Figure 5: Training signals across three domains on Qwen3-0.6B" />
-          </div>
-          <div class="paper-caption">
-            <span class="zoom-hint">Click to zoom</span>
-            <strong>Figure 5 (Paper):</strong> Active queries yielding updates (Top), online validation accuracy (Middle), and pre-clip signal norm (Bottom) across three domains on Qwen3-0.6B.
-          </div>
-        </div>
 
         <div class="paper-card">
           <div class="paper-card-img-wrap" data-zoom="assets/fig10_t1.png">
-            <img src="assets/fig10_t1.png" alt="Figure 10: Direct first-order gain T1 comparison for IPD vs GRPO" />
+            <img src="assets/fig10_t1.png" alt="Figure 10: Direct T1 comparison for IPD vs GRPO" />
           </div>
           <div class="paper-caption">
-            <span class="zoom-hint">Click to zoom</span>
-            <strong>Figure 10 (Paper):</strong> Direct per-checkpoint first-order gain T<sub>1</sub> measurements. <strong>(a)</strong> On Qwen3-0.6B MedMCQA (3 seeds), IPD delivers mean T<sub>1</sub> = <strong>+0.102</strong> vs. <strong>&minus;0.009</strong> for GRPO. <strong>(b)</strong> On Qwen3.5-4B unified multi-benchmark adaptation (matched steps 1&ndash;10), <strong>100% (6/6)</strong> of IPD updates achieve T<sub>1</sub> &gt; 0 vs. <strong>30% (3/10)</strong> for GRPO.
-          </div>
-        </div>
-
-        <div class="paper-card">
-          <div class="paper-card-img-wrap" data-zoom="assets/tab11_datasets.png">
-            <img src="assets/tab11_datasets.png" alt="Table 11: Dataset splits across all six benchmarks" />
-          </div>
-          <div class="paper-caption">
-            <span class="zoom-hint">Click to zoom</span>
-            <strong>Table 11 (Paper Screenshot):</strong> Source/training and strictly held-out evaluation splits across all six benchmarks.
+            <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
+            <span class="lang-en"><strong>Figure 10:</strong> <strong>(a)</strong> On Qwen3-0.6B MedMCQA (3 seeds), IPD delivers mean T<sub>1</sub> = <strong>+0.102</strong> vs. <strong>&minus;0.009</strong> for GRPO. <strong>(b)</strong> On Qwen3.5-4B unified multi-benchmark adaptation (matched steps 1&ndash;10), <strong>100% (6/6)</strong> of IPD updates achieve T<sub>1</sub> &gt; 0 vs. <strong>30% (3/10)</strong> for GRPO.</span>
+            <span class="lang-zh"><strong>图 10（一阶收益 T<sub>1</sub> 直接对比）：</strong><strong>(a)</strong> 0.6B MedMCQA 三 seed 下 IPD 均值 T<sub>1</sub> = <strong>+0.102</strong>，而 GRPO 为 <strong>&minus;0.009</strong>；<strong>(b)</strong> 4B 联合多任务前 10 步对齐对比中，IPD <strong>100% (6/6)</strong> 更新步 T<sub>1</sub> &gt; 0，而 GRPO 仅 <strong>30% (3/10)</strong>。</span>
           </div>
         </div>
       </div>
@@ -778,10 +728,10 @@
     <!-- BibTeX -->
     <section id="bibtex">
       <div class="container">
-        <div class="sec-tag">Citation</div>
+        <div class="sec-tag"><span class="lang-en">Citation</span><span class="lang-zh">引用</span></div>
         <h2>BibTeX</h2>
         <div class="bibtex-wrap">
-          <button class="copy-btn" id="copyBtn" type="button">Copy BibTeX</button>
+          <button class="copy-btn" id="copyBtn" type="button">Copy</button>
           <pre id="bibtexCode">@article{wu2026ipd,
   title     = {IPD: Iterative-Prompt Distillation for Online Domain Adaptation},
   author    = {Wu, Yuhang and Wen, Bo and Li, Shaohua and Zhang, Henghua and Deng, Yunlong and Cao, Chengdong and Chen, Long and Lu, Kaipeng and Chen, Yutian and Li, Mengze and Liu, Yunfeng},
@@ -795,17 +745,32 @@
 
   <footer>
     <div class="container">
-      IPD Project Page &middot; Source code &amp; prompts released at
-      <a href="https://github.com/VovyH/IPD" target="_blank" rel="noopener">github.com/VovyH/IPD</a>.
+      <span class="lang-en">IPD Project Page &middot; Code &amp; prompts at <a href="https://github.com/VovyH/IPD" target="_blank" rel="noopener">github.com/VovyH/IPD</a></span>
+      <span class="lang-zh">IPD 项目主页 &middot; 代码与提示词开源于 <a href="https://github.com/VovyH/IPD" target="_blank" rel="noopener">github.com/VovyH/IPD</a></span>
     </div>
   </footer>
 
-  <!-- Lightbox Overlay -->
+  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
-    <img id="lightboxImg" src="" alt="Zoomed paper visual" />
+    <img id="lightboxImg" src="" alt="Zoomed visual" />
   </div>
 
   <script>
+    const btnEn = document.getElementById('btnEn');
+    const btnZh = document.getElementById('btnZh');
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      btnEn.classList.toggle('active', lang === 'en');
+      btnZh.classList.toggle('active', lang === 'zh');
+      try { localStorage.setItem('ipd_lang', lang); } catch {}
+    }
+    btnEn.addEventListener('click', () => setLang('en'));
+    btnZh.addEventListener('click', () => setLang('zh'));
+    const params = new URLSearchParams(window.location.search);
+    const saved = params.get('lang') || (function(){ try { return localStorage.getItem('ipd_lang'); } catch { return null; } })();
+    if (saved === 'zh' || saved === 'en') setLang(saved);
+
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightboxImg');
     document.querySelectorAll('[data-zoom]').forEach(el => {
@@ -825,14 +790,11 @@
 
     const copyBtn = document.getElementById('copyBtn');
     copyBtn.addEventListener('click', async () => {
-      const text = document.getElementById('bibtexCode').textContent;
       try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(document.getElementById('bibtexCode').textContent);
         copyBtn.textContent = 'Copied!';
-        setTimeout(() => copyBtn.textContent = 'Copy BibTeX', 1800);
-      } catch {
-        copyBtn.textContent = 'Select & Copy';
-      }
+        setTimeout(() => copyBtn.textContent = 'Copy', 1800);
+      } catch {}
     });
   </script>
 </body>
