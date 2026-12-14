@@ -614,12 +614,12 @@
 
         <div class="paper-card">
           <div class="paper-card-img-wrap" data-zoom="assets/fig2_method.png">
-            <img src="assets/fig2_method.png" alt="Figure 2: Overview of IPD" />
+            <img src="assets/fig2_method.png" alt="Overview of IPD" />
           </div>
           <div class="paper-caption">
-            <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
-            <span class="lang-en"><strong>Figure 2:</strong> At periodic dev-gated checkpoints, IPD advances both teacher snapshot &phi;<sub>t</sub> and structured guidance P<sub>t</sub>=(R<sub>t</sub>, H<sub>t</sub>, E<sub>t</sub>). On every step, the guided teacher runs <em>only</em> on student mistakes, and verified fixes are distilled via Forward KL + Reverse KL + Base Anchor KL.</span>
-            <span class="lang-zh"><strong>图 2（IPD 在线闭环）：</strong>周期性门控同步推进教师权重快照 &phi;<sub>t</sub> 与结构化引导 P<sub>t</sub>；每步仅针对学生错题调用引导教师，用正向 KL（模仿正确）+ 反向 KL（排斥错因）+ 底座锚定三项联合损失更新 LoRA，部署前丢弃全部引导。</span>
+            <span class="zoom-hint"><a href="assets/ipd_method.pdf" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;font-weight:600;">PDF</a> &middot; <span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
+            <span class="lang-en"><strong>Overview of IPD:</strong> At periodic dev-gated checkpoints, IPD advances both teacher snapshot &phi;<sub>t</sub> and structured guidance P<sub>t</sub>=(R<sub>t</sub>, H<sub>t</sub>, E<sub>t</sub>). On every step, the guided teacher runs <em>only</em> on student mistakes, and verified fixes are distilled via Forward KL + Reverse KL + Base Anchor KL.</span>
+            <span class="lang-zh"><strong>IPD 在线闭环流程：</strong>周期性门控同步推进教师权重快照 &phi;<sub>t</sub> 与结构化引导 P<sub>t</sub>；每步仅针对学生错题调用引导教师，用正向 KL（模仿正确）+ 反向 KL（排斥错因）+ 底座锚定三项联合损失更新 LoRA，部署前丢弃全部引导。</span>
           </div>
         </div>
 
