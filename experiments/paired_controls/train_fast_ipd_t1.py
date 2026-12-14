@@ -179,11 +179,11 @@ class Playbook:
 
     def add_solved(self, task: str, question: str, answer_text: str):
         pool = self.solved_pool[task]
-        q_short = question[:220].replace("\n", " ").strip()
-        a_short = answer_text[:120].strip()
-        if any(q_short == existing[0] for existing in pool):
+        q_full = question.strip()
+        a_full = answer_text.strip()
+        if any(q_full == existing[0] for existing in pool):
             return
-        pool.append((q_short, a_short))
+        pool.append((q_full, a_full))
         if len(pool) > self.max_shots:
             pool.pop(0)
 
@@ -291,8 +291,8 @@ def ace_delta_evolve(writer, writer_tok, playbook: Playbook, errors_by_task: dic
     err_lines = []
     for t in playbook.task_names:
         for e in errors_by_task.get(t, [])[:2]:
-            q_s = e["question"][:220].replace("\n", " ")
-            p_s = e["pred"][:100].replace("\n", " ")
+            q_s = e["question"].strip()
+            p_s = e["pred"].strip()
             err_lines.append(f"[{t}] Q: {q_s} | Pred: {p_s} | Gold: {e['gold']}")
     err_block = "\n".join(err_lines) if err_lines else "No failures recorded yet; add concise format and accuracy rules."
 
