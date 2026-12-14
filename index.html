@@ -719,13 +719,13 @@
         </div>
 
         <div class="paper-card">
-          <div class="paper-card-img-wrap" data-zoom="assets/fig6_multibench_loss.png">
-            <img src="assets/fig6_multibench_loss.png" alt="Figure 6: 4B unified SFT loss curve" style="max-width: 680px;" />
+          <div class="paper-card-img-wrap" data-zoom="assets/fig4_sft_loss.png">
+            <img src="assets/fig4_sft_loss.png" alt="Figure 4: 20-step supervised LoRA cross-entropy loss across three domains" />
           </div>
           <div class="paper-caption">
             <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
-            <span class="lang-en"><strong>Figure 6:</strong> Continuing 1-epoch LoRA SFT from an IPD checkpoint starts from a markedly lower cross-entropy loss basin than Direct SFT on the exact same batches.</span>
-            <span class="lang-zh"><strong>图 6（4B 下游 SFT 损失曲线）：</strong>从 IPD 权重续训 1-epoch LoRA SFT，从第 1 步起即处于显著更低的交叉熵损失盆地。</span>
+            <span class="lang-en"><strong>Figure 4:</strong> Continuing 20-step supervised LoRA fine-tuning from an IPD checkpoint (<strong>IPD + SFT</strong>) consistently lowers cross-entropy loss across Review Analysis, Medical QA, and Reasoning compared with Direct SFT on identical source batches.</span>
+            <span class="lang-zh"><strong>图 4（三域下游 SFT 损失曲线）：</strong>从 IPD 权重续训 20 步 LoRA SFT（<strong>IPD + SFT</strong>），在评论分析、医疗问答与推理三个领域均比 Direct SFT 处于显著更低的交叉熵损失盆地。</span>
           </div>
         </div>
       </div>
