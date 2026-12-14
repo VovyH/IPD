@@ -423,11 +423,11 @@
       </a>
       <div class="nav-right">
         <nav class="nav-links">
-          <a href="#why"><span class="lang-en">Not Compression</span><span class="lang-zh">为何不同</span></a>
+          <a href="#overview"><span class="lang-en">What is IPD</span><span class="lang-zh">什么是 IPD</span></a>
+          <a href="#compare"><span class="lang-en">Comparison</span><span class="lang-zh">范式对比</span></a>
           <a href="#method"><span class="lang-en">Method</span><span class="lang-zh">方法</span></a>
-          <a href="#results"><span class="lang-en">Results</span><span class="lang-zh">主结果</span></a>
-          <a href="#scaling"><span class="lang-en">4B &amp; Pre-SFT</span><span class="lang-zh">4B 与预微调</span></a>
-          <a href="#mechanism"><span class="lang-en">Why It Works</span><span class="lang-zh">机理验证</span></a>
+          <a href="#results"><span class="lang-en">Results</span><span class="lang-zh">实验结果</span></a>
+          <a href="#mechanism"><span class="lang-en">Mechanism</span><span class="lang-zh">机理验证</span></a>
           <a href="#bibtex">BibTeX</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language switch">
@@ -443,21 +443,21 @@
     <div class="hero">
       <div class="container">
         <div class="venue-pill">
-          <span class="lang-en">Input-Side Online Learning &middot; Not Static Prompt Compression</span>
-          <span class="lang-zh">输入侧在线学习 &middot; 不是静态 Prompt 压缩</span>
+          <span class="lang-en">Input-Side Online Learning &middot; Zero Test-Time Prompt Overhead</span>
+          <span class="lang-zh">输入侧在线学习 &middot; 推理期零额外提示开销</span>
         </div>
 
         <h1 class="paper-title">
           <span class="lang-en">IPD: Iterative-Prompt Distillation for Online Domain Adaptation</span>
-          <span class="lang-zh">IPD：用输入侧在线学习替代昂贵的输出侧 RL</span>
+          <span class="lang-zh">IPD：面向在线领域适配的迭代提示蒸馏</span>
         </h1>
 
         <p class="hero-tagline">
           <span class="lang-en">
-            Stop sampling 8 blind rollouts per query for 1-bit rewards. <strong>Co-evolve the prompt and teacher with the student's live mistakes</strong>—matching GRPO in half the time with zero test-time prompt overhead.
+            An <strong>input-side online learning</strong> framework that co-evolves textual guidance and teacher snapshots with live student mistakes—matching GRPO in half the time with zero test-time prompt overhead.
           </span>
           <span class="lang-zh">
-            告别每题盲采 8 次只换 1-bit 奖励的昂贵 RL。<strong>让提示规则、教师快照与学生错题在线协同进化</strong>——以一半训练时间追平 GRPO，推理期零额外提示开销。
+            一种<strong>输入侧在线学习</strong>框架：让文本规则与教师快照随学生实时错题协同演进，以一半训练时间追平 GRPO，部署期零额外提示开销。
           </span>
         </p>
 
@@ -515,62 +515,77 @@
       </div>
     </div>
 
-    <!-- Sharp Differentiation: NOT Prompt Internalization -->
-    <section id="why">
+    <!-- Section 1: What is IPD? -->
+    <section id="overview">
       <div class="container">
-        <div class="sec-tag"><span class="lang-en">The Real Story</span><span class="lang-zh">先厘清一个常见误解</span></div>
+        <div class="sec-tag"><span class="lang-en">Overview</span><span class="lang-zh">概览</span></div>
         <h2>
-          <span class="lang-en">Wait—Isn't This Just Prompt Internalization? <em>No.</em></span>
-          <span class="lang-zh">这只是把 Prompt 压缩成等价 LoRA 吗？<em>完全不是。</em></span>
+          <span class="lang-en">What is IPD?</span>
+          <span class="lang-zh">什么是 IPD？</span>
         </h2>
 
         <div class="pitch-box">
           <div class="pitch-kicker">
-            <span class="lang-en">TL;DR &middot; Input-Side Online Learning</span>
-            <span class="lang-zh">一句话看懂 IPD 的真正定位</span>
+            <span class="lang-en">Input-Side Online Learning</span>
+            <span class="lang-zh">输入侧在线学习新范式</span>
           </div>
           <div class="pitch-headline">
-            <span class="lang-en">Prompt Internalization compresses a <em>known static prompt</em> to save tokens. IPD is an <em>online RL alternative</em> that starts with no prompt at all.</span>
-            <span class="lang-zh">Prompt Internalization 是把一条现成的长提示离线压缩进权重（省 token，上限锁死在原提示）；IPD 则是把在线强化学习（GRPO）搬到了输入侧。</span>
+            <span class="lang-en">Turn evolving textual guidance into dense token-level gradients—then drop every prompt at deployment.</span>
+            <span class="lang-zh">用在线演进的文本引导驱动权重更新，并在部署时彻底丢弃一切提示词。</span>
           </div>
           <p class="pitch-body">
             <span class="lang-en">
-              In online adaptation, you do <strong>not</strong> start with a golden prompt—and once the student updates its weights, yesterday's errors disappear and harder residual failure modes emerge. Rather than burning <strong>G=8</strong> blind output rollouts for noisy 1-bit RL rewards (GRPO), IPD runs a <strong>co-evolving online loop</strong>: as the student improves, both the textual guidance <strong>P<sub>t</sub></strong> and the frozen teacher snapshot <strong>&phi;<sub>t</sub></strong> continuously evolve to target live mistakes, turning frontier models' textual reasoning into dense, full-vocabulary KL gradients—before discarding every prompt at deployment.
+              <strong>Iterative-Prompt Distillation (IPD)</strong> is a lightweight online adaptation loop designed for vertical domains prior to supervised fine-tuning. Starting from a bare default prompt, IPD continuously tracks the student's live failures and co-evolves two objects in lockstep: a compact textual guidance state <strong>P<sub>t</sub></strong> (rules, task hints, and solved examples) and a frozen teacher snapshot <strong>&phi;<sub>t</sub></strong>. At every step, the guided teacher is invoked <em>only</em> on student mistakes (bounding rollouts to <strong>G &le; 2</strong>), producing verified corrections whose next-token distributions are distilled into a lightweight LoRA adapter via bidirectional KL. Once training finishes, both guidance and teacher are discarded—leaving a faster, stronger student that reads only the default prompt.
             </span>
             <span class="lang-zh">
-              真实在线适配中，一开始<strong>根本没有完美的提示词</strong>——而且只要学生权重一更新，昨天的错题消失，更难的残差错误立刻浮现。IPD 不再像 GRPO 那样每题盲采 <strong>8 条输出</strong>只换 1-bit 噪声奖励，而是构建了一个<strong>双螺旋在线协同演进闭环</strong>：随着学生变强，文本规则 <strong>P<sub>t</sub></strong> 与冻结教师快照 <strong>&phi;<sub>t</sub></strong> 同步在线进化，专门狙击学生当下的新错题，把外部强模型的文本理解转化为高密度的全词表 KL 梯度，上线时把所有提示彻底丢弃。
+              <strong>迭代提示蒸馏（IPD）</strong>是一种面向垂直领域、置于有监督微调之前的轻量级在线适配框架。IPD 从零规则的默认提示起步，持续捕捉学生当下的错题分布，并让两套对象同步演进：紧凑的结构化引导 <strong>P<sub>t</sub></strong>（跨任务规则、分任务提示与已解示例）以及冻结教师快照 <strong>&phi;<sub>t</sub></strong>。每一步中，引导教师<strong>仅在学生答错时</strong>触发（每题至多采样 <strong>G &le; 2</strong> 次），通过双向 KL 将经验证纠错的下一 token 分布蒸馏进轻量级 LoRA 权重。训练结束后，所有引导规则与教师快照一并丢弃，上线模型仅需默认提示，零额外推理开销。
             </span>
           </p>
         </div>
+      </div>
+    </section>
+
+    <!-- Section 2: How IPD Differs -->
+    <section id="compare">
+      <div class="container">
+        <div class="sec-tag"><span class="lang-en">Paradigm Comparison</span><span class="lang-zh">范式对比</span></div>
+        <h2>
+          <span class="lang-en">How IPD Differs from Prior Paradigms</span>
+          <span class="lang-zh">IPD 与既有范式的区别</span>
+        </h2>
+        <p class="lead">
+          <span class="lang-en">IPD sits cleanly between static prompt internalization and output-side online RL—combining the dense supervision of textual guidance with the parameter-level online adaptation of RL.</span>
+          <span class="lang-zh">IPD 位于静态提示内化与输出侧在线 RL 的交汇处，兼具文本引导的高密度监督与在线强化学习的参数级持续进化能力。</span>
+        </p>
 
         <div class="diff-grid">
           <div class="diff-card">
-            <span class="diff-badge badge-gray"><span class="lang-en">Prompt Internalization</span><span class="lang-zh">传统提示内化 (Internalization)</span></span>
-            <h4><span class="lang-en">Static Prompt Compression</span><span class="lang-zh">离线压缩已知长提示</span></h4>
+            <span class="diff-badge badge-gray"><span class="lang-en">Prompt Internalization</span><span class="lang-zh">静态提示内化 (Internalization)</span></span>
+            <h4><span class="lang-en">One-Shot Static Distillation</span><span class="lang-zh">压缩已有固定长提示</span></h4>
             <ul class="diff-list">
-              <li><span class="lang-en">Assumes a fixed, pre-written prompt already exists</span><span class="lang-zh">前提是已经手写/搜好了一条固定长 Prompt</span></li>
-              <li><span class="lang-en">One-shot offline distillation against a frozen teacher</span><span class="lang-zh">一次性离线蒸馏，教师与提示全程静态不动</span></li>
-              <li><span class="lang-en">Ceiling is strictly capped by that static prompt</span><span class="lang-zh">目标是省推理 token，上限被死死锁在原 Prompt</span></li>
+              <li><span class="lang-en">Starts from a fixed, pre-written prompt</span><span class="lang-zh">前提是已有一条固定写好的长 Prompt</span></li>
+              <li><span class="lang-en">Offline distillation with static teacher &amp; context</span><span class="lang-zh">离线一次性蒸馏，教师与提示全程静止</span></li>
+              <li><span class="lang-en">Performance is capped by that fixed prompt</span><span class="lang-zh">核心目标是省 token，能力上限受限于原 Prompt</span></li>
             </ul>
           </div>
 
           <div class="diff-card">
             <span class="diff-badge badge-gray"><span class="lang-en">Output-Side RL (GRPO)</span><span class="lang-zh">输出侧在线 RL (GRPO)</span></span>
-            <h4><span class="lang-en">Blind Output Exploration</span><span class="lang-zh">固定提示 + 盲目多采样</span></h4>
+            <h4><span class="lang-en">Multi-Rollout Output Search</span><span class="lang-zh">固定提示 + 多样本输出探索</span></h4>
             <ul class="diff-list">
-              <li><span class="lang-en">Holds input prompt fixed; explores only in output space</span><span class="lang-zh">输入提示写死，只能靠输出端反复碰运气</span></li>
-              <li><span class="lang-en">Heavy G=8 rollouts/query with noisy 1-bit rewards</span><span class="lang-zh">每题固定 8 次采样，多选题 1-bit 奖励方差极大</span></li>
-              <li><span class="lang-en">Cannot leverage external frontier models' task insight</span><span class="lang-zh">无法借助外部强模型的文本领域理解</span></li>
+              <li><span class="lang-en">Fixes the prompt and explores in output space</span><span class="lang-zh">输入提示固定，完全依赖输出空间采样探索</span></li>
+              <li><span class="lang-en">Requires G=8 rollouts/query with 1-bit rewards</span><span class="lang-zh">每题采样 8 条轨迹，稀疏 1-bit 奖励方差大</span></li>
+              <li><span class="lang-en">Self-play only; cannot ingest external text insight</span><span class="lang-zh">纯自博弈，难以借助外部强模型的文本理解</span></li>
             </ul>
           </div>
 
           <div class="diff-card highlight">
-            <span class="diff-badge badge-blue"><span class="lang-en">IPD (Ours)</span><span class="lang-zh">IPD（本文范式）</span></span>
-            <h4><span class="lang-en">Input-Side Online Learning</span><span class="lang-zh">输入侧在线协同演进</span></h4>
+            <span class="diff-badge badge-blue"><span class="lang-en">IPD (Ours)</span><span class="lang-zh">IPD（输入侧在线学习）</span></span>
+            <h4><span class="lang-en">Co-Evolving Online Adaptation</span><span class="lang-zh">规则与教师在线协同演进</span></h4>
             <ul class="diff-list">
-              <li><span class="lang-en"><strong>Starts from default prompt</strong>—rules &amp; teacher co-evolve online</span><span class="lang-zh"><strong>从默认提示起步</strong>，规则与教师随错题实时进化</span></li>
-              <li><span class="lang-en"><strong>On-policy mistake-only teacher (G &le; 2)</strong> + bidirectional KL</span><span class="lang-zh"><strong>在策略错题触发 (G &le; 2)</strong> + 正反向 KL + 底座锚定</span></li>
-              <li><span class="lang-en"><strong>Matches GRPO in 0.5&times; time</strong> &amp; unlocks lower-loss SFT</span><span class="lang-zh"><strong>一半耗时追平 GRPO</strong>，且为下游 SFT 打开更优盆地</span></li>
+              <li><span class="lang-en"><strong>Starts from default prompt</strong>; guidance &amp; teacher co-evolve with live errors</span><span class="lang-zh"><strong>从默认提示起步</strong>，规则与教师随残差错题持续进化</span></li>
+              <li><span class="lang-en"><strong>Selective mistake-only teacher (G &le; 2)</strong> + bidirectional KL &amp; base anchor</span><span class="lang-zh"><strong>错题触发 (G &le; 2)</strong> + 正反向 KL + 底座锚定防遗忘</span></li>
+              <li><span class="lang-en"><strong>Matches GRPO in 0.5&times; time</strong> &amp; unlocks a lower-loss basin for SFT</span><span class="lang-zh"><strong>一半耗时追平 GRPO</strong>，且为下游 SFT 提供更优热启动</span></li>
             </ul>
           </div>
         </div>
@@ -581,8 +596,8 @@
           </div>
           <div class="paper-caption">
             <span class="zoom-hint"><span class="lang-en">Click to zoom</span><span class="lang-zh">点击放大</span></span>
-            <span class="lang-en"><strong>Figure 1:</strong> Moving the online learning loop from output space (GRPO) to evolving input guidance (IPD)—getting dense token-level supervision without paying test-time prompt tokens.</span>
-            <span class="lang-zh"><strong>图 1（三范式对比）：</strong>把在线学习闭环从高成本的输出采样（GRPO）搬到动态演进的输入引导（IPD），既拿高密度 token 级梯度，又在部署期零提示开销。</span>
+            <span class="lang-en"><strong>Figure 1:</strong> Comparison of prompt optimization, output-side online RL (GRPO), and input-side online learning (IPD).</span>
+            <span class="lang-zh"><strong>图 1（三范式对比）：</strong>提示优化、输出侧在线 RL（GRPO）与输入侧在线学习（IPD）的核心差异。</span>
           </div>
         </div>
       </div>
